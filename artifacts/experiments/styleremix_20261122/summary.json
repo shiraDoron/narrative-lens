@@ -1,0 +1,113 @@
+{
+  "methods": {
+    "Original": {
+      "n": 9,
+      "automatic_preservation_pass": 9,
+      "substantial_style_change": 0,
+      "both": 0,
+      "standardized_surface_change": 0.0,
+      "sentence_length_relative_change": 0.0,
+      "punctuation_l1_per100": 0.0,
+      "word_edit_fraction": 0.0,
+      "author_top1_correct": 4,
+      "author_top1_correct_without_quarantined": 4
+    },
+    "Style": {
+      "n": 9,
+      "automatic_preservation_pass": 7,
+      "substantial_style_change": 7,
+      "both": 5,
+      "standardized_surface_change": 0.2748736315188376,
+      "sentence_length_relative_change": 0.1992566760163314,
+      "punctuation_l1_per100": 2.743580988729634,
+      "word_edit_fraction": 0.3372201810733188,
+      "author_top1_correct": 4,
+      "author_top1_correct_without_quarantined": 4
+    },
+    "Minimal_v3": {
+      "n": 9,
+      "automatic_preservation_pass": 9,
+      "substantial_style_change": 0,
+      "both": 0,
+      "standardized_surface_change": 0.05097534046552357,
+      "sentence_length_relative_change": 0.003730422986804808,
+      "punctuation_l1_per100": 0.3085039891969391,
+      "word_edit_fraction": 0.0688731414783248,
+      "author_top1_correct": 5,
+      "author_top1_correct_without_quarantined": 5
+    },
+    "StyleRemix": {
+      "n": 0,
+      "automatic_preservation_pass": null,
+      "substantial_style_change": null,
+      "both": null,
+      "standardized_surface_change": null,
+      "sentence_length_relative_change": null,
+      "punctuation_l1_per100": null,
+      "word_edit_fraction": null,
+      "author_top1_correct": null,
+      "author_top1_correct_without_quarantined": null
+    }
+  },
+  "reference_count": 340,
+  "reference_exclusions": [
+    [
+      "creators:122279",
+      "pilot source"
+    ],
+    [
+      "creators:2644c7547b3b",
+      "pilot source"
+    ],
+    [
+      "creators:417181",
+      "pilot source"
+    ],
+    [
+      "creators:421241",
+      "pilot source"
+    ],
+    [
+      "creators:423633",
+      "pilot source"
+    ],
+    [
+      "creators:421269",
+      "pilot source"
+    ],
+    [
+      "creators:418904",
+      "pilot source"
+    ],
+    [
+      "creators:417610",
+      "pilot source"
+    ]
+  ],
+  "quarantined_query_ids": [
+    "creators:222877"
+  ],
+  "reference_count_by_author": {
+    "chuck-norris": 28,
+    "connie-schultz": 35,
+    "david-harsanyi": 52,
+    "froma-harrop": 50,
+    "jamie-stiehm": 28,
+    "jim-hightower": 46,
+    "lawrence-kudlow": 21,
+    "marc-dion": 53,
+    "veronique-de-rugy": 27
+  },
+  "input_sha256": {
+    "artifacts/experiments/minimal_followup_20261117/analysis_cohort.csv": "cf7395b147df619067dcb28530d5f17b79dd8a5ad81668dde7695b3592c0d9af",
+    "artifacts/experiments/minimal_followup_20261117/generated_rewrites.jsonl": "6eab6896941d5e1349f8ddee4466991f45b03613fd00ddc5f92c044010d0aaf1",
+    "artifacts/experiments/minimal_meaning_v1_20261117/TRAIN_POOL_202.csv": "27f537fd636e1fd5e2469346121388f571229e7fd7d90bf1f31f3f0baf93b3a5",
+    "artifacts/experiments/train_collection_v2_20261117/CANDIDATES.csv": "b45c8288fdd65735a5341ad5fa1de58dd39823a8b3cfd58cbf2ba476fc4f24cd",
+    "artifacts/experiments/train_collection_v2_20261117/QUARANTINED_SOURCES.csv": "5555e3cf5306b590d4489503cabd6a707f85c5f0256a4839d88af38625a4ef79",
+    "artifacts/experiments/minimal_followup_20261117/rewrite_validation.csv": "a0f0750c19d76e3765f9c29fc2b123d6eb84a71823634d2a65671a03c4ea508e",
+    "artifacts/experiments/minimal_followup_20261117/PILOT_METRICS.csv": "47fc94c98916a785f0d63bf45babb57f38b629c4a04edcbaf586ae29f827a807",
+    "artifacts/experiments/minimal_followup_20261117/SURFACE_STYLE_66.csv": "0c368966f30cded9a6acdd1d57e78a4bd939f03531195618e2f6632ef46edff6",
+    "experiments/author_generalization/author_style_controlled.py": "674015e2cc3709c1b081baf0418ee5b5727c165848bc44647cf5ab87cdf127b8",
+    "artifacts/experiments/verified_human_style_followup_20261026/experiment.py": "33ceeea29b3a2b856ab950c68bdb7f1dff1688a8b55240714e33297d06acc19f"
+  }
+}
