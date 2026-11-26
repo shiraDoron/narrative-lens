@@ -28,7 +28,7 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
-def main():
+def main(pilot=None):
     cohort = {r['row_id']: r for r in read(MINIMAL / 'analysis_cohort.csv')}
     assert len(cohort) == 9 and {r['split'] for r in cohort.values()} == {'train'}
     texts_path = MINIMAL / 'generated_rewrites.jsonl'
@@ -68,9 +68,33 @@ def main():
     guards = {(r['row_id'], r['condition']): r for r in read(guards_path)}
     metrics = {(r['ID'], r['method']): r for r in read(metrics_path)}
     surface = {(r['ID'], r['method']): r for r in read(surface_path)}
+    methods = METHODS
+    extra_paths = []
+    if pilot is not None:
+        import numpy as np
+        from prepare import previous
+
+        method = 'StyleRemix'
+        methods = (*METHODS, method)
+        pilot_data = pilot / 'generated_rewrites.jsonl'
+        pilot_guards = pilot / 'rewrite_validation.csv'
+        scale_path = ROOT / 'artifacts/experiments/style_intervention_v2_20261026/style_feature_scaling.json'
+        extra_paths = [pilot_data, pilot_guards, scale_path]
+        scale = np.array(json.loads(scale_path.read_text(encoding='utf-8'))['scale'])
+        guards.update({(r['row_id'], r['condition']): r for r in read(pilot_guards)})
+        measures = previous.frozen_style_metrics()
+        for line in pilot_data.read_text(encoding='utf-8').splitlines():
+            row = json.loads(line)
+            key = row['row_id'], method
+            original, rewrite = texts[row['row_id'], 'Original'], row['rewrite']
+            texts[key] = rewrite
+            metrics[key] = {k: str(v) for k, v in measures(original, rewrite).items()}
+            surface[key] = dict(standardized_mean_abs_change=float(
+                np.mean(np.abs(np.array(feature(rewrite)) - np.array(feature(original))) / scale)
+            ))
     results = {}
     predictions = []
-    for method in METHODS:
+    for method in methods:
         keys = [(i, method) for i in cohort]
         pred = probe.predict([feature(texts[key]) for key in keys])
         correct = [str(p) == cohort[i]['author'] for (i, _), p in zip(keys, pred)]
@@ -92,17 +116,32 @@ def main():
                 ok for (i, _), ok in zip(keys, correct) if i not in quarantined_queries
             ),
         )
-    results['StyleRemix'] = dict(n=0, **{k: None for k in results['Original'] if k != 'n'})
+    if pilot is None:
+        results['StyleRemix'] = dict(n=0, **{k: None for k in results['Original'] if k != 'n'})
     paths = [MINIMAL / 'analysis_cohort.csv', texts_path, pool_path, BANK, QUARANTINE, guards_path,
-             metrics_path, surface_path, *feature_paths]
+             metrics_path, surface_path, *feature_paths, *extra_paths]
+    if pilot is not None:
+        remix_shingles = [get_shingles(texts[i, 'StyleRemix']) for i in cohort]
+        overlap = [r['ID'] for r in ref if any(
+            jaccard(get_shingles(r['Original']), x) >= NEAR_DUP_THRESHOLD for x in remix_shingles
+        )]
     summary = dict(methods=results, reference_count=len(ref), reference_exclusions=excluded,
                    quarantined_query_ids=sorted(quarantined_queries),
                    reference_count_by_author={a: sum(r['author'] == a for r in ref)
                                               for a in sorted(candidate_authors)},
-                   input_sha256={p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                   input_sha256={(p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else p.name):
+                                 hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in paths})
-    (HERE / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
-    with (HERE / 'author_predictions.csv').open('w', encoding='utf-8', newline='') as stream:
+    if pilot is not None:
+        summary['remix_probe_reference_lexical_overlap'] = overlap
+        manifest_path = pilot / 'run_manifest.json'
+        if manifest_path.is_file():
+            manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+            if 'variant' in manifest:
+                summary['styleremix_variant'] = manifest['variant']
+    destination = pilot or HERE
+    (destination / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    with (destination / 'author_predictions.csv').open('w', encoding='utf-8', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(predictions[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(predictions)

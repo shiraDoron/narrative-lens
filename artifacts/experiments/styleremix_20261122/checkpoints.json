@@ -1,0 +1,220 @@
+{
+  "base_model": "meta-llama/Meta-Llama-3-8B",
+  "base_revision": "8cde5ca8380496c9a6cc7ef3a8b46a0372a1d920",
+  "base_weight_bytes": {
+    "model-00001-of-00004.safetensors": 4976698672,
+    "model-00002-of-00004.safetensors": 4999802720,
+    "model-00003-of-00004.safetensors": 4915916176,
+    "model-00004-of-00004.safetensors": 1168138808
+  },
+  "adapters": [
+    {
+      "axis": "length_more",
+      "model_id": "hallisky/lora-length-long-llama-3-8b",
+      "revision": "c2397f4790b534d87eb3ddfc416f8142e4067b0a",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "7aa5f98da4b4b5e9352173e6b3c32a06c41fe4532474bc2cd9776d0929999d5a",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "length_less",
+      "model_id": "hallisky/lora-length-short-llama-3-8b",
+      "revision": "bb65786425922a0942343f0f90cb076250ccebf3",
+      "config_sha256": "33bf8c3d70bc7c8779ad4c3971cee910112cad25eb856ef21dac104acefecfe1",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "50f133c78a41af72f6f47ba729293e400f4caff1075c9ad655f985f5b0b79e42",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "function_more",
+      "model_id": "hallisky/lora-function-more-llama-3-8b",
+      "revision": "90b03fa3e69bcc55b42ae2c9f41b5ab3e517a7c8",
+      "config_sha256": "33bf8c3d70bc7c8779ad4c3971cee910112cad25eb856ef21dac104acefecfe1",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "0a826f01a67d4465747c087d2600c0f5e2e9308c8d1b7bb19f838237f7477210",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "function_less",
+      "model_id": "hallisky/lora-function-less-llama-3-8b",
+      "revision": "12a9172fc7588a5aa7f4e4391992e7e11594786f",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "7e2e03c3ab802b5cf40587a448c5c213e601c7b24f660e97953987de5c21ee00",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "grade_more",
+      "model_id": "hallisky/lora-grade-highschool-llama-3-8b",
+      "revision": "4cd56bce86a95dfacb7bab3aed0c3e5c6fd29488",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "3ef350663b3907f5e49e0d9e39b704ba5402df9fcdd24663fdee31e0b66529bb",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "grade_less",
+      "model_id": "hallisky/lora-grade-elementary-llama-3-8b",
+      "revision": "2fda84a633cec2ebb71456479292ed825f672505",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "98870fd22a8a1703f924752a876561241cb6012cecd710a84d81b25af75270b8",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "formality_more",
+      "model_id": "hallisky/lora-formality-formal-llama-3-8b",
+      "revision": "0d5e05a8e7e1eb3875984914b18f0bac7910f5fd",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "4577d540a678a1cbb57593b2229f391e735ce4264a14a89ef9848b42789c7c82",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "formality_less",
+      "model_id": "hallisky/lora-formality-informal-llama-3-8b",
+      "revision": "ba3c76d295173bea748c7b859fae3e96e3464495",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "db0ee135e8689acebd450ffb2bb4c54732af82800abda8f049b813b9a6335be8",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "sarcasm_more",
+      "model_id": "hallisky/lora-sarcasm-more-llama-3-8b",
+      "revision": "72d64d45b2a5cb595ce00d9093f27f94deec1dcb",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "5b93745c5bc487181ce9afb899ddc3135d8eec9a366b9bfb8daffc2da9c5b249",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "sarcasm_less",
+      "model_id": "hallisky/lora-sarcasm-less-llama-3-8b",
+      "revision": "ea7f02c634663617b540b8f0b8768371fb65dedb",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "d963f48cfe368b619dade4fd19e729afc470d4d4cf264076e199aee0fbef4e79",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "voice_passive",
+      "model_id": "hallisky/lora-voice-passive-llama-3-8b",
+      "revision": "0549b622ab1a3c04767cdf9865832ad5483cba79",
+      "config_sha256": "33bf8c3d70bc7c8779ad4c3971cee910112cad25eb856ef21dac104acefecfe1",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "9a441c460c0c260ab968fb9752285c0c73f66193178298ef7eb5f33d6f3ea00e",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "voice_active",
+      "model_id": "hallisky/lora-voice-active-llama-3-8b",
+      "revision": "154caae0303b07ff9069726f50ce0f71272a4a1a",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "9f4da3c067b5b80f148a3e748d517fffa4216da45f609ec46e1a9227ef221a92",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "type_persuasive",
+      "model_id": "hallisky/lora-type-persuasive-llama-3-8b",
+      "revision": "8b36a08bdd7f708f514760b43a3da16ef1fc7b5c",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "ce19470efa8601dce0a296daf22e12ac85e60dc2f3b8f8db048890c2cf21bb38",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "type_expository",
+      "model_id": "hallisky/lora-type-expository-llama-3-8b",
+      "revision": "27ff41cb5c8291a5daa694c46d2ea60c3686df45",
+      "config_sha256": "33bf8c3d70bc7c8779ad4c3971cee910112cad25eb856ef21dac104acefecfe1",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "4dc077758ba3117a145c8b0f47f8e1bceaa89c7063d1164d83427b9f04368687",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "type_narrative",
+      "model_id": "hallisky/lora-type-narrative-llama-3-8b",
+      "revision": "e4806982012692d178dac9ed114fe41d5b31c43f",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "ab040a09c15d5db74d7cfd618eb69a8c5e40b79ec1f10fb72149f93b7734c895",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    },
+    {
+      "axis": "type_descriptive",
+      "model_id": "hallisky/lora-type-descriptive-llama-3-8b",
+      "revision": "c377cddfe7dcc7f7e7cef21d6f45e2743c6b60be",
+      "config_sha256": "721b722a938edd91f4e3d721fe2c2313b4212e7d5f858dca312cbb49b365cbae",
+      "weight_bytes": 4230006368,
+      "weight_sha256": "9f95628c2be65e9a756b92223f4a64b4f513c6921f9c128e48efd88e574e519f",
+      "rank": 16,
+      "embedding_and_lm_head_shape": [
+        128257,
+        4096
+      ]
+    }
+  ]
+}
