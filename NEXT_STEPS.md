@@ -38,6 +38,12 @@ Last verified commit on the remote: `4bbce0b` (Test-free loader and author-pair 
 7. LLM pilot with a local model only, if resources allow.
 8. Restructure into `src/neutralization/{data,models,noise_detection,semantic_decomposition,author_invariance,evaluation}`, `configs/`, `tests/`, `docs/`; write `ALGORITHM_HE.md`, `RESULTS_SUMMARY_HE.md`, `RESEARCH_PROGRESS_HE.md`, `WORK_LOG.md`, `METHODOLOGY.md`, `REPRODUCIBILITY.md`, `EXPERIMENT_INDEX.md`.
 
+## Status after the V3 failure diagnosis round (commits e5ca97e, f620f39)
+- Done: Train-only failure diagnosis (`results/feature_noise_v3_diagnosis/diagnosis.json`); label-aware oracle diagnostic (`results/feature_noise_v3_oracle/oracle.json`).
+- Oracle finding: at 10 removals, noise-ranked removal nets +6 on Train but 0 on Dev (random nets +6 on Dev). Unrestricted oracle fixes 47/59 Train and 23/24 Dev errors, but about 55% of its removed features carry semantic evidence. Restricted oracle fixes 24/59 Train and 5/24 Dev with zero damage. The errors are therefore mostly driven by narrative-bearing features.
+- Oracle caveat: the vocabulary and protection mask are fitted on all Train rows; the LOAO coefficients are diagnostic, not a nested estimate.
+- Next, in order: (a) semantic protector audit on at least 30 hand-protocol spans, with coverage-matched random masks, recorded as AI assessment; (b) one improvement, chosen from the diagnosis and compared on the same protocol (V3, Original, Few-Shot, random); (c) LLM pilot with a local model only; (d) local human-labelling workbook with a separate key; (e) documentation (ALGORITHM_HE, RESULTS_SUMMARY_HE, RESEARCH_PROGRESS_HE, WORK_LOG, REPRODUCIBILITY, EXPERIMENT_INDEX) and the `nested|` key rename.
+
 ## Do not
 - Open the final Test split.
 - Commit texts, decision files, `local/`, the corpus, or model weights.
