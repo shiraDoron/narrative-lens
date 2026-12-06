@@ -1,0 +1,360 @@
+{
+  "train": {
+    "split": "train",
+    "n_rows": 96,
+    "n_authors": 9,
+    "label_counts": {
+      "Left-wing": 50,
+      "Right-wing": 46
+    },
+    "author_label_table": {
+      "chuck-norris": {
+        "Left-wing": 0,
+        "Right-wing": 14
+      },
+      "connie-schultz": {
+        "Left-wing": 6,
+        "Right-wing": 0
+      },
+      "david-harsanyi": {
+        "Left-wing": 0,
+        "Right-wing": 13
+      },
+      "froma-harrop": {
+        "Left-wing": 6,
+        "Right-wing": 4
+      },
+      "jamie-stiehm": {
+        "Left-wing": 17,
+        "Right-wing": 0
+      },
+      "jim-hightower": {
+        "Left-wing": 16,
+        "Right-wing": 0
+      },
+      "lawrence-kudlow": {
+        "Left-wing": 0,
+        "Right-wing": 9
+      },
+      "marc-dion": {
+        "Left-wing": 5,
+        "Right-wing": 0
+      },
+      "veronique-de-rugy": {
+        "Left-wing": 0,
+        "Right-wing": 6
+      }
+    },
+    "author_single_label": {
+      "chuck-norris": "Right-wing",
+      "connie-schultz": "Left-wing",
+      "david-harsanyi": "Right-wing",
+      "froma-harrop": "mixed",
+      "jamie-stiehm": "Left-wing",
+      "jim-hightower": "Left-wing",
+      "lawrence-kudlow": "Right-wing",
+      "marc-dion": "Left-wing",
+      "veronique-de-rugy": "Right-wing"
+    },
+    "chi2": 86.38330434782608,
+    "chi2_p": 2.515648457231068e-15,
+    "cramers_v": 0.948591633400022,
+    "permutation_p_cramers_v": 0.0001999600079984003,
+    "mutual_information_bits": 0.897606611013807,
+    "author_only_loao": {
+      "pooled_auc": 0.27886394473911436,
+      "pooled_accuracy_at_0.5": 0.34509803921568627,
+      "n_folds": 24,
+      "folds_with_single_label_training_data": 0,
+      "folds": [
+        {
+          "held_out_authors": [
+            "chuck-norris",
+            "connie-schultz"
+          ],
+          "train_right_rate": 0.42105263157894735,
+          "n_test": 20
+        },
+        {
+          "held_out_authors": [
+            "chuck-norris",
+            "froma-harrop"
+          ],
+          "train_right_rate": 0.3888888888888889,
+          "n_test": 24
+        },
+        {
+          "held_out_authors": [
+            "chuck-norris",
+            "jamie-stiehm"
+          ],
+          "train_right_rate": 0.49230769230769234,
+          "n_test": 31
+        },
+        {
+          "held_out_authors": [
+            "chuck-norris",
+            "jim-hightower"
+          ],
+          "train_right_rate": 0.48484848484848486,
+          "n_test": 30
+        },
+        {
+          "held_out_authors": [
+            "chuck-norris",
+            "marc-dion"
+          ],
+          "train_right_rate": 0.4155844155844156,
+          "n_test": 19
+        },
+        {
+          "held_out_authors": [
+            "connie-schultz",
+            "david-harsanyi"
+          ],
+          "train_right_rate": 0.42857142857142855,
+          "n_test": 19
+        },
+        {
+          "held_out_authors": [
+            "connie-schultz",
+            "froma-harrop"
+          ],
+          "train_right_rate": 0.525,
+          "n_test": 16
+        },
+        {
+          "held_out_authors": [
+            "connie-schultz",
+            "lawrence-kudlow"
+          ],
+          "train_right_rate": 0.4567901234567901,
+          "n_test": 15
+        },
+        {
+          "held_out_authors": [
+            "connie-schultz",
+            "veronique-de-rugy"
+          ],
+          "train_right_rate": 0.47619047619047616,
+          "n_test": 12
+        },
+        {
+          "held_out_authors": [
+            "david-harsanyi",
+            "froma-harrop"
+          ],
+          "train_right_rate": 0.3972602739726027,
+          "n_test": 23
+        },
+        {
+          "held_out_authors": [
+            "david-harsanyi",
+            "jamie-stiehm"
+          ],
+          "train_right_rate": 0.5,
+          "n_test": 30
+        },
+        {
+          "held_out_authors": [
+            "david-harsanyi",
+            "jim-hightower"
+          ],
+          "train_right_rate": 0.4925373134328358,
+          "n_test": 29
+        },
+        {
+          "held_out_authors": [
+            "david-harsanyi",
+            "marc-dion"
+          ],
+          "train_right_rate": 0.4230769230769231,
+          "n_test": 18
+        },
+        {
+          "held_out_authors": [
+            "froma-harrop",
+            "jamie-stiehm"
+          ],
+          "train_right_rate": 0.6086956521739131,
+          "n_test": 27
+        },
+        {
+          "held_out_authors": [
+            "froma-harrop",
+            "jim-hightower"
+          ],
+          "train_right_rate": 0.6,
+          "n_test": 26
+        },
+        {
+          "held_out_authors": [
+            "froma-harrop",
+            "lawrence-kudlow"
+          ],
+          "train_right_rate": 0.42857142857142855,
+          "n_test": 19
+        },
+        {
+          "held_out_authors": [
+            "froma-harrop",
+            "marc-dion"
+          ],
+          "train_right_rate": 0.5185185185185185,
+          "n_test": 15
+        },
+        {
+          "held_out_authors": [
+            "froma-harrop",
+            "veronique-de-rugy"
+          ],
+          "train_right_rate": 0.45,
+          "n_test": 16
+        },
+        {
+          "held_out_authors": [
+            "jamie-stiehm",
+            "lawrence-kudlow"
+          ],
+          "train_right_rate": 0.5285714285714286,
+          "n_test": 26
+        },
+        {
+          "held_out_authors": [
+            "jamie-stiehm",
+            "veronique-de-rugy"
+          ],
+          "train_right_rate": 0.547945205479452,
+          "n_test": 23
+        },
+        {
+          "held_out_authors": [
+            "jim-hightower",
+            "lawrence-kudlow"
+          ],
+          "train_right_rate": 0.5211267605633803,
+          "n_test": 25
+        },
+        {
+          "held_out_authors": [
+            "jim-hightower",
+            "veronique-de-rugy"
+          ],
+          "train_right_rate": 0.5405405405405406,
+          "n_test": 22
+        },
+        {
+          "held_out_authors": [
+            "lawrence-kudlow",
+            "marc-dion"
+          ],
+          "train_right_rate": 0.45121951219512196,
+          "n_test": 14
+        },
+        {
+          "held_out_authors": [
+            "marc-dion",
+            "veronique-de-rugy"
+          ],
+          "train_right_rate": 0.47058823529411764,
+          "n_test": 11
+        }
+      ]
+    }
+  },
+  "dev": {
+    "split": "dev",
+    "n_rows": 43,
+    "n_authors": 4,
+    "label_counts": {
+      "Left-wing": 22,
+      "Right-wing": 21
+    },
+    "author_label_table": {
+      "debra-saunders": {
+        "Left-wing": 0,
+        "Right-wing": 11
+      },
+      "mona-charen": {
+        "Left-wing": 11,
+        "Right-wing": 6
+      },
+      "star-parker": {
+        "Left-wing": 1,
+        "Right-wing": 4
+      },
+      "susan-estrich": {
+        "Left-wing": 10,
+        "Right-wing": 0
+      }
+    },
+    "author_single_label": {
+      "debra-saunders": "Right-wing",
+      "mona-charen": "mixed",
+      "star-parker": "mixed",
+      "susan-estrich": "Left-wing"
+    },
+    "chi2": 24.26045327221798,
+    "chi2_p": 2.2039693391854188e-05,
+    "cramers_v": 0.7511302069055668,
+    "permutation_p_cramers_v": 0.0001999600079984003,
+    "mutual_information_bits": 0.5453543487781473,
+    "author_only_loao": {
+      "pooled_auc": 0.2587782587782588,
+      "pooled_accuracy_at_0.5": 0.32558139534883723,
+      "n_folds": 6,
+      "folds_with_single_label_training_data": 0,
+      "folds": [
+        {
+          "held_out_authors": [
+            "debra-saunders",
+            "mona-charen"
+          ],
+          "train_right_rate": 0.26666666666666666,
+          "n_test": 28
+        },
+        {
+          "held_out_authors": [
+            "debra-saunders",
+            "star-parker"
+          ],
+          "train_right_rate": 0.2222222222222222,
+          "n_test": 16
+        },
+        {
+          "held_out_authors": [
+            "debra-saunders",
+            "susan-estrich"
+          ],
+          "train_right_rate": 0.45454545454545453,
+          "n_test": 21
+        },
+        {
+          "held_out_authors": [
+            "mona-charen",
+            "star-parker"
+          ],
+          "train_right_rate": 0.5238095238095238,
+          "n_test": 22
+        },
+        {
+          "held_out_authors": [
+            "mona-charen",
+            "susan-estrich"
+          ],
+          "train_right_rate": 0.9375,
+          "n_test": 27
+        },
+        {
+          "held_out_authors": [
+            "star-parker",
+            "susan-estrich"
+          ],
+          "train_right_rate": 0.6071428571428571,
+          "n_test": 15
+        }
+      ]
+    }
+  },
+  "note": "Author-only predictor uses training-fold Right-rates only. Dev is reported separately and never used to choose anything."
+}

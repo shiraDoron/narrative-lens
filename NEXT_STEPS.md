@@ -44,6 +44,13 @@ Last verified commit on the remote: `4bbce0b` (Test-free loader and author-pair 
 - Oracle caveat: the vocabulary and protection mask are fitted on all Train rows; the LOAO coefficients are diagnostic, not a nested estimate.
 - Next, in order: (a) semantic protector audit on at least 30 hand-protocol spans, with coverage-matched random masks, recorded as AI assessment; (b) one improvement, chosen from the diagnosis and compared on the same protocol (V3, Original, Few-Shot, random); (c) LLM pilot with a local model only; (d) local human-labelling workbook with a separate key; (e) documentation (ALGORITHM_HE, RESULTS_SUMMARY_HE, RESEARCH_PROGRESS_HE, WORK_LOG, REPRODUCIBILITY, EXPERIMENT_INDEX) and the `nested|` key rename.
 
+## Status after the author–label structure step
+- Done: `experiments/neutralization/diagnose_author_label_structure.py` → `results/author_label_structure/structure.json`. Train and Dev are analysed separately; Dev is never used for decisions.
+- Train: 96 rows, 9 authors. Cramér's V 0.949, MI 0.898 bits, permutation p 0.0002 (5000 permutations). Author-only LPAO predictor AUC 0.279 (below chance).
+- Dev: 43 rows, 4 authors. Cramér's V 0.751, MI 0.545 bits, permutation p 0.0002. Author-only LPAO predictor AUC 0.259.
+- Interpretation: author identity almost determines the label, so author-level holdout performance is dominated by a confound. This supports the earlier OOF finding (base AUC 0.311).
+- Not yet done (from the current request): OOF failure cause per fold (label balance and author shift), blind semantic-mask audit with at least 30 spans, human vs LLM labelling split, document-frequency baseline, nested vocabulary/mask refit per fold, one targeted improvement, and the `nested|` key rename in `aggregate.json`.
+
 ## Do not
 - Open the final Test split.
 - Commit texts, decision files, `local/`, the corpus, or model weights.
