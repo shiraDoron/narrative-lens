@@ -1,0 +1,232 @@
+{
+  "experiment_id": "EXP-SEM-002-RECHECK",
+  "annotation": "GPT-6.2 AI span marking; not human validation",
+  "n_marked_spans": 94,
+  "n_roles": {
+    "Narrative evidence": 66,
+    "Stylistic": 16,
+    "Topical": 8,
+    "Ambiguous": 4
+  },
+  "n_texts_evaluated": 30,
+  "offset_or_text_errors": 0,
+  "unresolved_or_missing_cues": 0,
+  "protector_vs_narrative_evidence": {
+    "precision": 0.44529540481400437,
+    "recall": 0.5383597883597884,
+    "f1": 0.4874251497005988,
+    "tp": 407,
+    "fp": 507,
+    "fn": 349
+  },
+  "token_coverage_protected": 0.5103294249022893,
+  "narrative_token_protection_rate": 0.5383597883597884,
+  "narrative_span_hit_rate": 0.5454545454545454,
+  "style_token_protection_rate": 0.5494505494505495,
+  "random_coverage_matched": {
+    "precision": {
+      "mean": 0.41683807439824944,
+      "p05": 0.40366520787746174,
+      "p95": 0.4299781181619256
+    },
+    "recall": {
+      "mean": 0.5039550264550264,
+      "p05": 0.48802910052910053,
+      "p95": 0.5198412698412699
+    },
+    "f1": {
+      "mean": 0.45627544910179635,
+      "p05": 0.4418562874251497,
+      "p95": 0.47065868263473054
+    },
+    "style_protection_rate": {
+      "mean": 0.4371428571428572,
+      "p05": 0.38461538461538464,
+      "p95": 0.4835164835164835
+    }
+  },
+  "reps": 200,
+  "seed": 20260101,
+  "per_text": [
+    {
+      "blind_id": "EV-469083",
+      "tokens": 38,
+      "narrative_tokens": 19,
+      "protected_tokens": 0
+    },
+    {
+      "blind_id": "EV-96F957",
+      "tokens": 80,
+      "narrative_tokens": 23,
+      "protected_tokens": 32
+    },
+    {
+      "blind_id": "EV-9B5DC3",
+      "tokens": 40,
+      "narrative_tokens": 5,
+      "protected_tokens": 31
+    },
+    {
+      "blind_id": "EV-B003F2",
+      "tokens": 77,
+      "narrative_tokens": 43,
+      "protected_tokens": 46
+    },
+    {
+      "blind_id": "EV-D5DF4C",
+      "tokens": 39,
+      "narrative_tokens": 25,
+      "protected_tokens": 0
+    },
+    {
+      "blind_id": "EV-8442B3",
+      "tokens": 82,
+      "narrative_tokens": 33,
+      "protected_tokens": 63
+    },
+    {
+      "blind_id": "EV-4AE3A2",
+      "tokens": 49,
+      "narrative_tokens": 22,
+      "protected_tokens": 3
+    },
+    {
+      "blind_id": "EV-E0C069",
+      "tokens": 55,
+      "narrative_tokens": 20,
+      "protected_tokens": 0
+    },
+    {
+      "blind_id": "EV-632DBE",
+      "tokens": 81,
+      "narrative_tokens": 13,
+      "protected_tokens": 62
+    },
+    {
+      "blind_id": "EV-507314",
+      "tokens": 68,
+      "narrative_tokens": 26,
+      "protected_tokens": 26
+    },
+    {
+      "blind_id": "EV-AC11DE",
+      "tokens": 97,
+      "narrative_tokens": 33,
+      "protected_tokens": 86
+    },
+    {
+      "blind_id": "EV-140D4D",
+      "tokens": 55,
+      "narrative_tokens": 17,
+      "protected_tokens": 45
+    },
+    {
+      "blind_id": "EV-17955E",
+      "tokens": 39,
+      "narrative_tokens": 19,
+      "protected_tokens": 0
+    },
+    {
+      "blind_id": "EV-E16AE8",
+      "tokens": 62,
+      "narrative_tokens": 31,
+      "protected_tokens": 62
+    },
+    {
+      "blind_id": "EV-8925B9",
+      "tokens": 57,
+      "narrative_tokens": 25,
+      "protected_tokens": 0
+    },
+    {
+      "blind_id": "EV-5E3A7A",
+      "tokens": 61,
+      "narrative_tokens": 26,
+      "protected_tokens": 0
+    },
+    {
+      "blind_id": "EV-6B2D1F",
+      "tokens": 43,
+      "narrative_tokens": 17,
+      "protected_tokens": 27
+    },
+    {
+      "blind_id": "EV-365C10",
+      "tokens": 58,
+      "narrative_tokens": 7,
+      "protected_tokens": 13
+    },
+    {
+      "blind_id": "EV-8B3969",
+      "tokens": 100,
+      "narrative_tokens": 36,
+      "protected_tokens": 53
+    },
+    {
+      "blind_id": "EV-D3D3D5",
+      "tokens": 38,
+      "narrative_tokens": 25,
+      "protected_tokens": 14
+    },
+    {
+      "blind_id": "EV-BB0E35",
+      "tokens": 71,
+      "narrative_tokens": 31,
+      "protected_tokens": 0
+    },
+    {
+      "blind_id": "EV-CD46F9",
+      "tokens": 60,
+      "narrative_tokens": 30,
+      "protected_tokens": 48
+    },
+    {
+      "blind_id": "EV-DAB432",
+      "tokens": 52,
+      "narrative_tokens": 34,
+      "protected_tokens": 31
+    },
+    {
+      "blind_id": "EV-1A25D8",
+      "tokens": 51,
+      "narrative_tokens": 26,
+      "protected_tokens": 15
+    },
+    {
+      "blind_id": "EV-296F94",
+      "tokens": 47,
+      "narrative_tokens": 28,
+      "protected_tokens": 29
+    },
+    {
+      "blind_id": "EV-6FFD64",
+      "tokens": 47,
+      "narrative_tokens": 38,
+      "protected_tokens": 33
+    },
+    {
+      "blind_id": "EV-7614A6",
+      "tokens": 48,
+      "narrative_tokens": 20,
+      "protected_tokens": 48
+    },
+    {
+      "blind_id": "EV-863516",
+      "tokens": 55,
+      "narrative_tokens": 35,
+      "protected_tokens": 43
+    },
+    {
+      "blind_id": "EV-0D2A1C",
+      "tokens": 70,
+      "narrative_tokens": 19,
+      "protected_tokens": 51
+    },
+    {
+      "blind_id": "EV-ECC10A",
+      "tokens": 71,
+      "narrative_tokens": 30,
+      "protected_tokens": 53
+    }
+  ]
+}

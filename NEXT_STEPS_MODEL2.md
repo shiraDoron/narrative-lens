@@ -34,3 +34,21 @@ Not done (next steps, in order):
 Test exposure: `integration_wt/local/neutralization/corpus_train_dev.jsonl` was derived from a combined file containing Test lines and was read once during earlier preparation. Historical loaders (`artifacts/experiments/uniform_style_20261130/run.py`, `narrative_aware_noise/noise.py`) read Test. The new scripts load only the Train/Dev split. Test was not opened in this round.
 
 Advanced handoff: see advanced/evidence_v2.py for the label-free mask gate. The 278 per-source masks are in advanced/local/model1_masks.jsonl in the original workspace. Review advanced/local/advanced_model1_annotation_blind.jsonl without opening the keys. Structural cues and both new binary proposals need independent adjudication. Hard edits abstained for every natural input; role-weighted variants did not match the historical concat result. No changes to final Test.
+
+## Status: AI-annotated review (EXP-LBL-002, EXP-SEM-002-RECHECK)
+
+Done:
+- Compared 106 external narrative labels with earlier L/R/A/U labels by source ID. Agreement 37.7%, kappa 0.11. The L/R/A/U to workbook mapping is an unverified assumption.
+- Protector re-check on 94 AI-marked spans in 30 texts: F1 0.487 vs random 0.456. The protector is not selective between style and narrative (style protection 0.549 vs narrative 0.538).
+- Preservation summary: 36 Preserved, 4 Partially, 0 Not Preserved (40 AI pairs).
+- Results: `results/ai_review_comparison.json`, `results/semantic_evidence_recheck.json`, manifest `results/ai_review_manifest.json`. Doc section: SEMANTIC_AUDIT_HE.md section 9.
+
+Not done / blocked:
+- Classifier evaluation on binary-labelled texts: overlap too small (4 earlier binary labels), so not run.
+- Fixed Template: no Test-free Train/Dev export exists. Left empty, not reconstructed.
+- Human verification of every label: pending. All values are AI or "Pending".
+
+Next steps:
+1. Human verification of the 30 evidence texts and a subset of narrative labels, to convert the AI results from exploratory to confirmed.
+2. Only after that, Context-Aware Protection, with parameters chosen on Train folds only.
+3. Create a Test-free Train/Dev Fixed Template export before any Fixed Template preservation check.

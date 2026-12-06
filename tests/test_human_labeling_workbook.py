@@ -19,3 +19,40 @@ def test_dedupe_keeps_first_occurrence_and_counts_overlap():
     assert stats["exact_duplicates_removed"] == 1
     assert stats["overlap_sources"] == {"external100<->blind_batch": 1}
     assert stats["unique_texts"] == 3
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "experiments" / "neutralization" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_ai_review_compare_maps_prior_codes_before_agreement():
+    compare = _load("ai_review_compare")
+    rows = [
+        {"blind_id": "NL-1", "text": "A.", "ai_label": "Insufficient Evidence", "ai_confidence": "High", "verification": "Pending"},
+        {"blind_id": "NL-2", "text": "B.", "ai_label": "Left-wing", "ai_confidence": "High", "verification": "Pending"},
+    ]
+    key = {"NL-1": {"source": "external100", "source_id": "D1"}, "NL-2": {"source": "blind_batch", "source_id": "B1"}}
+    sources = {"external100:D1": "A.", "blind_batch:B1": "B."}
+    prior = {"external100:D1": "U", "blind_batch:B1": "R"}
+
+    report, _ = compare.compare(rows, key, sources, prior)
+
+    assert report["text_mismatch_with_source"] == 0
+    assert report["agreement_rate"] == 0.5
+    assert report["confusion_ai_vs_prior"] == {
+        "Insufficient Evidence|Insufficient Evidence": 1,
+        "Left-wing|Right-wing": 1,
+    }
+
+
+def test_offset_mask_covers_only_tokens_inside_marked_span():
+    recheck = _load("semantic_evidence_recheck")
+    from semantic_audit_evaluate import tokenize
+
+    tokens = tokenize("ab cd ef")
+    mask = recheck.offset_mask(tokens, [(0, 5)])
+
+    assert mask.tolist() == [True, True, False]

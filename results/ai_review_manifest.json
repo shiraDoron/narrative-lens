@@ -1,0 +1,34 @@
+{
+  "experiment_ids": ["EXP-LBL-002", "EXP-SEM-002-RECHECK"],
+  "label_source": "AI (GPT-6.2 workbook review). Not human verification. Human verification status: Pending.",
+  "label_code_mapping": "Assumed: L=Left-wing, R=Right-wing, A=Ambiguous, U=Insufficient Evidence. Unverified.",
+  "code_files": {
+    "experiments/neutralization/ai_review_compare.py": "SHA256 B3D5B1FE6B760B3924E6FD3207181DCB63739A845CE4D2A523876EB7BD8C3E3E",
+    "experiments/neutralization/semantic_evidence_recheck.py": "SHA256 A54CE8AEDC9006CDB3CFA4FD588300DE5D1F8C22B48660FBA659B8AB0413800C",
+    "tests/test_human_labeling_workbook.py": "3 tests passing"
+  },
+  "result_files": {
+    "results/ai_review_comparison.json": "SHA256 26D0B8755BBF246CA3660617392E888121E028A3F75A26DA1DCB674E54F98F71",
+    "results/semantic_evidence_recheck.json": "SHA256 125F2F0250271F763877C4EC1D51B615DAB09EA7A82D7F4E5EB3E89C2B184F55"
+  },
+  "inputs_not_committed": [
+    "human_labeling_AI_review.xlsx (AI-labelled workbook; contains texts; local only)",
+    "local/human_labeling/key.json (blind-ID key; local only)",
+    "local/semantic_audit/mask_key.json (mask key; local only)",
+    "external100_suggestions.jsonl and independent_ai.jsonl (prior labels and texts; local only)"
+  ],
+  "protocol": {
+    "comparison": "Match by source ID; prior labels mapped L/R/A/U to workbook labels; Cohen kappa over 106 texts.",
+    "protector_recheck": "Score the protector against AI-marked narrative offsets (66 spans). Unmarked tokens are not treated as negatives. Coverage-matched random baseline, 200 reps, seed 20260101."
+  },
+  "test_exposure": {
+    "test_opened_this_round": false,
+    "historical": "corpus_train_dev.jsonl was derived from a combined file containing Test lines and was read once during earlier preparation. Historical loaders in uniform_style_20261130, narrative_aware_noise and fixed_template_repair_20261130 read Test. Not verified in this round."
+  },
+  "limitations": [
+    "AI labels only; no human validation.",
+    "Evidence marks are not exhaustive; protector precision is a lower bound.",
+    "Binary classifier coverage too small (34 AI-binary, 4 prior-binary); classifier evaluation not run.",
+    "Fixed Template sheet empty: no Test-free Train/Dev source export."
+  ]
+}
