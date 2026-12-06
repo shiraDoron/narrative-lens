@@ -42,3 +42,11 @@ The legacy MI optimization reuses the archived sklearn score for equal
 binary contingency tables. Omit its flag to run the original implementation.
 The known-author probe uses an explicit one-versus-rest wrapper because the
 legacy binary liblinear helper rejects multiclass labels in this sklearn version.
+
+To verify the independent fits after reproducing the main table, keep the full
+nested V3 calculations in local/evaluation/v3.json and rerun with
+`--frozen-v3-choices results/feature_noise_v3/aggregate.json --v3-cache local/evaluation/v3_archived_replay.json`.
+For the legacy check, use `--nested` without the MI cache for
+local/evaluation/legacy_nested.json and with the cache for
+local/evaluation/legacy_nested_fast.json. Then run
+`python experiments/evaluation_repro/verify_reproduction.py`.

@@ -641,7 +641,7 @@
     "style_intervention_v2_20261026/generated_rewrites.jsonl": "f7a53cd04cdaed5fe4cfc57a3de154617c0c37143621d8ac2160b097fba09888",
     "fixed_template_20261130/corpus.jsonl": "98ada86afb2eddcfe37fcb8986d8a2e2eacd7c4b8cf36b5174bef01ba77d9562"
   },
-  "v3_checkpoint_mode": "archived_inner_choices_verified",
+  "v3_checkpoint_mode": "archived_replay_and_independent_nested_refit_exact_forecasts",
   "v3_train_fingerprint": "176c72c8393e00215662e29854d26146900a76f3d46267984c96f5121d9087e2",
   "prediction_rows": 55590,
   "fold_rows_per_method": 510,
@@ -46625,5 +46625,12 @@
       "accuracy": 0.1875,
       "macro_f1": 0.12658730158730158
     }
+  },
+  "reproduction_verification": {
+    "v3_computed_inner_folds": 336,
+    "v3_outer_fold_choices_matched": 24,
+    "v3_exact_held_out_predictions_matched": 32130,
+    "legacy_exact_nested_predictions_matched": 4080,
+    "max_probability_difference": 0.0
   }
 }

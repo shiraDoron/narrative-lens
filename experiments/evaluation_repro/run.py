@@ -220,7 +220,7 @@ def nested_with_checkpoints(train: list[Pair], reps: dict, checkpoint_dir: Path)
             temporary.write_text(json.dumps(saved), encoding="utf-8")
             temporary.replace(path)
             print(f"Computed nested outer fold {i + 1}", flush=True)
-        choices.append({"fold": i, "chosen": saved["chosen"]})
+        choices.append({"fold": i, "chosen": saved["chosen"], "inner_folds": len(leave_pair_of_authors_out_folds(fit))})
         records.extend(OuterRecord(**row) for row in saved["records"])
     return records, choices
 
@@ -271,6 +271,7 @@ def main() -> None:
     args = parser.parse_args()
     if not args.v3_cache.resolve().is_relative_to((ROOT / "local").resolve()):
         parser.error("V3 cache must live under the ignored local directory")
+    args.v3_cache.parent.mkdir(parents=True, exist_ok=True)
     private = ROOT / "local/evaluation"
     private.mkdir(parents=True, exist_ok=True)
     pairs, _ = load_train_dev_pairs(args.derived / "cohort_train_dev.csv", args.derived / "corpus_train_dev.jsonl")
@@ -289,6 +290,10 @@ def main() -> None:
     if args.frozen_v3_choices:
         mode = "archived_inner_choices_verified"
         records, choices = replay_frozen_choices(train, reps, args.frozen_v3_choices)
+        if not args.v3_cache.exists():
+            args.v3_cache.write_text(json.dumps({"origin": mode, "fingerprint": fingerprint,
+                                                "records": [asdict(r) for r in records], "choices": choices}),
+                                     encoding="utf-8")
     elif args.v3_cache.is_file():
         cached = json.loads(args.v3_cache.read_text(encoding="utf-8"))
         mode = cached.get("origin", "imported_outer_prediction_checkpoint")
