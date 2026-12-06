@@ -10,3 +10,4 @@
 - Ran an alternative local next-token labeler with six balanced controls. Both Left-wing controls failed, so the alternate model was not used to label the external cohort. Preserved the negative result.
 
 - Advanced follow-up: tested exact gain cases, Train-held-author cutoff and calibration, normalization-equivalent representations and 20 placebo repeats. Added labeled-free token roles and a protection/abstention adapter. Six evidence tests passed.
+- Audited all 79 full-body evidence windows and inspected 22 windows with context; excluded identifying footer material and a repeated excerpt. Prepared 19 blind candidates and two crossed frame candidates. The branch contains no private text or annotation dumps.

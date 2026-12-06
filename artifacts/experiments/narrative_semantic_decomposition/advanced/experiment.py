@@ -62,7 +62,7 @@ def prepare(rows,reps,seed=1206):
         r['Neutralized']=edit
         r['narrator']=role_text(text,r['mask'],False)
         r['quoted']=role_text(text,r['mask'],True)
-        q=sum(t['role']=='quoted_protected' for t in token_roles(text,r['mask']))
+        q=len(TOKEN.findall(r['quoted'])) if r['quoted']!='no_quote' else 0
         positions=set(rng.choice(len(words),size=min(q,len(words)),replace=False).tolist()) if q and words else set()
         r['random_quote']=' '.join(w for j,w in enumerate(words) if j in positions) or 'no_quote'
         r['random_narrator']=' '.join(w for j,w in enumerate(words) if j not in positions) or 'no_narrator_material'

@@ -1,0 +1,14 @@
+{
+  "articles": 100,
+  "windows": 79,
+  "articles_without_qualifying_window": 21,
+  "flags": {
+    "quoted_or_reported_voice_not_resolved": 53,
+    "no_supported_facet_cue": 6,
+    "opening_antecedent_or_contrast": 8,
+    "incomplete_punctuation": 2,
+    "publisher_footer_or_author_signature": 1
+  },
+  "unflagged": 20,
+  "context_packet": 9
+}
