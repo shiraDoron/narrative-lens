@@ -6,7 +6,11 @@ sublinear term frequency and minimum document frequency 2. Vocabulary, IDF,
 standardization and penalties are fit inside the training partition.
 
 V1 and V2 use their respective historical feature-score implementations under
-fixed replay settings. V3 grid and seeds are in configs/feature_noise_v3.json.
+fixed replay settings and nested selection of three hard-removal rates. V3 grid
+and seeds are in configs/feature_noise_v3.json. Its Few-Shot arm fits Original
+and scores rewritten text. Additional fixed arms fit Few-Shot and score Original
+or Few-Shot. Paraphrase, Uniform and Fixed Template fit and score in their
+respective representations.
 The annexed semantic arm concatenates archived semantic tokens to full text;
 the V3 semantic mask instead weights terms using evidence spans. The weightings
 and concatenation are different algorithms. The style controls use punctuation,

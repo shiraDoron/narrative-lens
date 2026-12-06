@@ -88,6 +88,10 @@ def extra_predictions(fit, held, arms, reps, parsed=None):
     for name, values in arms.items():
         texts = [values[p.row_id] for p in fit + held]
         yield name, probabilities(*fit_lexical(texts[:n], texts[n:]), y)
+    fit_rewrite, test_original_and_rewrite = fit_lexical(few[:n], orig[n:] + few[n:])
+    held_count = len(held)
+    yield "few_shot_to_original", probabilities(fit_rewrite, test_original_and_rewrite[:held_count], y)
+    yield "few_shot_to_few_shot", probabilities(fit_rewrite, test_original_and_rewrite[held_count:], y)
     for name, texts in (("original", orig), ("few_shot", few)):
         if all(t in reps and "features" in reps[t] for t in texts):
             semantic_texts = [semantic(reps[t]) for t in texts]

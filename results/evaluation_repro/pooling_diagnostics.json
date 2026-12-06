@@ -543,6 +543,22 @@
     "pooled_auc_of_within_fold_percentiles": 0.6523529048970025,
     "fold_mean_p_vs_held_label_rate_spearman": -0.5440313240153725
   },
+  "few_shot_to_original": {
+    "fold_rows_auc": 0.5524084124830394,
+    "auc_within_fold_pair_weighted": 0.603322528363047,
+    "auc_cross_fold_pair_weighted": 0.5503943065974226,
+    "cross_fold_pairs_fraction": 0.9619464660170223,
+    "pooled_auc_of_within_fold_percentiles": 0.6063895399037869,
+    "fold_mean_p_vs_held_label_rate_spearman": -0.4583605239905696
+  },
+  "few_shot_to_few_shot": {
+    "fold_rows_auc": 0.5160201060811644,
+    "auc_within_fold_pair_weighted": 0.5753646677471637,
+    "auc_cross_fold_pair_weighted": 0.5136725011220107,
+    "cross_fold_pairs_fraction": 0.9619464660170223,
+    "pooled_auc_of_within_fold_percentiles": 0.5850499568274331,
+    "fold_mean_p_vs_held_label_rate_spearman": -0.63622528140247
+  },
   "original_semantic_features": {
     "fold_rows_auc": 0.4385407672381892,
     "auc_within_fold_pair_weighted": 0.47771474878444087,
@@ -838,5 +854,21 @@
     "cross_fold_pairs_fraction": 0.9619464660170223,
     "pooled_auc_of_within_fold_percentiles": 0.6028971876156407,
     "fold_mean_p_vs_held_label_rate_spearman": -0.7353772733093484
+  },
+  "nested|legacy_v1_remove": {
+    "fold_rows_auc": 0.5089428888614779,
+    "auc_within_fold_pair_weighted": 0.6037277147487844,
+    "auc_cross_fold_pair_weighted": 0.505193306405078,
+    "cross_fold_pairs_fraction": 0.9619464660170223,
+    "pooled_auc_of_within_fold_percentiles": 0.6059655236215616,
+    "fold_mean_p_vs_held_label_rate_spearman": -0.6453577017096824
+  },
+  "nested|legacy_v2_remove": {
+    "fold_rows_auc": 0.5099451091649192,
+    "auc_within_fold_pair_weighted": 0.6065640194489466,
+    "auc_cross_fold_pair_weighted": 0.5061229723664807,
+    "cross_fold_pairs_fraction": 0.9619464660170223,
+    "pooled_auc_of_within_fold_percentiles": 0.607892870358949,
+    "fold_mean_p_vs_held_label_rate_spearman": -0.6740595941037788
   }
 }
