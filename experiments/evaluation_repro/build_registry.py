@@ -1,0 +1,77 @@
+﻿"""Inventory historical provenance without reading or copying corpus contents."""
+import csv
+import re
+import subprocess
+from pathlib import Path
+
+BASE = "d03914be316e315c82df770121e079e88bd8355f"
+REFS = (BASE, "ce50eeb", "e582453")
+FIELDS = ("id", "name", "date", "question", "hypothesis", "algorithm", "dataset", "n", "authors",
+          "split", "model", "prompt", "params", "seeds", "git_commit", "code", "results", "metrics",
+          "conclusion", "limits", "status", "reproduction", "label_verification")
+
+
+def git(*args: str) -> str:
+    return subprocess.check_output(("git", *args), text=True, encoding="utf-8").strip()
+
+
+def row(**known: str) -> dict[str, str]:
+    return dict.fromkeys(FIELDS, "unknown") | {"status": "not_verified"} | known
+
+
+def inventory() -> list[dict[str, str]]:
+    rows = []
+    seen = set()
+    root = "artifacts/experiments"
+    for ref in REFS:
+        for path in git("ls-tree", "-d", "--name-only", ref, f"{root}/").splitlines():
+            if path in seen:
+                continue
+            seen.add(path)
+            commit, date = git("log", "-1", "--format=%H %cs", ref, "--", path).split()
+            name = path.rsplit("/", 1)[-1]
+            rows.append(row(id=f"artifact-{name}", name=name, date=date, git_commit=commit, code=path,
+                            limits="Directory-level historical inventory; exact run metadata unverified. Date is Git provenance."))
+    for ref, parent in ((BASE, "experiments"), (BASE, "results")):
+        for path in git("ls-tree", "-d", "--name-only", ref, parent + "/").splitlines():
+            commit, date = git("log", "-1", "--format=%H %cs", ref, "--", path).split()
+            rows.append(row(id="tracked-" + path.replace("/", "-"), name=path, date=date, git_commit=commit,
+                            **({"results": path} if parent == "results" else {"code": path})))
+    notebook = git("show", f"{BASE}:EXPERIMENTS.md")
+    for num, name in re.findall(r"^## (\d+)\. (.+)$", notebook, re.M):
+        rows.append(row(id=f"notebook-{num}", name=name, git_commit=BASE, results=f"EXPERIMENTS.md section {num}",
+                        status={"14": "partial", "22": "failed", "24": "exploratory",
+                                "25": "partial"}.get(num, "not_verified"),
+                        limits="Notebook citation; methods and metrics may have different estimands."))
+    rows.extend([
+        row(id="style-remix-official", name="Official StyleRemix free pilot", git_commit="0d8670c",
+            date=git("show", "-s", "--format=%cs", "0d8670c"),
+            status="failed", limits="GPU allocation failure; generation outcome unverified",
+            code="artifacts/experiments/styleremix_20261122"),
+        row(id="semantic-loao", name="Few-Shot + Semantic", git_commit="ce50eeb",
+            dataset="Historical 96 Train / 43 Development", n="96 / 43", split="LOAO / historical author holdout",
+            model="TF-IDF + logistic regression", metrics="Train Macro-F1 0.310; Development 0.639",
+            results="artifacts/experiments/narrative_semantic_decomposition/advanced/results.json", status="exploratory",
+            limits="Development improvement accompanied by worse LOAO; no final generalization claim."),
+        row(id="integrated-v3", name="Feature Noise V3 integrated", git_commit="fafdfb5",
+            date=git("show", "-s", "--format=%cs", "fafdfb5"),
+            dataset="Historical matched Train / Development", n="96 / 43", split="Nested LPAO / historical Development",
+            model="TF-IDF + logistic regression", seeds="7", code="experiments/neutralization/run_feature_noise_v3.py",
+            results="results/feature_noise_v3/aggregate.json", status="completed",
+            limits="Author and label confounding; overlapping folds."),
+        row(id="eval-lpao-v2", name="Matched evaluation and author invariance", git_commit="unknown",
+            dataset="Historical matched Train", n="96", authors="9", split="Nested / fixed LPAO + known-author probe",
+            model="TF-IDF or surface features + logistic regression", seeds="7", code="experiments/evaluation_repro/run.py",
+            results="results/evaluation_repro/lpao.json", status="partial",
+            label_verification="Historical provisional labels; no new human verification"),
+    ])
+    if len({r["id"] for r in rows}) != len(rows):
+        raise ValueError("Duplicate experiment identifiers")
+    return rows
+
+
+if __name__ == "__main__":
+    with Path("experiments/registry.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, FIELDS)
+        writer.writeheader()
+        writer.writerows(inventory())

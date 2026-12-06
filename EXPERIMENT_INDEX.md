@@ -1,0 +1,23 @@
+﻿# Experiment index
+
+The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
+It combines numbered lab-notebook sections and tracked experiment directories from
+integration d03914b and the model branches at ce50eeb and e582453. A directory
+entry identifies an archive, which may contain multiple runs. Only explicitly
+audited entries have run-level metadata. Unknown fields and unverified artifacts
+are retained as such. See the original [lab notebook](EXPERIMENTS.md).
+
+| Comparison set | Cohort and estimand | Appropriate comparison |
+| --- | --- | --- |
+| Current matched cohort | 96 Train texts, nine authors, 24 eligible author pairs | Compare identical held-out source/fold predictions. Separate fixed arms from nested choices. |
+| Integrated V3 | Same Train cohort and nested folds, plus historical Development | Match Train family settings; keep historical Development in its own panel. |
+| Earlier semantic and noise experiments | Train LOAO and historical Development | Descriptive historical context; different held-out units and tuning. |
+| Style pilots and rewriting QC | Historical controlled subsets or paired preservation tasks | Compare within the recorded pilot; no substitution for LPAO. |
+| Early topic, entity and author generalization experiments | Earlier corpus/model and varied splits | Use the archived notebooks and reports for each protocol. |
+| External candidate and blind-audit work | Proposed labels, model agreement and occasional human review are distinct | Keep audit agreement separate from classification evidence. |
+
+- [Methodology](docs/methodology.md)
+- [Reproducibility](docs/reproducibility.md)
+- [Dataset versions](docs/dataset_versions.md)
+- [Model versions](docs/model_versions.md)
+- [Timeline](docs/research_timeline.md)

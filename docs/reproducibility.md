@@ -1,0 +1,28 @@
+﻿# Reproducing the evaluation
+
+Use Python 3.11 and the software versions recorded alongside the results.
+Run from the evaluation worktree root. Supply the existing private sanitized
+integration data and optional historical rewrites by path.
+
+```powershell
+python -m pip install -r experiments/evaluation_repro/requirements.txt
+python -m pytest -q tests/test_evaluation_repro.py
+New-Item -ItemType Directory -Force local/evaluation
+python experiments/evaluation_repro/legacy.py ../integration_wt/local/neutralization local/evaluation/legacy.json
+python experiments/evaluation_repro/run.py --derived ../integration_wt/local/neutralization --historical ../final_project/artifacts/experiments --legacy-cache local/evaluation/legacy.json
+python experiments/evaluation_repro/build_registry.py
+```
+
+| Private input | Role |
+| --- | --- |
+| local/neutralization/cohort_train_dev.csv | Sanitized integration handoff, historical split, author group and labels. |
+| local/neutralization/corpus_train_dev.jsonl | Original and frozen Few-Shot texts bound by source ID. |
+| local/neutralization/representations.jsonl | Cached semantic claims and feature representation bound by exact text. |
+| artifacts/experiments/style_intervention_v2_20261026/generated_rewrites.jsonl | Historical Paraphrase and Uniform text. |
+| artifacts/experiments/fixed_template_20261130/corpus.jsonl | Fixed Template outputs bound by original-text SHA-256. |
+
+See the base branch's preparation code at experiments/neutralization/prepare_data.py
+for the sanitized handoff. The expensive V3 stage saves a private reusable
+fold-prediction checkpoint. Use a separate checkpoint or regenerate after changing
+any input or grid. The runner verifies source, label, author and fold coverage.
+Row predictions and per-author scores are written under ignored local/evaluation.
