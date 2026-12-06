@@ -71,3 +71,11 @@
 
 - לא הועלו לגיט: קבצי CSV של החלטות עיוורות (מכילים ציטוטים מהטקסטים), `narrative_sample_blind.csv` (מכיל טקסטים מלאים), קבצים תחת `local/`, קורפוס, וכל מה שקשור ל-Test.
 - הועלו רק: קוד Python, קבצי JSON מסכמים, ומסמכי התקדמות.
+
+## עדכון: מודול Feature-Level Noise Neutralization
+
+- קוד: `feature_noise_neutralization/feature_noise_neutralization.py` ו-`run_experiment.py`. תוצאות: `results/train_loao_and_dev_results.json` (מספרים מסכמים בלבד).
+- בחירה נעשתה ב-Train LOAO בלבד. הקונפיג שנבחר (remove_q0.1) זהה ל-Original ב-Train (macro-F1 0.438), ולכן שיפור ה-Dev (0.507 מול 0.442) אינו נתמך על ידי Train ונשאר חשוד.
+- ה-Original כאן הוא מימוש מחדש עם min_df=2, ולכן מספריו שונים מהמודל הקפוא (Dev AUC 0.515 מול 0.491). יש לציין זאת בכל דיווח.
+- נמצאה תלות לא רצויה: ללא הגנה על מאפיינים נרטיביים הביצועים ב-Train טובים יותר (0.473 מול 0.438). נדרש ניסוי נוסף לפני מסקנה.
+- Author-identification probe טרם מומש. זהו מגבלה מפורשת.
