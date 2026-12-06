@@ -1,4 +1,4 @@
-﻿"""Explain pooled AUC with within- and cross-fold comparisons; no refitting."""
+"""Explain pooled AUC with within- and cross-fold comparisons; no refitting."""
 import argparse
 import json
 from collections import defaultdict
@@ -45,6 +45,24 @@ def decompose(records: list[dict]) -> dict:
     }
 
 
+def pooled_author_deletions(rows: list[dict]) -> dict[str, float]:
+    """Drop each author's scored texts from the equal-source panel without refitting."""
+    by_source = defaultdict(list)
+    for row in rows:
+        by_source[row["row_id"]].append(row)
+    authors, labels, probabilities = zip(*[
+        (group[0]["author"], group[0]["y"], np.mean([r["p_right"] for r in group]))
+        for group in by_source.values()
+    ])
+    a, y, p = map(np.asarray, (authors, labels, probabilities))
+    result = {}
+    for author in sorted(set(a)):
+        keep = a != author
+        if len(np.unique(y[keep])) == 2:
+            result[author] = float(roc_auc_score(y[keep], p[keep]))
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--predictions", type=Path, default=ROOT / "local/evaluation/predictions.json")
@@ -54,6 +72,15 @@ def main() -> None:
     for row in predictions:
         by_method[row["method"]].append(row)
     out = {name: decompose(rows) for name, rows in by_method.items()}
+    reference = pooled_author_deletions(by_method["nested|original"])
+    for name, rows in by_method.items():
+        current = pooled_author_deletions(rows)
+        deltas = [current[a] - value for a, value in reference.items() if a in current]
+        out[name]["equal_source_author_deletion"] = {
+            "n": len(deltas), "positive_deltas": sum(v > 1e-12 for v in deltas),
+            "min_auc_delta_vs_original": min(deltas, default=None),
+            "max_auc_delta_vs_original": max(deltas, default=None),
+        }
     path = ROOT / "results/evaluation_repro/pooling_diagnostics.json"
     path.write_text(json.dumps(out, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 

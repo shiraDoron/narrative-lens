@@ -19,3 +19,4 @@ Dates in the registry are commit provenance where exact execution dates are unkn
 | thesis/blind-audit-v1 | e582453 | Blind label agreement and secondary evaluation |
 | thesis/integration-v1 | 3e396e1 | Semantic and noise implementation integration |
 | thesis/feature-noise-v3 | fafdfb5 | Nested V3 Train results and historical Development |
+| thesis/evaluation-protocol-v2 | a8932e3 | Matched Train evaluation and 109 arm configurations |
