@@ -25,3 +25,10 @@ are retained as such. See the original [lab notebook](EXPERIMENTS.md).
 - [Matched LPAO results](results/evaluation_repro/comparison.md)
 - [Hebrew research report](results/evaluation_repro/REPORT_HE.md)
 - [Metric registry](results/metrics_registry.csv)
+
+## Fixed Template follow-up
+
+The experiment fixed-template-structure-v1 has a separate [report](results/template_structure/REPORT_HE.md),
+[aggregate metrics](results/template_structure/aggregate.json) and [manifest](results/template_structure/manifest_and_audit.json).
+Only the 96 matched Train sources and the 24 existing author-pair folds are used.
+The configuration and checksums are available for [reproduction](docs/template_structure.md).

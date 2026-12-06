@@ -100,6 +100,20 @@ def inventory() -> list[dict[str, str]]:
             reproduction="docs/reproducibility.md", metrics="results/metrics_registry.csv",
             label_verification="Historical provisional labels; no new human verification"),
     ])
+    template_result = Path("results/template_structure/aggregate.json")
+    if template_result.exists():
+        rows.append(row(id="fixed-template-structure-v1", name="Fixed Template content and structure",
+                        date="2026-12-06", git_commit="043486c", dataset="Matched historical Train",
+                        n="96", authors="9", split="24 LPAO with nested C selection for new arms",
+                        model="TF-IDF unigrams/bigrams and balanced logistic regression",
+                        algorithm="template controls and evidence-backed representation v1",
+                        params="experiments/template_structure/config.json", seeds="7",
+                        prompt="results/template_structure/manifest_and_audit.json",
+                        code="experiments/template_structure/evaluate.py", results=str(template_result.as_posix()),
+                        metrics="results/metrics_registry.csv", status="completed",
+                        reproduction="docs/template_structure.md",
+                        label_verification="Historical provisional labels; 18 AI-audited sources per arm",
+                        limits="No full preservation passes; no human preservation certification."))
     if len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Duplicate experiment identifiers")
     return rows

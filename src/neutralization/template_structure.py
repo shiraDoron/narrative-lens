@@ -71,8 +71,9 @@ def representations(source: str, fields: dict, ultra: str, rep: dict, seed: int,
     count = len(TOKENS.findall(ultra))
     shuffled = TOKENS.findall(" ".join(populated).lower())
     rng.shuffle(shuffled)
-    chunks = [" ".join(source_words[i * len(source_words) // 13:(i + 1) * len(source_words) // 13])
-              for i in range(13)]
+    spans = list(TOKENS.finditer(source))
+    bounds = [0, *(spans[i * len(spans) // 13].start() if spans else 0 for i in range(1, 13)), len(source)]
+    chunks = [source[a:b] for a, b in zip(bounds[:-1], bounds[1:], strict=True)]
     claims = structured(source, rep)
     evidence = [r["claim_candidate"].text for r in claims]
     facets = [v for r in claims for k in ("values", "responsibility", "state", "causal",

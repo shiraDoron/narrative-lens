@@ -67,3 +67,13 @@ Last verified commit on the remote: `4bbce0b` (Test-free loader and author-pair 
 - Open the final Test split.
 - Commit texts, decision files, `local/`, the corpus, or model weights.
 - Present AI-model labels as human validation.
+
+## Follow-up to the Fixed Template study
+
+The matched Train analysis is complete. The open validation dependency is
+blinded preservation review of the original/Soft/Ultra pairs, using claim,
+attribution, stance, modality, and completeness as separate dimensions.
+Establish the rubric and source selection before looking at classifier outcomes.
+The existing AI screen produced no full passes and cannot certify human agreement.
+Future estimates should separate real narrative presence from extractor-specific
+missingness and keep the final Test frozen.

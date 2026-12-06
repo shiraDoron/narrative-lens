@@ -100,3 +100,9 @@ The smoke test above only confirms the pipeline runs. For setup, all `--model`/`
 The active follow-up asks whether a targeted edit can reduce a model's reliance on presentation cues while preserving claim, stance and attribution. The 209-source historical Few-Shot experiment and the later Controlled Few-Shot pilot are separate from the legacy seven-label study. The current reproducibility map records metrics, comparison groups, limitations, failed experiments and which inputs are required locally. See [research workflow](docs/research_workflow.md).
 
 The matched Train-only author-pair evaluation, historical experiment inventory, and reproduction instructions are linked from the [experiment index](EXPERIMENT_INDEX.md).
+
+## Template structure study
+
+The matched Train ablation compares field presence, extracted text, ordering,
+length, lexical frequency, and source-grounded evidence. The historical
+predictions are reused unchanged. [Hebrew report](results/template_structure/REPORT_HE.md) · [Reproduction](docs/template_structure.md)

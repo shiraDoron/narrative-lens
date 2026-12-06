@@ -11,13 +11,15 @@ import sys
 
 import numpy as np
 from sklearn.metrics import roc_auc_score
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/evaluation_repro"))
 from run import ROOT, OuterRecord, binary, fit_lexical, leave_pair_of_authors_out_folds
 from run import load_train_dev_pairs, load_representations, probabilities, summarize
 from neutralization.evaluation.matched_metrics import metrics
-from neutralization.template_structure import FIELDS, TOKENS, representations, structured
+from neutralization.template_structure import FIELDS, TOKENS, POLITICAL_LABEL, representations, structured, ultra_value
 
 BASELINES = {"nested|original", "nested|few_shot", "template_soft", "template_strict",
              "template_ultra", "original_semantic_features", "few_shot_to_few_shot"}
@@ -75,11 +77,35 @@ def preservation(quality: dict, records: list[OuterRecord]) -> dict:
     return panels
 
 
+FOCUSED = {"ultra_length_numeric", "original_length_numeric", "values_unigrams",
+           "values_unigrams_binary", "ultra_without_political_designations", "structured_with_roles"}
+
+
+def focused(source, fields, ultra, rep):
+    values = " ".join(ultra_value(v) for v in fields.values() if v)
+    claims = structured(source, rep)
+    parts = []
+    for r in claims:
+        parts.append(r["claim_candidate"].text)
+        for key in ("claim_owner", "values", "responsibility", "state", "causal", "legitimacy", "modality", "uncertainty"):
+            parts.extend(f"{key} {v}" for v in r[key])
+        stance = r["author_stance_candidate"]
+        if stance and re.fullmatch(r"[a-z_]+", stance) and stance not in {"left_wing", "right_wing"}:
+            parts.append(f"stance_{stance}")
+        if r["negation_candidate"]:
+            parts.append("candidate_negation")
+    return {"ultra_length_numeric": ultra, "original_length_numeric": source,
+            "values_unigrams": values, "values_unigrams_binary": values,
+            "ultra_without_political_designations": POLITICAL_LABEL.sub("", ultra),
+            "structured_with_roles": " ".join(parts)}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--derived", type=Path, required=True)
     cli.add_argument("--templates", type=Path, required=True)
     cli.add_argument("--baselines", type=Path, default=ROOT / "local/evaluation/predictions.json")
+    cli.add_argument("--focused", action="store_true", help="Append targeted controls without refitting earlier arms")
     args = cli.parse_args()
     cfg = json.loads(CONFIG.read_text(encoding="utf-8-sig"))
     pairs, _ = load_train_dev_pairs(args.derived / "cohort_train_dev.csv", args.derived / "corpus_train_dev.jsonl")
@@ -99,7 +125,10 @@ def main():
     private = ROOT / "local/template_structure"
     private.mkdir(parents=True, exist_ok=True)
     # Checkpoint is invalidated by the experiment source, inputs, config and ablation code.
-    identity = hashlib.sha256()
+    if args.focused:
+        baseline = [OuterRecord(**r) for r in json.loads((private / "predictions.json").read_text(encoding="utf-8"))
+                    if r["method"].removeprefix("nested|") not in FOCUSED]
+    identity = hashlib.sha256(str(args.focused).encode())
     for path in (Path(__file__), CONFIG, ROOT / "src/neutralization/template_structure.py",
                  args.derived / "representations.jsonl", args.templates / "corpus.jsonl"):
         identity.update(path.read_bytes())
@@ -112,15 +141,28 @@ def main():
     def score(fit_ids, held_ids):
         fit, held = [by_id[i] for i in fit_ids], [by_id[i] for i in held_ids]
         pool = [word for p in fit for word in TOKENS.findall(p.original.lower())]
-        docs = [representations(p.original, templates[p.row_id]["fields"],
-                                templates[p.row_id]["templates"]["Ultra"], reps.get(p.original, {}),
-                                cfg["seed"], pool) for p in fit + held]
+        docs = []
+        for p in fit + held:
+            row = templates[p.row_id]
+            fields, ultra = row["fields"], row["templates"]["Ultra"]
+            rep = reps.get(p.original, {})
+            docs.append(focused(p.original, fields, ultra, rep) if args.focused else
+                        representations(p.original, fields, ultra, rep, cfg["seed"], pool))
         y = binary(fit)
         result = {}
         for key in docs[0]:
             strings = [r[key] or "emptyrepresentation" for r in docs]
             try:
-                x, xt = fit_lexical(strings[:len(fit)], strings[len(fit):])
+                if key.endswith("_length_numeric"):
+                    lengths = [[len(TOKENS.findall(t))] for t in strings]
+                    standard = StandardScaler().fit(lengths[:len(fit)])
+                    x, xt = standard.transform(lengths[:len(fit)]), standard.transform(lengths[len(fit):])
+                elif key.startswith("values_unigrams"):
+                    vec = TfidfVectorizer(ngram_range=(1, 1), min_df=2, sublinear_tf=True,
+                                          binary=key.endswith("_binary"))
+                    x, xt = vec.fit_transform(strings[:len(fit)]), vec.transform(strings[len(fit):])
+                else:
+                    x, xt = fit_lexical(strings[:len(fit)], strings[len(fit):])
             except ValueError as e:
                 if "no terms remain" not in str(e).lower() and "empty vocabulary" not in str(e).lower():
                     raise
@@ -133,7 +175,8 @@ def main():
         return score(tuple(p.row_id for p in fit), tuple(p.row_id for p in held))
 
     records = list(baseline)
-    selections = []
+    dest = ROOT / "results/template_structure/aggregate.json"
+    selections = json.loads(dest.read_text(encoding="utf-8"))["nested_selection"] if args.focused else []
     for i, (fit, held) in enumerate(folds):
         path = checkpoint / f"{i:02}.json"
         if path.exists():
@@ -162,7 +205,10 @@ def main():
             temporary.write_text(json.dumps(saved), encoding="utf-8")
             temporary.replace(path)
         records.extend(OuterRecord(**r) for r in saved["rows"])
-        selections.append(saved["chosen"])
+        if args.focused:
+            selections[i].update(saved["chosen"])
+        else:
+            selections.append(saved["chosen"])
         print(f"Fold {i + 1}/{len(folds)}", flush=True)
     result = summarize(records)
     for panel in result.values():
@@ -202,7 +248,6 @@ def main():
     output = {"experiment": cfg["experiment_id"], "sources": len(train), "folds": len(folds),
               "audit": dict(audit), "preservation": preservation(quality, records),
               "methods": result, "nested_selection": selections}
-    dest = ROOT / "results/template_structure/aggregate.json"
     dest.write_text(json.dumps(output, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 

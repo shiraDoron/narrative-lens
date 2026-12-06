@@ -72,6 +72,26 @@ def write_comparison(data):
     path.write_text("\n".join(output) + "\n", encoding="utf-8")
 
 
+def template_metrics():
+    path = ROOT / "results/template_structure/aggregate.json"
+    if not path.exists():
+        return
+    published = str(path.relative_to(ROOT).as_posix())
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for method, panel in data["methods"].items():
+        protocol = "nested_lpao" if method.startswith("nested|") else "fixed_or_frozen_lpao"
+        for key, value in panel["pooled"].items():
+            yield (data["experiment"], method, "matched_train_96", protocol,
+                   "mean_probability_per_source", key, value, published)
+        yield (data["experiment"], method, "matched_train_96", protocol,
+               "mean_within_fold", "auc", panel["mean_fold_auc"], published)
+    for arm, statuses in data["preservation"].items():
+        for status, panel in statuses.items():
+            for key, value in panel.items():
+                yield (data["experiment"], arm, "matched_train_96", "frozen_predictions_preservation_panel",
+                       status, key, value, published)
+
+
 if __name__ == "__main__":
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     write_comparison(source)
@@ -80,3 +100,4 @@ if __name__ == "__main__":
         rows.writerow(FIELDS)
         rows.writerows(matched_metrics(source))
         rows.writerows(historical_metrics())
+        rows.writerows(template_metrics())
