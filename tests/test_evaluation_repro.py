@@ -32,3 +32,18 @@ def test_mismatched_methods_do_not_enter_comparison():
                  OuterRecord(0, "nested|original", "b", "b", 1, .9)]
     with pytest.raises(ValueError, match="Incompatible prediction coverage"):
         summarize(reference + [OuterRecord(0, "incomplete", "a", "a", 0, .2)])
+
+
+def test_cached_binary_mi_matches_historical_sklearn_scores():
+    from legacy import cached_discrete_mi
+    from sklearn.feature_selection import mutual_info_classif
+
+    rng = np.random.default_rng(7)
+    x = rng.integers(0, 2, size=(31, 25))
+    x[:, 0] = 0
+    x[:, 1] = 1
+    x[:, 2] = x[:, 3]
+    y = rng.integers(0, 5, size=len(x))
+    expected = mutual_info_classif(x, y, discrete_features=True, random_state=7)
+    actual = cached_discrete_mi(x, y, discrete_features=True, random_state=7)
+    assert np.array_equal(expected, actual)

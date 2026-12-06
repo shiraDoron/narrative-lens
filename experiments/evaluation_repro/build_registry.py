@@ -32,6 +32,19 @@ def inventory() -> list[dict[str, str]]:
             name = path.rsplit("/", 1)[-1]
             rows.append(row(id=f"artifact-{name}", name=name, date=date, git_commit=commit, code=path,
                             limits="Directory-level historical inventory; exact run metadata unverified. Date is Git provenance."))
+    seen_results: set[str] = set()
+    result_pattern = re.compile(r"(?:^|[_.-])(?:results|metrics|aggregate|summary)(?:[_.-]|$)", re.I)
+    for ref in REFS:
+        paths = git("ls-tree", "-r", "--name-only", ref, root + "/").splitlines()
+        for path in paths:
+            name = Path(path).name
+            if path in seen_results or not name.endswith(".json") or not result_pattern.search(name):
+                continue
+            seen_results.add(path)
+            commit, date = git("log", "-1", "--format=%H %cs", ref, "--", path).split()
+            relative = path.removeprefix(root + "/")
+            rows.append(row(id="result-" + relative, name=relative, date=date, git_commit=commit, results=path,
+                            limits="Tracked aggregate artifact indexed by filename; review exact scope before comparison."))
     for ref, parent in ((BASE, "experiments"), (BASE, "results")):
         for path in git("ls-tree", "-d", "--name-only", ref, parent + "/").splitlines():
             commit, date = git("log", "-1", "--format=%H %cs", ref, "--", path).split()

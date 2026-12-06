@@ -8,11 +8,12 @@ integration data and optional historical rewrites by path.
 python -m pip install -r experiments/evaluation_repro/requirements.txt
 python -m pytest -q tests/test_evaluation_repro.py
 New-Item -ItemType Directory -Force local/evaluation
-python experiments/evaluation_repro/legacy.py ../integration_wt/local/neutralization local/evaluation/legacy.json
+python experiments/evaluation_repro/legacy.py ../integration_wt/local/neutralization local/evaluation/legacy.json --nested --cache-discrete-mi
 python experiments/evaluation_repro/parse_train.py --derived ../integration_wt/local/neutralization
 python experiments/evaluation_repro/run.py --syntax-cache local/evaluation/syntax.json --derived ../integration_wt/local/neutralization --historical ../final_project/artifacts/experiments --legacy-cache local/evaluation/legacy.json
 python experiments/evaluation_repro/build_registry.py
 python experiments/evaluation_repro/publish_metrics.py
+python experiments/evaluation_repro/diagnose_pooling.py
 ```
 
 | Private input | Role |
@@ -36,3 +37,8 @@ refit on each outer fold, add
 `--frozen-v3-choices results/feature_noise_v3/aggregate.json`. This shortcut checks
 all archived pooled V3 AUC values against the replay. The default path computes
 the nested inner selections from scratch when its private cache is absent.
+
+The legacy MI optimization reuses the archived sklearn score for equal
+binary contingency tables. Omit its flag to run the original implementation.
+The known-author probe uses an explicit one-versus-rest wrapper because the
+legacy binary liblinear helper rejects multiclass labels in this sklearn version.

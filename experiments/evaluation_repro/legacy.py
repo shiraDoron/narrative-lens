@@ -5,8 +5,11 @@ import sys
 from dataclasses import asdict
 from collections import defaultdict
 from functools import lru_cache
+from unittest.mock import patch
 
 import numpy as np
+from scipy.sparse import csr_matrix
+from sklearn.metrics import mutual_info_score
 from pathlib import Path
 
 from run import ROOT, OuterRecord, binary, leave_pair_of_authors_out_folds, load_train_dev_pairs
@@ -23,11 +26,28 @@ def legacy_rows(pairs):
              "text": {"Original": p.original, "FewShot": p.few_shot}} for p in pairs]
 
 
+def cached_discrete_mi(x: np.ndarray, y: np.ndarray, *, discrete_features: bool,
+                       random_state: int) -> np.ndarray:
+    """Reuse the exact sklearn score for features with the same binary contingency table."""
+    if discrete_features is not True or not np.all(np.isin(x, (0, 1))):
+        raise ValueError("The legacy cache requires discrete binary features")
+    labels = np.unique(y)
+    mask = [y == label for label in labels]
+    present_by_group = np.array([x[group].sum(axis=0) for group in mask], dtype=np.int64).T
+    totals = np.array([group.sum() for group in mask], dtype=np.int64)
+    unique, lookup = np.unique(present_by_group, axis=0, return_inverse=True)
+    scores = [mutual_info_score(None, None, contingency=csr_matrix(np.stack((totals - row, row))))
+              for row in unique]
+    return np.asarray(scores)[lookup]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("derived", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--nested", action="store_true", help="Re-select removal ratios inside each outer fit")
+    parser.add_argument("--cache-discrete-mi", action="store_true",
+                        help="Reuse exact sklearn MI for repeated binary contingency tables")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to((ROOT / "local").resolve()):
         parser.error("Write prediction rows under ignored local/")
@@ -38,6 +58,11 @@ def main() -> None:
     @lru_cache(maxsize=128)
     def states(authors: frozenset[str]):
         rows = legacy_rows([p for p in train if p.author in authors])
+        if args.cache_discrete_mi:
+            with patch.object(v1, "mutual_info_classif", cached_discrete_mi), patch.object(
+                v2, "mutual_info_classif", cached_discrete_mi
+            ):
+                return v1.fit_state(rows), v2.fit_state(rows)
         return v1.fit_state(rows), v2.fit_state(rows)
 
     def predict(fit, held):

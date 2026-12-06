@@ -1,7 +1,7 @@
 # Experiment index
 
 The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
-It combines numbered lab-notebook sections and tracked experiment directories from
+It combines numbered lab-notebook sections, tracked experiment directories, and identifiable aggregate artifacts from
 integration d03914b and the model branches at ce50eeb and e582453. A directory
 entry identifies an archive, which may contain multiple runs. Only explicitly
 audited entries have run-level metadata. Unknown fields and unverified artifacts
