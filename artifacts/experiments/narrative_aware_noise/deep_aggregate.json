@@ -1,0 +1,332 @@
+{
+  "selected_rules": [],
+  "train_evidence": {
+    "negation_contractions": {
+      "writers": [
+        "chuck-norris",
+        "connie-schultz",
+        "froma-harrop",
+        "jamie-stiehm",
+        "marc-dion",
+        "veronique-de-rugy"
+      ],
+      "fixed": 0,
+      "harmed": 1
+    },
+    "whitespace": {
+      "writers": [],
+      "fixed": 0,
+      "harmed": 0
+    },
+    "quote_typography": {
+      "writers": [],
+      "fixed": 0,
+      "harmed": 0
+    },
+    "dateline": {
+      "writers": [
+        "jamie-stiehm"
+      ],
+      "fixed": 1,
+      "harmed": 0
+    },
+    "editorial_leadin": {
+      "writers": [],
+      "fixed": 0,
+      "harmed": 0
+    }
+  },
+  "seed_scores": {
+    "7": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    },
+    "42": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    },
+    "123": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    },
+    "2026": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    },
+    "31415": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    }
+  },
+  "pairs": 19,
+  "reviewed_pairs": 113,
+  "reviewed_sources": 94,
+  "transitions": {
+    "Original": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "Original/FewShot": {
+      "fixed": 3,
+      "harmed": 0
+    },
+    "FewShot/Original": {
+      "fixed": 6,
+      "harmed": 0
+    },
+    "FewShot/FewShot": {
+      "fixed": 8,
+      "harmed": 3
+    },
+    "Adaptive": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "Paired": {
+      "fixed": 8,
+      "harmed": 3
+    },
+    "Consistency": {
+      "fixed": 8,
+      "harmed": 3
+    },
+    "ReviewedPairs": {
+      "fixed": 2,
+      "harmed": 1
+    },
+    "ReviewedConsistency": {
+      "fixed": 2,
+      "harmed": 1
+    }
+  },
+  "cases_audited": 43,
+  "baseline_errors": 23,
+  "baseline_errors_by_tag": {
+    "negation": 10,
+    "attribution_or_quotation": 11,
+    "rhetorical_or_question": 5
+  },
+  "baseline_correct_by_tag": {
+    "negation": 9,
+    "rhetorical_or_question": 3,
+    "attribution_or_quotation": 3,
+    "modal_or_ambiguous": 3,
+    "sarcasm_candidate": 1
+  },
+  "largest_occlusion_abs_logit": 0.22480416466800607
+}

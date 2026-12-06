@@ -1,0 +1,10 @@
+﻿# Literature and experimental choices
+
+- Geirhos et al. define shortcuts by their success under ordinary evaluation and failure under changed conditions. Prediction flips or a large coefficient are insufficient evidence of a shortcut. Our held-author evaluations and matched edits test separate questions. https://doi.org/10.1038/s42256-020-00257-z
+- Kaushik, Hovy and Lipton use edited examples to distinguish decisive evidence from incidental features. Their label-changing counterfactuals motivate targeted diagnostics. Our training pairs are intended to preserve labels and require a separate preservation argument. https://arxiv.org/abs/1909.12434
+- Veitch et al. distinguish counterfactual invariance from correlation with nuisance variables. We enforce similarity only for the specified edits. This does not identify which changes should be nuisance in all documents. https://papers.neurips.cc/paper_files/paper/2021/hash/8710ef761bbb29a6f9d12e4ef8e4379c-Abstract.html
+- Wang and Culotta test synthetic counterfactuals against out-of-domain stresses. Our comparison separates sparse minimal edits from broader independently AI-reviewed rewrites and a held-author split. https://arxiv.org/abs/2012.10040
+
+For a linear TF-IDF classifier the logit is exactly an intercept plus the sum of standardized-vocabulary feature contributions, so an approximate neural attribution technique adds no information here. Score changes on sentence deletion measure finite perturbations and depend on TF-IDF renormalization and new bigrams at sentence joins. They can reveal sensitivity even when deletion destroys the argument, so they are diagnostic only.
+
+Training minimizes weighted logistic loss on original rows and eligible pairs, plus ordinary L2 and lambda times squared logit differences of paired texts. Each source contributes total augmented weight one even when it has several pairs. Vocabulary and IDF are fitted on original Train only. Lambda 0 and 2 were compared directly. No output from final Test was queried.

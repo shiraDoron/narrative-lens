@@ -1,0 +1,311 @@
+{
+  "pool_n": 100,
+  "evaluation_n": 15,
+  "proposed_binary_n": 4,
+  "independently_ai_reviewed_n": 15,
+  "concordant_binary_n": 1,
+  "human_verified_n": 0,
+  "strategy": "Five seeds; first seed by-author and label. Author rows may be empty.",
+  "results": {
+    "Original/Original": {
+      "seeds": [
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        }
+      ],
+      "mean_f1": 0.2,
+      "sd_f1": 0.0,
+      "ai_concordant": {
+        "n": 1,
+        "macro_f1": 0.0,
+        "accuracy": 0.0
+      },
+      "by_author": {
+        "Armstrong Williams": {
+          "n": 0,
+          "macro_f1": null,
+          "accuracy": null
+        },
+        "Jacob Sullum": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Jill Lawrence": {
+          "n": 2,
+          "macro_f1": 0.3333333333333333,
+          "accuracy": 0.5
+        },
+        "Larry Elder": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Terence P. Jeffrey": {
+          "n": 0,
+          "macro_f1": null,
+          "accuracy": null
+        }
+      },
+      "by_label": {
+        "L": {
+          "n": 3,
+          "macro_f1": 0.25,
+          "accuracy": 0.3333333333333333
+        },
+        "R": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "Original/FewShot": {
+      "seeds": [
+        {
+          "n": 4,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        }
+      ],
+      "mean_f1": 0.0,
+      "sd_f1": 0.0,
+      "ai_concordant": {
+        "n": 1,
+        "macro_f1": 0.0,
+        "accuracy": 0.0
+      },
+      "by_author": {
+        "Armstrong Williams": {
+          "n": 0,
+          "macro_f1": null,
+          "accuracy": null
+        },
+        "Jacob Sullum": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Jill Lawrence": {
+          "n": 2,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Larry Elder": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Terence P. Jeffrey": {
+          "n": 0,
+          "macro_f1": null,
+          "accuracy": null
+        }
+      },
+      "by_label": {
+        "L": {
+          "n": 3,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "R": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "FewShot/Original": {
+      "seeds": [
+        {
+          "n": 4,
+          "macro_f1": 0.3333333333333333,
+          "accuracy": 0.5
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.3333333333333333,
+          "accuracy": 0.5
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.3333333333333333,
+          "accuracy": 0.5
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.3333333333333333,
+          "accuracy": 0.5
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.3333333333333333,
+          "accuracy": 0.5
+        }
+      ],
+      "mean_f1": 0.3333333333333333,
+      "sd_f1": 0.0,
+      "ai_concordant": {
+        "n": 1,
+        "macro_f1": 0.0,
+        "accuracy": 0.0
+      },
+      "by_author": {
+        "Armstrong Williams": {
+          "n": 0,
+          "macro_f1": null,
+          "accuracy": null
+        },
+        "Jacob Sullum": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Jill Lawrence": {
+          "n": 2,
+          "macro_f1": 0.5,
+          "accuracy": 1.0
+        },
+        "Larry Elder": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Terence P. Jeffrey": {
+          "n": 0,
+          "macro_f1": null,
+          "accuracy": null
+        }
+      },
+      "by_label": {
+        "L": {
+          "n": 3,
+          "macro_f1": 0.4,
+          "accuracy": 0.6666666666666666
+        },
+        "R": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "FewShot/FewShot": {
+      "seeds": [
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        },
+        {
+          "n": 4,
+          "macro_f1": 0.2,
+          "accuracy": 0.25
+        }
+      ],
+      "mean_f1": 0.2,
+      "sd_f1": 0.0,
+      "ai_concordant": {
+        "n": 1,
+        "macro_f1": 0.0,
+        "accuracy": 0.0
+      },
+      "by_author": {
+        "Armstrong Williams": {
+          "n": 0,
+          "macro_f1": null,
+          "accuracy": null
+        },
+        "Jacob Sullum": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Jill Lawrence": {
+          "n": 2,
+          "macro_f1": 0.3333333333333333,
+          "accuracy": 0.5
+        },
+        "Larry Elder": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        },
+        "Terence P. Jeffrey": {
+          "n": 0,
+          "macro_f1": null,
+          "accuracy": null
+        }
+      },
+      "by_label": {
+        "L": {
+          "n": 3,
+          "macro_f1": 0.25,
+          "accuracy": 0.3333333333333333
+        },
+        "R": {
+          "n": 1,
+          "macro_f1": 0.0,
+          "accuracy": 0.0
+        }
+      }
+    }
+  }
+}

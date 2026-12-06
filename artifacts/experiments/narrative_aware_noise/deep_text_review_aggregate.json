@@ -1,0 +1,10 @@
+{
+  "n": 23,
+  "categories": {
+    "frame_ambiguity": 5,
+    "attribution": 7,
+    "sarcasm": 4,
+    "semantic_stance": 6,
+    "label_risk": 1
+  }
+}
