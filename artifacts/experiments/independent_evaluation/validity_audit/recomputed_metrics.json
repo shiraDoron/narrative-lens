@@ -1,0 +1,287 @@
+{
+  "development_recomputed": {
+    "Original": {
+      "n": 43,
+      "macro_f1": 0.46,
+      "accuracy": 0.465
+    },
+    "FewShot": {
+      "n": 43,
+      "macro_f1": 0.535,
+      "accuracy": 0.535
+    },
+    "negation_contractions": {
+      "n": 43,
+      "macro_f1": 0.46,
+      "accuracy": 0.465
+    },
+    "whitespace": {
+      "n": 43,
+      "macro_f1": 0.46,
+      "accuracy": 0.465
+    },
+    "quote_typography": {
+      "n": 43,
+      "macro_f1": 0.46,
+      "accuracy": 0.465
+    },
+    "dateline": {
+      "n": 43,
+      "macro_f1": 0.46,
+      "accuracy": 0.465
+    },
+    "NoiseNeutral": {
+      "n": 43,
+      "macro_f1": 0.46,
+      "accuracy": 0.465
+    }
+  },
+  "development_reported": {
+    "Original": [
+      0.4604473540643753,
+      0.46511627906976744
+    ],
+    "FewShot": [
+      0.5346320346320346,
+      0.5348837209302325
+    ],
+    "negation_contractions": [
+      0.4604473540643753,
+      0.46511627906976744
+    ],
+    "whitespace": [
+      0.4604473540643753,
+      0.46511627906976744
+    ],
+    "quote_typography": [
+      0.4604473540643753,
+      0.46511627906976744
+    ],
+    "dateline": [
+      0.4604473540643753,
+      0.46511627906976744
+    ],
+    "NoiseNeutral": [
+      0.4604473540643753,
+      0.46511627906976744
+    ]
+  },
+  "loao_recomputed": {
+    "Original": {
+      "n": 96,
+      "macro_f1": 0.306,
+      "accuracy": 0.323
+    },
+    "FewShot": {
+      "n": 96,
+      "macro_f1": 0.271,
+      "accuracy": 0.271
+    },
+    "negation_contractions": {
+      "n": 96,
+      "macro_f1": 0.298,
+      "accuracy": 0.312
+    },
+    "whitespace": {
+      "n": 96,
+      "macro_f1": 0.306,
+      "accuracy": 0.323
+    },
+    "quote_typography": {
+      "n": 96,
+      "macro_f1": 0.306,
+      "accuracy": 0.323
+    },
+    "dateline": {
+      "n": 96,
+      "macro_f1": 0.314,
+      "accuracy": 0.333
+    },
+    "NoiseNeutral": {
+      "n": 96,
+      "macro_f1": 0.306,
+      "accuracy": 0.323
+    }
+  },
+  "loao_reported": {
+    "Original": [
+      0.3059726393059726,
+      0.3229166666666667
+    ],
+    "FewShot": [
+      0.270516717325228,
+      0.2708333333333333
+    ],
+    "negation_contractions": [
+      0.29756097560975614,
+      0.3125
+    ],
+    "whitespace": [
+      0.3059726393059726,
+      0.3229166666666667
+    ],
+    "quote_typography": [
+      0.3059726393059726,
+      0.3229166666666667
+    ],
+    "dateline": [
+      0.3142857142857143,
+      0.3333333333333333
+    ],
+    "NoiseNeutral": [
+      0.3059726393059726,
+      0.3229166666666667
+    ]
+  },
+  "original_errors_dev": 23,
+  "dev_original_error_ids": [
+    "creators:415612",
+    "creators:401668",
+    "creators:404429",
+    "creators:3f15bd1598d4",
+    "creators:404279",
+    "creators:424152",
+    "creators:416802",
+    "creators:415836",
+    "creators:424723",
+    "creators:423930",
+    "creators:420217",
+    "creators:421849",
+    "creators:113e37168d51",
+    "creators:405614",
+    "creators:405093",
+    "creators:120040bca98a",
+    "creators:405451",
+    "creators:403504",
+    "creators:a0872e6fc210",
+    "creators:421538",
+    "creators:416031",
+    "creators:418428",
+    "creators:7b85c8cb96fd"
+  ],
+  "fewshot_fixed_vs_original": [
+    "creators:415836",
+    "creators:423930",
+    "creators:416031"
+  ],
+  "fewshot_harmed_vs_original": [],
+  "deep_seed_scores_keys": [
+    "7",
+    "42",
+    "123",
+    "2026",
+    "31415"
+  ],
+  "deep_seed_scores_first_seed": {
+    "Original": {
+      "n": 43,
+      "macro_f1": 0.4604473540643753,
+      "accuracy": 0.46511627906976744
+    },
+    "Original/FewShot": {
+      "n": 43,
+      "macro_f1": 0.5346320346320346,
+      "accuracy": 0.5348837209302325
+    },
+    "FewShot/Original": {
+      "n": 43,
+      "macro_f1": 0.5820468839336763,
+      "accuracy": 0.6046511627906976
+    },
+    "FewShot/FewShot": {
+      "n": 43,
+      "macro_f1": 0.5520833333333333,
+      "accuracy": 0.5813953488372093
+    },
+    "Adaptive": {
+      "n": 43,
+      "macro_f1": 0.4604473540643753,
+      "accuracy": 0.46511627906976744
+    },
+    "Paired": {
+      "n": 43,
+      "macro_f1": 0.5233990147783252,
+      "accuracy": 0.5813953488372093
+    },
+    "Consistency": {
+      "n": 43,
+      "macro_f1": 0.5233990147783252,
+      "accuracy": 0.5813953488372093
+    },
+    "ReviewedPairs": {
+      "n": 43,
+      "macro_f1": 0.47444444444444445,
+      "accuracy": 0.4883720930232558
+    },
+    "ReviewedConsistency": {
+      "n": 43,
+      "macro_f1": 0.47444444444444445,
+      "accuracy": 0.4883720930232558
+    }
+  },
+  "deep_transitions": {
+    "Original": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "Original/FewShot": {
+      "fixed": 3,
+      "harmed": 0
+    },
+    "FewShot/Original": {
+      "fixed": 6,
+      "harmed": 0
+    },
+    "FewShot/FewShot": {
+      "fixed": 8,
+      "harmed": 3
+    },
+    "Adaptive": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "Paired": {
+      "fixed": 8,
+      "harmed": 3
+    },
+    "Consistency": {
+      "fixed": 8,
+      "harmed": 3
+    },
+    "ReviewedPairs": {
+      "fixed": 2,
+      "harmed": 1
+    },
+    "ReviewedConsistency": {
+      "fixed": 2,
+      "harmed": 1
+    }
+  },
+  "deep_baseline_errors": 23,
+  "dev_author_label_counts": {
+    "debra-saunders|Right-wing": 11,
+    "mona-charen|Left-wing": 11,
+    "mona-charen|Right-wing": 6,
+    "star-parker|Left-wing": 1,
+    "star-parker|Right-wing": 4,
+    "susan-estrich|Left-wing": 10
+  },
+  "dev_authors": [
+    "debra-saunders",
+    "mona-charen",
+    "star-parker",
+    "susan-estrich"
+  ],
+  "loao_authors": [
+    "chuck-norris",
+    "connie-schultz",
+    "david-harsanyi",
+    "froma-harrop",
+    "jamie-stiehm",
+    "jim-hightower",
+    "lawrence-kudlow",
+    "marc-dion",
+    "veronique-de-rugy"
+  ],
+  "author_overlap_train_dev": []
+}

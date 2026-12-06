@@ -1,0 +1,363 @@
+{
+  "seeds": [
+    7,
+    42,
+    123,
+    2026,
+    31415
+  ],
+  "replay_dev_macro_f1": {
+    "7": {
+      "Original": 0.4604473540643753,
+      "FewShot_model_on_original": 0.5820468839336763,
+      "Original_model_on_fewshot": 0.5346320346320346
+    },
+    "42": {
+      "Original": 0.4604473540643753,
+      "FewShot_model_on_original": 0.5820468839336763,
+      "Original_model_on_fewshot": 0.5346320346320346
+    },
+    "123": {
+      "Original": 0.4604473540643753,
+      "FewShot_model_on_original": 0.5820468839336763,
+      "Original_model_on_fewshot": 0.5346320346320346
+    },
+    "2026": {
+      "Original": 0.4604473540643753,
+      "FewShot_model_on_original": 0.5820468839336763,
+      "Original_model_on_fewshot": 0.5346320346320346
+    },
+    "31415": {
+      "Original": 0.4604473540643753,
+      "FewShot_model_on_original": 0.5820468839336763,
+      "Original_model_on_fewshot": 0.5346320346320346
+    }
+  },
+  "reported_seed_scores": {
+    "7": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    },
+    "42": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    },
+    "123": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    },
+    "2026": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    },
+    "31415": {
+      "Original": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Original/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325
+      },
+      "FewShot/Original": {
+        "n": 43,
+        "macro_f1": 0.5820468839336763,
+        "accuracy": 0.6046511627906976
+      },
+      "FewShot/FewShot": {
+        "n": 43,
+        "macro_f1": 0.5520833333333333,
+        "accuracy": 0.5813953488372093
+      },
+      "Adaptive": {
+        "n": 43,
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744
+      },
+      "Paired": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "Consistency": {
+        "n": 43,
+        "macro_f1": 0.5233990147783252,
+        "accuracy": 0.5813953488372093
+      },
+      "ReviewedPairs": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      },
+      "ReviewedConsistency": {
+        "n": 43,
+        "macro_f1": 0.47444444444444445,
+        "accuracy": 0.4883720930232558
+      }
+    }
+  },
+  "first_seed_flips": [
+    {
+      "id": "creators:416802",
+      "author": "mona-charen",
+      "truth": "Left-wing",
+      "original_p": 0.506,
+      "fewshot_model_p": 0.5,
+      "original_correct": false,
+      "fewshot_model_correct": true
+    },
+    {
+      "id": "creators:424723",
+      "author": "susan-estrich",
+      "truth": "Left-wing",
+      "original_p": 0.522,
+      "fewshot_model_p": 0.499,
+      "original_correct": false,
+      "fewshot_model_correct": true
+    },
+    {
+      "id": "creators:421849",
+      "author": "susan-estrich",
+      "truth": "Left-wing",
+      "original_p": 0.504,
+      "fewshot_model_p": 0.472,
+      "original_correct": false,
+      "fewshot_model_correct": true
+    },
+    {
+      "id": "creators:120040bca98a",
+      "author": "mona-charen",
+      "truth": "Left-wing",
+      "original_p": 0.52,
+      "fewshot_model_p": 0.492,
+      "original_correct": false,
+      "fewshot_model_correct": true
+    },
+    {
+      "id": "creators:a0872e6fc210",
+      "author": "mona-charen",
+      "truth": "Left-wing",
+      "original_p": 0.506,
+      "fewshot_model_p": 0.477,
+      "original_correct": false,
+      "fewshot_model_correct": true
+    },
+    {
+      "id": "creators:421538",
+      "author": "mona-charen",
+      "truth": "Left-wing",
+      "original_p": 0.503,
+      "fewshot_model_p": 0.499,
+      "original_correct": false,
+      "fewshot_model_correct": true
+    }
+  ],
+  "minimal_pair_feature_change": {
+    "negation_contractions": {
+      "edited_train_sources": 10,
+      "zero_feature_change": 0,
+      "nonzero": 10
+    },
+    "whitespace": {
+      "edited_train_sources": 0,
+      "zero_feature_change": 0,
+      "nonzero": 0
+    },
+    "quote_typography": {
+      "edited_train_sources": 0,
+      "zero_feature_change": 0,
+      "nonzero": 0
+    },
+    "dateline": {
+      "edited_train_sources": 9,
+      "zero_feature_change": 0,
+      "nonzero": 9
+    }
+  },
+  "tfidf_token_pattern": "(?u)\\b\\w\\w+\\b",
+  "vectorizer_params": {
+    "lowercase": true,
+    "min_df": 1,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "stop_words": null,
+    "sublinear_tf": true,
+    "token_pattern": "(?u)\\b\\w\\w+\\b"
+  }
+}

@@ -1,0 +1,1259 @@
+{
+ "seeds": [
+  7,
+  42,
+  123,
+  2026,
+  31415
+ ],
+ "seed_models_identical": {
+  "Original": true,
+  "FewShot": true
+ },
+ "loao_threshold_original": 0.46,
+ "loao_threshold_fewshot": 0.47,
+ "loao_curve_original": [
+  [
+   0.3,
+   0.3239
+  ],
+  [
+   0.35,
+   0.3239
+  ],
+  [
+   0.4,
+   0.3239
+  ],
+  [
+   0.45,
+   0.3094
+  ],
+  [
+   0.5,
+   0.306
+  ],
+  [
+   0.55,
+   0.3333
+  ],
+  [
+   0.6,
+   0.3425
+  ],
+  [
+   0.65,
+   0.3425
+  ],
+  [
+   0.7,
+   0.3425
+  ]
+ ],
+ "dev_sensitivity": {
+  "Original_on_original": [
+   {
+    "threshold": 0.3,
+    "macro_f1": 0.3281,
+    "predicted_right_rate": 1.0
+   },
+   {
+    "threshold": 0.35,
+    "macro_f1": 0.3281,
+    "predicted_right_rate": 1.0
+   },
+   {
+    "threshold": 0.4,
+    "macro_f1": 0.3281,
+    "predicted_right_rate": 1.0
+   },
+   {
+    "threshold": 0.45,
+    "macro_f1": 0.3642,
+    "predicted_right_rate": 0.9535
+   },
+   {
+    "threshold": 0.5,
+    "macro_f1": 0.4604,
+    "predicted_right_rate": 0.4186
+   },
+   {
+    "threshold": 0.55,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.0
+   },
+   {
+    "threshold": 0.6,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.0
+   },
+   {
+    "threshold": 0.65,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.0
+   },
+   {
+    "threshold": 0.7,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.0
+   }
+  ],
+  "FewShot_on_original": [
+   {
+    "threshold": 0.3,
+    "macro_f1": 0.3281,
+    "predicted_right_rate": 1.0
+   },
+   {
+    "threshold": 0.35,
+    "macro_f1": 0.3281,
+    "predicted_right_rate": 1.0
+   },
+   {
+    "threshold": 0.4,
+    "macro_f1": 0.3281,
+    "predicted_right_rate": 1.0
+   },
+   {
+    "threshold": 0.45,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.907
+   },
+   {
+    "threshold": 0.5,
+    "macro_f1": 0.582,
+    "predicted_right_rate": 0.2791
+   },
+   {
+    "threshold": 0.55,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.0
+   },
+   {
+    "threshold": 0.6,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.0
+   },
+   {
+    "threshold": 0.65,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.0
+   },
+   {
+    "threshold": 0.7,
+    "macro_f1": 0.3385,
+    "predicted_right_rate": 0.0
+   }
+  ]
+ },
+ "comparisons": {
+  "Original_at_0.5": {
+   "threshold": 0.5,
+   "roc_auc": 0.4913,
+   "balanced_accuracy": 0.4632,
+   "macro_f1": 0.4604,
+   "mcc": -0.0746,
+   "brier": 0.2498,
+   "confusion_rows_true_Left_Right": [
+    [
+     12,
+     10
+    ],
+    [
+     13,
+     8
+    ]
+   ],
+   "predicted_right_rate": 0.4186
+  },
+  "FewShot_at_0.5": {
+   "threshold": 0.5,
+   "roc_auc": 0.5195,
+   "balanced_accuracy": 0.5996,
+   "macro_f1": 0.582,
+   "mcc": 0.2219,
+   "brier": 0.2488,
+   "confusion_rows_true_Left_Right": [
+    [
+     18,
+     4
+    ],
+    [
+     13,
+     8
+    ]
+   ],
+   "predicted_right_rate": 0.2791
+  },
+  "Original_at_LOAO_threshold_0.46": {
+   "threshold": 0.46,
+   "roc_auc": 0.4913,
+   "balanced_accuracy": 0.4978,
+   "macro_f1": 0.3936,
+   "mcc": -0.0074,
+   "brier": 0.2498,
+   "confusion_rows_true_Left_Right": [
+    [
+     2,
+     20
+    ],
+    [
+     2,
+     19
+    ]
+   ],
+   "predicted_right_rate": 0.907
+  },
+  "FewShot_at_LOAO_threshold_0.47": {
+   "threshold": 0.47,
+   "roc_auc": 0.5195,
+   "balanced_accuracy": 0.447,
+   "macro_f1": 0.4163,
+   "mcc": -0.1182,
+   "brier": 0.2488,
+   "confusion_rows_true_Left_Right": [
+    [
+     5,
+     17
+    ],
+    [
+     7,
+     14
+    ]
+   ],
+   "predicted_right_rate": 0.7209
+  },
+  "Original_Platt_LOAO_fit_at_0.5": {
+   "threshold": 0.5,
+   "roc_auc": 0.5087,
+   "balanced_accuracy": 0.5584,
+   "macro_f1": 0.5581,
+   "mcc": 0.1169,
+   "brier": 0.3074,
+   "confusion_rows_true_Left_Right": [
+    [
+     12,
+     10
+    ],
+    [
+     9,
+     12
+    ]
+   ],
+   "predicted_right_rate": 0.5116
+  },
+  "Original_on_rewrite_at_0.5": {
+   "threshold": 0.5,
+   "roc_auc": 0.5649,
+   "balanced_accuracy": 0.5346,
+   "macro_f1": 0.5346,
+   "mcc": 0.0693,
+   "brier": 0.2476,
+   "confusion_rows_true_Left_Right": [
+    [
+     12,
+     10
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   "predicted_right_rate": 0.4884
+  },
+  "FewShot_on_rewrite_at_0.5": {
+   "threshold": 0.5,
+   "roc_auc": 0.4784,
+   "balanced_accuracy": 0.5758,
+   "macro_f1": 0.5521,
+   "mcc": 0.1736,
+   "brier": 0.2539,
+   "confusion_rows_true_Left_Right": [
+    [
+     18,
+     4
+    ],
+    [
+     14,
+     7
+    ]
+   ],
+   "predicted_right_rate": 0.2558
+  }
+ },
+ "paired_bootstrap_macro_f1_fewshot_minus_original": {
+  "mean_diff": 0.1217,
+  "ci95": [
+   0.0415,
+   0.2133
+  ],
+  "share_positive": 0.9995
+ },
+ "weights": {
+  "intercept_original": 0.00063,
+  "intercept_fewshot": 0.01178,
+  "vocab_identical": false,
+  "n_features_original": 6861,
+  "n_features_fewshot": 6575,
+  "n_shared_features": 3862,
+  "coef_corr_shared_features": 0.881,
+  "mean_abs_coef_original": 0.0441,
+  "mean_abs_coef_fewshot": 0.0451,
+  "original_top_right": [
+   [
+    "tax",
+    0.296
+   ],
+   [
+    "week",
+    0.286
+   ],
+   [
+    "last",
+    0.238
+   ],
+   [
+    "last week",
+    0.238
+   ],
+   [
+    "most",
+    0.224
+   ],
+   [
+    "democrats",
+    0.216
+   ],
+   [
+    "has",
+    0.204
+   ],
+   [
+    "is",
+    0.19
+   ],
+   [
+    "senate",
+    0.174
+   ],
+   [
+    "new",
+    0.17
+   ],
+   [
+    "california",
+    0.17
+   ],
+   [
+    "president trump",
+    0.168
+   ],
+   [
+    "tax cut",
+    0.166
+   ],
+   [
+    "and",
+    0.166
+   ],
+   [
+    "one of",
+    0.165
+   ]
+  ],
+  "original_top_left": [
+   [
+    "donald",
+    -0.277
+   ],
+   [
+    "donald trump",
+    -0.277
+   ],
+   [
+    "be",
+    -0.248
+   ],
+   [
+    "long",
+    -0.239
+   ],
+   [
+    "trump",
+    -0.23
+   ],
+   [
+    "day",
+    -0.205
+   ],
+   [
+    "had",
+    -0.191
+   ],
+   [
+    "your",
+    -0.19
+   ],
+   [
+    "by",
+    -0.184
+   ],
+   [
+    "this",
+    -0.177
+   ],
+   [
+    "arts",
+    -0.168
+   ],
+   [
+    "doesn",
+    -0.167
+   ],
+   [
+    "big",
+    -0.167
+   ],
+   [
+    "kennedy",
+    -0.165
+   ],
+   [
+    "corporate",
+    -0.164
+   ]
+  ],
+  "fewshot_top_right": [
+   [
+    "week",
+    0.285
+   ],
+   [
+    "tax",
+    0.284
+   ],
+   [
+    "has",
+    0.263
+   ],
+   [
+    "last week",
+    0.261
+   ],
+   [
+    "last",
+    0.261
+   ],
+   [
+    "democrats",
+    0.21
+   ],
+   [
+    "week the",
+    0.21
+   ],
+   [
+    "new",
+    0.194
+   ],
+   [
+    "even",
+    0.189
+   ],
+   [
+    "most",
+    0.189
+   ],
+   [
+    "senate",
+    0.176
+   ],
+   [
+    "california",
+    0.169
+   ],
+   [
+    "those who",
+    0.166
+   ],
+   [
+    "obama",
+    0.165
+   ],
+   [
+    "president trump",
+    0.164
+   ]
+  ],
+  "fewshot_top_left": [
+   [
+    "donald trump",
+    -0.302
+   ],
+   [
+    "donald",
+    -0.302
+   ],
+   [
+    "trump",
+    -0.295
+   ],
+   [
+    "writing",
+    -0.256
+   ],
+   [
+    "washington the",
+    -0.241
+   ],
+   [
+    "writing from",
+    -0.238
+   ],
+   [
+    "from washington",
+    -0.221
+   ],
+   [
+    "sarcastically",
+    -0.185
+   ],
+   [
+    "corporate",
+    -0.176
+   ],
+   [
+    "author sarcastically",
+    -0.165
+   ],
+   [
+    "arts",
+    -0.161
+   ],
+   [
+    "day",
+    -0.161
+   ],
+   [
+    "kennedy",
+    -0.158
+   ],
+   [
+    "took",
+    -0.155
+   ],
+   [
+    "had",
+    -0.147
+   ]
+  ],
+  "sign_flips_shared": 205
+ },
+ "six_corrected_evidence": {
+  "creators:416802": {
+   "truth": "Left-wing",
+   "author": "mona-charen",
+   "p_right_original_model": 0.5056,
+   "p_right_fewshot_model": 0.5,
+   "logit_original": 0.0222,
+   "logit_fewshot": -0.0002,
+   "top_right_evidence_original": [
+    [
+     "democrats",
+     0.0261
+    ],
+    [
+     "has",
+     0.0212
+    ],
+    [
+     "those who",
+     0.0205
+    ],
+    [
+     "and",
+     0.0175
+    ],
+    [
+     "is",
+     0.0144
+    ],
+    [
+     "elected",
+     0.0139
+    ]
+   ],
+   "top_left_evidence_original": [
+    [
+     "be",
+     -0.042
+    ],
+    [
+     "to be",
+     -0.0207
+    ],
+    [
+     "trump",
+     -0.019
+    ],
+    [
+     "no",
+     -0.0189
+    ],
+    [
+     "by",
+     -0.0162
+    ],
+    [
+     "on",
+     -0.011
+    ]
+   ]
+  },
+  "creators:424723": {
+   "truth": "Left-wing",
+   "author": "susan-estrich",
+   "p_right_original_model": 0.5221,
+   "p_right_fewshot_model": 0.4994,
+   "logit_original": 0.0884,
+   "logit_fewshot": -0.0022,
+   "top_right_evidence_original": [
+    [
+     "most",
+     0.0574
+    ],
+    [
+     "week",
+     0.0447
+    ],
+    [
+     "california",
+     0.0321
+    ],
+    [
+     "has",
+     0.0267
+    ],
+    [
+     "been",
+     0.0208
+    ],
+    [
+     "americans",
+     0.0197
+    ]
+   ],
+   "top_left_evidence_original": [
+    [
+     "trump",
+     -0.0403
+    ],
+    [
+     "be",
+     -0.0312
+    ],
+    [
+     "donald",
+     -0.0306
+    ],
+    [
+     "donald trump",
+     -0.0306
+    ],
+    [
+     "this",
+     -0.0218
+    ],
+    [
+     "he",
+     -0.0156
+    ]
+   ]
+  },
+  "creators:421849": {
+   "truth": "Left-wing",
+   "author": "susan-estrich",
+   "p_right_original_model": 0.5043,
+   "p_right_fewshot_model": 0.4716,
+   "logit_original": 0.0173,
+   "logit_fewshot": -0.1137,
+   "top_right_evidence_original": [
+    [
+     "week",
+     0.0399
+    ],
+    [
+     "is",
+     0.0385
+    ],
+    [
+     "her",
+     0.0276
+    ],
+    [
+     "side",
+     0.0225
+    ],
+    [
+     "media",
+     0.0164
+    ],
+    [
+     "social",
+     0.0138
+    ]
+   ],
+   "top_left_evidence_original": [
+    [
+     "donald",
+     -0.0274
+    ],
+    [
+     "donald trump",
+     -0.0274
+    ],
+    [
+     "name",
+     -0.0215
+    ],
+    [
+     "trump",
+     -0.0213
+    ],
+    [
+     "this",
+     -0.0195
+    ],
+    [
+     "by",
+     -0.0182
+    ]
+   ]
+  },
+  "creators:120040bca98a": {
+   "truth": "Left-wing",
+   "author": "mona-charen",
+   "p_right_original_model": 0.5197,
+   "p_right_fewshot_model": 0.4918,
+   "logit_original": 0.079,
+   "logit_fewshot": -0.0328,
+   "top_right_evidence_original": [
+    [
+     "is that",
+     0.0299
+    ],
+    [
+     "is",
+     0.0266
+    ],
+    [
+     "most",
+     0.0209
+    ],
+    [
+     "official",
+     0.0156
+    ],
+    [
+     "are the",
+     0.0145
+    ],
+    [
+     "the most",
+     0.0118
+    ]
+   ],
+   "top_left_evidence_original": [
+    [
+     "no",
+     -0.0248
+    ],
+    [
+     "be",
+     -0.0193
+    ],
+    [
+     "re",
+     -0.0155
+    ],
+    [
+     "trump",
+     -0.0147
+    ],
+    [
+     "corruption",
+     -0.0099
+    ],
+    [
+     "the worst",
+     -0.0097
+    ]
+   ]
+  },
+  "creators:a0872e6fc210": {
+   "truth": "Left-wing",
+   "author": "mona-charen",
+   "p_right_original_model": 0.5062,
+   "p_right_fewshot_model": 0.477,
+   "logit_original": 0.0249,
+   "logit_fewshot": -0.092,
+   "top_right_evidence_original": [
+    [
+     "has",
+     0.0419
+    ],
+    [
+     "been",
+     0.0264
+    ],
+    [
+     "is",
+     0.0135
+    ],
+    [
+     "and",
+     0.0133
+    ],
+    [
+     "that",
+     0.0133
+    ],
+    [
+     "have",
+     0.0129
+    ]
+   ],
+   "top_left_evidence_original": [
+    [
+     "trump",
+     -0.0302
+    ],
+    [
+     "own",
+     -0.0179
+    ],
+    [
+     "by",
+     -0.0152
+    ],
+    [
+     "right",
+     -0.0139
+    ],
+    [
+     "electoral",
+     -0.0118
+    ],
+    [
+     "he",
+     -0.0117
+    ]
+   ]
+  },
+  "creators:421538": {
+   "truth": "Left-wing",
+   "author": "mona-charen",
+   "p_right_original_model": 0.5033,
+   "p_right_fewshot_model": 0.4986,
+   "logit_original": 0.013,
+   "logit_fewshot": -0.0055,
+   "top_right_evidence_original": [
+    [
+     "most",
+     0.0282
+    ],
+    [
+     "one of",
+     0.0228
+    ],
+    [
+     "already",
+     0.0205
+    ],
+    [
+     "the most",
+     0.0159
+    ],
+    [
+     "against",
+     0.0129
+    ],
+    [
+     "one",
+     0.0108
+    ]
+   ],
+   "top_left_evidence_original": [
+    [
+     "big",
+     -0.0224
+    ],
+    [
+     "trump",
+     -0.0198
+    ],
+    [
+     "the president",
+     -0.0153
+    ],
+    [
+     "for",
+     -0.0137
+    ],
+    [
+     "former",
+     -0.0137
+    ],
+    [
+     "was",
+     -0.0094
+    ]
+   ]
+  }
+ },
+ "by_author": {
+  "debra-saunders": {
+   "n": 11,
+   "original_acc": 0.1818,
+   "fewshot_acc": 0.1818
+  },
+  "mona-charen": {
+   "n": 17,
+   "original_acc": 0.5882,
+   "fewshot_acc": 0.8235
+  },
+  "star-parker": {
+   "n": 5,
+   "original_acc": 0.4,
+   "fewshot_acc": 0.4
+  },
+  "susan-estrich": {
+   "n": 10,
+   "original_acc": 0.6,
+   "fewshot_acc": 0.8
+  }
+ },
+ "by_label": {
+  "Left-wing": {
+   "n": 22,
+   "original_acc": 0.5455,
+   "fewshot_acc": 0.8182,
+   "original_mean_p": 0.4905,
+   "fewshot_mean_p": 0.483
+  },
+  "Right-wing": {
+   "n": 21,
+   "original_acc": 0.381,
+   "fewshot_acc": 0.381,
+   "original_mean_p": 0.4921,
+   "fewshot_mean_p": 0.4867
+  }
+ },
+ "left_bias": {
+  "original_mean_p_right": 0.4913,
+  "fewshot_mean_p_right": 0.4848
+ },
+ "dev_texts_per_probability_rows": [
+  {
+   "id": "creators:422808",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.4669,
+   "p_fewshot": 0.4703
+  },
+  {
+   "id": "creators:e8842d43f9ac",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.485,
+   "p_fewshot": 0.4842
+  },
+  {
+   "id": "creators:415612",
+   "author": "mona-charen",
+   "truth": "Right-wing",
+   "p_original": 0.4857,
+   "p_fewshot": 0.4768
+  },
+  {
+   "id": "creators:422411",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.4965,
+   "p_fewshot": 0.4834
+  },
+  {
+   "id": "creators:3b15f57df40a",
+   "author": "star-parker",
+   "truth": "Right-wing",
+   "p_original": 0.5235,
+   "p_fewshot": 0.5146
+  },
+  {
+   "id": "creators:8cc716b411c9",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.4751,
+   "p_fewshot": 0.4718
+  },
+  {
+   "id": "creators:418554",
+   "author": "mona-charen",
+   "truth": "Right-wing",
+   "p_original": 0.5361,
+   "p_fewshot": 0.5392
+  },
+  {
+   "id": "creators:f7e6a21fe1ee",
+   "author": "star-parker",
+   "truth": "Right-wing",
+   "p_original": 0.5002,
+   "p_fewshot": 0.5014
+  },
+  {
+   "id": "creators:401668",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.4828,
+   "p_fewshot": 0.4533
+  },
+  {
+   "id": "creators:421603",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.4602,
+   "p_fewshot": 0.4604
+  },
+  {
+   "id": "creators:420674",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.4729,
+   "p_fewshot": 0.4571
+  },
+  {
+   "id": "creators:404429",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.4535,
+   "p_fewshot": 0.4527
+  },
+  {
+   "id": "creators:3f15bd1598d4",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.4633,
+   "p_fewshot": 0.4485
+  },
+  {
+   "id": "creators:404279",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.4695,
+   "p_fewshot": 0.4831
+  },
+  {
+   "id": "creators:424152",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.5118,
+   "p_fewshot": 0.5018
+  },
+  {
+   "id": "creators:416802",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.5056,
+   "p_fewshot": 0.5
+  },
+  {
+   "id": "creators:415836",
+   "author": "star-parker",
+   "truth": "Right-wing",
+   "p_original": 0.4808,
+   "p_fewshot": 0.4964
+  },
+  {
+   "id": "creators:424723",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.5221,
+   "p_fewshot": 0.4994
+  },
+  {
+   "id": "creators:416380",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.4769,
+   "p_fewshot": 0.4825
+  },
+  {
+   "id": "creators:422950",
+   "author": "mona-charen",
+   "truth": "Right-wing",
+   "p_original": 0.5353,
+   "p_fewshot": 0.5252
+  },
+  {
+   "id": "creators:05b33803909c",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.4214,
+   "p_fewshot": 0.4484
+  },
+  {
+   "id": "creators:423930",
+   "author": "star-parker",
+   "truth": "Right-wing",
+   "p_original": 0.4816,
+   "p_fewshot": 0.4727
+  },
+  {
+   "id": "creators:420217",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.5024,
+   "p_fewshot": 0.5188
+  },
+  {
+   "id": "creators:421849",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.5043,
+   "p_fewshot": 0.4716
+  },
+  {
+   "id": "creators:113e37168d51",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.4814,
+   "p_fewshot": 0.4756
+  },
+  {
+   "id": "creators:423085",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.4939,
+   "p_fewshot": 0.4833
+  },
+  {
+   "id": "creators:405614",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.481,
+   "p_fewshot": 0.4589
+  },
+  {
+   "id": "creators:423321",
+   "author": "mona-charen",
+   "truth": "Right-wing",
+   "p_original": 0.5019,
+   "p_fewshot": 0.5084
+  },
+  {
+   "id": "creators:405093",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.4685,
+   "p_fewshot": 0.4587
+  },
+  {
+   "id": "creators:419591",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.4651,
+   "p_fewshot": 0.4513
+  },
+  {
+   "id": "creators:120040bca98a",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.5197,
+   "p_fewshot": 0.4918
+  },
+  {
+   "id": "creators:405451",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.4451,
+   "p_fewshot": 0.4316
+  },
+  {
+   "id": "creators:403504",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.4746,
+   "p_fewshot": 0.4495
+  },
+  {
+   "id": "creators:aaf21306093d",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.4541,
+   "p_fewshot": 0.4501
+  },
+  {
+   "id": "creators:a0872e6fc210",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.5062,
+   "p_fewshot": 0.477
+  },
+  {
+   "id": "creators:422548",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.4774,
+   "p_fewshot": 0.486
+  },
+  {
+   "id": "creators:d89cf0c434c5",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.5367,
+   "p_fewshot": 0.5439
+  },
+  {
+   "id": "creators:402850",
+   "author": "debra-saunders",
+   "truth": "Right-wing",
+   "p_original": 0.5024,
+   "p_fewshot": 0.5067
+  },
+  {
+   "id": "creators:421538",
+   "author": "mona-charen",
+   "truth": "Left-wing",
+   "p_original": 0.5033,
+   "p_fewshot": 0.4986
+  },
+  {
+   "id": "creators:416031",
+   "author": "mona-charen",
+   "truth": "Right-wing",
+   "p_original": 0.4911,
+   "p_fewshot": 0.4829
+  },
+  {
+   "id": "creators:421101",
+   "author": "mona-charen",
+   "truth": "Right-wing",
+   "p_original": 0.5389,
+   "p_fewshot": 0.5413
+  },
+  {
+   "id": "creators:418428",
+   "author": "star-parker",
+   "truth": "Left-wing",
+   "p_original": 0.5445,
+   "p_fewshot": 0.5352
+  },
+  {
+   "id": "creators:7b85c8cb96fd",
+   "author": "susan-estrich",
+   "truth": "Left-wing",
+   "p_original": 0.526,
+   "p_fewshot": 0.5037
+  }
+ ]
+}
