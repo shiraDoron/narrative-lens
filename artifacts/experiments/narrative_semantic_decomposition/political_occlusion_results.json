@@ -1,0 +1,22 @@
+{
+  "correct/outside_quote": {
+    "n": 14,
+    "mean_abs_delta": 0.02916463295175594,
+    "flips": 2
+  },
+  "other_error/outside_quote": {
+    "n": 8,
+    "mean_abs_delta": 0.040720167961562345,
+    "flips": 2
+  },
+  "scope13/quoted": {
+    "n": 3,
+    "mean_abs_delta": 0.0,
+    "flips": 0
+  },
+  "scope13/outside_quote": {
+    "n": 10,
+    "mean_abs_delta": 0.026297647102782474,
+    "flips": 1
+  }
+}
