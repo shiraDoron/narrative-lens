@@ -8,3 +8,5 @@
 - Built a 12-pair crossed candidate set, a 110-entry blind label packet, and a 43-pair blind preservation packet. Preserved source text and private decisions in local/ only.
 
 - Ran an alternative local next-token labeler with six balanced controls. Both Left-wing controls failed, so the alternate model was not used to label the external cohort. Preserved the negative result.
+
+- Advanced follow-up: tested exact gain cases, Train-held-author cutoff and calibration, normalization-equivalent representations and 20 placebo repeats. Added labeled-free token roles and a protection/abstention adapter. Six evidence tests passed.
