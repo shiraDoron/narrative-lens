@@ -1,0 +1,6543 @@
+{
+  "protocol": {
+    "seed": 7,
+    "train_pairs": 96,
+    "dev_pairs": 43,
+    "outer_folds": 24,
+    "candidates": [
+      "prior_only|none",
+      "original|none",
+      "few_shot|none",
+      "calibrated_original|none",
+      "standard_reg|0.1",
+      "standard_reg|0.3",
+      "hard_remove|0.1",
+      "hard_remove|0.25",
+      "hard_remove|0.5",
+      "soft_weight|0.5",
+      "soft_weight|0.9",
+      "adaptive_reg|0.5",
+      "adaptive_reg|2.0",
+      "pair_stability|0.5",
+      "pair_stability|2.0",
+      "random_removal|0.1",
+      "random_removal|0.25",
+      "random_removal|0.5",
+      "random_reweight|0.5",
+      "random_reweight|0.9",
+      "semantic_only|0.5",
+      "semantic_only|1.0",
+      "noise_only|0.5",
+      "noise_only|1.0",
+      "semantic_aware|0.5",
+      "semantic_aware|1.0",
+      "fewshot_semantic_aware|0.5",
+      "fewshot_semantic_aware|1.0",
+      "random_semantic_mask|0.5",
+      "random_semantic_mask|1.0",
+      "random_noise_score|0.5",
+      "random_noise_score|1.0",
+      "ablate_no_author_marg|0.25",
+      "ablate_no_author_cond|0.25",
+      "ablate_no_pair|0.25",
+      "ablate_no_unstable|0.25",
+      "ablate_no_error|0.25",
+      "ablate_no_helpful|0.25",
+      "ablate_no_reliability|0.25"
+    ],
+    "reference": "original|none",
+    "row_level_score": "mean held-out probability over folds that held the row out",
+    "dev_scored_once": true,
+    "dev_selection": "Leave-Pair-of-Authors-Out on all Train, pooled macro-F1, Brier tie-break",
+    "missing_representations": {
+      "train": 0,
+      "dev": 0
+    },
+    "load_audit": {
+      "split_counts": {
+        "train": 96,
+        "val": 43
+      },
+      "excluded_cohort_rows": 9
+    }
+  },
+  "train_nested_outer": {
+    "nested|ablate_no_author_cond": {
+      "n": 96,
+      "macro_f1": 0.5270935960591133,
+      "roc_auc": 0.5082608695652173,
+      "accuracy": 0.53125,
+      "mcc": 0.057082917427764474,
+      "balanced_accuracy": 0.5282608695652173,
+      "brier": 0.25089630560233117,
+      "mean_p_right": 0.4936047928752183,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.5384615384615384
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 8,
+      "broken": 4
+    },
+    "nested|ablate_no_author_marg": {
+      "n": 96,
+      "macro_f1": 0.5270935960591133,
+      "roc_auc": 0.5030434782608696,
+      "accuracy": 0.53125,
+      "mcc": 0.057082917427764474,
+      "balanced_accuracy": 0.5282608695652173,
+      "brier": 0.2510827188755049,
+      "mean_p_right": 0.49363043681800933,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.5384615384615384
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 8,
+      "broken": 4
+    },
+    "nested|ablate_no_error": {
+      "n": 96,
+      "macro_f1": 0.5060755336617406,
+      "roc_auc": 0.49391304347826087,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.014929378404184554,
+      "balanced_accuracy": 0.5073913043478261,
+      "brier": 0.25231259107207604,
+      "mean_p_right": 0.49410441848077075,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 6,
+      "broken": 4
+    },
+    "nested|ablate_no_helpful": {
+      "n": 96,
+      "macro_f1": 0.515577007459412,
+      "roc_auc": 0.5017391304347827,
+      "accuracy": 0.5208333333333334,
+      "mcc": 0.03524536884251207,
+      "balanced_accuracy": 0.5173913043478261,
+      "brier": 0.2513232612083281,
+      "mean_p_right": 0.4933479487631547,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 7,
+      "broken": 4
+    },
+    "nested|ablate_no_pair": {
+      "n": 96,
+      "macro_f1": 0.5060755336617406,
+      "roc_auc": 0.49826086956521737,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.014929378404184554,
+      "balanced_accuracy": 0.5073913043478261,
+      "brier": 0.25167219318289963,
+      "mean_p_right": 0.4940434740039965,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 6,
+      "broken": 4
+    },
+    "nested|ablate_no_reliability": {
+      "n": 96,
+      "macro_f1": 0.5104212860310421,
+      "roc_auc": 0.5121739130434783,
+      "accuracy": 0.5208333333333334,
+      "mcc": 0.03230291412348993,
+      "balanced_accuracy": 0.5156521739130435,
+      "brier": 0.2527120951492993,
+      "mean_p_right": 0.4929792500398665,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 4,
+      "broken": 1
+    },
+    "nested|ablate_no_unstable": {
+      "n": 96,
+      "macro_f1": 0.5270935960591133,
+      "roc_auc": 0.5060869565217392,
+      "accuracy": 0.53125,
+      "mcc": 0.057082917427764474,
+      "balanced_accuracy": 0.5282608695652173,
+      "brier": 0.251008574968896,
+      "mean_p_right": 0.4932891128987345,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.5384615384615384
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 8,
+      "broken": 4
+    },
+    "nested|adaptive_reg": {
+      "n": 96,
+      "macro_f1": 0.4768101434768101,
+      "roc_auc": 0.49043478260869566,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.0333940322342272,
+      "balanced_accuracy": 0.48391304347826086,
+      "brier": 0.2531817383526837,
+      "mean_p_right": 0.4934284200556995,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 2,
+      "broken": 2
+    },
+    "nested|calibrated_original": {
+      "n": 96,
+      "macro_f1": 0.3958333333333333,
+      "roc_auc": 0.32130434782608697,
+      "accuracy": 0.3958333333333333,
+      "mcc": -0.20695652173913043,
+      "balanced_accuracy": 0.39652173913043476,
+      "brier": 0.35334736285993645,
+      "mean_p_right": 0.5239661749927853,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.23529411764705882
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.8125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.2
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        }
+      },
+      "fixed": 37,
+      "broken": 46
+    },
+    "nested|few_shot": {
+      "n": 96,
+      "macro_f1": 0.5831524099001303,
+      "roc_auc": 0.5465217391304348,
+      "accuracy": 0.5833333333333334,
+      "mcc": 0.17088114247200822,
+      "balanced_accuracy": 0.5852173913043479,
+      "brier": 0.250003882160897,
+      "mean_p_right": 0.5060909793312814,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.8888888888888888
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 1.0
+        }
+      },
+      "fixed": 20,
+      "broken": 11
+    },
+    "nested|fewshot_semantic_aware": {
+      "n": 96,
+      "macro_f1": 0.530791788856305,
+      "roc_auc": 0.5147826086956522,
+      "accuracy": 0.53125,
+      "mcc": 0.06726430205369377,
+      "balanced_accuracy": 0.5334782608695652,
+      "brier": 0.252206343581276,
+      "mean_p_right": 0.5054001158724067,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.38461538461538464
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.4117647058823529
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.3125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.8888888888888888
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 1.0
+        }
+      },
+      "fixed": 18,
+      "broken": 14
+    },
+    "nested|hard_remove": {
+      "n": 96,
+      "macro_f1": 0.5250137438152831,
+      "roc_auc": 0.49739130434782614,
+      "accuracy": 0.53125,
+      "mcc": 0.055723308700642384,
+      "balanced_accuracy": 0.5273913043478261,
+      "brier": 0.2518203829116656,
+      "mean_p_right": 0.4924070579500717,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 7,
+      "broken": 3
+    },
+    "nested|noise_only": {
+      "n": 96,
+      "macro_f1": 0.5224936443019785,
+      "roc_auc": 0.5017391304347826,
+      "accuracy": 0.53125,
+      "mcc": 0.05444638437339817,
+      "balanced_accuracy": 0.5265217391304348,
+      "brier": 0.2523362000721536,
+      "mean_p_right": 0.4972143461405129,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.38461538461538464
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 4,
+      "broken": 0
+    },
+    "nested|original": {
+      "n": 96,
+      "macro_f1": 0.4800486349065989,
+      "roc_auc": 0.49869565217391304,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.031239728738835015,
+      "balanced_accuracy": 0.48478260869565215,
+      "brier": 0.25333720609366983,
+      "mean_p_right": 0.49296694425195264,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "nested|pair_stability": {
+      "n": 96,
+      "macro_f1": 0.4857142857142857,
+      "roc_auc": 0.5178260869565218,
+      "accuracy": 0.5,
+      "mcc": -0.012716242754820367,
+      "balanced_accuracy": 0.49391304347826087,
+      "brier": 0.25169645242769306,
+      "mean_p_right": 0.48432986061825734,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 4,
+      "broken": 3
+    },
+    "nested|prior_only": {
+      "n": 96,
+      "macro_f1": 0.1504424778761062,
+      "roc_auc": 0.11173913043478259,
+      "accuracy": 0.17708333333333334,
+      "mcc": -0.6941936054911207,
+      "balanced_accuracy": 0.17,
+      "brier": 0.2754739925103385,
+      "mean_p_right": 0.48714280060103965,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.0
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.0
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.0
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.0
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.0
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.0
+        }
+      },
+      "fixed": 1,
+      "broken": 31
+    },
+    "nested|random_noise_score": {
+      "n": 96,
+      "macro_f1": 0.42527716186252773,
+      "roc_auc": 0.46217391304347827,
+      "accuracy": 0.4375,
+      "mcc": -0.13997929453512303,
+      "balanced_accuracy": 0.4321739130434783,
+      "brier": 0.2551781101926385,
+      "mean_p_right": 0.49481681073596323,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.5294117647058824
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 0,
+      "broken": 5
+    },
+    "nested|random_removal": {
+      "n": 96,
+      "macro_f1": 0.515577007459412,
+      "roc_auc": 0.5043478260869565,
+      "accuracy": 0.5208333333333334,
+      "mcc": 0.03524536884251207,
+      "balanced_accuracy": 0.5173913043478261,
+      "brier": 0.251633179445732,
+      "mean_p_right": 0.4976778254976862,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.38461538461538464
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 5,
+      "broken": 2
+    },
+    "nested|random_reweight": {
+      "n": 96,
+      "macro_f1": 0.4768101434768101,
+      "roc_auc": 0.4795652173913043,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.0333940322342272,
+      "balanced_accuracy": 0.48391304347826086,
+      "brier": 0.2524047599579818,
+      "mean_p_right": 0.4975524478257123,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 2,
+      "broken": 2
+    },
+    "nested|random_semantic_mask": {
+      "n": 96,
+      "macro_f1": 0.4891352549889135,
+      "roc_auc": 0.5008695652173913,
+      "accuracy": 0.5,
+      "mcc": -0.01076763804116331,
+      "balanced_accuracy": 0.49478260869565216,
+      "brier": 0.2523620139943447,
+      "mean_p_right": 0.4969475086118645,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 2,
+      "broken": 1
+    },
+    "nested|semantic_aware": {
+      "n": 96,
+      "macro_f1": 0.4465631929046563,
+      "roc_auc": 0.4556521739130435,
+      "accuracy": 0.4583333333333333,
+      "mcc": -0.09690874237046979,
+      "balanced_accuracy": 0.45304347826086955,
+      "brier": 0.255212937940489,
+      "mean_p_right": 0.49555595067008795,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.5882352941176471
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 1,
+      "broken": 4
+    },
+    "nested|semantic_only": {
+      "n": 96,
+      "macro_f1": 0.4009852216748768,
+      "roc_auc": 0.37652173913043474,
+      "accuracy": 0.40625,
+      "mcc": -0.19583831671371504,
+      "balanced_accuracy": 0.40304347826086956,
+      "brier": 0.25766740078280764,
+      "mean_p_right": 0.4984791409390417,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.23529411764705882
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 2,
+      "broken": 10
+    },
+    "nested|soft_weight": {
+      "n": 96,
+      "macro_f1": 0.4768101434768101,
+      "roc_auc": 0.4947826086956521,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.0333940322342272,
+      "balanced_accuracy": 0.48391304347826086,
+      "brier": 0.2529455271429751,
+      "mean_p_right": 0.4932601513468431,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 2,
+      "broken": 2
+    },
+    "nested|standard_reg": {
+      "n": 96,
+      "macro_f1": 0.46877470355731227,
+      "roc_auc": 0.4808695652173913,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.038090125986953854,
+      "balanced_accuracy": 0.4821739130434783,
+      "brier": 0.25028469759775807,
+      "mean_p_right": 0.49775469237552583,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 3,
+      "broken": 3
+    }
+  },
+  "train_fixed_candidates": {
+    "ablate_no_author_cond|0.25": {
+      "n": 96,
+      "macro_f1": 0.5270935960591133,
+      "roc_auc": 0.5082608695652173,
+      "accuracy": 0.53125,
+      "mcc": 0.057082917427764474,
+      "balanced_accuracy": 0.5282608695652173,
+      "brier": 0.25089630560233117,
+      "mean_p_right": 0.4936047928752183,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.5384615384615384
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 8,
+      "broken": 4
+    },
+    "ablate_no_author_marg|0.25": {
+      "n": 96,
+      "macro_f1": 0.5270935960591133,
+      "roc_auc": 0.5030434782608696,
+      "accuracy": 0.53125,
+      "mcc": 0.057082917427764474,
+      "balanced_accuracy": 0.5282608695652173,
+      "brier": 0.2510827188755049,
+      "mean_p_right": 0.49363043681800933,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.5384615384615384
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 8,
+      "broken": 4
+    },
+    "ablate_no_error|0.25": {
+      "n": 96,
+      "macro_f1": 0.5060755336617406,
+      "roc_auc": 0.49391304347826087,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.014929378404184554,
+      "balanced_accuracy": 0.5073913043478261,
+      "brier": 0.25231259107207604,
+      "mean_p_right": 0.49410441848077075,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 6,
+      "broken": 4
+    },
+    "ablate_no_helpful|0.25": {
+      "n": 96,
+      "macro_f1": 0.515577007459412,
+      "roc_auc": 0.5017391304347827,
+      "accuracy": 0.5208333333333334,
+      "mcc": 0.03524536884251207,
+      "balanced_accuracy": 0.5173913043478261,
+      "brier": 0.2513232612083281,
+      "mean_p_right": 0.4933479487631547,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 7,
+      "broken": 4
+    },
+    "ablate_no_pair|0.25": {
+      "n": 96,
+      "macro_f1": 0.5060755336617406,
+      "roc_auc": 0.49826086956521737,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.014929378404184554,
+      "balanced_accuracy": 0.5073913043478261,
+      "brier": 0.25167219318289963,
+      "mean_p_right": 0.4940434740039965,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 6,
+      "broken": 4
+    },
+    "ablate_no_reliability|0.25": {
+      "n": 96,
+      "macro_f1": 0.5104212860310421,
+      "roc_auc": 0.5121739130434783,
+      "accuracy": 0.5208333333333334,
+      "mcc": 0.03230291412348993,
+      "balanced_accuracy": 0.5156521739130435,
+      "brier": 0.2527120951492993,
+      "mean_p_right": 0.4929792500398665,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 4,
+      "broken": 1
+    },
+    "ablate_no_unstable|0.25": {
+      "n": 96,
+      "macro_f1": 0.5270935960591133,
+      "roc_auc": 0.5060869565217392,
+      "accuracy": 0.53125,
+      "mcc": 0.057082917427764474,
+      "balanced_accuracy": 0.5282608695652173,
+      "brier": 0.251008574968896,
+      "mean_p_right": 0.4932891128987345,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.5384615384615384
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 8,
+      "broken": 4
+    },
+    "adaptive_reg|0.5": {
+      "n": 96,
+      "macro_f1": 0.5012711396042887,
+      "roc_auc": 0.49826086956521737,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.011603327817281578,
+      "balanced_accuracy": 0.5056521739130435,
+      "brier": 0.2529670221461065,
+      "mean_p_right": 0.4928696511397707,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 2,
+      "broken": 0
+    },
+    "adaptive_reg|2.0": {
+      "n": 96,
+      "macro_f1": 0.4768101434768101,
+      "roc_auc": 0.48478260869565215,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.0333940322342272,
+      "balanced_accuracy": 0.48391304347826086,
+      "brier": 0.25263250143718047,
+      "mean_p_right": 0.4925980228314377,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 3,
+      "broken": 3
+    },
+    "calibrated_original|none": {
+      "n": 96,
+      "macro_f1": 0.3958333333333333,
+      "roc_auc": 0.32130434782608697,
+      "accuracy": 0.3958333333333333,
+      "mcc": -0.20695652173913043,
+      "balanced_accuracy": 0.39652173913043476,
+      "brier": 0.35334736285993645,
+      "mean_p_right": 0.5239661749927853,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.23529411764705882
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.8125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.2
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        }
+      },
+      "fixed": 37,
+      "broken": 46
+    },
+    "few_shot|none": {
+      "n": 96,
+      "macro_f1": 0.5831524099001303,
+      "roc_auc": 0.5465217391304348,
+      "accuracy": 0.5833333333333334,
+      "mcc": 0.17088114247200822,
+      "balanced_accuracy": 0.5852173913043479,
+      "brier": 0.250003882160897,
+      "mean_p_right": 0.5060909793312814,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.8888888888888888
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 1.0
+        }
+      },
+      "fixed": 20,
+      "broken": 11
+    },
+    "fewshot_semantic_aware|0.5": {
+      "n": 96,
+      "macro_f1": 0.5623100303951367,
+      "roc_auc": 0.5269565217391304,
+      "accuracy": 0.5625,
+      "mcc": 0.12903269941763887,
+      "balanced_accuracy": 0.5643478260869565,
+      "brier": 0.25135446108439585,
+      "mean_p_right": 0.5052660782883859,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.46153846153846156
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.5294117647058824
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.3125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.8888888888888888
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 1.0
+        }
+      },
+      "fixed": 19,
+      "broken": 12
+    },
+    "fewshot_semantic_aware|1.0": {
+      "n": 96,
+      "macro_f1": 0.5090849744315091,
+      "roc_auc": 0.4969565217391304,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.027224160619395362,
+      "balanced_accuracy": 0.5134782608695653,
+      "brier": 0.2530307720729865,
+      "mean_p_right": 0.5045040912596005,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.38461538461538464
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.35294117647058826
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.8888888888888888
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 1.0
+        }
+      },
+      "fixed": 18,
+      "broken": 16
+    },
+    "hard_remove|0.1": {
+      "n": 96,
+      "macro_f1": 0.5317073170731708,
+      "roc_auc": 0.4943478260869565,
+      "accuracy": 0.5416666666666666,
+      "mcc": 0.07537346628814318,
+      "balanced_accuracy": 0.5365217391304348,
+      "brier": 0.25327779957581714,
+      "mean_p_right": 0.49217776242233985,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.5384615384615384
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 7,
+      "broken": 2
+    },
+    "hard_remove|0.25": {
+      "n": 96,
+      "macro_f1": 0.5270935960591133,
+      "roc_auc": 0.5004347826086957,
+      "accuracy": 0.53125,
+      "mcc": 0.057082917427764474,
+      "balanced_accuracy": 0.5282608695652173,
+      "brier": 0.2513353647411509,
+      "mean_p_right": 0.49356105386734606,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.5384615384615384
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 8,
+      "broken": 4
+    },
+    "hard_remove|0.5": {
+      "n": 96,
+      "macro_f1": 0.4920634920634921,
+      "roc_auc": 0.5034782608695653,
+      "accuracy": 0.5,
+      "mcc": -0.00888301269073847,
+      "balanced_accuracy": 0.4956521739130435,
+      "brier": 0.2508968943965107,
+      "mean_p_right": 0.4930477046493229,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 5,
+      "broken": 4
+    },
+    "noise_only|0.5": {
+      "n": 96,
+      "macro_f1": 0.4981648314981648,
+      "roc_auc": 0.5043478260869565,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.00992795552909457,
+      "balanced_accuracy": 0.5047826086956522,
+      "brier": 0.2521842871791584,
+      "mean_p_right": 0.49475663500382555,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 3,
+      "broken": 1
+    },
+    "noise_only|1.0": {
+      "n": 96,
+      "macro_f1": 0.5224936443019785,
+      "roc_auc": 0.5,
+      "accuracy": 0.53125,
+      "mcc": 0.05444638437339817,
+      "balanced_accuracy": 0.5265217391304348,
+      "brier": 0.2513549893400159,
+      "mean_p_right": 0.49635937428500787,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.38461538461538464
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 6,
+      "broken": 2
+    },
+    "original|none": {
+      "n": 96,
+      "macro_f1": 0.4800486349065989,
+      "roc_auc": 0.49869565217391304,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.031239728738835015,
+      "balanced_accuracy": 0.48478260869565215,
+      "brier": 0.25333720609366983,
+      "mean_p_right": 0.49296694425195264,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "pair_stability|0.5": {
+      "n": 96,
+      "macro_f1": 0.4817813765182186,
+      "roc_auc": 0.5278260869565217,
+      "accuracy": 0.5,
+      "mcc": -0.014744195615489713,
+      "balanced_accuracy": 0.4930434782608696,
+      "brier": 0.25160290765277854,
+      "mean_p_right": 0.48345015094594856,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7647058823529411
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 4,
+      "broken": 3
+    },
+    "pair_stability|2.0": {
+      "n": 96,
+      "macro_f1": 0.4945670437997087,
+      "roc_auc": 0.511304347826087,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.008231544729143725,
+      "balanced_accuracy": 0.5039130434782608,
+      "brier": 0.2509912478825049,
+      "mean_p_right": 0.4820385675801117,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.3125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 5,
+      "broken": 3
+    },
+    "prior_only|none": {
+      "n": 96,
+      "macro_f1": 0.1504424778761062,
+      "roc_auc": 0.11173913043478259,
+      "accuracy": 0.17708333333333334,
+      "mcc": -0.6941936054911207,
+      "balanced_accuracy": 0.17,
+      "brier": 0.2754739925103385,
+      "mean_p_right": 0.48714280060103965,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.0
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.0
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.0
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.0
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.0
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.0
+        }
+      },
+      "fixed": 1,
+      "broken": 31
+    },
+    "random_noise_score|0.5": {
+      "n": 96,
+      "macro_f1": 0.45545545545545546,
+      "roc_auc": 0.4721739130434783,
+      "accuracy": 0.46875,
+      "mcc": -0.07671601999754896,
+      "balanced_accuracy": 0.46304347826086956,
+      "brier": 0.25447219707405155,
+      "mean_p_right": 0.49430634521666955,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 0,
+      "broken": 2
+    },
+    "random_noise_score|1.0": {
+      "n": 96,
+      "macro_f1": 0.42527716186252773,
+      "roc_auc": 0.44652173913043475,
+      "accuracy": 0.4375,
+      "mcc": -0.13997929453512303,
+      "balanced_accuracy": 0.4321739130434783,
+      "brier": 0.25569063523691343,
+      "mean_p_right": 0.4956959081421512,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.47058823529411764
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 1,
+      "broken": 6
+    },
+    "random_removal|0.1": {
+      "n": 96,
+      "macro_f1": 0.5012711396042887,
+      "roc_auc": 0.49000000000000005,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.011603327817281578,
+      "balanced_accuracy": 0.5056521739130435,
+      "brier": 0.2531883591255842,
+      "mean_p_right": 0.493792446114617,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 3,
+      "broken": 1
+    },
+    "random_removal|0.25": {
+      "n": 96,
+      "macro_f1": 0.5224936443019785,
+      "roc_auc": 0.4891304347826087,
+      "accuracy": 0.53125,
+      "mcc": 0.05444638437339817,
+      "balanced_accuracy": 0.5265217391304348,
+      "brier": 0.2527694515848375,
+      "mean_p_right": 0.49469306504205673,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7647058823529411
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.5555555555555556
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 5,
+      "broken": 1
+    },
+    "random_removal|0.5": {
+      "n": 96,
+      "macro_f1": 0.5039032435404068,
+      "roc_auc": 0.4960869565217391,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.0132674544525339,
+      "balanced_accuracy": 0.5065217391304347,
+      "brier": 0.25119291368928764,
+      "mean_p_right": 0.4964422352495772,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 3,
+      "broken": 1
+    },
+    "random_reweight|0.5": {
+      "n": 96,
+      "macro_f1": 0.4642857142857143,
+      "roc_auc": 0.4921739130434783,
+      "accuracy": 0.4791666666666667,
+      "mcc": -0.056314789342775916,
+      "balanced_accuracy": 0.47304347826086957,
+      "brier": 0.2519018437853153,
+      "mean_p_right": 0.4958785785619202,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 1,
+      "broken": 2
+    },
+    "random_reweight|0.9": {
+      "n": 96,
+      "macro_f1": 0.5250137438152831,
+      "roc_auc": 0.4860869565217391,
+      "accuracy": 0.53125,
+      "mcc": 0.055723308700642384,
+      "balanced_accuracy": 0.5273913043478261,
+      "brier": 0.25120746675741534,
+      "mean_p_right": 0.4975799902524593,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.6666666666666666
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 6,
+      "broken": 2
+    },
+    "random_semantic_mask|0.5": {
+      "n": 96,
+      "macro_f1": 0.4891352549889135,
+      "roc_auc": 0.5021739130434782,
+      "accuracy": 0.5,
+      "mcc": -0.01076763804116331,
+      "balanced_accuracy": 0.49478260869565216,
+      "brier": 0.25241612076957565,
+      "mean_p_right": 0.49486792973656907,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 2,
+      "broken": 1
+    },
+    "random_semantic_mask|1.0": {
+      "n": 96,
+      "macro_f1": 0.5012711396042887,
+      "roc_auc": 0.49999999999999994,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.011603327817281578,
+      "balanced_accuracy": 0.5056521739130435,
+      "brier": 0.2517448946869934,
+      "mean_p_right": 0.49658670333597393,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.38461538461538464
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 4,
+      "broken": 2
+    },
+    "semantic_aware|0.5": {
+      "n": 96,
+      "macro_f1": 0.45545545545545546,
+      "roc_auc": 0.4673913043478261,
+      "accuracy": 0.46875,
+      "mcc": -0.07671601999754896,
+      "balanced_accuracy": 0.46304347826086956,
+      "brier": 0.25488760934477517,
+      "mean_p_right": 0.4950648866742214,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 1,
+      "broken": 3
+    },
+    "semantic_aware|1.0": {
+      "n": 96,
+      "macro_f1": 0.4102676612549364,
+      "roc_auc": 0.4117391304347826,
+      "accuracy": 0.4166666666666667,
+      "mcc": -0.17622684421256035,
+      "balanced_accuracy": 0.41304347826086957,
+      "brier": 0.2568194196607016,
+      "mean_p_right": 0.49698501432033054,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.15384615384615385
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.35294117647058826
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.4444444444444444
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 2,
+      "broken": 9
+    },
+    "semantic_only|0.5": {
+      "n": 96,
+      "macro_f1": 0.4009852216748768,
+      "roc_auc": 0.37652173913043474,
+      "accuracy": 0.40625,
+      "mcc": -0.19583831671371504,
+      "balanced_accuracy": 0.40304347826086956,
+      "brier": 0.25766740078280764,
+      "mean_p_right": 0.4984791409390417,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.23529411764705882
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 2,
+      "broken": 10
+    },
+    "semantic_only|1.0": {
+      "n": 96,
+      "macro_f1": 0.2395008138903961,
+      "roc_auc": 0.21043478260869566,
+      "accuracy": 0.23958333333333334,
+      "mcc": -0.5196956286732294,
+      "balanced_accuracy": 0.24043478260869566,
+      "brier": 0.2636731074619467,
+      "mean_p_right": 0.5025189960096185,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.14285714285714285
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.11764705882352941
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.125
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.1111111111111111
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 5,
+      "broken": 29
+    },
+    "soft_weight|0.5": {
+      "n": 96,
+      "macro_f1": 0.4891352549889135,
+      "roc_auc": 0.4991304347826087,
+      "accuracy": 0.5,
+      "mcc": -0.01076763804116331,
+      "balanced_accuracy": 0.49478260869565216,
+      "brier": 0.25289787228996724,
+      "mean_p_right": 0.49286840285432537,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 2,
+      "broken": 1
+    },
+    "soft_weight|0.9": {
+      "n": 96,
+      "macro_f1": 0.4678492239467849,
+      "roc_auc": 0.49521739130434783,
+      "accuracy": 0.4791666666666667,
+      "mcc": -0.05383819020581655,
+      "balanced_accuracy": 0.47391304347826085,
+      "brier": 0.25263226044597364,
+      "mean_p_right": 0.4927876884542079,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.2857142857142857
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.23076923076923078
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.1875
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "fixed": 2,
+      "broken": 3
+    },
+    "standard_reg|0.1": {
+      "n": 96,
+      "macro_f1": 0.4601889338731444,
+      "roc_auc": 0.5165217391304348,
+      "accuracy": 0.4791666666666667,
+      "mcc": -0.05897678246195885,
+      "balanced_accuracy": 0.4721739130434783,
+      "brier": 0.2500979772374732,
+      "mean_p_right": 0.49861526962328057,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 2,
+      "broken": 3
+    },
+    "standard_reg|0.3": {
+      "n": 96,
+      "macro_f1": 0.4730592584294836,
+      "roc_auc": 0.5030434782608695,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.03567002715962281,
+      "balanced_accuracy": 0.4830434782608696,
+      "brier": 0.2507659828935232,
+      "mean_p_right": 0.4969601430705573,
+      "label_prevalence_right": 0.4791666666666667,
+      "per_author_accuracy": {
+        "chuck-norris": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "connie-schultz": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "david-harsanyi": {
+          "n": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "froma-harrop": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "jamie-stiehm": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "jim-hightower": {
+          "n": 16,
+          "accuracy": 0.25
+        },
+        "lawrence-kudlow": {
+          "n": 9,
+          "accuracy": 0.3333333333333333
+        },
+        "marc-dion": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "veronique-de-rugy": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "fixed": 2,
+      "broken": 2
+    }
+  },
+  "train_selection_table": [
+    {
+      "family": "prior_only",
+      "candidate": "prior_only|none",
+      "n": 510,
+      "macro_f1": 0.3365168889442852,
+      "roc_auc": 0.27886394473911436,
+      "accuracy": 0.34509803921568627,
+      "mcc": -0.3243052261619324,
+      "balanced_accuracy": 0.3401844085358332,
+      "brier": 0.2762661023655157,
+      "mean_p_right": 0.4872883326401355,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "original",
+      "candidate": "original|none",
+      "n": 510,
+      "macro_f1": 0.49797659411571693,
+      "roc_auc": 0.5008788701122486,
+      "accuracy": 0.5058823529411764,
+      "mcc": 0.0016030582178604507,
+      "balanced_accuracy": 0.500786357468854,
+      "brier": 0.25247502065408656,
+      "mean_p_right": 0.49134119616615624,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "few_shot",
+      "candidate": "few_shot|none",
+      "n": 510,
+      "macro_f1": 0.5587404009213577,
+      "roc_auc": 0.5396262489206859,
+      "accuracy": 0.5588235294117647,
+      "mcc": 0.12218028263725352,
+      "balanced_accuracy": 0.5609812507709386,
+      "brier": 0.250062454222712,
+      "mean_p_right": 0.5046933981261345,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "calibrated_original",
+      "candidate": "calibrated_original|none",
+      "n": 510,
+      "macro_f1": 0.3857431457431457,
+      "roc_auc": 0.33861169359812504,
+      "accuracy": 0.3862745098039216,
+      "mcc": -0.22349339949343144,
+      "balanced_accuracy": 0.38878438386579495,
+      "brier": 0.3729079785226342,
+      "mean_p_right": 0.5359730914271638,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "standard_reg",
+      "candidate": "standard_reg|0.1",
+      "n": 510,
+      "macro_f1": 0.4880732204675866,
+      "roc_auc": 0.5150795608733193,
+      "accuracy": 0.5019607843137255,
+      "mcc": -0.01070985697144876,
+      "balanced_accuracy": 0.4948501295177008,
+      "brier": 0.24993779153382123,
+      "mean_p_right": 0.49840329910218567,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "standard_reg",
+      "candidate": "standard_reg|0.3",
+      "n": 510,
+      "macro_f1": 0.4946717892683844,
+      "roc_auc": 0.5043635130134452,
+      "accuracy": 0.503921568627451,
+      "mcc": -0.0034409208344095012,
+      "balanced_accuracy": 0.49831935364499813,
+      "brier": 0.2503437106040923,
+      "mean_p_right": 0.4963626013804309,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "hard_remove",
+      "candidate": "hard_remove|0.1",
+      "n": 510,
+      "macro_f1": 0.5041990231561193,
+      "roc_auc": 0.4923060318243493,
+      "accuracy": 0.5117647058823529,
+      "mcc": 0.013819131259377249,
+      "balanced_accuracy": 0.5067842605156038,
+      "brier": 0.2527690936779688,
+      "mean_p_right": 0.4907116301402551,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "hard_remove",
+      "candidate": "hard_remove|0.25",
+      "n": 510,
+      "macro_f1": 0.5254447130826821,
+      "roc_auc": 0.5095288022696435,
+      "accuracy": 0.5313725490196078,
+      "mcc": 0.054841292649584594,
+      "balanced_accuracy": 0.5270445294190206,
+      "brier": 0.2508154555999622,
+      "mean_p_right": 0.49219901654111436,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "hard_remove",
+      "candidate": "hard_remove|0.5",
+      "n": 510,
+      "macro_f1": 0.5055888433371877,
+      "roc_auc": 0.5124892068582707,
+      "accuracy": 0.5117647058823529,
+      "mcc": 0.014976612986973215,
+      "balanced_accuracy": 0.5073855926976687,
+      "brier": 0.250230874261538,
+      "mean_p_right": 0.4916844170141915,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "soft_weight",
+      "candidate": "soft_weight|0.5",
+      "n": 510,
+      "macro_f1": 0.5026611680941807,
+      "roc_auc": 0.4996145306525225,
+      "accuracy": 0.5117647058823529,
+      "mcc": 0.01265880050090101,
+      "balanced_accuracy": 0.5061829283335388,
+      "brier": 0.2520779426313159,
+      "mean_p_right": 0.4913698844888013,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "soft_weight",
+      "candidate": "soft_weight|0.9",
+      "n": 510,
+      "macro_f1": 0.49797659411571693,
+      "roc_auc": 0.49796472184531887,
+      "accuracy": 0.5058823529411764,
+      "mcc": 0.0016030582178604507,
+      "balanced_accuracy": 0.500786357468854,
+      "brier": 0.25185636979675624,
+      "mean_p_right": 0.49137277403130053,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "adaptive_reg",
+      "candidate": "adaptive_reg|0.5",
+      "n": 510,
+      "macro_f1": 0.4969390471120575,
+      "roc_auc": 0.4999691624522018,
+      "accuracy": 0.5058823529411764,
+      "mcc": 0.0007884952466539981,
+      "balanced_accuracy": 0.5003854693474775,
+      "brier": 0.2521298312306069,
+      "mean_p_right": 0.4913509224851671,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "adaptive_reg",
+      "candidate": "adaptive_reg|2.0",
+      "n": 510,
+      "macro_f1": 0.4870175438596491,
+      "roc_auc": 0.4947730356482052,
+      "accuracy": 0.49411764705882355,
+      "mcc": -0.021557987458510473,
+      "balanced_accuracy": 0.4893918835574195,
+      "brier": 0.2518277047016892,
+      "mean_p_right": 0.49122703570638343,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "pair_stability",
+      "candidate": "pair_stability|0.5",
+      "n": 510,
+      "macro_f1": 0.5118156141795248,
+      "roc_auc": 0.5243462439866782,
+      "accuracy": 0.5235294117647059,
+      "mcc": 0.035104178670804974,
+      "balanced_accuracy": 0.5169760700629086,
+      "brier": 0.2512708599482847,
+      "mean_p_right": 0.4810342576630523,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "pair_stability",
+      "candidate": "pair_stability|2.0",
+      "n": 510,
+      "macro_f1": 0.5018487394957983,
+      "roc_auc": 0.5222338719625015,
+      "accuracy": 0.515686274509804,
+      "mcc": 0.017721258969902964,
+      "balanced_accuracy": 0.5085111631923029,
+      "brier": 0.2504676296602208,
+      "mean_p_right": 0.47990701167076244,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_removal",
+      "candidate": "random_removal|0.1",
+      "n": 510,
+      "macro_f1": 0.48550112612612617,
+      "roc_auc": 0.4996299494264216,
+      "accuracy": 0.49411764705882355,
+      "mcc": -0.022889604225935865,
+      "balanced_accuracy": 0.48879055137535465,
+      "brier": 0.2523111816743035,
+      "mean_p_right": 0.4922374658175039,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_removal",
+      "candidate": "random_removal|0.25",
+      "n": 510,
+      "macro_f1": 0.4874890938551664,
+      "roc_auc": 0.49542062415196747,
+      "accuracy": 0.49411764705882355,
+      "mcc": -0.021119732528635252,
+      "balanced_accuracy": 0.4895923276181078,
+      "brier": 0.2520810142340936,
+      "mean_p_right": 0.49337040045632,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_removal",
+      "candidate": "random_removal|0.5",
+      "n": 510,
+      "macro_f1": 0.48397440886661164,
+      "roc_auc": 0.5051807080300974,
+      "accuracy": 0.49019607843137253,
+      "mcc": -0.02865155443976134,
+      "balanced_accuracy": 0.48586098433452574,
+      "brier": 0.25057617379684377,
+      "mean_p_right": 0.49551010708180604,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_reweight",
+      "candidate": "random_reweight|0.5",
+      "n": 510,
+      "macro_f1": 0.49847027972027974,
+      "roc_auc": 0.5000925126433946,
+      "accuracy": 0.5058823529411764,
+      "mcc": 0.0020084660157703256,
+      "balanced_accuracy": 0.5009868015295423,
+      "brier": 0.2512325141790832,
+      "mean_p_right": 0.4948047564771562,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_reweight",
+      "candidate": "random_reweight|0.9",
+      "n": 510,
+      "macro_f1": 0.4944898851148851,
+      "roc_auc": 0.4972246206981621,
+      "accuracy": 0.5019607843137255,
+      "mcc": -0.0059940157658145655,
+      "balanced_accuracy": 0.497055014185272,
+      "brier": 0.25072078011587606,
+      "mean_p_right": 0.49684376822412435,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "semantic_only",
+      "candidate": "semantic_only|0.5",
+      "n": 510,
+      "macro_f1": 0.43033498111938656,
+      "roc_auc": 0.4126834834093992,
+      "accuracy": 0.43333333333333335,
+      "mcc": -0.13892803053723632,
+      "balanced_accuracy": 0.43075428641914393,
+      "brier": 0.2567376080592013,
+      "mean_p_right": 0.4974468211937573,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "semantic_only",
+      "candidate": "semantic_only|1.0",
+      "n": 510,
+      "macro_f1": 0.31144438589270673,
+      "roc_auc": 0.26609719995065995,
+      "accuracy": 0.31176470588235294,
+      "mcc": -0.37657198325177793,
+      "balanced_accuracy": 0.31147465153570986,
+      "brier": 0.2626669029429455,
+      "mean_p_right": 0.502039043041482,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "noise_only",
+      "candidate": "noise_only|0.5",
+      "n": 510,
+      "macro_f1": 0.5086571053011362,
+      "roc_auc": 0.5003546317996793,
+      "accuracy": 0.515686274509804,
+      "mcc": 0.022201467726845073,
+      "balanced_accuracy": 0.5109164919205624,
+      "brier": 0.25161848572537193,
+      "mean_p_right": 0.49357126281277514,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "noise_only",
+      "candidate": "noise_only|1.0",
+      "n": 510,
+      "macro_f1": 0.5046786203238175,
+      "roc_auc": 0.49736338966325394,
+      "accuracy": 0.5117647058823529,
+      "mcc": 0.014205176384549177,
+      "balanced_accuracy": 0.5069847045762921,
+      "brier": 0.25107364986591746,
+      "mean_p_right": 0.4955538358135055,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "semantic_aware",
+      "candidate": "semantic_aware|0.5",
+      "n": 510,
+      "macro_f1": 0.5007001353464987,
+      "roc_auc": 0.4752528678919452,
+      "accuracy": 0.5078431372549019,
+      "mcc": 0.006208885042253283,
+      "balanced_accuracy": 0.5030529172320217,
+      "brier": 0.2540636255510686,
+      "mean_p_right": 0.4936227370265341,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "semantic_aware",
+      "candidate": "semantic_aware|1.0",
+      "n": 510,
+      "macro_f1": 0.4723626852659111,
+      "roc_auc": 0.43989761934130994,
+      "accuracy": 0.4764705882352941,
+      "mcc": -0.05395246701292806,
+      "balanced_accuracy": 0.47320217096336503,
+      "brier": 0.2560182008620128,
+      "mean_p_right": 0.4957281099947335,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "fewshot_semantic_aware",
+      "candidate": "fewshot_semantic_aware|0.5",
+      "n": 510,
+      "macro_f1": 0.5371908453303802,
+      "roc_auc": 0.5229585543357592,
+      "accuracy": 0.5372549019607843,
+      "mcc": 0.07862886959300433,
+      "balanced_accuracy": 0.5392561983471074,
+      "brier": 0.2512429020434058,
+      "mean_p_right": 0.5040586993868327,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "fewshot_semantic_aware",
+      "candidate": "fewshot_semantic_aware|1.0",
+      "n": 510,
+      "macro_f1": 0.5077504028056035,
+      "roc_auc": 0.4939404218576538,
+      "accuracy": 0.5078431372549019,
+      "mcc": 0.01977127203232421,
+      "balanced_accuracy": 0.5098680152954237,
+      "brier": 0.2527969988121105,
+      "mean_p_right": 0.5034708262552987,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_semantic_mask",
+      "candidate": "random_semantic_mask|0.5",
+      "n": 510,
+      "macro_f1": 0.5019609068608303,
+      "roc_auc": 0.5011872455902306,
+      "accuracy": 0.5098039215686274,
+      "mcc": 0.009618349307162705,
+      "balanced_accuracy": 0.5047181448131244,
+      "brier": 0.25180366266771786,
+      "mean_p_right": 0.4935787252812725,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_semantic_mask",
+      "candidate": "random_semantic_mask|1.0",
+      "n": 510,
+      "macro_f1": 0.5183274968809636,
+      "roc_auc": 0.497841371654126,
+      "accuracy": 0.5235294117647059,
+      "mcc": 0.039603028532406444,
+      "balanced_accuracy": 0.5195818428518564,
+      "brier": 0.2513954584504316,
+      "mean_p_right": 0.49560479701912885,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_noise_score",
+      "candidate": "random_noise_score|0.5",
+      "n": 510,
+      "macro_f1": 0.4877576941866145,
+      "roc_auc": 0.482345503885531,
+      "accuracy": 0.49607843137254903,
+      "mcc": -0.01865487753440166,
+      "balanced_accuracy": 0.49085666707783393,
+      "brier": 0.253568083937262,
+      "mean_p_right": 0.492815732353069,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "random_noise_score",
+      "candidate": "random_noise_score|1.0",
+      "n": 510,
+      "macro_f1": 0.46984827779529764,
+      "roc_auc": 0.4600499568274331,
+      "accuracy": 0.4764705882352941,
+      "mcc": -0.056779810405727264,
+      "balanced_accuracy": 0.4719995065992352,
+      "brier": 0.2547531347428519,
+      "mean_p_right": 0.49434178288091646,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "ablate_no_author_marg",
+      "candidate": "ablate_no_author_marg|0.25",
+      "n": 510,
+      "macro_f1": 0.5337936399883303,
+      "roc_auc": 0.5132909831010238,
+      "accuracy": 0.5392156862745098,
+      "mcc": 0.07109677804900777,
+      "balanced_accuracy": 0.5351085481682496,
+      "brier": 0.2505316394454134,
+      "mean_p_right": 0.4922552700621482,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "ablate_no_author_cond",
+      "candidate": "ablate_no_author_cond|0.25",
+      "n": 510,
+      "macro_f1": 0.5337936399883303,
+      "roc_auc": 0.5163284815591465,
+      "accuracy": 0.5392156862745098,
+      "mcc": 0.07109677804900777,
+      "balanced_accuracy": 0.5351085481682496,
+      "brier": 0.2503833829872108,
+      "mean_p_right": 0.49224884061439866,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "ablate_no_pair",
+      "candidate": "ablate_no_pair|0.25",
+      "n": 510,
+      "macro_f1": 0.5201101157148189,
+      "roc_auc": 0.5059670654989515,
+      "accuracy": 0.5254901960784314,
+      "mcc": 0.04340395489028255,
+      "balanced_accuracy": 0.5214475144936475,
+      "brier": 0.2511400360830863,
+      "mean_p_right": 0.49271306530887915,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "ablate_no_unstable",
+      "candidate": "ablate_no_unstable|0.25",
+      "n": 510,
+      "macro_f1": 0.5170661564420405,
+      "roc_auc": 0.5120420624151967,
+      "accuracy": 0.5235294117647059,
+      "mcc": 0.038543981813534585,
+      "balanced_accuracy": 0.5189805106697916,
+      "brier": 0.2504921674698332,
+      "mean_p_right": 0.4919846721616089,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "ablate_no_error",
+      "candidate": "ablate_no_error|0.25",
+      "n": 510,
+      "macro_f1": 0.5192727159416677,
+      "roc_auc": 0.49885901073146666,
+      "accuracy": 0.5254901960784314,
+      "mcc": 0.04270879244679573,
+      "balanced_accuracy": 0.5210466263722708,
+      "brier": 0.2517355394816959,
+      "mean_p_right": 0.49273832922926813,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "ablate_no_helpful",
+      "candidate": "ablate_no_helpful|0.25",
+      "n": 510,
+      "macro_f1": 0.5179227851794224,
+      "roc_auc": 0.5073855926976687,
+      "accuracy": 0.5235294117647059,
+      "mcc": 0.039248418975670954,
+      "balanced_accuracy": 0.5193813987911682,
+      "brier": 0.25079915340155345,
+      "mean_p_right": 0.49207762240195524,
+      "label_prevalence_right": 0.4745098039215686
+    },
+    {
+      "family": "ablate_no_reliability",
+      "candidate": "ablate_no_reliability|0.25",
+      "n": 510,
+      "macro_f1": 0.5055888433371877,
+      "roc_auc": 0.5018965091895892,
+      "accuracy": 0.5117647058823529,
+      "mcc": 0.014976612986973215,
+      "balanced_accuracy": 0.5073855926976687,
+      "brier": 0.2520822885263077,
+      "mean_p_right": 0.491595638182675,
+      "label_prevalence_right": 0.4745098039215686
+    }
+  ],
+  "train_chosen": {
+    "prior_only": "prior_only|none",
+    "original": "original|none",
+    "few_shot": "few_shot|none",
+    "calibrated_original": "calibrated_original|none",
+    "standard_reg": "standard_reg|0.3",
+    "hard_remove": "hard_remove|0.25",
+    "soft_weight": "soft_weight|0.5",
+    "adaptive_reg": "adaptive_reg|0.5",
+    "pair_stability": "pair_stability|0.5",
+    "random_removal": "random_removal|0.25",
+    "random_reweight": "random_reweight|0.5",
+    "semantic_only": "semantic_only|0.5",
+    "noise_only": "noise_only|0.5",
+    "semantic_aware": "semantic_aware|0.5",
+    "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+    "random_semantic_mask": "random_semantic_mask|1.0",
+    "random_noise_score": "random_noise_score|0.5",
+    "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+    "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+    "ablate_no_pair": "ablate_no_pair|0.25",
+    "ablate_no_unstable": "ablate_no_unstable|0.25",
+    "ablate_no_error": "ablate_no_error|0.25",
+    "ablate_no_helpful": "ablate_no_helpful|0.25",
+    "ablate_no_reliability": "ablate_no_reliability|0.25"
+  },
+  "nested_selection_per_fold": [
+    {
+      "fold": 0,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.25",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 1,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.25",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|1.0",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 12,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 2,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.25",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 3,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.1",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 4,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.3",
+        "hard_remove": "hard_remove|0.25",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|1.0",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|1.0",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 5,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.25",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|1.0",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 6,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.3",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|1.0",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 12,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 7,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 8,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.1",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 9,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.3",
+        "hard_remove": "hard_remove|0.1",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 12,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 10,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.25",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|1.0",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|1.0",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 11,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 12,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|1.0",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|1.0",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 13,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|1.0",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 12,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 14,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.1",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 12,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 15,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 12,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 16,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.1",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 12,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 17,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.25",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 12,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 18,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.5",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|1.0",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|1.0",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 19,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.25",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|1.0",
+        "random_noise_score": "random_noise_score|1.0",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 20,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.25",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 21,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|0.5",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|0.5",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 22,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.9",
+        "adaptive_reg": "adaptive_reg|2.0",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.25",
+        "random_reweight": "random_reweight|0.5",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|0.5",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    },
+    {
+      "fold": 23,
+      "chosen": {
+        "prior_only": "prior_only|none",
+        "original": "original|none",
+        "few_shot": "few_shot|none",
+        "calibrated_original": "calibrated_original|none",
+        "standard_reg": "standard_reg|0.1",
+        "hard_remove": "hard_remove|0.5",
+        "soft_weight": "soft_weight|0.5",
+        "adaptive_reg": "adaptive_reg|0.5",
+        "pair_stability": "pair_stability|2.0",
+        "random_removal": "random_removal|0.1",
+        "random_reweight": "random_reweight|0.9",
+        "semantic_only": "semantic_only|0.5",
+        "noise_only": "noise_only|1.0",
+        "semantic_aware": "semantic_aware|0.5",
+        "fewshot_semantic_aware": "fewshot_semantic_aware|0.5",
+        "random_semantic_mask": "random_semantic_mask|0.5",
+        "random_noise_score": "random_noise_score|1.0",
+        "ablate_no_author_marg": "ablate_no_author_marg|0.25",
+        "ablate_no_author_cond": "ablate_no_author_cond|0.25",
+        "ablate_no_pair": "ablate_no_pair|0.25",
+        "ablate_no_unstable": "ablate_no_unstable|0.25",
+        "ablate_no_error": "ablate_no_error|0.25",
+        "ablate_no_helpful": "ablate_no_helpful|0.25",
+        "ablate_no_reliability": "ablate_no_reliability|0.25"
+      },
+      "inner_folds": 15,
+      "missing_representations_fit": 0,
+      "missing_representations_test": 0
+    }
+  ],
+  "dev_chosen": {
+    "nested|ablate_no_author_cond": {
+      "n": 43,
+      "macro_f1": 0.481359649122807,
+      "roc_auc": 0.5562770562770563,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.028768103322607822,
+      "balanced_accuracy": 0.48593073593073594,
+      "brier": 0.24562013630494714,
+      "mean_p_right": 0.49162381334125643,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 2
+    },
+    "nested|ablate_no_author_marg": {
+      "n": 43,
+      "macro_f1": 0.5073649754500819,
+      "roc_auc": 0.5562770562770563,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.01973855084879307,
+      "balanced_accuracy": 0.5097402597402597,
+      "brier": 0.24536542101720443,
+      "mean_p_right": 0.49083068143510794,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 5,
+      "broken": 2
+    },
+    "nested|ablate_no_error": {
+      "n": 43,
+      "macro_f1": 0.5073649754500819,
+      "roc_auc": 0.5497835497835498,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.01973855084879307,
+      "balanced_accuracy": 0.5097402597402597,
+      "brier": 0.2460284576218099,
+      "mean_p_right": 0.4902845944684524,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 1
+    },
+    "nested|ablate_no_helpful": {
+      "n": 43,
+      "macro_f1": 0.5326086956521738,
+      "roc_auc": 0.5757575757575757,
+      "accuracy": 0.5348837209302325,
+      "mcc": 0.06753956897540027,
+      "balanced_accuracy": 0.5335497835497836,
+      "brier": 0.24502608551813967,
+      "mean_p_right": 0.4924360625809439,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 5,
+      "broken": 1
+    },
+    "nested|ablate_no_pair": {
+      "n": 43,
+      "macro_f1": 0.4604473540643753,
+      "roc_auc": 0.577922077922078,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07456785876210716,
+      "balanced_accuracy": 0.4632034632034632,
+      "brier": 0.24489147962677285,
+      "mean_p_right": 0.4934748293095451,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.5882352941176471
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 3,
+      "broken": 2
+    },
+    "nested|ablate_no_reliability": {
+      "n": 43,
+      "macro_f1": 0.5105691056910568,
+      "roc_auc": 0.5541125541125541,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.02169202500470665,
+      "balanced_accuracy": 0.5108225108225108,
+      "brier": 0.24781331494481781,
+      "mean_p_right": 0.490722380990471,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 1
+    },
+    "nested|ablate_no_unstable": {
+      "n": 43,
+      "macro_f1": 0.5073649754500819,
+      "roc_auc": 0.5865800865800865,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.01973855084879307,
+      "balanced_accuracy": 0.5097402597402597,
+      "brier": 0.24442327282230938,
+      "mean_p_right": 0.4920975158374948,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 5,
+      "broken": 2
+    },
+    "nested|adaptive_reg": {
+      "n": 43,
+      "macro_f1": 0.46395663956639566,
+      "roc_auc": 0.5324675324675324,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07158368251553193,
+      "balanced_accuracy": 0.4642857142857143,
+      "brier": 0.24739197771680158,
+      "mean_p_right": 0.49014523585030983,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.5
+        }
+      },
+      "fixed": 1,
+      "broken": 0
+    },
+    "nested|calibrated_original": {
+      "n": 43,
+      "macro_f1": 0.5346320346320346,
+      "roc_auc": 0.4848484848484848,
+      "accuracy": 0.5348837209302325,
+      "mcc": 0.06926406926406926,
+      "balanced_accuracy": 0.5346320346320346,
+      "brier": 0.30404472636767166,
+      "mean_p_right": 0.49537946237242025,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.7272727272727273
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.35294117647058826
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 23,
+      "broken": 19
+    },
+    "nested|few_shot": {
+      "n": 43,
+      "macro_f1": 0.5542825968357883,
+      "roc_auc": 0.5800865800865801,
+      "accuracy": 0.5581395348837209,
+      "mcc": 0.1140449604596933,
+      "balanced_accuracy": 0.5562770562770563,
+      "brier": 0.24447957995321473,
+      "mean_p_right": 0.49937317838961615,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "fixed": 6,
+      "broken": 1
+    },
+    "nested|fewshot_semantic_aware": {
+      "n": 43,
+      "macro_f1": 0.5793478260869566,
+      "roc_auc": 0.5735930735930735,
+      "accuracy": 0.5813953488372093,
+      "mcc": 0.16122348723160065,
+      "balanced_accuracy": 0.5800865800865801,
+      "brier": 0.245406887022945,
+      "mean_p_right": 0.49894271641012405,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "fixed": 7,
+      "broken": 1
+    },
+    "nested|hard_remove": {
+      "n": 43,
+      "macro_f1": 0.481359649122807,
+      "roc_auc": 0.5735930735930735,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.028768103322607822,
+      "balanced_accuracy": 0.48593073593073594,
+      "brier": 0.24531575485235932,
+      "mean_p_right": 0.4921791346005951,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 2
+    },
+    "nested|noise_only": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5173160173160173,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.2489705877208679,
+      "mean_p_right": 0.4932889850953197,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "nested|original": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5151515151515151,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.24949451294211036,
+      "mean_p_right": 0.4906083827285352,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "nested|pair_stability": {
+      "n": 43,
+      "macro_f1": 0.49411764705882355,
+      "roc_auc": 0.5324675324675324,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.016162704595880897,
+      "balanced_accuracy": 0.5075757575757576,
+      "brier": 0.24804981793538336,
+      "mean_p_right": 0.4679811111570313,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "fixed": 5,
+      "broken": 2
+    },
+    "nested|prior_only": {
+      "n": 43,
+      "macro_f1": 0.3384615384615385,
+      "roc_auc": 0.5,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.0,
+      "balanced_accuracy": 0.5,
+      "brier": 0.24994953165374675,
+      "mean_p_right": 0.4791666666666668,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.0
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.2
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 1.0
+        }
+      },
+      "fixed": 12,
+      "broken": 9
+    },
+    "nested|random_noise_score": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5303030303030303,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.2485778773050051,
+      "mean_p_right": 0.491722010335675,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "nested|random_removal": {
+      "n": 43,
+      "macro_f1": 0.46395663956639566,
+      "roc_auc": 0.5238095238095238,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07158368251553193,
+      "balanced_accuracy": 0.4642857142857143,
+      "brier": 0.2492773344756533,
+      "mean_p_right": 0.49252642097480015,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 2,
+      "broken": 1
+    },
+    "nested|random_reweight": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5043290043290043,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.250415788478295,
+      "mean_p_right": 0.49462363477436627,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "nested|random_semantic_mask": {
+      "n": 43,
+      "macro_f1": 0.5285087719298246,
+      "roc_auc": 0.5584415584415585,
+      "accuracy": 0.5348837209302325,
+      "mcc": 0.06638793074447959,
+      "balanced_accuracy": 0.5324675324675324,
+      "brier": 0.24688763078542098,
+      "mean_p_right": 0.4932149293269282,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 6,
+      "broken": 2
+    },
+    "nested|semantic_aware": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5216450216450216,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.24846451381864698,
+      "mean_p_right": 0.49215244785359624,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "nested|semantic_only": {
+      "n": 43,
+      "macro_f1": 0.5116279069767442,
+      "roc_auc": 0.5411255411255411,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.023809523809523808,
+      "balanced_accuracy": 0.5119047619047619,
+      "brier": 0.24739647936968712,
+      "mean_p_right": 0.49539508027697954,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.5
+        }
+      },
+      "fixed": 3,
+      "broken": 0
+    },
+    "nested|soft_weight": {
+      "n": 43,
+      "macro_f1": 0.4604473540643753,
+      "roc_auc": 0.5367965367965368,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07456785876210716,
+      "balanced_accuracy": 0.4632034632034632,
+      "brier": 0.24707116997735667,
+      "mean_p_right": 0.4900067829173969,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 2,
+      "broken": 1
+    },
+    "nested|standard_reg": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5173160173160173,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.24901936849384096,
+      "mean_p_right": 0.49598238341252593,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    }
+  },
+  "dev_all_candidates": {
+    "ablate_no_author_cond|0.25": {
+      "n": 43,
+      "macro_f1": 0.481359649122807,
+      "roc_auc": 0.5562770562770563,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.028768103322607822,
+      "balanced_accuracy": 0.48593073593073594,
+      "brier": 0.24562013630494714,
+      "mean_p_right": 0.49162381334125643,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 2
+    },
+    "ablate_no_author_marg|0.25": {
+      "n": 43,
+      "macro_f1": 0.5073649754500819,
+      "roc_auc": 0.5562770562770563,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.01973855084879307,
+      "balanced_accuracy": 0.5097402597402597,
+      "brier": 0.24536542101720443,
+      "mean_p_right": 0.49083068143510794,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 5,
+      "broken": 2
+    },
+    "ablate_no_error|0.25": {
+      "n": 43,
+      "macro_f1": 0.5073649754500819,
+      "roc_auc": 0.5497835497835498,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.01973855084879307,
+      "balanced_accuracy": 0.5097402597402597,
+      "brier": 0.2460284576218099,
+      "mean_p_right": 0.4902845944684524,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 1
+    },
+    "ablate_no_helpful|0.25": {
+      "n": 43,
+      "macro_f1": 0.5326086956521738,
+      "roc_auc": 0.5757575757575757,
+      "accuracy": 0.5348837209302325,
+      "mcc": 0.06753956897540027,
+      "balanced_accuracy": 0.5335497835497836,
+      "brier": 0.24502608551813967,
+      "mean_p_right": 0.4924360625809439,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 5,
+      "broken": 1
+    },
+    "ablate_no_pair|0.25": {
+      "n": 43,
+      "macro_f1": 0.4604473540643753,
+      "roc_auc": 0.577922077922078,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07456785876210716,
+      "balanced_accuracy": 0.4632034632034632,
+      "brier": 0.24489147962677285,
+      "mean_p_right": 0.4934748293095451,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.5882352941176471
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 3,
+      "broken": 2
+    },
+    "ablate_no_reliability|0.25": {
+      "n": 43,
+      "macro_f1": 0.5105691056910568,
+      "roc_auc": 0.5541125541125541,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.02169202500470665,
+      "balanced_accuracy": 0.5108225108225108,
+      "brier": 0.24781331494481781,
+      "mean_p_right": 0.490722380990471,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 1
+    },
+    "ablate_no_unstable|0.25": {
+      "n": 43,
+      "macro_f1": 0.5073649754500819,
+      "roc_auc": 0.5865800865800865,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.01973855084879307,
+      "balanced_accuracy": 0.5097402597402597,
+      "brier": 0.24442327282230938,
+      "mean_p_right": 0.4920975158374948,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 5,
+      "broken": 2
+    },
+    "adaptive_reg|0.5": {
+      "n": 43,
+      "macro_f1": 0.46395663956639566,
+      "roc_auc": 0.5324675324675324,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07158368251553193,
+      "balanced_accuracy": 0.4642857142857143,
+      "brier": 0.24739197771680158,
+      "mean_p_right": 0.49014523585030983,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.5
+        }
+      },
+      "fixed": 1,
+      "broken": 0
+    },
+    "adaptive_reg|2.0": {
+      "n": 43,
+      "macro_f1": 0.4544953116381688,
+      "roc_auc": 0.5735930735930737,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07834389928024531,
+      "balanced_accuracy": 0.46212121212121215,
+      "brier": 0.24437363652658478,
+      "mean_p_right": 0.48958097394228617,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 3,
+      "broken": 2
+    },
+    "calibrated_original|none": {
+      "n": 43,
+      "macro_f1": 0.5346320346320346,
+      "roc_auc": 0.4848484848484848,
+      "accuracy": 0.5348837209302325,
+      "mcc": 0.06926406926406926,
+      "balanced_accuracy": 0.5346320346320346,
+      "brier": 0.30404472636767166,
+      "mean_p_right": 0.49537946237242025,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.7272727272727273
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.35294117647058826
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 23,
+      "broken": 19
+    },
+    "few_shot|none": {
+      "n": 43,
+      "macro_f1": 0.5542825968357883,
+      "roc_auc": 0.5800865800865801,
+      "accuracy": 0.5581395348837209,
+      "mcc": 0.1140449604596933,
+      "balanced_accuracy": 0.5562770562770563,
+      "brier": 0.24447957995321473,
+      "mean_p_right": 0.49937317838961615,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "fixed": 6,
+      "broken": 1
+    },
+    "fewshot_semantic_aware|0.5": {
+      "n": 43,
+      "macro_f1": 0.5793478260869566,
+      "roc_auc": 0.5735930735930735,
+      "accuracy": 0.5813953488372093,
+      "mcc": 0.16122348723160065,
+      "balanced_accuracy": 0.5800865800865801,
+      "brier": 0.245406887022945,
+      "mean_p_right": 0.49894271641012405,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "fixed": 7,
+      "broken": 1
+    },
+    "fewshot_semantic_aware|1.0": {
+      "n": 43,
+      "macro_f1": 0.6037940379403794,
+      "roc_auc": 0.5735930735930735,
+      "accuracy": 0.6046511627906976,
+      "mcc": 0.2082434400451838,
+      "balanced_accuracy": 0.6038961038961039,
+      "brier": 0.24663121164372545,
+      "mean_p_right": 0.49884953250201136,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "fixed": 7,
+      "broken": 0
+    },
+    "hard_remove|0.1": {
+      "n": 43,
+      "macro_f1": 0.481359649122807,
+      "roc_auc": 0.5562770562770563,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.028768103322607822,
+      "balanced_accuracy": 0.48593073593073594,
+      "brier": 0.24612169530553712,
+      "mean_p_right": 0.4868086817472523,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 2
+    },
+    "hard_remove|0.25": {
+      "n": 43,
+      "macro_f1": 0.481359649122807,
+      "roc_auc": 0.5735930735930735,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.028768103322607822,
+      "balanced_accuracy": 0.48593073593073594,
+      "brier": 0.24531575485235932,
+      "mean_p_right": 0.4921791346005951,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 4,
+      "broken": 2
+    },
+    "hard_remove|0.5": {
+      "n": 43,
+      "macro_f1": 0.4544953116381688,
+      "roc_auc": 0.5887445887445888,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07834389928024531,
+      "balanced_accuracy": 0.46212121212121215,
+      "brier": 0.2440439376123142,
+      "mean_p_right": 0.49266428650927335,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 3,
+      "broken": 2
+    },
+    "noise_only|0.5": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5173160173160173,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.2489705877208679,
+      "mean_p_right": 0.4932889850953197,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "noise_only|1.0": {
+      "n": 43,
+      "macro_f1": 0.4880952380952381,
+      "roc_auc": 0.5281385281385281,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.02169202500470665,
+      "balanced_accuracy": 0.48917748917748916,
+      "brier": 0.2488131026916985,
+      "mean_p_right": 0.49592260283510975,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 2,
+      "broken": 0
+    },
+    "original|none": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5151515151515151,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.24949451294211036,
+      "mean_p_right": 0.4906083827285352,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "pair_stability|0.5": {
+      "n": 43,
+      "macro_f1": 0.49411764705882355,
+      "roc_auc": 0.5324675324675324,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.016162704595880897,
+      "balanced_accuracy": 0.5075757575757576,
+      "brier": 0.24804981793538336,
+      "mean_p_right": 0.4679811111570313,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "fixed": 5,
+      "broken": 2
+    },
+    "pair_stability|2.0": {
+      "n": 43,
+      "macro_f1": 0.4649321266968326,
+      "roc_auc": 0.5735930735930735,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.03533767463701097,
+      "balanced_accuracy": 0.48376623376623373,
+      "brier": 0.24312440197927768,
+      "mean_p_right": 0.4701257759788211,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "fixed": 5,
+      "broken": 3
+    },
+    "prior_only|none": {
+      "n": 43,
+      "macro_f1": 0.3384615384615385,
+      "roc_auc": 0.5,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.0,
+      "balanced_accuracy": 0.5,
+      "brier": 0.24994953165374675,
+      "mean_p_right": 0.4791666666666668,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.0
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.2
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 1.0
+        }
+      },
+      "fixed": 12,
+      "broken": 9
+    },
+    "random_noise_score|0.5": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5303030303030303,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.2485778773050051,
+      "mean_p_right": 0.491722010335675,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "random_noise_score|1.0": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5346320346320347,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.24778614188695597,
+      "mean_p_right": 0.49266645514774327,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "random_removal|0.1": {
+      "n": 43,
+      "macro_f1": 0.4173441734417344,
+      "roc_auc": 0.5151515151515151,
+      "accuracy": 0.4186046511627907,
+      "mcc": -0.16485939003577052,
+      "balanced_accuracy": 0.41774891774891776,
+      "brier": 0.2500083781671112,
+      "mean_p_right": 0.4901601574215631,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 1
+    },
+    "random_removal|0.25": {
+      "n": 43,
+      "macro_f1": 0.46395663956639566,
+      "roc_auc": 0.5238095238095238,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07158368251553193,
+      "balanced_accuracy": 0.4642857142857143,
+      "brier": 0.2492773344756533,
+      "mean_p_right": 0.49252642097480015,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 2,
+      "broken": 1
+    },
+    "random_removal|0.5": {
+      "n": 43,
+      "macro_f1": 0.4880952380952381,
+      "roc_auc": 0.5411255411255411,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.023809523809523808,
+      "balanced_accuracy": 0.4880952380952381,
+      "brier": 0.24850706006368986,
+      "mean_p_right": 0.4923816344927038,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.5
+        }
+      },
+      "fixed": 2,
+      "broken": 0
+    },
+    "random_reweight|0.5": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5043290043290043,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.250415788478295,
+      "mean_p_right": 0.49462363477436627,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "random_reweight|0.9": {
+      "n": 43,
+      "macro_f1": 0.3923913043478261,
+      "roc_auc": 0.47835497835497837,
+      "accuracy": 0.3953488372093023,
+      "mcc": -0.21351218579320086,
+      "balanced_accuracy": 0.3939393939393939,
+      "brier": 0.25119894402870496,
+      "mean_p_right": 0.496913662911647,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.5882352941176471
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 2
+    },
+    "random_semantic_mask|0.5": {
+      "n": 43,
+      "macro_f1": 0.46395663956639566,
+      "roc_auc": 0.5281385281385281,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07158368251553193,
+      "balanced_accuracy": 0.4642857142857143,
+      "brier": 0.2477805388250728,
+      "mean_p_right": 0.49201010460402184,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.5
+        }
+      },
+      "fixed": 1,
+      "broken": 0
+    },
+    "random_semantic_mask|1.0": {
+      "n": 43,
+      "macro_f1": 0.5285087719298246,
+      "roc_auc": 0.5584415584415585,
+      "accuracy": 0.5348837209302325,
+      "mcc": 0.06638793074447959,
+      "balanced_accuracy": 0.5324675324675324,
+      "brier": 0.24688763078542098,
+      "mean_p_right": 0.4932149293269282,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 6,
+      "broken": 2
+    },
+    "semantic_aware|0.5": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5216450216450216,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.24846451381864698,
+      "mean_p_right": 0.49215244785359624,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "semantic_aware|1.0": {
+      "n": 43,
+      "macro_f1": 0.4880952380952381,
+      "roc_auc": 0.5086580086580086,
+      "accuracy": 0.4883720930232558,
+      "mcc": -0.023809523809523808,
+      "balanced_accuracy": 0.4880952380952381,
+      "brier": 0.2480849035084079,
+      "mean_p_right": 0.494040822153928,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.5
+        }
+      },
+      "fixed": 2,
+      "broken": 0
+    },
+    "semantic_only|0.5": {
+      "n": 43,
+      "macro_f1": 0.5116279069767442,
+      "roc_auc": 0.5411255411255411,
+      "accuracy": 0.5116279069767442,
+      "mcc": 0.023809523809523808,
+      "balanced_accuracy": 0.5119047619047619,
+      "brier": 0.24739647936968712,
+      "mean_p_right": 0.49539508027697954,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.2727272727272727
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.5
+        }
+      },
+      "fixed": 3,
+      "broken": 0
+    },
+    "semantic_only|1.0": {
+      "n": 43,
+      "macro_f1": 0.5326086956521738,
+      "roc_auc": 0.5465367965367967,
+      "accuracy": 0.5348837209302325,
+      "mcc": 0.07456785876210716,
+      "balanced_accuracy": 0.5367965367965368,
+      "brier": 0.24865537029791154,
+      "mean_p_right": 0.49998630433722424,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.36363636363636365
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.7058823529411765
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.6
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 7,
+      "broken": 3
+    },
+    "soft_weight|0.5": {
+      "n": 43,
+      "macro_f1": 0.4604473540643753,
+      "roc_auc": 0.5367965367965368,
+      "accuracy": 0.46511627906976744,
+      "mcc": -0.07456785876210716,
+      "balanced_accuracy": 0.4632034632034632,
+      "brier": 0.24707116997735667,
+      "mean_p_right": 0.4900067829173969,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 2,
+      "broken": 1
+    },
+    "soft_weight|0.9": {
+      "n": 43,
+      "macro_f1": 0.4342105263157895,
+      "roc_auc": 0.5606060606060606,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.12392413738969524,
+      "balanced_accuracy": 0.43939393939393934,
+      "brier": 0.2454812917075153,
+      "mean_p_right": 0.4897353816025272,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.09090909090909091
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.5882352941176471
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "fixed": 2,
+      "broken": 2
+    },
+    "standard_reg|0.1": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5194805194805194,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.2495381918809633,
+      "mean_p_right": 0.4982642523811654,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "standard_reg|0.3": {
+      "n": 43,
+      "macro_f1": 0.44155844155844154,
+      "roc_auc": 0.5173160173160173,
+      "accuracy": 0.4418604651162791,
+      "mcc": -0.11688311688311688,
+      "balanced_accuracy": 0.44155844155844154,
+      "brier": 0.24901936849384096,
+      "mean_p_right": 0.49598238341252593,
+      "label_prevalence_right": 0.4883720930232558,
+      "per_author_accuracy": {
+        "debra-saunders": {
+          "n": 11,
+          "accuracy": 0.18181818181818182
+        },
+        "mona-charen": {
+          "n": 17,
+          "accuracy": 0.6470588235294118
+        },
+        "star-parker": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "susan-estrich": {
+          "n": 10,
+          "accuracy": 0.4
+        }
+      },
+      "fixed": 0,
+      "broken": 0
+    }
+  }
+}
