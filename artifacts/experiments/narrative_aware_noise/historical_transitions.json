@@ -1,0 +1,48 @@
+{
+  "train_loao": {
+    "Original/Original": {
+      "stable_error": 65,
+      "stable_correct": 31
+    },
+    "Original/FewShot": {
+      "stable_error": 56,
+      "stable_correct": 17,
+      "harmed": 14,
+      "fixed": 9
+    },
+    "FewShot/Original": {
+      "stable_error": 59,
+      "stable_correct": 25,
+      "harmed": 6,
+      "fixed": 6
+    },
+    "FewShot/FewShot": {
+      "stable_error": 53,
+      "stable_correct": 23,
+      "harmed": 8,
+      "fixed": 12
+    }
+  },
+  "development": {
+    "Original/Original": {
+      "stable_correct": 20,
+      "stable_error": 23
+    },
+    "Original/FewShot": {
+      "stable_correct": 20,
+      "stable_error": 20,
+      "fixed": 3
+    },
+    "FewShot/Original": {
+      "stable_correct": 20,
+      "stable_error": 17,
+      "fixed": 6
+    },
+    "FewShot/FewShot": {
+      "stable_correct": 17,
+      "harmed": 3,
+      "stable_error": 15,
+      "fixed": 8
+    }
+  }
+}
