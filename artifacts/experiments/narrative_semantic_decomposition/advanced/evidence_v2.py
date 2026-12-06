@@ -13,7 +13,7 @@ TIME=re.compile(r"\b(?:yesterday|tomorrow|last (?:year|week|month)|next (?:year|
 IRONY=re.compile(r"\b(?:sarcastically|supposedly|as if|what a surprise|yeah, right)\b",re.I)
 WRAPPER=re.compile(r"^(?:In this column|In this article|In this piece),\s*",re.I)
 LEGIT=re.compile(r"\b(?:legitimate|illegitimate|lawful|unlawful|constitutional|illegal|justified)\b",re.I)
-COMMIT=re.compile(r"\b(?:I|[Tt]he author)\s+(?P<verb>(?:(?:does|did|do)\s+not\s+)?(?:reject(?:s|ed)?|endorse(?:s|d)?|dispute(?:s|d)?|deny|denies|denied|agree(?:s|d)?|question(?:s|ed)?|doubt(?:s|ed)?))\b")
+COMMIT=re.compile(r"\b(?:I|[Tt]he author)\s+(?P<verb>(?:(?:does|did|do)\s+not\s+)?(?:reject(?:s|ed)?|endorse(?:s|d)?|dispute(?:s|d)?|deny|denies|denied|disagree(?:s|d)?|agree(?:s|d)?|question(?:s|ed)?|doubt(?:s|ed)?))\b")
 WORD=re.compile(r"\b[\w'’-]+\b")
 BREAK=re.compile(r"(?<=[.!?])\s+(?=[A-Z\u201c\"])")
 
@@ -28,7 +28,7 @@ def build(source_id,text):
         s=text[a:b]
         if not s.strip():
             continue
-        marker=VOICE.search(s)
+        marker=next((m for m in VOICE.finditer(s) if not any(x<=a+m.start()<y for x,y in quotes)),None)
         owner=None
         stance='unresolved'
         scope=None
@@ -45,7 +45,7 @@ def build(source_id,text):
                     stance='explicit_endorsement'
                 elif verb.startswith(('question','warn')):
                     stance='explicit_qualification'
-            scope=[a+marker.end(),b]
+            scope=local_quotes[0] if len(local_quotes)==1 else [a+marker.end(),b] if not local_quotes else None
         facets={k:cue(p,s,a) for k,p in dict(modality=MODAL,negation=NEG,causal=CAUSAL,values=VALUES,
                                             responsibility=RESP,state=STATE,legitimacy=LEGIT,time=TIME,sarcasm=IRONY).items()}
         for nm in facets['negation']:
@@ -69,7 +69,7 @@ def build(source_id,text):
         if i+1<len(matches):
             end=min(end,matches[i+1].start())
         verb=m['verb'].casefold()
-        value=('withholds' if ' not ' in verb else 'rejects' if verb.startswith(('reject','disput','den'))
+        value=('withholds' if ' not ' in verb else 'rejects' if verb.startswith(('reject','disput','den','disagre'))
                else 'qualifies' if verb.startswith(('question','doubt')) else 'endorses')
         commitments.append(dict(span=[m.end(),end],cue_span=list(m.span('verb')),
                                 role=value,support='explicit_cue',target_resolution='local_clause_candidate'))
@@ -95,7 +95,8 @@ def token_roles(text,mask):
         quoted=any(x<=a<y for x,y in s['quote_spans']) if s else False
         suspect=any(x<=a<y for x,y in (t['span'] for t in mask['suspect']))
         role=('suspect_wrapper' if suspect else 'quoted_protected' if quoted else 'explicit_author_commitment'
-              if c else 'unresolved_protected')
+              if c else 'indirect_report_protected' if s and s['role']=='indirect_report_candidate'
+              else 'author_voice_candidate_protected' if s and s['role']=='author_voice_candidate' else 'unresolved_protected')
         out.append(dict(span=[a,b],role=role,owner=s['owner'] if s else None,
                         stance=c['role'] if c else 'unresolved',support='explicit_cue' if c else 'unresolved'))
     return out

@@ -11,3 +11,4 @@
 
 - Advanced follow-up: tested exact gain cases, Train-held-author cutoff and calibration, normalization-equivalent representations and 20 placebo repeats. Added labeled-free token roles and a protection/abstention adapter. Six evidence tests passed.
 - Audited all 79 full-body evidence windows and inspected 22 windows with context; excluded identifying footer material and a repeated excerpt. Prepared 19 blind candidates and two crossed frame candidates. The branch contains no private text or annotation dumps.
+- Decomposed every semantic flip exactly. Verified direct quotation before and after reporting cues, rejected spoken first-person commitments as author commitments, and regenerated the local masks. Eight interface tests passed.

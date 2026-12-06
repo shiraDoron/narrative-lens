@@ -14,6 +14,18 @@ class ProtectionTests(unittest.TestCase):
         self.assertEqual(a['sentences'][0]['role'],'direct_quote')
         self.assertTrue(a['sentences'][0]['facets']['negation'])
         self.assertEqual(x[slice(*a['sentences'][0]['owner_span'])],'Morgan')
+    def test_quoted_first_person_is_not_author_commitment(self):
+        s='Morgan says "I endorse repeal," but I disagree.'
+        m=build('x',s)
+        self.assertEqual([c['role'] for c in m['commitments']],['rejects'])
+        self.assertEqual(m['sentences'][0]['owner'],'Morgan')
+        self.assertTrue(m['abstain'])
+    def test_reporting_marker_after_quote(self):
+        text='"I endorse repeal," Morgan said.'
+        m=build('x',text)
+        self.assertEqual(m['sentences'][0]['owner'],'Morgan')
+        self.assertEqual(text[slice(*m['sentences'][0]['scope_candidate'])],'"I endorse repeal,"')
+        self.assertFalse(m['commitments'])
     def test_indirect(self):
         a=build('a','Morgan says taxes help.')
         self.assertEqual(a['sentences'][0]['role'],'indirect_report_candidate')

@@ -1,0 +1,38 @@
+{
+  "fixed": {
+    "semantic_terms": {
+      "mean_abs": 0.04763889110454319,
+      "aligned_with_flip": 6
+    },
+    "lexical_reweight": {
+      "mean_abs": 0.00904674077942738,
+      "aligned_with_flip": 6
+    },
+    "bridge": {
+      "mean_abs": 0.0,
+      "aligned_with_flip": 0
+    },
+    "intercept": {
+      "mean_abs": 0.01572338701136851,
+      "aligned_with_flip": 3
+    }
+  },
+  "harmed": {
+    "semantic_terms": {
+      "mean_abs": 0.043160266678688726,
+      "aligned_with_flip": 3
+    },
+    "lexical_reweight": {
+      "mean_abs": 0.018977542715941664,
+      "aligned_with_flip": 3
+    },
+    "bridge": {
+      "mean_abs": 0.0,
+      "aligned_with_flip": 0
+    },
+    "intercept": {
+      "mean_abs": 0.01572338701136851,
+      "aligned_with_flip": 3
+    }
+  }
+}
