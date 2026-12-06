@@ -1,0 +1,149 @@
+{
+  "protocol": {
+    "split": "train only",
+    "target": "mean margin change on Train when the feature is removed (LOAO coefficients); label-aware, diagnostic",
+    "baseline": "document frequency (rank of df)",
+    "features_total": 916,
+    "valid_rows": 96,
+    "top_k": 100,
+    "rare_max_df": 5,
+    "common_min_df": 20,
+    "split_half_stability": "author halves; Spearman of component values on shared vocabulary"
+  },
+  "metrics": {
+    "author_marg": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": -0.1212174494224122,
+      "auc_harmful_vs_helpful": 0.3876242354740061,
+      "top100_harmful_share": 0.47,
+      "spearman_rare_features": -0.13210907084661536,
+      "spearman_common_features": -0.14363885088919287
+    },
+    "author_cond": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.3974608690252162,
+      "auc_harmful_vs_helpful": 0.712413990825688,
+      "top100_harmful_share": 0.64,
+      "spearman_rare_features": 0.4915285743469435,
+      "spearman_common_features": -0.12448700410396715
+    },
+    "pair": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": -0.06520757763504963,
+      "auc_harmful_vs_helpful": 0.5434394113149846,
+      "top100_harmful_share": 0.59,
+      "spearman_rare_features": -0.06377812516734463,
+      "spearman_common_features": -0.06506163256422053
+    },
+    "unstable": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.7665980274881707,
+      "auc_harmful_vs_helpful": 0.826309250764526,
+      "top100_harmful_share": 0.96,
+      "spearman_rare_features": 0.7658155290136999,
+      "spearman_common_features": 0.8060340912880194
+    },
+    "error": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.5608118797405439,
+      "auc_harmful_vs_helpful": 0.8337299311926606,
+      "top100_harmful_share": 0.67,
+      "spearman_rare_features": 0.7542853803032845,
+      "spearman_common_features": -0.3194254445964432
+    },
+    "helpful": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.6336174479996816,
+      "auc_harmful_vs_helpful": 0.7094849006116208,
+      "top100_harmful_share": 0.62,
+      "spearman_rare_features": 0.6723095905441969,
+      "spearman_common_features": 0.8002735978112174
+    },
+    "noise_full": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.4800027320147,
+      "auc_harmful_vs_helpful": 0.7937595565749236,
+      "top100_harmful_share": 0.78,
+      "spearman_rare_features": 0.6528453500395189,
+      "spearman_common_features": 0.743502051983584
+    },
+    "noise_no_reliability": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.7314842236800656,
+      "auc_harmful_vs_helpful": 0.8805428134556575,
+      "top100_harmful_share": 1.0,
+      "spearman_rare_features": 0.7927801413770798,
+      "spearman_common_features": 0.7387140902872776
+    },
+    "ablate_without_author_marg": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.5555332972068157,
+      "auc_harmful_vs_helpful": 0.8392010703363914,
+      "top100_harmful_share": 0.8,
+      "spearman_rare_features": 0.7295270714606338,
+      "spearman_common_features": 0.8050615595075238
+    },
+    "ablate_without_author_cond": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.5090069535668351,
+      "auc_harmful_vs_helpful": 0.8074851873088684,
+      "top100_harmful_share": 0.8,
+      "spearman_rare_features": 0.6783481595544827,
+      "spearman_common_features": 0.8050615595075238
+    },
+    "ablate_without_pair": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.5726535414735647,
+      "auc_harmful_vs_helpful": 0.8216575879204895,
+      "top100_harmful_share": 0.87,
+      "spearman_rare_features": 0.7352793412161825,
+      "spearman_common_features": 0.5950752393980848
+    },
+    "ablate_without_unstable": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.3735179782934032,
+      "auc_harmful_vs_helpful": 0.7475702408256881,
+      "top100_harmful_share": 0.7,
+      "spearman_rare_features": 0.5289490623363885,
+      "spearman_common_features": 0.2886456908344733
+    },
+    "ablate_without_error": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.4190668318036851,
+      "auc_harmful_vs_helpful": 0.742505256116208,
+      "top100_harmful_share": 0.85,
+      "spearman_rare_features": 0.5444830548038074,
+      "spearman_common_features": 0.7845417236662106
+    },
+    "ablate_without_helpful": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": 0.4110982876707563,
+      "auc_harmful_vs_helpful": 0.7684418004587156,
+      "top100_harmful_share": 0.69,
+      "spearman_rare_features": 0.5894841362418453,
+      "spearman_common_features": 0.6600547195622434
+    },
+    "document_frequency_baseline": {
+      "features_eligible": 916,
+      "spearman_with_harm_target": -0.06590054893725332,
+      "auc_harmful_vs_helpful": 0.5639334862385321,
+      "top100_harmful_share": 0.56,
+      "spearman_rare_features": -0.03502636728253807,
+      "spearman_common_features": -0.14751356758397294
+    }
+  },
+  "split_half_stability": {
+    "shared_features": 170,
+    "authors_per_half": [
+      5,
+      4
+    ],
+    "author_marg": 0.04278156293150758,
+    "author_cond": 0.14118174761499497,
+    "pair": 0.7496818690035899,
+    "unstable": -0.13839623354458866,
+    "error": 0.06267548022720168,
+    "helpful": 0.011337219581941834,
+    "noise_full": 0.4455273591294897
+  }
+}
