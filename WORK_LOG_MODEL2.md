@@ -6,3 +6,5 @@
 
 - Selected 100 contiguous windows, ran all ten Original-input frozen classifiers, and recorded the blind evaluator's 100 decisions, including failing controls. Scored all four directions only on provisional eligible subsets.
 - Built a 12-pair crossed candidate set, a 110-entry blind label packet, and a 43-pair blind preservation packet. Preserved source text and private decisions in local/ only.
+
+- Ran an alternative local next-token labeler with six balanced controls. Both Left-wing controls failed, so the alternate model was not used to label the external cohort. Preserved the negative result.
