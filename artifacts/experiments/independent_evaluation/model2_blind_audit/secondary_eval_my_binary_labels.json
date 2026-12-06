@@ -1,0 +1,209 @@
+{
+  "my_binary_label_counts": {
+    "Left": 28,
+    "Right": 30
+  },
+  "caveat": "single annotator, exploratory",
+  "results": {
+    "Original/Original": {
+      "per_seed": {
+        "7": {
+          "n": 58,
+          "macro_f1": 0.534,
+          "accuracy": 0.534,
+          "balanced_accuracy": 0.536,
+          "mcc": 0.072,
+          "roc_auc": 0.52,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "pred_right_rate": 0.466
+        },
+        "42": {
+          "n": 58,
+          "macro_f1": 0.534,
+          "accuracy": 0.534,
+          "balanced_accuracy": 0.536,
+          "mcc": 0.072,
+          "roc_auc": 0.52,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "pred_right_rate": 0.466
+        },
+        "123": {
+          "n": 58,
+          "macro_f1": 0.534,
+          "accuracy": 0.534,
+          "balanced_accuracy": 0.536,
+          "mcc": 0.072,
+          "roc_auc": 0.52,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "pred_right_rate": 0.466
+        },
+        "2026": {
+          "n": 58,
+          "macro_f1": 0.534,
+          "accuracy": 0.534,
+          "balanced_accuracy": 0.536,
+          "mcc": 0.072,
+          "roc_auc": 0.52,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "pred_right_rate": 0.466
+        },
+        "31415": {
+          "n": 58,
+          "macro_f1": 0.534,
+          "accuracy": 0.534,
+          "balanced_accuracy": 0.536,
+          "mcc": 0.072,
+          "roc_auc": 0.52,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              15,
+              15
+            ]
+          ],
+          "pred_right_rate": 0.466
+        }
+      },
+      "distinct_metric_sets_across_seeds": 1
+    },
+    "FewShot/Original": {
+      "per_seed": {
+        "7": {
+          "n": 58,
+          "macro_f1": 0.462,
+          "accuracy": 0.466,
+          "balanced_accuracy": 0.469,
+          "mcc": -0.063,
+          "roc_auc": 0.508,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              19,
+              11
+            ]
+          ],
+          "pred_right_rate": 0.397
+        },
+        "42": {
+          "n": 58,
+          "macro_f1": 0.462,
+          "accuracy": 0.466,
+          "balanced_accuracy": 0.469,
+          "mcc": -0.063,
+          "roc_auc": 0.508,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              19,
+              11
+            ]
+          ],
+          "pred_right_rate": 0.397
+        },
+        "123": {
+          "n": 58,
+          "macro_f1": 0.462,
+          "accuracy": 0.466,
+          "balanced_accuracy": 0.469,
+          "mcc": -0.063,
+          "roc_auc": 0.508,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              19,
+              11
+            ]
+          ],
+          "pred_right_rate": 0.397
+        },
+        "2026": {
+          "n": 58,
+          "macro_f1": 0.462,
+          "accuracy": 0.466,
+          "balanced_accuracy": 0.469,
+          "mcc": -0.063,
+          "roc_auc": 0.508,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              19,
+              11
+            ]
+          ],
+          "pred_right_rate": 0.397
+        },
+        "31415": {
+          "n": 58,
+          "macro_f1": 0.462,
+          "accuracy": 0.466,
+          "balanced_accuracy": 0.469,
+          "mcc": -0.063,
+          "roc_auc": 0.508,
+          "confusion_[[TN,FP],[FN,TP]]": [
+            [
+              16,
+              12
+            ],
+            [
+              19,
+              11
+            ]
+          ],
+          "pred_right_rate": 0.397
+        }
+      },
+      "distinct_metric_sets_across_seeds": 1
+    }
+  }
+}
