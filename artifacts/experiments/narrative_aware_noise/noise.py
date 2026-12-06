@@ -14,6 +14,7 @@ from sklearn.metrics import accuracy_score, f1_score
 HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / 'fixed_template_repair_20261130'
 sys.path.insert(0, str(OLD))
+sys.path.insert(0, str(HERE.parent / 'uniform_style_20261130'))
 from repair import load
 from run import model, load_features, SEEDS, StratifiedGroupKFold
 

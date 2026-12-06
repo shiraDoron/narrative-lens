@@ -1,0 +1,233 @@
+{
+  "results_json_sha256": "0080326abcbc46734ecadf1eac8748fee3e6bcfcd09a25c75d4acf91fe5de455",
+  "cohorts": {
+    "train_loao": {
+      "Original": {
+        "macro_f1": 0.3059726393059726,
+        "accuracy": 0.3229166666666667,
+        "n": 96,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "FewShot": {
+        "macro_f1": 0.270516717325228,
+        "accuracy": 0.2708333333333333,
+        "n": 96,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "negation_contractions": {
+        "macro_f1": 0.29756097560975614,
+        "accuracy": 0.3125,
+        "n": 96,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "whitespace": {
+        "macro_f1": 0.3059726393059726,
+        "accuracy": 0.3229166666666667,
+        "n": 96,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "quote_typography": {
+        "macro_f1": 0.3059726393059726,
+        "accuracy": 0.3229166666666667,
+        "n": 96,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "dateline": {
+        "macro_f1": 0.3142857142857143,
+        "accuracy": 0.3333333333333333,
+        "n": 96,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "NoiseNeutral": {
+        "macro_f1": 0.3059726393059726,
+        "accuracy": 0.3229166666666667,
+        "n": 96,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      }
+    },
+    "development": {
+      "Original": {
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744,
+        "n": 43,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "FewShot": {
+        "macro_f1": 0.5346320346320346,
+        "accuracy": 0.5348837209302325,
+        "n": 43,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "negation_contractions": {
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744,
+        "n": 43,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "whitespace": {
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744,
+        "n": 43,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "quote_typography": {
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744,
+        "n": 43,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "dateline": {
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744,
+        "n": 43,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      },
+      "NoiseNeutral": {
+        "macro_f1": 0.4604473540643753,
+        "accuracy": 0.46511627906976744,
+        "n": 43,
+        "keys_present": [
+          "accuracy",
+          "by_author",
+          "by_narrative",
+          "cases",
+          "changed_texts",
+          "counts",
+          "macro_f1",
+          "mean_abs_delta_on_edited",
+          "n"
+        ]
+      }
+    }
+  }
+}
