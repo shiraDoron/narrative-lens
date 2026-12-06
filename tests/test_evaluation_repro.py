@@ -1,4 +1,4 @@
-﻿"""Regression checks for the evaluation estimands and author contrasts."""
+"""Regression checks for the evaluation estimands and author contrasts."""
 import sys
 from pathlib import Path
 
@@ -17,6 +17,7 @@ def test_fold_auc_is_not_pooled_source_auc():
     result = summarize(records)["nested|original"]
     assert result["mean_fold_auc"] == 1
     assert result["pooled"]["auc"] == .5
+    assert result["fold_rows_pool"]["auc"] == .75
 
 
 def test_conditional_penalty_ignores_between_label_offsets():
@@ -24,3 +25,10 @@ def test_conditional_penalty_ignores_between_label_offsets():
     d = conditional_author_contrasts(x, np.array([0, 0, 1, 1]), ["a", "b", "a", "c"]).toarray()
     assert np.allclose(d[:, 0], 0)
     assert np.allclose(d[:, 1], [-1, 1, -2, 2])
+
+def test_mismatched_methods_do_not_enter_comparison():
+    import pytest
+    reference = [OuterRecord(0, "nested|original", "a", "a", 0, .1),
+                 OuterRecord(0, "nested|original", "b", "b", 1, .9)]
+    with pytest.raises(ValueError, match="Incompatible prediction coverage"):
+        summarize(reference + [OuterRecord(0, "incomplete", "a", "a", 0, .2)])

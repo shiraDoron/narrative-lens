@@ -1,4 +1,4 @@
-﻿# Reproducing the evaluation
+# Reproducing the evaluation
 
 Use Python 3.11 and the software versions recorded alongside the results.
 Run from the evaluation worktree root. Supply the existing private sanitized
@@ -9,8 +9,10 @@ python -m pip install -r experiments/evaluation_repro/requirements.txt
 python -m pytest -q tests/test_evaluation_repro.py
 New-Item -ItemType Directory -Force local/evaluation
 python experiments/evaluation_repro/legacy.py ../integration_wt/local/neutralization local/evaluation/legacy.json
-python experiments/evaluation_repro/run.py --derived ../integration_wt/local/neutralization --historical ../final_project/artifacts/experiments --legacy-cache local/evaluation/legacy.json
+python experiments/evaluation_repro/parse_train.py --derived ../integration_wt/local/neutralization
+python experiments/evaluation_repro/run.py --syntax-cache local/evaluation/syntax.json --derived ../integration_wt/local/neutralization --historical ../final_project/artifacts/experiments --legacy-cache local/evaluation/legacy.json
 python experiments/evaluation_repro/build_registry.py
+python experiments/evaluation_repro/publish_metrics.py
 ```
 
 | Private input | Role |
@@ -26,3 +28,11 @@ for the sanitized handoff. The expensive V3 stage saves a private reusable
 fold-prediction checkpoint. Use a separate checkpoint or regenerate after changing
 any input or grid. The runner verifies source, label, author and fold coverage.
 Row predictions and per-author scores are written under ignored local/evaluation.
+
+Install spaCy 3.8.15 and the English transformer pipeline en_core_web_trf when
+reproducing POS and dependency controls. The results record the pipeline version.
+Those controls run on local CPU. To replay only the archived inner selections and
+refit on each outer fold, add
+`--frozen-v3-choices results/feature_noise_v3/aggregate.json`. This shortcut checks
+all archived pooled V3 AUC values against the replay. The default path computes
+the nested inner selections from scratch when its private cache is absent.

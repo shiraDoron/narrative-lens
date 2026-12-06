@@ -1,4 +1,4 @@
-﻿# Model versions
+# Model versions
 
 The common evaluation uses the integration branch's balanced logistic regression
 with liblinear, seed 7, default C=1, and Original word unigram/bigram TF-IDF with
@@ -11,7 +11,7 @@ The annexed semantic arm concatenates archived semantic tokens to full text;
 the V3 semantic mask instead weights terms using evidence spans. The weightings
 and concatenation are different algorithms. The style controls use punctuation,
 sentence length and text length, lexical diversity, English stop-word frequencies
-and explicit syntax proxies.
+explicit syntax proxies, and optional pretrained POS and dependency distributions.
 
 The conditional author prototype uses author only for fit-time within-label
 centroid contrasts. Known-author probes use one-versus-rest logistic regression

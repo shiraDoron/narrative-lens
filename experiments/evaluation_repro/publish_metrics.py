@@ -1,0 +1,82 @@
+"""Publish aggregate metric rows with an explicit evaluation estimand."""
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "results/evaluation_repro/lpao.json"
+TARGET = ROOT / "results/metrics_registry.csv"
+FIELDS = ("experiment_id", "method", "dataset", "protocol", "estimand", "metric", "value", "source")
+
+
+def historical_metrics():
+    archives = {
+        "legacy-v1": ("artifacts/experiments/independent_evaluation/feature_noise_neutralization/results/train_loao_and_dev_results.json",
+                      ("train_loao", "dev")),
+        "legacy-v2": ("artifacts/experiments/independent_evaluation/feature_noise_neutralization/results/v2_train_loao_and_dev.json",
+                      ("train_loao", "dev")),
+        "integrated-v3": ("results/feature_noise_v3/aggregate.json", ("train_nested_outer", "dev_chosen")),
+    }
+    for experiment, (path, sections) in archives.items():
+        data = json.loads((ROOT / path).read_text(encoding="utf-8-sig"))
+        for section in sections:
+            for name, result in data.get(section, {}).items():
+                if not isinstance(result, dict):
+                    continue
+                protocol = ("historical_development" if section.startswith("dev") else
+                            ("archived_nested_lpao" if experiment == "integrated-v3" else "historical_loao"))
+                for metric in ("macro_f1", "auc", "roc_auc", "accuracy", "balanced_acc", "mcc", "brier"):
+                    if metric in result and isinstance(result[metric], (int, float)):
+                        yield experiment, name, "historical", protocol, "archived_summary", metric, result[metric], path
+
+
+def matched_metrics(data):
+    for name, result in data["methods"].items():
+        protocol = "nested_lpao" if name.startswith("nested|") else "fixed_lpao"
+        for panel, estimand in (("pooled", "mean_probability_per_source"), ("fold_rows_pool", "all_fold_rows")):
+            for key, value in result[panel].items():
+                yield "eval-lpao-v2", name, "matched_train_96", protocol, estimand, key, value, SOURCE.relative_to(ROOT)
+        for aggregation in ("mean", "median"):
+            yield ("eval-lpao-v2", name, "matched_train_96", protocol, f"{aggregation}_within_fold",
+                   "auc", result[f"{aggregation}_fold_auc"], SOURCE.relative_to(ROOT))
+    for name, result in data["known_author_probe"].items():
+        for metric, value in result.items():
+            yield ("eval-lpao-v2", name, "matched_train_96", "known_author_document_split", "pooled_documents",
+                   metric, value, SOURCE.relative_to(ROOT))
+
+
+def write_comparison(data):
+    panel = []
+    for name, m in data["methods"].items():
+        raw, pooled = m["fold_rows_pool"], m["pooled"]
+        rank = m.get("rank_fold_rows_pool_auc", "-")
+        within = m.get("rank_mean_fold_auc", "-")
+        lifts = [r["auc"] for r in m["fold_delta_vs_original"].values()]
+        panel.append((name, raw["auc"], pooled["auc"], m["mean_fold_auc"], m["median_fold_auc"],
+                      pooled["macro_f1"], pooled["accuracy"], pooled["balanced_accuracy"], pooled["mcc"],
+                      pooled["brier"], rank, within, sum(v > 1e-12 for v in lifts)))
+    output = [
+        "# Matched Train LPAO comparison",
+        "",
+        "Rows use the same 24 outer folds. Fold-row pooling weights repeated sources by their fold count. "
+        "Equal-source metrics give every source one probability. Rank columns include nested choices "
+        "and supplemental fixed arms, excluding the individual V3 grid variants.",
+        "",
+        "| Method | AUC fold rows | AUC equal source | AUC fold mean | AUC fold median | F1 | Acc | BAcc | MCC | Brier | Rank fold rows | Rank fold mean | Folds above Original AUC |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for name, *values in sorted(panel, key=lambda row: (not isinstance(row[-3], int), -row[1], row[0])):
+        cells = [name.replace("|", " / "), *(f"{v:.3f}" if isinstance(v, float) else str(v) for v in values)]
+        output.append("| " + " | ".join(cells) + " |")
+    path = SOURCE.parent / "comparison.md"
+    path.write_text("\n".join(output) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    source = json.loads(SOURCE.read_text(encoding="utf-8"))
+    write_comparison(source)
+    with TARGET.open("w", encoding="utf-8", newline="") as handle:
+        rows = csv.writer(handle)
+        rows.writerow(FIELDS)
+        rows.writerows(matched_metrics(source))
+        rows.writerows(historical_metrics())
