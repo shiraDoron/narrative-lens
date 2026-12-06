@@ -1,0 +1,141 @@
+{
+  "n": 100,
+  "num_unscored_final": 0,
+  "matching_previous_rewrites": 9,
+  "matched_previous_binary": 2,
+  "sized_ai_evidence": 100,
+  "original_input_ai_proposal_metrics": {},
+  "label_counts": {
+    "U": 86,
+    "A": 13,
+    "L": 1
+  },
+  "human_verified": 0,
+  "control_failed": [
+    "R_clear"
+  ],
+  "ai_decisions_by_author": {
+    "Armstrong Williams": {
+      "U": 15,
+      "A": 5
+    },
+    "Jacob Sullum": {
+      "U": 17,
+      "A": 3
+    },
+    "Jill Lawrence": {
+      "U": 17,
+      "A": 3
+    },
+    "Larry Elder": {
+      "U": 19,
+      "L": 1
+    },
+    "Terence P. Jeffrey": {
+      "U": 18,
+      "A": 2
+    }
+  },
+  "performance_matched_proposals": {
+    "7/Original/Original": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "7/Original/FewShot": {
+      "n": 2,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    },
+    "42/Original/Original": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "42/Original/FewShot": {
+      "n": 2,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    },
+    "123/Original/Original": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "123/Original/FewShot": {
+      "n": 2,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    },
+    "2026/Original/Original": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "2026/Original/FewShot": {
+      "n": 2,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    },
+    "31415/Original/Original": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "31415/Original/FewShot": {
+      "n": 2,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    },
+    "7/FewShot/Original": {
+      "n": 2,
+      "accuracy": 1.0,
+      "macro_f1": 0.5
+    },
+    "7/FewShot/FewShot": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "42/FewShot/Original": {
+      "n": 2,
+      "accuracy": 1.0,
+      "macro_f1": 0.5
+    },
+    "42/FewShot/FewShot": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "123/FewShot/Original": {
+      "n": 2,
+      "accuracy": 1.0,
+      "macro_f1": 0.5
+    },
+    "123/FewShot/FewShot": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "2026/FewShot/Original": {
+      "n": 2,
+      "accuracy": 1.0,
+      "macro_f1": 0.5
+    },
+    "2026/FewShot/FewShot": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "31415/FewShot/Original": {
+      "n": 2,
+      "accuracy": 1.0,
+      "macro_f1": 0.5
+    },
+    "31415/FewShot/FewShot": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    }
+  }
+}

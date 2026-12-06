@@ -1,0 +1,115 @@
+{
+  "pilot": 10,
+  "binary": 3,
+  "ambiguous": 5,
+  "insufficient": 2,
+  "human_verified": 0,
+  "independently_ai_reviewed": 10,
+  "ai_concordant_binary": 0,
+  "results": {
+    "Original/Original": {
+      "seeds": [
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "mean_f1": 1.0,
+      "sd_f1": 0.0
+    },
+    "Original/FewShot": {
+      "seeds": [
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.4
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.4
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.4
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.4
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.4
+        }
+      ],
+      "mean_f1": 0.4,
+      "sd_f1": 0.0
+    },
+    "FewShot/Original": {
+      "seeds": [
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        }
+      ],
+      "mean_f1": 0.6666666666666666,
+      "sd_f1": 0.0
+    },
+    "FewShot/FewShot": {
+      "seeds": [
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "accuracy": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "mean_f1": 1.0,
+      "sd_f1": 0.0
+    }
+  }
+}

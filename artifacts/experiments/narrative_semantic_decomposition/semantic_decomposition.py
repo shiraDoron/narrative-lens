@@ -32,7 +32,9 @@ def representation(text,doc):
             if quoted and parent is None:
                 parent=next((t for t in sent if t.lemma_.lower() in REPORT and not any(a<=t.idx<b for a,b in quotation)),None)
             owner_role='attributed' if parent is not None else 'unresolved_quote' if quoted else 'author_voice_candidate'
-            source_owner=[t.text for t in parent.children if t.dep_ in ('nsubj','nsubjpass')] if parent is not None else []
+            owner_tokens=[t for t in parent.children if t.dep_ in ('nsubj','nsubjpass')] if parent is not None else []
+            source_owner=[t.text for t in owner_tokens]
+            anchors=lambda ts:[[t.idx,t.idx+len(t)] for t in ts]
             terms={t.lemma_.lower() for t in nodes}
             local={t.lemma_.lower() for t in pred.children}|{pred.lemma_.lower()}
             stance='unresolved'
@@ -48,12 +50,17 @@ def representation(text,doc):
                 grammatical_subject=[t.text for t in own],author_stance=stance,span=[lo,hi],evidence=text[lo:hi],
                 negated=any(t.dep_=='neg' for t in pred.children),
                 uncertainty=sorted(local&set(LEX['modality'].split())),quoted=quoted)
+            claim['anchors']={'owner':anchors(owner_tokens),
+                              'stance':anchors([pred] if local&(APPROVE|OPPOSE) else []),
+                              'negation':anchors([t for t in pred.children if t.dep_=='neg'])}
             for facet,lex in LEX.items():
                 hits=sorted(terms&set(lex.split()))
                 claim[facet]=hits
                 features[facet].extend(hits)
+                claim['anchors'][facet]=anchors([t for t in nodes if t.lemma_.lower() in hits])
             irony=bool(re.search(r'\b(?:what a|sure|of course|as if|supposedly)\b',sent.text,re.I) or sent.text.endswith('?'))
             claim['sarcasm_candidate']=irony
+            claim['anchors']['sarcasm']=[[sent.start_char,sent.end_char]] if irony else []
             features['claims'].extend([claim['predicate'],pred.dep_.lower()])
             features['owner'].append(owner_role)
             features['stance'].append(stance)
@@ -83,7 +90,7 @@ def evidence_contract(rep):
             v = claim[key]
             resolved = bool(v) and v != 'unresolved'
             strength = ('explicit_span' if name == 'claim' else 'heuristic_cue') if resolved else 'unresolved'
-            claim['component_evidence'][name] = dict(span=span if resolved else None, support=strength)
+            claim['component_evidence'][name] = dict(span=span if resolved else None, anchors=claim.get('anchors',{}).get(name,[]), support=strength)
     return rep
 
 

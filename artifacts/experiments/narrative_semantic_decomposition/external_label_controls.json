@@ -1,0 +1,22 @@
+[
+  {
+    "id": "L_clear",
+    "predicted": "L",
+    "expected": "L"
+  },
+  {
+    "id": "R_clear",
+    "predicted": "U",
+    "expected": "R"
+  },
+  {
+    "id": "U_quote",
+    "predicted": "U",
+    "expected": "U"
+  },
+  {
+    "id": "U_neutral",
+    "predicted": "U",
+    "expected": "U"
+  }
+]
