@@ -19,7 +19,17 @@ Key findings:
 - On Train, V3 beats random removal at K=10 (net +6 vs −2). On Dev this does not hold (V3 net 0, random net +5).
 - Global protection is feature-level, not per-text. About 54% of V3-removed Train features carry semantic evidence.
 
-Not done: semantic-protector blind audit, LLM pilot (no GPU or Ollama), Excel labelling package, ORACLE_ANALYSIS_HE.md, manifests, annotated tags.
+Done in this round:
+- ORACLE_ANALYSIS_HE.md (EXP-ORC-001) and results/oracle_diagnostic/manifest.json.
+- Blind semantic-protector audit on 30 Train texts (EXP-SEM-001): `experiments/neutralization/semantic_audit_sample.py`, `experiments/neutralization/semantic_audit_evaluate.py`, output `results/semantic_audit/semantic_audit_metrics.json`, report SEMANTIC_AUDIT_HE.md. The protector is not better than coverage-matched random masks (F1 0.523 vs 0.509 mean). Gold is AI-only.
+- The 54% figure is base mask coverage over present features, not narrative-specific (equal to random at 0.539).
+
+Not done (next steps, in order):
+1. Human labelling of the 30 texts and the 54% check. Requires a human annotator.
+2. Context-aware protection, only if the audit justifies it, with parameters chosen on Train folds only.
+3. Excel labelling workbook (three sheets, dropdowns, separate key). Local only.
+4. Qwen2.5-0.5B CPU pilot with capability controls. Report failure if the controls fail.
+5. Update README, ALGORITHM_HE, RESULTS_MODEL2_HE if they exist on this branch.
 
 Test exposure: `integration_wt/local/neutralization/corpus_train_dev.jsonl` was derived from a combined file containing Test lines and was read once during earlier preparation. Historical loaders (`artifacts/experiments/uniform_style_20261130/run.py`, `narrative_aware_noise/noise.py`) read Test. The new scripts load only the Train/Dev split. Test was not opened in this round.
 

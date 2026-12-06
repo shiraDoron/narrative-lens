@@ -12,3 +12,5 @@
 - Advanced follow-up: tested exact gain cases, Train-held-author cutoff and calibration, normalization-equivalent representations and 20 placebo repeats. Added labeled-free token roles and a protection/abstention adapter. Six evidence tests passed.
 - Audited all 79 full-body evidence windows and inspected 22 windows with context; excluded identifying footer material and a repeated excerpt. Prepared 19 blind candidates and two crossed frame candidates. The branch contains no private text or annotation dumps.
 - Decomposed every semantic flip exactly. Verified direct quotation before and after reporting cues, rejected spoken first-person commitments as author commitments, and regenerated the local masks. Eight interface tests passed.
+- Oracle and noise audit (f0bbeea, f8bff9b): diagnostic with author-clustered bootstrap, Train-only component audit, 6 tests. Findings in ORACLE_ANALYSIS_HE.md.
+- Blind semantic-protector audit (EXP-SEM-001): 30 Train texts, AI span annotation, coverage-matched random baseline with 200 repetitions. The protector is not selective. Text is local only. Human validation pending.
