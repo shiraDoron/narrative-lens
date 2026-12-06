@@ -28,3 +28,6 @@ reports/_tmp_report.html
 *.gguf
 *.safetensors
 *.joblib
+
+# Local-only derived research data (Train/Dev prep output, never committed)
+local/
