@@ -23,3 +23,8 @@ data/cache/**/*.npy
 # Local research dependencies and temporary report rendering
 artifacts/research_dependencies/
 reports/_tmp_report.html
+
+# New local research runtime artifacts
+*.gguf
+*.safetensors
+*.joblib

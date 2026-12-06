@@ -95,3 +95,6 @@ The smoke test above only confirms the pipeline runs. For setup, all `--model`/`
 - [docs/results.md](docs/results.md): headline model comparison and generalization results
 - [docs/architecture.md](docs/architecture.md): pipeline stages and fusion models
 - [docs/running.md](docs/running.md): setup and CLI reference
+## Current bylined-opinion study
+
+The active follow-up asks whether a targeted edit can reduce a model's reliance on presentation cues while preserving claim, stance and attribution. The 209-source historical Few-Shot experiment and the later Controlled Few-Shot pilot are separate from the legacy seven-label study. The current reproducibility map records metrics, comparison groups, limitations, failed experiments and which inputs are required locally. See [research workflow](docs/research_workflow.md).
