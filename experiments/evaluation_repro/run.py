@@ -283,16 +283,19 @@ def main() -> None:
         identity.update(path.read_bytes())
     fingerprint = identity.hexdigest()
     if args.frozen_v3_choices:
+        mode = "archived_inner_choices_verified"
         records, choices = replay_frozen_choices(train, reps, args.frozen_v3_choices)
     elif args.v3_cache.is_file():
         cached = json.loads(args.v3_cache.read_text(encoding="utf-8"))
+        mode = cached.get("origin", "imported_outer_prediction_checkpoint")
         if cached.get("fingerprint") not in (None, fingerprint):
             raise ValueError("V3 checkpoint does not match data and code fingerprints")
         records = [OuterRecord(**r) for r in cached["records"]]
         choices = cached["choices"]
     else:
+        mode = "nested_outer_refit"
         records, choices = nested_with_checkpoints(train, reps, private / "v3_folds" / fingerprint)
-        args.v3_cache.write_text(json.dumps({"records": [asdict(r) for r in records], "choices": choices, "fingerprint": fingerprint}), encoding="utf-8")
+        args.v3_cache.write_text(json.dumps({"records": [asdict(r) for r in records], "choices": choices, "fingerprint": fingerprint, "origin": mode}), encoding="utf-8")
     syntax = json.loads(args.syntax_cache.read_text(encoding="utf-8")) if args.syntax_cache else {}
     manifest = {}
     input_paths = [args.derived / name for name in ("cohort_train_dev.csv", "corpus_train_dev.jsonl", "representations.jsonl")]
@@ -330,8 +333,7 @@ def main() -> None:
               if "froma-harrop" in values and ("|" not in name or name.startswith("nested|"))}
     out = {"mixed_author_panel": harrop, "train_rows": len(train), "authors": len({p.author for p in train}), "folds": len(folds),
            "input_sha256": manifest,
-           "v3_checkpoint_mode": ("archived_inner_choices_verified" if args.frozen_v3_choices
-                                  else "nested_outer_predictions"),
+           "v3_checkpoint_mode": mode,
            "v3_train_fingerprint": fingerprint, "prediction_rows": len(records), "fold_rows_per_method": len(expected), "syntax_parser": {k: v for k, v in syntax.items() if k != "features"},
            "supplemental_coverage": coverage, "methods": summary, "known_author_probe": author_probe(train, syntax.get("features"), reps)}
     dest = ROOT / "results/evaluation_repro/lpao.json"

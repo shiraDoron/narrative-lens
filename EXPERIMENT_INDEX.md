@@ -1,4 +1,4 @@
-﻿# Experiment index
+# Experiment index
 
 The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
 It combines numbered lab-notebook sections and tracked experiment directories from
@@ -21,3 +21,7 @@ are retained as such. See the original [lab notebook](EXPERIMENTS.md).
 - [Dataset versions](docs/dataset_versions.md)
 - [Model versions](docs/model_versions.md)
 - [Timeline](docs/research_timeline.md)
+
+- [Matched LPAO results](results/evaluation_repro/comparison.md)
+- [Hebrew research report](results/evaluation_repro/REPORT_HE.md)
+- [Metric registry](results/metrics_registry.csv)

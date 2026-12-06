@@ -1,4 +1,4 @@
-﻿"""Inventory historical provenance without reading or copying corpus contents."""
+"""Inventory historical provenance without reading or copying corpus contents."""
 import csv
 import re
 import subprocess
@@ -48,6 +48,27 @@ def inventory() -> list[dict[str, str]]:
             date=git("show", "-s", "--format=%cs", "0d8670c"),
             status="failed", limits="GPU allocation failure; generation outcome unverified",
             code="artifacts/experiments/styleremix_20261122"),
+        row(id="feature-noise-v1", name="Feature Noise V1", git_commit="2f26588",
+            date=git("show", "-s", "--format=%cs", "2f26588"), dataset="Historical paired cohort",
+            n="96 / 43", authors="9 / 4", split="Train LOAO / historical Development", model="TF-IDF + logistic regression",
+            seeds="7 (baseline)", code="artifacts/experiments/independent_evaluation/feature_noise_neutralization/run_experiment.py",
+            results="artifacts/experiments/independent_evaluation/feature_noise_neutralization/results/train_loao_and_dev_results.json",
+            status="completed", limits="Train-selected historical setting; separate from matched LPAO replay."),
+        row(id="feature-noise-v2", name="Feature Noise V2", git_commit="3357e55",
+            date=git("show", "-s", "--format=%cs", "3357e55"), dataset="Historical paired cohort",
+            n="96 / 43", authors="9 / 4", split="Train LOAO / historical Development", model="TF-IDF + logistic regression",
+            seeds="11,22,33,44,55 (random controls)", code="artifacts/experiments/independent_evaluation/feature_noise_neutralization/run_v2_experiment.py",
+            results="artifacts/experiments/independent_evaluation/feature_noise_neutralization/results/v2_train_loao_and_dev.json",
+            status="completed", limits="Historical LOAO family selection; provisional cohort labels."),
+        row(id="independent-audit-labeler", name="Independent labeler calibration", git_commit="0699e49",
+            date=git("show", "-s", "--format=%cs", "0699e49"),
+            status="failed", limits="Calibration failure, no human verification.",
+            code="artifacts/experiments/narrative_semantic_decomposition/alternate_labeler.py",
+            results="artifacts/experiments/narrative_semantic_decomposition/alternate_label_controls.json"),
+        row(id="few-shot-gain-audit", name="Few-Shot gain audit", git_commit="7569e09",
+            date=git("show", "-s", "--format=%cs", "7569e09"),
+            status="exploratory", limits="Historical gain audit; separated from the nested protocol.",
+            results="artifacts/experiments/independent_evaluation/validity_audit/few_shot_gain/few_shot_gain_results.json"),
         row(id="semantic-loao", name="Few-Shot + Semantic", git_commit="ce50eeb",
             dataset="Historical 96 Train / 43 Development", n="96 / 43", split="LOAO / historical author holdout",
             model="TF-IDF + logistic regression", metrics="Train Macro-F1 0.310; Development 0.639",
@@ -59,10 +80,11 @@ def inventory() -> list[dict[str, str]]:
             model="TF-IDF + logistic regression", seeds="7", code="experiments/neutralization/run_feature_noise_v3.py",
             results="results/feature_noise_v3/aggregate.json", status="completed",
             limits="Author and label confounding; overlapping folds."),
-        row(id="eval-lpao-v2", name="Matched evaluation and author invariance", git_commit="unknown",
+        row(id="eval-lpao-v2", name="Matched evaluation and author invariance", git_commit="2521912",
             dataset="Historical matched Train", n="96", authors="9", split="Nested / fixed LPAO + known-author probe",
             model="TF-IDF or surface features + logistic regression", seeds="7", code="experiments/evaluation_repro/run.py",
-            results="results/evaluation_repro/lpao.json", status="partial",
+            results="results/evaluation_repro/lpao.json", status="reproduced",
+            reproduction="docs/reproducibility.md", metrics="results/metrics_registry.csv",
             label_verification="Historical provisional labels; no new human verification"),
     ])
     if len({r["id"] for r in rows}) != len(rows):
