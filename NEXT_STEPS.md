@@ -51,6 +51,18 @@ Last verified commit on the remote: `4bbce0b` (Test-free loader and author-pair 
 - Interpretation: author identity almost determines the label, so author-level holdout performance is dominated by a confound. This supports the earlier OOF finding (base AUC 0.311).
 - Not yet done (from the current request): OOF failure cause per fold (label balance and author shift), blind semantic-mask audit with at least 30 spans, human vs LLM labelling split, document-frequency baseline, nested vocabulary/mask refit per fold, one targeted improvement, and the `nested|` key rename in `aggregate.json`.
 
+## Status after the OOF failure diagnosis (stage 2)
+- Done: `experiments/neutralization/diagnose_oof_failure.py` → `results/oof_failure/oof_diagnosis.json` and `fold_table.md`. Train only; Dev is used once for an informational fit, with no selection.
+- Reproduction: the refit Original model matches the saved `original|none` Train scores exactly (96 rows, max abs diff 0.0). The Dev AUC (0.515) matches the V3 Dev result.
+- Finding 1: the pooled OOF AUC of the balanced Original model is 0.501. The mean within-fold AUC is 0.652 (24 of 24 folds have both labels in the held-out pair).
+- Finding 2: the training Right-rate and the held-out Right-rate are anti-correlated across the 24 folds (Spearman −0.986). Holding out right-leaning authors leaves a left-leaning training set. This is a structural shift from leave-pair-of-authors-out with label-clustered authors. A constant per-fold prior alone gives a pooled AUC of 0.279, so pooled AUC is dominated by this shift.
+- Finding 3: the unbalanced LR gives a pooled AUC of 0.359 and the majority baseline 0.340. Both show the same shift. Class balancing is not the cause.
+- Finding 4 (caveat): the within-fold AUC of 0.652 is also author-confounded. Each held-out pair has two authors, usually with one label each, so this AUC partly measures distinguishing those two authors. An author-only control is needed before reading it as narrative signal.
+- Limits: the stage-1 row-permutation p-value (0.0002) treats rows as independent. The effective sample size is the number of authors (9 on Train). Permuting author rows of the author×label table cannot change Cramér's V, so no author-level exact p is reported.
+- Not verified: whether the TF-IDF `min_df=2` setting explains the gap to the historical Original (0.460 vs 0.442 Dev). This is still open.
+- Test exposure, stated exactly: the corpus file `corpus_train_dev.jsonl` was derived from a combined file that contains Test lines. That file was read once during earlier preparation. This stage did not open the Test split, and its outputs contain no Test rows.
+- Next (not started): stage 3 (blind semantic-mask audit, ≥30 spans, separate LLM and human labels), stage 4 (document-frequency baseline, ablation, nested refit), stage 5, stage 6 (LLM pilot), stage 7 (`nested|` rename in `aggregate.json`, documentation).
+
 ## Do not
 - Open the final Test split.
 - Commit texts, decision files, `local/`, the corpus, or model weights.
