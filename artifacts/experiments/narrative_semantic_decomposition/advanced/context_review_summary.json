@@ -1,0 +1,15 @@
+{
+  "checked": 22,
+  "decisions": {
+    "Ambiguous": 11,
+    "Excluded": 3,
+    "Insufficient Evidence": 6,
+    "Right-wing": 2
+  },
+  "independently_verified": 0,
+  "eligible_crossed_examples": {
+    "same_author_different_frames": 1,
+    "same_topic_different_frames": 1
+  },
+  "new_blind_packet": 19
+}

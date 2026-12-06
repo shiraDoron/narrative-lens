@@ -1,0 +1,11 @@
+{
+  "sample": 10,
+  "counts": {
+    "Ambiguous": 5,
+    "Excluded": 1,
+    "Insufficient Evidence": 3,
+    "Right-wing": 1
+  },
+  "independently_verified": 0,
+  "human_verified": 0
+}

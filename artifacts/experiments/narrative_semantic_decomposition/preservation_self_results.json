@@ -1,0 +1,8 @@
+{
+  "n": 6,
+  "reviewer": "Codex self-review with prior exposure",
+  "findings": {
+    "preserved": 5,
+    "temporal_nuance": 1
+  }
+}
