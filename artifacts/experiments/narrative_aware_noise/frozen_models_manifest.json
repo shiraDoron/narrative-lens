@@ -1,0 +1,26 @@
+{
+  "n": 96,
+  "train_binding_sha256": "13559b2f87a8e926601e9b090ed8e54a18b1a72765d69eb49bc22264d83340a3",
+  "examples_sha256": "db8e8ea2d6d0a78a249d1d6cdab2029f949f1198e41f4587a28358c27097391d",
+  "sklearn": "1.9.0",
+  "python": "3.11.9",
+  "seeds": [
+    7,
+    42,
+    123,
+    2026,
+    31415
+  ],
+  "files": {
+    "FewShot-123.joblib": "7a046d45bb9d777bea6aaf7d2214ea492236badc5fddda1dae9744e114e0e6d2",
+    "FewShot-2026.joblib": "7a8f49e8b0895868b6b727385348fef21cf51187249b1eb61f1fa20db6cbfdc6",
+    "FewShot-31415.joblib": "aeae816c85952b5381290e311be92c173b67e0f58bb6c50fb6c5cd1ee90823ef",
+    "FewShot-42.joblib": "5cf3c7d6d137fa0043c43c8590d81010cbfaebd25775e90c7c7adf018c0cdb2b",
+    "FewShot-7.joblib": "f09106cb8d05d78f5e53f6fa03f7fcb80d47879fbb4f70922cbe9ffe7e3e5a61",
+    "Original-123.joblib": "1246985e0c3166b571e9f338d0760d1b31e854834945af45339b063c8c83e0ad",
+    "Original-2026.joblib": "6cc14172a88b8ad0052c9c8d593ae5df7a11d71eea0157a123cd11662b6f22c5",
+    "Original-31415.joblib": "29005819baf68b8a1ef9e4e96d64fbebc38a41c0a2cfa5f01d75641396dfde79",
+    "Original-42.joblib": "5add53aba412fb7da8cb97387708b20c8951c3b04c82c6ecaf49400af78d24a9",
+    "Original-7.joblib": "b71aa593eec00943113dc8fcc3e36dfb8b5af7d1083a00e8b0d0b5e4d504862a"
+  }
+}
