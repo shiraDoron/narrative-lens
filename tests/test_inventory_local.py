@@ -27,3 +27,30 @@ def test_inventory_excludes_data_and_test_contents(tmp_path, monkeypatch):
     assert rows["corpus.jsonl"]["sha256"] == "unknown"
     assert rows["test_holdout.json"]["category"] == "test_named_uninspected"
     assert rows["test_holdout.json"]["sha256"] == "unknown"
+
+
+def test_comparison_handles_line_endings_without_reading_data(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    target = tmp_path / "integration"
+    source.mkdir()
+    target.mkdir()
+    subprocess.run(["git", "init", "-q", str(source)], check=True)
+    (source / "study.py").write_bytes(b"print(1)\r\n")
+    (target / "study.py").write_bytes(b"\xef\xbb\xbfprint(1)\n")
+    (source / "changed.py").write_text("one", encoding="utf-8")
+    (target / "changed.py").write_text("two", encoding="utf-8")
+    (source / "missing.py").write_text("local only", encoding="utf-8")
+    (source / "records.jsonl").write_text("private", encoding="utf-8")
+    (target / "records.jsonl").write_text("private", encoding="utf-8")
+    read_bytes = Path.read_bytes
+
+    def checked_read(path):
+        assert path.suffix == ".py"
+        return read_bytes(path)
+
+    monkeypatch.setattr(Path, "read_bytes", checked_read)
+    rows = {r["relative_path"]: r for r in module.inventory(source, target)}
+    assert rows["study.py"]["integration_comparison"] == "utf8_bom_line_endings_only"
+    assert rows["changed.py"]["integration_comparison"] == "different_content"
+    assert rows["missing.py"]["integration_comparison"] == "absent_at_integration_path"
+    assert rows["records.jsonl"]["integration_comparison"] == "not_compared_sensitive_or_test"

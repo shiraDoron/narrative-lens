@@ -1,0 +1,9 @@
+source_worktree,relative_path,role,file_count,version,checksum,publication
+oracle_wt,local/human_labeling,workbooks and private review keys and decisions,21,working-tree snapshot 2026-12-07,unknown; contents not read,local only pending rights and privacy review
+oracle_wt,local/semantic_audit,private evidence review materials,3,working-tree snapshot 2026-12-07,unknown; contents not read,local only pending rights and privacy review
+integration_wt,local/neutralization,prefiltered inputs and representations,8,working-tree snapshot 2026-12-07,unknown; contents not read,local only pending rights and privacy review
+evaluation-repro-wt,local/structural_shortcut,local paired exports and extraction traces,38,working-tree snapshot 2026-12-07,unknown; contents not read,local only pending rights and privacy review
+evaluation-repro-wt,local/template_structure,local template inputs and derived artifacts,51,working-tree snapshot 2026-12-07,unknown; contents not read,local only pending rights and privacy review
+evaluation-repro-wt,local/evaluation,local evaluation caches and predictions,11,working-tree snapshot 2026-12-07,unknown; contents not read,local only pending rights and privacy review
+final_project,artifacts/experiments/narrative_semantic_decomposition/local,private representations and review packets,23,working-tree snapshot 2026-12-07,unknown; contents not read,local only pending rights and privacy review
+final_project,artifacts/experiments/narrative_semantic_decomposition/advanced/local,private masks and prediction traces,15,working-tree snapshot 2026-12-07,unknown; contents not read,local only pending rights and privacy review
