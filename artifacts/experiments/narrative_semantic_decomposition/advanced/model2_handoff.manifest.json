@@ -39,6 +39,7 @@
   "documents_sha256_utf8_lf": {
     "HANDOFF_MODEL2.md": "38acc09d2ed1d1d4e3e6a48f0864577c85e6594f1900ad1d622eca1ec9cc161d"
   },
+  "documents_note": "Historical snapshot hash; a later handoff version is retained in local/research_operations_archive and may have a different hash.",
   "private_artifacts": "All workbooks, individual annotations, mapping keys, source material and predictions are local only.",
   "post_archive_replay_metrics_sha256_utf8_lf": "0ea79e19a833dbfedbb39079a78c2f9f0ec1cfa078b4409cbf0f628c64b48d52"
 }

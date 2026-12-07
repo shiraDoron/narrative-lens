@@ -1,8 +1,6 @@
 # Research tag map
 
-The integration closure remainder is documented at
-[`docs/closure_remainder_20261207.md`](closure_remainder_20261207.md). The
-current-tree consolidation tag was created after the sanitized snapshot passed
+The current-tree consolidation tag was created after the sanitized snapshot passed
 CI. It does not clear or rewrite historical public Git objects.
 
 Targets are commit IDs; existing annotated tags were not changed. The archive

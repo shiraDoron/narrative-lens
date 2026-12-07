@@ -1,5 +1,15 @@
 # Reproducing the evaluation
 
+## Historical operational files
+
+Superseded workflow notes, handoffs and run logs were copied to the ignored
+`local/research_operations_archive/`, retaining their original relative paths.
+The local `checksums.csv` records SHA-256 values; the directory is restricted
+to the current Windows user and SYSTEM. The archive is not included in fresh
+clones. Historical manifests and Git commits retain their original execution
+provenance; a later archived document version need not match a historical hash.
+The research methods and aggregate results remain in the tracked reports.
+
 ## Local model artifacts
 
 The [model manifest](local_model_weights_manifest.csv) lists 190 historical
@@ -131,7 +141,7 @@ sources and prior annotation keys are not reproducible from code alone.
 template paths below read combined files before filtering. The commands below
 are historical reproduction instructions, not verified safe commands for a
 closed-Test session. Do not execute them until inputs are physically separated
-and every loader has been audited. See [integration tests](integration_tests.md).
+and every loader has been audited. Automated checks are in `tests/`.
 
 Use Python 3.11 and the software versions recorded alongside the results.
 Run from the evaluation worktree root. Supply the existing private sanitized

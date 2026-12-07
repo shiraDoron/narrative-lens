@@ -31,8 +31,8 @@ Method (from results protocol):
   - LOAO gap = 1 - sbert_original recall_true_narrative; report Pearson r and
     Spearman rho of per-author ACE vs gap.
 
-Reconstruction source: attribution_results.json protocol block, ner_extract.log,
-attribution_run.log, src/narrative_lens/features/ner.py.
+Reconstruction source: attribution_results.json protocol block, historical local-only
+ner_extract.log and attribution_run.log, src/narrative_lens/features/ner.py.
 """
 from __future__ import annotations
 

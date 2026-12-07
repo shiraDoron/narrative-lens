@@ -2,6 +2,28 @@
 .env
 *.session
 *.session-journal
+*.log
+
+# Local archive of superseded operational documentation
+/HANDOFF_MODEL2.md
+/NEXT_STEPS.md
+/NEXT_STEPS_MODEL1.md
+/WORK_LOG.md
+/WORK_LOG_MODEL1.md
+/RESEARCH_PROGRESS_HE.md
+/RESEARCH_PROGRESS_MODEL1_HE.md
+/TASKS.md
+/COMPLETION_STATUS_20261108.md
+/REPORT_SESSION_20261108_HE.md
+/docs/AUTHOR_STYLE_RESEARCH_TODO.md
+/docs/integration_report.md
+/docs/integration_tests.md
+/docs/closure_remainder_20261207.md
+/docs/branch_retirement_review.md
+/docs/main_publication_path.md
+/artifacts/experiments/independent_evaluation/NEXT_STEPS.md
+/artifacts/experiments/independent_evaluation/RESEARCH_PROGRESS_HE.md
+/artifacts/experiments/independent_evaluation/WORK_LOG.md
 
 # Local research data, row-level outputs, and private prompts
 /local/

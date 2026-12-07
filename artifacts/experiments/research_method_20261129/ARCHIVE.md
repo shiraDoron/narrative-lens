@@ -7,5 +7,5 @@ scripts can download model files, generate rewrites, read private review keys,
 or write raw text and predictions. They are preserved for provenance only and
 were not run during archival; required private inputs are not included.
 Historical NLI selection metrics are not independent quality estimates.
-The root `TASKS.md` is an unchanged historical snapshot, not the current
-project task list; consult the integration's `NEXT_STEPS.md` instead.
+Research limitations and evaluation context are summarized in
+`FINAL_RESEARCH_STATUS_HE.md`.

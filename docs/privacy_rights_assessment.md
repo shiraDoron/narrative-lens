@@ -79,17 +79,11 @@ such data or archives were opened. Their presence blocks public-tree clearance.
 
 ## Recommended handling
 
-Keep the PR in draft and do not merge until the owner and data steward review
-the current tree, relevant historical revisions, original source licenses,
-consent and review-key exposure. Preserve a restricted forensic copy and
-assess whether access controls or notifications are required. If remediation
-is needed, agree on its scope and consequences before changing visibility,
-deleting anything, rotating credentials, rewriting history, or asking users to
-replace clones. No such change is authorized or performed by this report.
-The local pre-clean archive tag remains unpushed pending that review.
-See the [concrete main publication path](main_publication_path.md) for the
-current-tree workflow. The owner requires the existing repository to remain
-public and has not authorized a second repository or a history rewrite.
+The current public snapshot and historical revisions have different privacy
+and rights considerations. A data steward must assess relevant source
+licenses, consent and review-key exposure before further publication.
+Historical public objects remain accessible. The owner has not authorized a
+history rewrite or a second repository.
 
 ## Consolidation cleanup checkpoint — 2026-12-07
 

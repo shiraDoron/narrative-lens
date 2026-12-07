@@ -2,7 +2,7 @@
 
 Analysis date: 2026-10-20. Main Hebrew report: [report](../../docs/author_style_native_language_research_he.md).
 
-Future work and unresolved research questions: [TODO checklist](../../docs/AUTHOR_STYLE_RESEARCH_TODO.md).
+The report distinguishes verified findings from unresolved research questions.
 
 ## Local measurements
 

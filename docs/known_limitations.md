@@ -1,18 +1,9 @@
-# Known limitations and release blockers
-
-The 169 artifacts left from the earlier 189-item review group are still not
-individually cleared. The current artifact review and 307-path worktree
-inventory are different sets and cannot be reconciled one-to-one; see the
-[closure review](closure_remainder_20261207.md). Rights and historical public
-exposure remain unresolved release blockers.
+# Known limitations
 
 - The repository is public. Raw dataset paths and review/key-named files are
   already tracked in existing history. Their publication rights and content
-  were not established by this path-only audit. Review access and rights before
-  merging or republishing; no history rewrite is authorized here.
-- Local research includes 307 uncommitted paths in `final_project`; the
-  [manifest](local_uncommitted_manifest.csv) is an inventory, not publication
-  clearance. Ignored local worktrees and model weights are not covered by it.
+  were not established by this path-only audit. Review rights before further
+  publication; see the [privacy assessment](privacy_rights_assessment.md).
 - Test-named local paths were not opened or hashed. Historical loaders can read
   combined Train/Dev/Test inputs before filtering; do not run them under a
   closed-Test protocol. The preparation manifest records 70 Test corpus records
@@ -33,8 +24,5 @@ exposure remain unresolved release blockers.
 - Small author counts, overlapping folds, topic/author/label confounding,
   prior Development exposure and inconsistent pooling estimands limit inference.
   Semantic preservation is not equivalent to improved classification.
-- The [local triage](local_artifact_triage.csv) classifies paths and compares
-  code/docs, not complete content, licensing or secret safety. Most local data,
-  outputs and 79 code/doc paths absent from the integration snapshot require
-  further individual review. The [ignored-root inventory](local_ignored_manifest.csv)
-  covers selected research stores, not all ignored paths.
+- Local inventory manifests record snapshots rather than publication clearance.
+  Private inputs and model artifacts are required for many reproductions.

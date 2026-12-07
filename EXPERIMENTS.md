@@ -6,7 +6,7 @@ Working-task clarification (2026-11-10; documentation/technical checks only): [s
 
 Label-construct decision audit (2026-11-10; no model run): [supervisor memo](artifacts/experiments/label_decisions_20261110/RESEARCH_DECISIONS_HE.md). Traced148 provisional labels to assistant proposals (binary label_a/confidence≥2), with NLI only diagnostic. Categorized67 existing Unclear records by interpretive cause, not correctness. Five hypothetical scenarios preserve A–E source parity; removing all67 yields62 train/19 validation versus105/43, with sparse author support and a prospective80-versus140 update decision. No labels/cohort/protocol changed; no human gold or training approval. Newline mismatch documented read-only. Human validation and explicit construct/corpus decisions remain prerequisites; no Test evaluation.
 
-Preliminary AI diagnostic import (2026-11-10): [report](artifacts/experiments/ai_preliminary_intake_20261110/REPORT_HE.md), [pair comparison210](artifacts/experiments/ai_preliminary_intake_20261110/PAIR_COMPARISON_210.csv), [label comparison148](artifacts/experiments/ai_preliminary_intake_20261110/LABEL_COMPARISON_148.csv). Raw files retained unchanged.358 Original/source bindings match;209/210 exact rewrite bindings, with one LF/CRLF mismatch explicitly quarantined from direct QC comparison.124 close-review/86 not-established pair assessments are preliminary, not semantic validation;81 same proposed labels/67 Unclear, no opposite binary label. Label provenance traced to original machine proposals. No human forms or research inputs changed and no data admitted. Scientific A–E still blocked on human labels/QC/adjudication and signed freeze; no training or Test.
+Preliminary AI diagnostic import (2026-11-10): [report](artifacts/experiments/ai_preliminary_intake_20261110/REPORT_HE.md), [pair comparison210](artifacts/experiments/ai_preliminary_intake_20261110/PAIR_COMPARISON_210.csv); the individual label comparison remains local. Raw files retained unchanged.358 Original/source bindings match;209/210 exact rewrite bindings, with one LF/CRLF mismatch explicitly quarantined from direct QC comparison.124 close-review/86 not-established pair assessments are preliminary, not semantic validation;81 same proposed labels/67 Unclear, no opposite binary label. Label provenance traced to original machine proposals. No human forms or research inputs changed and no data admitted. Scientific A–E still blocked on human labels/QC/adjudication and signed freeze; no training or Test.
 
 Human-validation intake preparation (2026-11-10; no new AI review): [handoff and instructions](artifacts/experiments/human_validation_handoff_20261110/README_HE.md). Created blank148-label and210-pair CSVs plus15-record reading booklets, prioritizing the30 semantic-risk Style pairs without omitting any source or variant. Added exhaustive non-mutating completion/disagreement checker and frozen-policy readiness bridge; initial report0/148 +0/210, no signed freeze. Human conclusions remain blank. Original texts, rewrites, labels, QC and training protocol unchanged; no scientific training or Test evaluation.
 
@@ -14,7 +14,7 @@ Focused quality critique (2026-11-10; AI only): [64-case summary and reproductio
 
 Most readers should start with the [research storyline below](#research-storyline-start-here).
 The remainder of this document is the detailed chronological experiment log / lab notebook.
-For today's status, read [CURRENT_STATE.md](CURRENT_STATE.md); for outputs and reproduction guides, use the [artifact index](artifacts/README.md).
+For research status, read [FINAL_RESEARCH_STATUS_HE.md](FINAL_RESEARCH_STATUS_HE.md); for outputs and reproduction guides, use the [artifact index](artifacts/README.md).
 
 Literature/design checkpoint (2026-11-02; no new experiment): [TST and content-preservation Related Work](docs/style_transfer_related_work_he.md), [proposed semantic/style architecture](docs/semantic_style_intervention_design_he.md). The preceding [six-row technical repair debug](artifacts/experiments/style_intervention_v2_20261026/semantic_repair_debug_subset_20261102/DEBUG_SUBSET_RESULTS.md) is reported separately from research outcomes.
 
@@ -53,7 +53,7 @@ rather than this file.
 
 ### Active follow-up and version lineage
 
-This extends the historical storyline above; it does not reopen or replace the recorded results of Section 28. Observations belong to their own corpus/version. Evidence and reproduction links lead to local guides; full current counts live in [CURRENT_STATE.md](CURRENT_STATE.md).
+This extends the historical storyline above; it does not reopen or replace the recorded results of Section 28. Observations belong to their own corpus/version. Evidence and reproduction links lead to the relevant guides.
 
 | Question / experiment | Type | Result | Status | Observed result | Interpretation / what this does not prove | Evidence and reproduction |
 |---|---|---|---|---|---|---|
@@ -2441,8 +2441,8 @@ correct rows (`absa_full`: +5 fixed / −3 new; `semeval`: +7 / −7; `nli`: +4 
 −12) — none of the 4 alternatives represents a net improvement; each just relocates the error
 pattern.
 
-**Row-by-row inspection of the critical/flagged cases** (full detail in
-`stance_benchmark_run.log`): `IDF_023`/`IDF_024` (the `action_vs_entity` cases) were only fixed by
+**Row-by-row inspection of the critical/flagged cases** (historical run log
+retained locally): `IDF_023`/`IDF_024` (the `action_vs_entity` cases) were only fixed by
 `nli` and `procon` — but `procon`'s "fix" is an artifact of it predicting `positive` almost
 unconditionally, not evidence of understanding. `MariaZakharova_039` (forced suspicious case) was
 correctly predicted **only** by `semeval` (`neutral`); all 4 other methods got it wrong.
@@ -2451,10 +2451,9 @@ later "Stand with Zohran"/"proud to endorse" clause) were recovered by `absa_ful
 but not by `semeval`/`nli`. `BernieSanders_007` (`insufficient_context`) was not recovered by any
 of the 5 methods.
 
-**Full artifacts:** `artifacts/experiments/narrative_stance_entity/stance_method_benchmark.csv`
-(per-row, all 5 methods) and `artifacts/experiments/narrative_stance_entity/stance_benchmark_run.log`
-(complete run output: all per-method reports, confusion matrices, fixed/regressed breakdowns,
-and the target-sensitivity groups).
+The historical detailed benchmark and complete run log are local-only; the log
+includes per-method reports, confusion matrices, fixed/regressed breakdowns and
+target-sensitivity groups.
 
 ### Gate Decision: **FAIL**
 
@@ -2528,8 +2527,8 @@ To state this precisely:
 **Implementation:** `experiments/author_generalization/narrative_stance_entity.py` (single script
 for the full Phase-1 pipeline: validation-sample building, pilot building, pilot analysis,
 context-width experiment, and the 5-method benchmark — CLI flags `--build-sample`,
-`--build-pilot`, `--analyze-pilot`, `--context-experiment`, `--stance-benchmark`). Artifacts (all
-git-tracked, none regenerated after annotation):
+`--build-pilot`, `--analyze-pilot`, `--context-experiment`, `--stance-benchmark`). Historical
+artifacts (some local-only and none regenerated after annotation):
 `artifacts/experiments/narrative_stance_entity/validation_sample.csv` (180-row validation sample),
 `STANCE_ANNOTATION_GUIDE.md` (annotation instructions/label definitions),
 `pilot_sample_30_annotated.csv` (gold-labeled ground truth for this whole section),
@@ -4021,7 +4020,7 @@ Preserved the supplied AI_REVIEW_15_HE (1).md byte-for-byte with receipt/hash; p
 
 Continued direct AI review of all remaining90 train pairs, using the same three dimensions. All105 AI ratings: Meaning68 Yes /30 Borderline /7 No; Narrative97/8/0; Style95/8/2. First15 audit alone: Meaning6/8/1, Narrative12/3/0, Style15/0/0. Separate fields prevent confusing content preservation, political framing and style magnitude.59 all-three-Yes judgments are not the full acceptance rule or human-validated examples. No filter, source label, human field, rewrite, guard, threshold or model was changed.10 integrity tests verify raw archival,105 canonical bindings,15+90 coverage, comparison accounting and protected human files; they do not verify semantic correctness.
 
-[AI audit and decision changes](artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/AI_AUDIT_SUMMARY_HE.md) · [All105 AI rows](artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/AI_REVIEW_ALL_105.csv) · [Review methodology and non-independence limitations](artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/METHODOLOGY_HE.md). No retraining, test evaluation, external-model API call or Human Validation.
+[AI audit and decision changes](artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/AI_AUDIT_SUMMARY_HE.md) · [Review methodology and non-independence limitations](artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/METHODOLOGY_HE.md). The individual AI ratings remain local. No retraining, test evaluation, external-model API call or Human Validation.
 
 ### Development completion / human handoff / readiness — 2026-11-10
 
@@ -4035,7 +4034,7 @@ Added pure, fixture-tested evaluation contracts for2 active labels within7 outpu
 
 **QC completed2026-11-10:** all75 Style pairs and their75 historical Paraphrases were screened with the exact frozen validator and style metrics. Style: preservation42, substantial71, both39, exact0. Paraphrase: preservation43, substantial23, both6, exact12 (denominator75 each). Style failures include negation16, certainty6, future6, quotations6, similarity4, attribution1, framing1, NLI1; numbers/entities0. Multiple flags per pair are possible. GPT-6 /2026-11-09 is now user-declared provenance; exact revision/decoding unknown. [Full report and reproduction](artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/QC_REPORT_HE.md), [per-ID table](artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/QC_COMPARISON_BY_ID_75.csv). All75 remain subject to independent human QC; no preservation gold or rhetorical-intensity validation is inferred. No training/test run or guard/threshold changes.
 
-Intake update: all75 missing train rewrites received across five batches; exact expected ID coverage, no duplicates/empty outputs, raw replies preserved. [Run01](artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/received_rewrites_75.csv) and [blank human75 pair review](artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/HUMAN_PAIR_REVIEW_NEW75.md) are ready. Generation model/date metadata are unavailable, explicitly null/provenance incomplete. Only QC dry-run binding and18 infrastructure tests were run, not semantic screening, style evaluation, human validation, training or test inference.
+Intake update: all75 missing train rewrites received across five batches; exact expected ID coverage, no duplicates/empty outputs, raw replies preserved. Run01 rewrites remain local; the [blank human75 pair review](artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/HUMAN_PAIR_REVIEW_NEW75.md) was prepared. Generation model/date metadata are unavailable, explicitly null/provenance incomplete. Only QC dry-run binding and18 infrastructure tests were run, not semantic screening, style evaluation, human validation, training or test inference.
 
 [Package instructions](artifacts/experiments/data_completion_20261109/README_HE.md): 105 train proposed labels for human review (not gold), 75 missing style inputs in five disjoint batches, fixed versioned generation prompt, separate human/LLM intake, unchanged QC and local acceptance rules before classifier outcomes. Existing30 are preserved; no completed human30 file was available on disk. New75 review templates remain pending generation. Eighteen technical tests cover ID/text/hash binding, provenance separation, rejection paths, no overwrite of completed forms, and draft A–E compilation. Fixtures are not scientific rewrites or human ratings. No final experiment, training, or test evaluation executed.
 # עדכון הכנה — 17.11.2026
