@@ -1,5 +1,13 @@
 # Running the project
 
+## Execution status
+
+| Status | What is available | Requirements and limits |
+| --- | --- | --- |
+| Safe in a clean clone | Read [aggregate results](../results/metrics_registry.csv); run [synthetic controls](selective_neutralization.md#synthetic-controls-and-reproduction). | Reading needs no setup; tests need the installed Python environment. No private corpus, model, Test or training. The controls were checked in an existing checkout, not independently in a fresh clone; they do not reproduce real-text findings. |
+| Requires approved local inputs | [Train-only combined comparison](algorithm_selection.md); [historical LLM aggregate replay](../artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md). | Supply the experiment-specific verified split-separated inputs, manifests and dependencies; availability and exact reproduction are not guaranteed. Keep individual outputs local. |
+| Historical; do not run now | The [historical training and holdout commands](#historical-cli-commands--training-holdouts-and-data-collection) and the [original LLM loader](../artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_checkpoint.py). | They can read mixed data, train, overwrite files, evaluate holdouts or call external services. They are not authorized while Test is closed. |
+
 ## Read and check without training
 
 Read the [experiment index](../EXPERIMENT_INDEX.md),

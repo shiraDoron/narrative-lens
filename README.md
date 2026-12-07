@@ -15,9 +15,12 @@ generalization.
 
 `main` is the current public research snapshot, not a fully reproducible
 release: some inputs are local-only and historical rights limitations remain.
-The [research status](FINAL_RESEARCH_STATUS_HE.md) describes the present
-evidence; the [experiment narrative](EXPERIMENTS.md) is historical context,
-not the current workflow.
+The [research status](FINAL_RESEARCH_STATUS_HE.md) summarizes current evidence;
+the [experiment index](EXPERIMENT_INDEX.md) locates experiments and their
+reproducibility limits; the [experiment narrative](EXPERIMENTS.md) is a
+chronological archive, not the current workflow. If accounts disagree, check
+the experiment's dated protocol, manifest and available results rather than
+assuming either summary overrides its evidence.
 
 ## Selected findings
 

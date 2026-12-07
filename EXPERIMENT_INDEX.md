@@ -1,5 +1,24 @@
 # Experiment index
 
+This index locates experiment records and their evidence; the
+[research status](FINAL_RESEARCH_STATUS_HE.md) summarizes current findings,
+while [EXPERIMENTS.md](EXPERIMENTS.md) is a chronological historical archive.
+In a discrepancy, compare the dated protocol, manifest and available results;
+do not silently choose a summary over its underlying evidence.
+
+## What can be reproduced?
+
+| Category | Example and limit |
+| --- | --- |
+| Checked in a clean-input context | [EXP-SEL-SYNTH-001](docs/selective_neutralization.md#synthetic-controls-and-reproduction): synthetic gate and sampling checks; no real corpus or model. Passing them does not reproduce the real-text pilot. |
+| Historical aggregate replay checked | [EXP-LLM-HISTORICAL-DEV-REPLAY-002](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md): five arms matched historical aggregate metrics on eight Dev sources; exact historical representations and individual predictions were not verified. Repeating it requires authorized local inputs and model dependencies. |
+| Code preserved; approved local inputs required | [EXP-ALG-COMBINED-001](docs/algorithm_selection.md): requires the verified, physically separated Train join and manifest. The selective 20-source pilot additionally requires an independent reviewer and paired inputs and has not run. Availability and reproducibility must be checked for each experiment. |
+| Historical documentation only for a safe current run | [EXP-LLM-HISTORICAL-DEV-001](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_HISTORICAL_DEV.md): its [original loader](artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_checkpoint.py) can read mixed Test data; do not run it while Test is closed. |
+
+These are examples, not a complete reproducibility classification of the
+registry. See [running status](docs/running.md#execution-status) and
+[reproduction limits](docs/reproducibility.md).
+
 ## Selective neutralization
 
 `EXP-SEL-SYNTH-001` records the synthetic gate and sampling controls.
