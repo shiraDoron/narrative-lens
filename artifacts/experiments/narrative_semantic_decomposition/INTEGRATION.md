@@ -1,9 +1,0 @@
-﻿# Integration and literature
-
-The stable entry point is analyze_text(text, nlp) in semantic_decomposition.py. It accepts a parsed-text pipeline with sentence and dependency annotations. The JSON-compatible result contains claims and grouped model feature tokens. Each claim retains its exact text span and per-component evidence status. No class prediction is part of the interface. Build p(text) first, then vectorize on Train or pass the claim spans to a separate model. Downstream feature-noise systems can ignore unresolved components and must not interpret heuristic source or stance tags as verified labels.
-
-- Stance is target-relative; lack of evidence is distinct from neutrality. Keeping owner and commitment separate is motivated by the stance task design. [Mohammad et al., SemEval-2016 Task 6](https://aclanthology.org/S16-1003/)
-- Quote attribution can factor mention linking and entity resolution. Our local reporting-verb rules are shallower and deliberately leave some owners unresolved. [Muzny et al., Quote Attribution](https://aclanthology.org/E17-1044/)
-- Predicate–argument structure is a useful shallow representation with limits for coreference and quantification. This motivates evidence spans and explicit unresolved states. [Palmer, Gildea and Kingsbury, PropBank](https://aclanthology.org/J05-1004/)
-- Narrative policy frames supply roles and causal organization. They do not imply an author's left/right label. [Jones and McBeth, Narrative Policy Framework](https://onlinelibrary.wiley.com/doi/10.1111/j.1541-0072.2010.00364.x)
-- Distribution shifts and interventions answer separate questions about shortcuts. A perturbation that changes predictions may remove valid evidence. [Geirhos et al., Shortcut Learning](https://doi.org/10.1038/s42256-020-00257-z) · [Veitch et al., Counterfactual Invariance](https://papers.neurips.cc/paper_files/paper/2021/hash/8710ef761bbb29a6f9d12e4ef8e4379c-Abstract.html)

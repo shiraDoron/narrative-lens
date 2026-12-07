@@ -106,3 +106,20 @@ worktree, history, or existing tag was deleted, rewritten, or force-pushed.
 Until these items are answered, the safe disposition for unresolved content
 is local-only, and PR #2 stays unmerged. Do not delete local source material;
 preserve it under the existing access controls pending review.
+
+## Candidate cleanup and preservation checkpoint — 2026-12-07
+
+- PR #2 head before cleanup: `8bbec1a8c10f99701613babe12cf4aa7cde446d3`;
+  hosted CI was green (`test`, GitHub Actions run 47903955855) before the
+  cleanup-only candidate changes.
+- All 307 modified/untracked Feature Noise V2 paths and ignored local artifacts
+  were included in the opaque local backup; all files in the applicable backup
+  manifest matched source SHA-256 values. The backup does not publish file
+  contents or claim content/rights clearance.
+- The candidate had 43 paths in the existing not-individually-reviewed
+  inventory and 397 additional sensitive-path/type matches removed after
+  checksum-verified local backup. The current candidate is being revalidated;
+  no Test data or mixed-split archive was opened.
+- This checkpoint is preservation and tree hygiene, not a research rerun or
+  semantic audit. Previously reported historical test results remain historical
+  and are not represented as new results.

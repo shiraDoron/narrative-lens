@@ -90,3 +90,33 @@ The local pre-clean archive tag remains unpushed pending that review.
 See the [concrete main publication path](main_publication_path.md) for the
 current-tree workflow. The owner requires the existing repository to remain
 public and has not authorized a second repository or a history rewrite.
+
+## Consolidation cleanup checkpoint — 2026-12-07
+
+An opaque local backup was created outside the repository before candidate-tree
+cleanup. It contains 1,113 files totaling 3,785,882,790 bytes from the dirty
+Feature Noise V2 and integration worktrees, plus candidate-tree blobs identified
+by the existing local-only/unreviewed inventories and a conservative pathname /
+file-type screen. The source files were copied as bytes and checksum-verified;
+no text, Test record, or mixed-split archive was opened. The primary backup
+manifest SHA-256 is `e19d082eb167786266ffb53de81d3e58ecd365d09aaf5a7df8db5a214dcc5b86`.
+
+Before filtering, 43 candidate paths matched the existing explicit
+`not_individually_reviewed` inventory (39 artifact paths and four root
+work-log/state paths). Their exact Git blobs were backed up and verified under
+a separate manifest (`7aef1559faeca4724d28a6067b411a315a43c50ee4ee73bed757c0b568378e3e`),
+then removed from the candidate index. A further 397 candidate data/artifact paths matching sensitive pathname or
+binary-weight/cache patterns were backed up opaquely. Of these, 394 were
+removed; three aggregate publication-replacement files were restored because
+the existing publication manifest and regression test whitelist their exact
+hashes. The backup manifest SHA-256 is
+`e00afe45ffc8a67c4861448dbd6a531d0239a5caf3b0390738a4cb86362cdeb0`.
+These are conservative metadata filters, not content review or rights
+clearance. Code, protocols outside the filtered data paths, aggregate registries,
+and reviewed research documentation remain in the candidate.
+
+The 23 paths in `privacy_path_inventory.csv` are absent from the candidate
+snapshot. The old public `main` history still includes 21 identified paths;
+squash merge does not remove or rewrite old public commits, tags, clones or
+copies. Current-tree cleanup therefore does not settle the historical rights
+question. No history was rewritten.

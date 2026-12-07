@@ -216,3 +216,21 @@ $p = 'artifacts\experiments\narrative_semantic_decomposition\advanced'
 python -m pytest -q tests "$p\test_evidence.py" "$p\test_fixed_template_review.py" "$p\test_protector_train_diagnostic.py" "$p\test_replay_split.py"
 python -m ruff check experiments\evaluation_repro\build_registry.py experiments\evaluation_repro\publish_metrics.py experiments\evaluation_repro\reconcile_local_inventory.py tests\test_build_registry.py tests\test_publish_followup_metrics.py tests\test_reconcile_local_inventory.py
 ```
+
+## Candidate cleanup checkpoint — 2026-12-07
+
+The candidate tree was filtered using the existing path inventories and a
+conservative filename / file-type screen. The 43 paths explicitly marked
+`not_individually_reviewed` were copied to an owner-local opaque backup,
+SHA-256 verified, and removed from the candidate index. A further 397
+sensitive-path/type matches were backed up; 394 were removed, while three
+manifest-whitelisted aggregate replacements were restored. The backup
+manifests and aggregate hashes are recorded in `privacy_rights_assessment.md`;
+no file content is included here. The full local suite passed: 135 tests in
+98.25 seconds with `PYTHONPATH=src;experiments`.
+
+These removals reduce what the squash snapshot would publish; they do not
+prove that every remaining item is rights-cleared. The 21 identified paths in
+existing public `main` history and prior public Test-related exposure remain a
+separate historical issue. Squash does not rewrite that history. No Test data
+or mixed-split archive was opened in this checkpoint.
