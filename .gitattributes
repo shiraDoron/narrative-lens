@@ -56,3 +56,13 @@ artifacts/experiments/research_method_20261129/prepare_main.py -text
 artifacts/experiments/research_method_20261129/priority_train200.py -text
 artifacts/experiments/research_method_20261129/PROTOCOL_HE.md -text
 artifacts/experiments/research_method_20261129/REPORT_HE.md -text
+TASKS.md -text
+artifacts/experiments/independent_evaluation/validity_audit/inspect_inputs.py -text
+artifacts/experiments/independent_evaluation/validity_audit/inspect_raw.py -text
+artifacts/experiments/styleremix_20261122/verify_offload.py -text
+artifacts/experiments/train200_calibration_20261129/audit_candidates.py -text
+artifacts/experiments/train200_calibration_20261129/prepare_calibration.py -text
+artifacts/experiments/train_paired_sensitivity_20261129/analyze.py -text
+artifacts/experiments/train_paired_sensitivity_20261129/analyze_extension75.py -text
+artifacts/experiments/uniform_style_20261130/diagnostics.py -text
+artifacts/experiments/uniform_style_20261130/embedding_sensitivity.py -text

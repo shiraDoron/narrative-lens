@@ -319,6 +319,19 @@ def inventory() -> list[dict[str, str]]:
             results="artifacts/experiments/research_method_20261129/REPORT_HE.md",
             label_verification="Requires independent human labels and rewrite QC",
             limits="Execution on 200 real verified sources was blocked; synthetic checks are not a completed experiment."),
+        row(id="train200-calibration-local", name="Train200 review calibration preparation",
+            dataset="Historical Train", n="45", authors="9", split="Train review calibration", status="partial",
+            code="artifacts/experiments/train200_calibration_20261129/prepare_calibration.py",
+            label_verification="Blank reviewer packets; no human labels created",
+            limits="Private texts and review keys omitted; packet creation is not completed human validation."),
+        row(id="train-paired-pilot-local", name="Paired sensitivity on historical Train pilot",
+            dataset="Historical Train", n="9", split="Train pilot", status="exploratory",
+            code="artifacts/experiments/train_paired_sensitivity_20261129/analyze.py",
+            limits="Includes separately reported quarantine sensitivity; automatic screens are not human validation."),
+        row(id="train-paired75-local", name="Paired Style versus Paraphrase Train sensitivity",
+            dataset="Historical Train", n="75", split="Train", status="exploratory",
+            code="artifacts/experiments/train_paired_sensitivity_20261129/analyze_extension75.py",
+            limits="Private split key and row-level results omitted; no human verification established."),
     ])
     archive = Path("artifacts/experiments/narrative_semantic_decomposition/model2_archive_manifest.json")
     if archive.exists():
