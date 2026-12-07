@@ -74,6 +74,32 @@ a mixed archive containing records outside the permitted split; the final
 workflow was regenerated from prefiltered inputs. Whether that pass opened
 final Test records has not been independently established.
 
+## Repository workflow (Production policy)
+
+- `main` is the stable, public Production branch and the source of truth.
+- Do not create a branch for an experiment, algorithm, or ordinary task. Use
+  `develop` only when genuinely parallel work is needed; at most one `develop`
+  branch may exist, so the intended maximum is `main` plus `develop`.
+- Finish, test, review, and document work before committing it to `main`.
+  Push each completed task; do not leave finished work only on a workstation.
+- Keep incomplete experiments, failing code, unreviewed results, private data,
+  and materials whose distribution rights are unclear out of `main`.
+- Preserve public history with commits and annotated Git tags. Never overwrite
+  tags or force-push.
+- Before retiring a legacy branch or worktree, check its working-tree status,
+  unique commits, untracked files, and any restricted inputs. Preserve eligible
+  work in `main` or a tag before removing a reference; do not discard uncommitted
+  work. A tag must not be used to publish restricted content.
+- Keep raw/private source text, row-level labels and predictions, matching keys,
+  credentials, and unapproved material out of Git. Follow the task's frozen
+  split rules; do not inspect Test data unless specifically authorized.
+
+This policy is effective immediately. Legacy research branches and worktrees
+from the earlier workflow still exist and have not been automatically pruned:
+some contain uncommitted work, unique commits, or unresolved privacy/rights
+review. Do not create additional branches; retire legacy references only after
+their contents and release status have been checked.
+
 > Current working scope (2026-11-10): text-level Left/Right is provisional, not broad narrative classification. Author-ID predictability does not establish classifier reliance on author style or improved unseen-author generalization. See [task scope, proposed human criteria and training handoff](WORKING_TASK_AND_TRAINING_HANDOFF_HE.md). Historical results below are retained unchanged.
 
 

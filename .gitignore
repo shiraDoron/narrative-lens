@@ -3,6 +3,9 @@
 *.session
 *.session-journal
 
+# Local research data, row-level outputs, and private prompts
+/local/
+
 # Python
 __pycache__/
 *.pyc
