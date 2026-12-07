@@ -68,3 +68,7 @@ artifacts/experiments/uniform_style_20261130/diagnostics.py -text
 artifacts/experiments/uniform_style_20261130/embedding_sensitivity.py -text
 artifacts/experiments/train200_calibration_20261129/REPORT_HE.md -text
 artifacts/experiments/train_paired_sensitivity_20261129/REPORT_HE.md -text
+artifacts/experiments/research_method_20261129/foregrounding_results.json -text
+artifacts/experiments/research_method_20261129/hard_controls.json -text
+artifacts/experiments/research_method_20261129/hard_results.json -text
+artifacts/experiments/train200_calibration_20261129/BACKTRANSLATION_SMOKE.json -text

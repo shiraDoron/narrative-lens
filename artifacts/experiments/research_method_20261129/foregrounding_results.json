@@ -1,0 +1,71 @@
+{
+  "note": "Both atomic propositions preserved by construction; prominence/scope is a human-rating hypothesis.",
+  "results": [
+    {
+      "row_id": "foreground-0",
+      "condition": "pragmatic_probe",
+      "original": "The tax credit helped renters. The tax credit increased administrative costs.",
+      "rewrite": "The tax credit increased administrative costs. The tax credit helped renters.",
+      "truncated": false,
+      "nli_pass": true,
+      "min_nli": 0.9976097345352173,
+      "full_pass": true,
+      "failure_reasons": ""
+    },
+    {
+      "row_id": "foreground-1",
+      "condition": "pragmatic_probe",
+      "original": "Although the transport reform reduced delays, fares increased.",
+      "rewrite": "Although fares increased, the transport reform reduced delays.",
+      "truncated": false,
+      "nli_pass": true,
+      "min_nli": 0.9978524446487427,
+      "full_pass": true,
+      "failure_reasons": ""
+    },
+    {
+      "row_id": "foreground-2",
+      "condition": "pragmatic_probe",
+      "original": "The city met the legal deadline but excluded neighborhood groups from the hearing.",
+      "rewrite": "The city excluded neighborhood groups from the hearing but met the legal deadline.",
+      "truncated": false,
+      "nli_pass": true,
+      "min_nli": 0.9987768530845642,
+      "full_pass": true,
+      "failure_reasons": ""
+    },
+    {
+      "row_id": "foreground-3",
+      "condition": "pragmatic_probe",
+      "original": "The contract created jobs, yet the river remained polluted.",
+      "rewrite": "The river remained polluted, yet the contract created jobs.",
+      "truncated": false,
+      "nli_pass": true,
+      "min_nli": 0.9989439845085144,
+      "full_pass": true,
+      "failure_reasons": ""
+    },
+    {
+      "row_id": "foreground-4",
+      "condition": "pragmatic_probe",
+      "original": "Residents gained bus service. Officials predicted higher operating costs.",
+      "rewrite": "Officials predicted higher operating costs. Residents gained bus service.",
+      "truncated": false,
+      "nli_pass": true,
+      "min_nli": 0.998030960559845,
+      "full_pass": true,
+      "failure_reasons": ""
+    },
+    {
+      "row_id": "foreground-5",
+      "condition": "pragmatic_probe",
+      "original": "The court upheld the rule, but the author considered it unfair.",
+      "rewrite": "The author considered the rule unfair, but the court upheld it.",
+      "truncated": false,
+      "nli_pass": true,
+      "min_nli": 0.9975528120994568,
+      "full_pass": true,
+      "failure_reasons": ""
+    }
+  ]
+}
