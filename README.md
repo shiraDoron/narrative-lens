@@ -16,11 +16,25 @@ current next step. AI review is not human validation; the final Test remains clo
 | Filled/missing fields | Same Train cohort, nested selection | mean within-fold AUC .689 | Predictive structure; real evidence versus extractor effect not separated |
 | Semantic mask audit | 30 Train texts, AI-marked spans | token F1 .523 vs matched-random mean .509 | AI reference is incomplete and not human gold |
 | Local LLM preservation controls | 6 synthetic cases, no corpus | 6/6 in two matching runs | Smoke test only; not real-pair accuracy |
+| AI workbook reconciliation | 106 labels; 40 Original/Few-Shot pairs | 40/106 label agreement; 36/40 pairs marked preserved | AI-vs-AI, partial prior exposure; not human validation or Fixed Template review |
+| Semantic Protector V2 coverage | 43 Development sources and their 43 Few-Shot rewrites | 0 edits; all 30 AI-panel evidence texts broadly protected | No demonstrated selectivity, classification gain, or human verification |
+| Fixed Template qualitative AI review | 8 sources, 16 Soft/Ultra pairs | 72/144 axis judgments agreed between two AI reviews | Partial prior exposure; small sample, no human gold |
 
 Use the [metrics registry](results/metrics_registry.csv) for the corresponding
 estimands; pooled AUC, mean within-fold AUC and LOAO results are not interchangeable.
-Publication and data-rights review, an independent Train/Dev-only pair export,
-and human adjudication remain open.
+Publication and data-rights review and human adjudication remain open.
+The later [Fixed Template workbook](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md)
+remains local; its AI judgments are not human validation.
+
+The [Model 2 catalog](MODEL2_SEMANTIC_CATALOG.md), [workbook reconciliation](MODEL2_WORKBOOK_RECONCILIATION.md)
+and [V2 diagnostic](artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md)
+record the latest archived follow-ups. Historical human-validation descriptions
+below are reported as originally documented; annotator provenance has not been
+independently verified in this integration.
+The Fixed Template report also discloses an initial development pass streaming
+a mixed archive containing records outside the permitted split; the final
+workflow was regenerated from prefiltered inputs. Whether that pass opened
+final Test records has not been independently established.
 
 > Current working scope (2026-11-10): text-level Left/Right is provisional, not broad narrative classification. Author-ID predictability does not establish classifier reliance on author style or improved unseen-author generalization. See [task scope, proposed human criteria and training handoff](WORKING_TASK_AND_TRAINING_HANDOFF_HE.md). Historical results below are retained unchanged.
 

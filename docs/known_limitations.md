@@ -9,14 +9,17 @@
   clearance. Ignored local worktrees and model weights are not covered by it.
 - Test-named local paths were not opened or hashed. Historical loaders can read
   combined Train/Dev/Test inputs before filtering; do not run them under a
-  closed-Test protocol. Use independently prepared Train/Dev-only files.
-- The 225 registry entries include 198 unverified archive/notebook-level
+  closed-Test protocol. An initial Fixed Template development pass streamed a
+  mixed archive outside Train/Dev; whether it included final Test is unverified.
+  Final outputs were regenerated from prefiltered files.
+- The 243 registry entries include 210 unverified archive/notebook-level
   records. They do not prove complete run-level coverage or reproducibility.
 - Most historical political labels are provisional. AI labels, AI agreement,
   automated NLI/guard checks and self-review are not human validation.
 - Evidence spans do not link each Fixed Template field to a supported source
   claim, so they cannot distinguish real field presence from extractor
-  interpretation on their own. Fixed Template paired audit remains pending.
+  interpretation on their own. A later eight-source AI pair/field audit is
+  exploratory and partially exposed, not human adjudication.
 - Small author counts, overlapping folds, topic/author/label confounding,
   prior Development exposure and inconsistent pooling estimands limit inference.
   Semantic preservation is not equivalent to improved classification.

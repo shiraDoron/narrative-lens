@@ -24,7 +24,14 @@ artifact at its target, not for complete reproduction or distribution rights.
 | thesis/structural-neutralization-v1 | 22b4439 | Structural neutralization |
 | thesis/structural-extractor-stability-v1 | 46f2b97 | Extractor sensitivity pilot |
 | thesis/semantic-evidence-followup-v1 | a02a38c | V2 and synthetic LLM follow-up |
-| thesis/full-integration-review-v1 | integration documentation snapshot | Review-only merge, registry and limitations; not a release |
+| thesis/model2-semantic-archive-v1 | 1c307c6 | Semantic catalog of archive tree ce50eeb |
+| thesis/model2-workbook-reconciliation-v1 | 2f1f7c0 | AI workbook reconciliation |
+| thesis/model2-protector-v2-complete | 743ab7d | V2 synthetic controls and Development diagnostic |
+| thesis/model2-noise-component-archive-v1 | 0d5c12e | Catalog of historical noise-component diagnostic |
+| thesis/model2-fixed-template-review-v1 | 0a720d7 | Local workbook and AI Fixed Template review |
+| thesis/model2-historical-local-probe-v1 | 5a5f735 | Historical LLM Development probe and replay script |
+| thesis/full-integration-review-v1 | 6248e12 | Earlier review snapshot; predates the three Model 2 updates above |
+| thesis/full-integration-review-v2 | Integration documentation snapshot following the six Model 2 updates above | Review-only snapshot; not a release |
 
 For safe reproduction, inspect the tag in a separate worktree and follow the
 specific report and [reproduction guide](reproducibility.md). Several historical

@@ -10,7 +10,9 @@
    hashes and run-level provenance without publishing texts or private labels.
 3. Validate experiment records, manifests and reproducibility on physically
    separated Train/Dev inputs; the final Test stays closed.
-4. Obtain the eligible Original/Soft/Ultra export and independent human review.
+4. Human-adjudicate the available local Original/Soft/Ultra workbook and
+   expand review beyond its eight-source AI pilot where authorized. The AI
+   review had partial prior exposure; it is not human validation or fully blind.
    Do not treat AI review or a classification gain as preservation proof.
 
 The status below is a historical integration snapshot.

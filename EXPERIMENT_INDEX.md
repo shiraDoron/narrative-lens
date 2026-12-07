@@ -2,9 +2,10 @@
 
 ## Integration update — 2026-12-07
 
-The registry now has 225 unique entries, including ten explicit follow-ups
-for oracle, semantic audits, workbook feasibility, V2 and the synthetic LLM
-pilot, plus the local Controlled Few-Shot pilot. Most entries remain
+The registry now has 243 unique entries, including the later workbook and V2
+diagnostics and the 12 entries in the [Model 2 archive catalog](MODEL2_SEMANTIC_CATALOG.md).
+These catalog IDs may overlap conceptually with earlier registry entries;
+they are preserved separately pending run-level reconciliation. Most entries remain
 directory- or notebook-level and are **not verified individual runs**; unknown
 metadata are marked `unknown`. A local-only path in a row is a pointer, not a
 claim that the underlying report was published. See [integration status](docs/integration_report.md)
@@ -13,8 +14,14 @@ and [local inventory](docs/local_uncommitted_manifest.csv).
 The [AI-labelled workbook](SEMANTIC_AUDIT_HE.md) has 94 marked evidence rows,
 while the separate blank human-labelling workbook has none. Neither provides
 field-to-evidence support adjudication. The AI workbook was located during the
-integration; the pair sheet remained empty at inspection. These AI marks are
-not human labels.
+integration; the pair sheet remained empty at that inspection. These AI marks are
+not human labels. The [subsequent reconciliation](MODEL2_WORKBOOK_RECONCILIATION.md)
+compared 106 AI labels and 40 Original/Few-Shot pairs; it did not audit
+Original/Soft/Ultra Fixed Template pairs or establish extractor bias. A
+[later Fixed Template review](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md)
+used separate Train/Dev exports, populated 278 local workbook pair rows and
+performed AI qualitative review on 16 rows from eight sources. Human review
+and field-level adjudication remain pending.
 
 The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
 It combines numbered lab-notebook sections, tracked experiment directories, and identifiable aggregate artifacts from

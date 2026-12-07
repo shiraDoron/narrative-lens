@@ -1,18 +1,21 @@
 # Integration checks — 2026-12-07
 
 These are checks of the integrated working tree, not certification of every
-historical experiment or its data permissions. No final Test dataset was
-opened. Synthetic tests include mock records named Test, not real Test data.
+historical experiment or its data permissions. The integration checks did not
+open a final Test dataset. Synthetic tests include mock records named Test,
+not real Test data. See the mixed-archive caveat below.
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Existing `tests/` plus V2 evidence tests | 112 passed, 4 subtests passed | Offline; synthetic fixtures and config files; Python 3.11 |
-| New local-inventory regression | 1 passed | Synthetic temporary Git repository |
+| `tests/` plus V2 and Fixed Template tests | 117 passed, 4 subtests passed | Offline; synthetic fixtures and config files; Python 3.11 |
+| New local-inventory and registry regressions | 3 passed | Included above; synthetic temporary files and Git repository |
 | Core imports | Passed | `neutralization` loader, V3, semantic mask, structural module and `narrative_lens.config`; `PYTHONPATH=src` |
 | Ruff | Passed | Changed indexing/inventory scripts, inventory test and archived LLM script |
 | Structural manifests | 28 checks passed | Four manifests; normalized code hashes and metric path existence, not private-data hashes |
-| Experiment registry | 225 distinct IDs; 0 missing local code paths | 198 records explicitly unverified |
-| Metric registry | 3,164 entries; 5 new entries match aggregate sources | Schema and new records checked; not a full numerical audit |
+| Experiment registry | 243 distinct IDs; 0 missing local code paths | 210 records explicitly unverified |
+| Metric registry | 3,188 entries; 24 latest entries match publisher output and aggregate source paths | Not a full numerical audit |
+| Model 2 archive and new manifests | 81 normalized hash checks passed | Historical code and aggregate files; BOM removed and CRLF normalized to LF; no private data hashes read |
+| Model 2 tag updates | 6 annotated tags and representative artifacts verified | Not full reproduction or privacy review |
 | Research branch ancestry | 8 named/remote histories present | Local Git ancestry, not content-rights approval |
 | Research tags | 17 representative artifact paths present | One representative artifact per annotated tag; not full reproduction |
 | Raw data and review-key history | Paths found in public history | Content/rights not verified; main merge blocked |
@@ -24,12 +27,14 @@ Commands run from the integration worktree:
 $env:PYTHONPATH = (Join-Path (Get-Location) 'src')
 $env:HF_HUB_OFFLINE = '1'
 $env:TRANSFORMERS_OFFLINE = '1'
-python -m pytest -q tests artifacts\experiments\narrative_semantic_decomposition\advanced\test_evidence.py
-python -m pytest -q tests\test_inventory_local.py
+python -m pytest -q tests artifacts\experiments\narrative_semantic_decomposition\advanced\test_evidence.py artifacts\experiments\narrative_semantic_decomposition\advanced\test_fixed_template_review.py
 python -m ruff check experiments\evaluation_repro\inventory_local.py experiments\evaluation_repro\build_registry.py experiments\evaluation_repro\publish_metrics.py tests\test_inventory_local.py artifacts\experiments\narrative_semantic_decomposition\advanced\llm.py
 ```
 
-The first command preceded addition of `test_inventory_local.py`; its result
-was then verified separately. Full reproduction was not attempted because
+Full reproduction was not attempted because
 historical scripts can read combined Test inputs and private inputs are not
 present in this worktree. Model weights and data were not downloaded.
+The later Fixed Template report discloses an initial mixed-archive read outside
+the permitted Train/Dev split. The final workflow used prefiltered inputs, but
+whether that earlier pass opened final Test records has not been independently
+verified; these checks did not inspect that archive.

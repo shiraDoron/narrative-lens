@@ -7,7 +7,11 @@ without conflicts. `main`, `research/feature-noise-v2`,
 `research/semantic-narrative`, `research/integrated-narrative-neutralization`,
 `research/evaluation-and-reproducibility`, `research/oracle-and-semantic-noise`,
 `research/semantic-evidence-followup`, and `origin/thesis-hardening` were
-verified as ancestors. The integration branch does not rewrite, delete or move
+verified as ancestors. Subsequent research heads `1c307c6` (semantic catalog),
+`2f1f7c0` (workbook reconciliation), and `743ab7d` (V2 diagnostic) were
+also merged, retaining their histories. Later heads `0d5c12e` (noise
+component catalog) and `5a5f735` (Fixed Template review and historical local
+probe) were merged subsequently. The integration branch does not rewrite, delete or move
 historical branches or tags. Backup/rewrite history branches were not merged:
 their relationship to the cleaned baseline and publication rights require
 separate review.
@@ -51,6 +55,17 @@ Metadata-only inspection found 94 evidence rows with spans and an empty Fixed
 Template pair sheet. The original workbook has 30 unmarked evidence rows.
 Earlier aggregate results relate to the AI-labelled workbook; none is a human
 adjudication or a field-level determination of extractor bias.
+The later [reconciliation](../MODEL2_WORKBOOK_RECONCILIATION.md) verifies
+94 spans and reports 40 Original/Few-Shot AI pair judgments; these are not
+Original/Soft/Ultra Fixed Template pairs or human judgments. The
+[V2 Development diagnostic](../artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md)
+abstained on all 86 texts and protected stylistic as well as narrative spans.
+The later [Fixed Template review](../artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md)
+reports 278 local pair rows and AI qualitative decisions for 16 rows from
+eight sources; 262 pair rows do not have qualitative review. Its initial
+development pass streamed a mixed archive with records outside the approved
+Train/Dev split. The final workflow was regenerated from prefiltered inputs;
+whether final Test records were opened in the initial pass remains unverified.
 
 ## Publication safety
 
@@ -64,12 +79,15 @@ Content and distribution permission were not audited, so a safe main merge
 is blocked pending review. Do not remove historical material or rewrite Git
 history without explicit authorization. Other candidate local reports may
 include source excerpts and likewise need review before publication.
+The new reconciliation and V2 result files contain aggregate statistics and
+input fingerprints rather than raw text on inspection; this is not a complete
+privacy or rights assessment of the merged history.
 
 ## Remaining work
 
 Review the 307 local paths and ignored stores, classify rights and data
 sensitivity, preserve permitted code and aggregates, and identify additional
 experiment-level metadata. Verify the merged branch with the
-[test report](integration_tests.md). Obtain human review and a verified
-Train/Dev-only pair export before a real Fixed Template audit. Refresh the
+[test report](integration_tests.md). Obtain human review and adjudication
+of the existing Fixed Template pilot. Refresh the
 manifest if other worktrees continue to change.
