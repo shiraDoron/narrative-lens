@@ -69,6 +69,14 @@ with SHA-256 verified and access limited to the current Windows user and
 SYSTEM. AI decision files and the disagreement queue remain local and ignored.
 Previous Git commits still contain the original identifiers; this cleanup
 does not rewrite history or establish human validation.
+Two further historical external-Development summaries originally contained
+individual author breakdowns. Their originals were backed up in the same
+restricted directory as `external100_results.json.original` and
+`supplementary_selection.json.original`; all remaining aggregate values are
+unchanged. Current producers write author breakdowns only under the ignored
+semantic `local/` directory. The [archive manifest](../artifacts/experiments/narrative_semantic_decomposition/model2_archive_manifest.json)
+keeps the original archival hashes and separately records current replacement
+hashes. These changes do not erase the old public Git objects.
 
 ## Restricted historical inputs
 

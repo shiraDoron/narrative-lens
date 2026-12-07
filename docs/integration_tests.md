@@ -11,6 +11,14 @@ local-only. The closed-Test offline suite passed **134 tests, 4 subtests**;
 Ruff passed on the updated publisher and tests. This does not remove identifiers
 from historical Git objects.
 
+Two external-Development aggregate files were separately backed up and stripped
+of per-author details; the remaining aggregate fields were compared exactly
+with their originals. Their producers now write the per-author data only under
+ignored local storage. Synthetic tests exercise both publishers and verify the
+separate replacement hashes in the historical archive manifest. Historical
+manifest hashes still describe the original archive tree, not the four modified
+current files.
+
 ## Historical paired Train aggregate
 
 The offline integration suite passed **133 tests, 4 subtests** using the

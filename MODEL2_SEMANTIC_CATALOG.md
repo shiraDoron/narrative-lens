@@ -2,6 +2,11 @@
 
 The frozen research tree is `ce50eeb` on `research/semantic-narrative`. Its successor `research/semantic-evidence-followup` branched from this exact tree. The catalog records prior, already completed runs and assigns stable IDs to artifacts that lacked one. [Machine-readable manifest](artifacts/experiments/narrative_semantic_decomposition/model2_archive_manifest.json)
 
+Two current aggregate files and their producers omit author-level details; their
+originals remain in a restricted local backup and in historical Git objects.
+The manifest retains historical hashes and records separate hashes for the four
+current publication-safe replacements. Old Git history remains public.
+
 | Experiment ID | Code and aggregate artifacts under `artifacts/experiments/narrative_semantic_decomposition` |
 | --- | --- |
 | EXP-M2-SEM-DECOMPOSITION-001 | `semantic.py`, `semantic_decomposition.py`, `semantic_results.json`, `semantic_intervals.*` |

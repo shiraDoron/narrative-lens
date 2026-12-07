@@ -1,6 +1,6 @@
 """Run frozen checkpoints on the new windows and reuse only exact prior rewrite pairs."""
 from collections import Counter
-import csv,json,sys
+import json,sys
 from pathlib import Path
 import joblib
 import numpy as np
@@ -9,6 +9,14 @@ from sklearn.metrics import accuracy_score,f1_score
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'narrative_aware_noise'))
 from noise import HERE as NOISE,SEEDS,digest
+
+def write_summary(summary,author_counts):
+    if 'ai_decisions_by_author' in summary:
+        raise ValueError('Author-level decisions must remain local')
+    (HERE/'local'/'external100_author_distribution.json').write_text(
+        json.dumps(author_counts,indent=2),encoding='utf-8')
+    (HERE/'external100_results.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
+
 
 def run():
     work=HERE/'local'
@@ -49,14 +57,14 @@ def run():
                 metrics[f'{seed}/{a}/{b}']=dict(n=len(p),accuracy=accuracy_score(y,p),
                     macro_f1=f1_score(y,p,labels=list(binary.values()),average='macro',zero_division=0))
     (work/'external100_predictions.json').write_text(json.dumps(outputs,indent=2),encoding='utf-8')
+    author_counts={a:dict(Counter(suggested[r['id']]['label'] for r in data
+        if r['author']==a and r['id'] in suggested)) for a in sorted({r['author'] for r in data})}
     summary=dict(n=len(data),num_unscored_final=0,matching_previous_rewrites=len(reuse),
         matched_previous_binary=len(pick),sized_ai_evidence=len(suggested),
         original_input_ai_proposal_metrics=proposal_scores,
         label_counts=dict(Counter(r['label'] for r in suggested.values())),human_verified=0,control_failed=control_failed,
-        ai_decisions_by_author={a:dict(Counter(suggested[r['id']]['label'] for r in data
-            if r['author']==a and r['id'] in suggested)) for a in sorted({r['author'] for r in data})},
         performance_matched_proposals=metrics)
-    (HERE/'external100_results.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
+    write_summary(summary,author_counts)
     print({k:v for k,v in summary.items() if 'metrics' not in k and 'performance' not in k})
 
 if __name__=='__main__':

@@ -18,6 +18,9 @@ reopened for this assessment. Other sensitive paths may exist.
 Separately, a tracked historical AI agreement summary contained four groups
 of individual duplicate IDs. Its current version retains the group count only;
 the original remains in public Git history and in a restricted local backup.
+Two external-Development summaries also contained per-author breakdowns.
+Their current tracked versions omit these details; original values remain in
+restricted local backups and historical public Git objects.
 
 ## Local material and publication decisions
 

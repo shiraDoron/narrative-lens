@@ -14,28 +14,6 @@
   "control_failed": [
     "R_clear"
   ],
-  "ai_decisions_by_author": {
-    "Armstrong Williams": {
-      "U": 15,
-      "A": 5
-    },
-    "Jacob Sullum": {
-      "U": 17,
-      "A": 3
-    },
-    "Jill Lawrence": {
-      "U": 17,
-      "A": 3
-    },
-    "Larry Elder": {
-      "U": 19,
-      "L": 1
-    },
-    "Terence P. Jeffrey": {
-      "U": 18,
-      "A": 2
-    }
-  },
   "performance_matched_proposals": {
     "7/Original/Original": {
       "n": 2,

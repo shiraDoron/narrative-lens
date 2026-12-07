@@ -34,8 +34,10 @@ def main():
     (LOCAL/'supplementary_windows.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in output),encoding='utf-8')
     (LOCAL/'supplementary_blind.jsonl').write_text(''.join(json.dumps({k:r[k] for k in ('review_id','text')},ensure_ascii=False)+'\n' for r in batch),encoding='utf-8')
     (LOCAL/'supplementary_batch_map.json').write_text(json.dumps({r['review_id']:r['id'] for r in batch}),encoding='utf-8')
-    (HERE/'supplementary_selection.json').write_text(json.dumps(dict(n=100,selected=len(output),pilot=len(batch),
-            by_author=Counter(r['author'] for r in output)),indent=2),encoding='utf-8')
+    (LOCAL/'supplementary_selection_by_author.json').write_text(
+        json.dumps(Counter(r['author'] for r in output),indent=2),encoding='utf-8')
+    (HERE/'supplementary_selection.json').write_text(
+        json.dumps(dict(n=100,selected=len(output),pilot=len(batch)),indent=2),encoding='utf-8')
 
 if __name__=='__main__':
     main()
