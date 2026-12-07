@@ -58,6 +58,8 @@ inputs are local-only as well; its original loaders may read mixed Test data.
 Template-repair pilot cards, mappings, rewrites, individual predictions and
 numeric traces are also local-only. Historical FS209 rewrite inputs include
 mixed holdout data and must not be opened during a closed-Test session.
+Uniform Style review packets, diagnostic pairs and detailed predictions also
+remain local. Its historical loader reads mixed splits before filtering.
 
 ## Restricted historical inputs
 

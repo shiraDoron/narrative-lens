@@ -108,6 +108,13 @@ def test_restricted_inventory_paths_are_ignored_without_broad_data_exclusion(tmp
         "artifacts/experiments/fixed_template_repair_20261130/fs96_rewrites.jsonl",
         "artifacts/experiments/fixed_template_repair_20261130/fs96_new.tsv",
         "artifacts/experiments/fixed_template_repair_20261130/fs209_new.tsv",
+        "artifacts/experiments/uniform_style_20261130/run01/COORDINATOR_KEY.json",
+        "artifacts/experiments/uniform_style_20261130/run01/REVIEW_A.csv",
+        "artifacts/experiments/uniform_style_20261130/run01/REVIEW_B.csv",
+        "artifacts/experiments/uniform_style_20261130/run01/diagnostic_pairs.json",
+        "artifacts/experiments/uniform_style_20261130/run01/embedding_sensitivity.json",
+        "artifacts/experiments/uniform_style_20261130/run01/predictions.json.gz",
+        "artifacts/experiments/uniform_style_20261130/run01/results.json",
     ])
 
     check = subprocess.run(
