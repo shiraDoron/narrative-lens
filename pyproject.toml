@@ -43,6 +43,7 @@ datacollection = [
     "deep-translator",
 ]
 dev = [
+    "openpyxl",
     "pytest",
     "ruff",
 ]
