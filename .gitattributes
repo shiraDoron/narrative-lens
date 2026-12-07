@@ -47,3 +47,12 @@ artifacts/experiments/fixed_template_repair_20261130/FS_DEV_PROTOCOL.md -text
 artifacts/experiments/fixed_template_repair_20261130/GATES.md -text
 artifacts/experiments/fixed_template_repair_20261130/ASSISTANT_PILOT_HE.md -text
 artifacts/experiments/fixed_template_repair_20261130/FS209_REPORT_HE.md -text
+artifacts/experiments/research_method_20261129/execute_train200.py -text
+artifacts/experiments/research_method_20261129/foregrounding_probe.py -text
+artifacts/experiments/research_method_20261129/generate_candidates.py -text
+artifacts/experiments/research_method_20261129/hard_nli.py -text
+artifacts/experiments/research_method_20261129/pilot_selection.py -text
+artifacts/experiments/research_method_20261129/prepare_main.py -text
+artifacts/experiments/research_method_20261129/priority_train200.py -text
+artifacts/experiments/research_method_20261129/PROTOCOL_HE.md -text
+artifacts/experiments/research_method_20261129/REPORT_HE.md -text
