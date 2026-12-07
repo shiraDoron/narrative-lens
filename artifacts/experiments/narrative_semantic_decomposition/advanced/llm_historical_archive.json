@@ -1,0 +1,36 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "results": {
+    "zero_shot": {
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 0.5,
+      "n": 8
+    },
+    "few_shot": {
+      "macro_f1": 0.6190476190476191,
+      "accuracy": 0.625,
+      "n": 8
+    },
+    "original_and_semantic": {
+      "macro_f1": 0.36507936507936506,
+      "accuracy": 0.375,
+      "n": 8
+    },
+    "semantic_only": {
+      "macro_f1": 0.5636363636363637,
+      "accuracy": 0.625,
+      "n": 8
+    },
+    "neutralized": {
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 0.5,
+      "n": 8
+    }
+  },
+  "changed_inputs": 0,
+  "experiment_id": "EXP-LLM-HISTORICAL-DEV-001",
+  "scope": "Archived eight-source Development classification study, no model selection",
+  "original_results_sha256": "bc9bf9e1c1bc70b3c2e4099c84deaffb932dae91cae2af000103880770b7dd80",
+  "original_runner_sha256": "b36dd083ade7653d13fc2e3d4bc7c52e0401a496f522509e3301934046c6075d"
+}
