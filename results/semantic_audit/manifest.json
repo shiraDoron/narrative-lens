@@ -1,0 +1,34 @@
+{
+  "experiment_id": "EXP-SEM-001",
+  "title": "Blind semantic-protector audit on 30 Train texts (AI annotation)",
+  "status": "completed (AI annotation only; human validation pending)",
+  "research_question": "Does the semantic protector preserve narrative evidence selectively, compared with random masks of equal coverage?",
+  "base_commit": "f8bff9b",
+  "code": [
+    "experiments/neutralization/semantic_audit_sample.py",
+    "experiments/neutralization/semantic_audit_evaluate.py"
+  ],
+  "tests": "tests/test_semantic_audit_metrics.py",
+  "data": {
+    "source": "96 Train pairs (originals only)",
+    "sample_size": 30,
+    "sample_rule": "sha256('semantic-audit-v1|row_id') order",
+    "gold_spans": 101,
+    "gold_annotator": "AI (single annotator, not human)",
+    "blind_texts_location": "local/semantic_audit/blind_texts.jsonl (git-ignored, not published)",
+    "gold_location": "local/semantic_audit/gold_annotations.json (git-ignored, not published)",
+    "test_opened": false
+  },
+  "protocol": {
+    "unit": "lowercase \\w+ tokens",
+    "random_baseline": "coverage-matched random masks, 200 repetitions, seed 20260101"
+  },
+  "outputs": ["results/semantic_audit/semantic_audit_metrics.json"],
+  "known_limitations": [
+    "AI annotation only; no inter-annotator agreement",
+    "Whole-clause narrative spans may inflate random recall",
+    "Mask key row S01 was printed after the gold annotation was written",
+    "Texts were read in earlier sessions, so blindness is partial",
+    "Identity cues in text content were not checked systematically"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "n_workbook_rows": 106,
+  "unresolved_blind_ids": 0,
+  "text_mismatch_with_source": 0,
+  "n_matched_to_prior_labels": 106,
+  "n_without_prior_label": 0,
+  "agreement_rate": 0.3774,
+  "cohen_kappa": 0.1099236641221375,
+  "confusion_ai_vs_prior": {
+    "Insufficient Evidence|Insufficient Evidence": 30,
+    "Insufficient Evidence|Left-wing": 1,
+    "Left-wing|Ambiguous": 3,
+    "Right-wing|Insufficient Evidence": 23,
+    "Left-wing|Insufficient Evidence": 6,
+    "Right-wing|Right-wing": 1,
+    "Ambiguous|Insufficient Evidence": 30,
+    "Ambiguous|Ambiguous": 9,
+    "Ambiguous|Right-wing": 2,
+    "Right-wing|Ambiguous": 1
+  },
+  "ai_label_distribution": {
+    "Insufficient Evidence": 31,
+    "Left-wing": 9,
+    "Right-wing": 25,
+    "Ambiguous": 41
+  },
+  "ai_confidence_distribution": {
+    "High": 54,
+    "Medium": 46,
+    "Low": 6
+  },
+  "prior_label_distribution_matched": {
+    "Insufficient Evidence": 89,
+    "Left-wing": 1,
+    "Ambiguous": 13,
+    "Right-wing": 3
+  },
+  "human_verification_values": {
+    "Pending": 106
+  }
+}
