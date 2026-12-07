@@ -58,3 +58,8 @@ local/
 /artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/rewrite_human_review_key.csv
 /artifacts/experiments/train_collection_v2_20261117/PRIVATE_REVIEW_KEY.csv
 /artifacts/experiments/verified_human_style_followup_20261026/rewrite_human_review_key.csv
+
+# Local Controlled Few-Shot caches and review output may contain source text.
+/artifacts/experiments/controlled_few_shot/baseline_features.json
+/artifacts/experiments/controlled_few_shot/versions_metrics.json
+/artifacts/experiments/controlled_few_shot/control_checks.json

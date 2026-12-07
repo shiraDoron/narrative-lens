@@ -41,13 +41,13 @@ reopened for this assessment. Other sensitive paths may exist.
   inspected and preserved without data; its required inputs and outputs remain
   local. The script is an archive, not permission to publish its output.
   Later individual decisions are recorded in [the artifact review](artifact_review_20261207.csv):
-  74 reviewed artifacts were preserved, 22 fully read artifacts and three
-  partially or metadata-only reviewed artifacts remain local. The 169 other
+  74 reviewed artifacts were preserved, 22 fully read artifacts and six
+  partially or metadata-only reviewed artifacts remain local. The 166 other
   paths not yet individually reviewed are not cleared for publication.
   A `.py`, `.md` or `.json` extension alone is not permission to publish.
 - The [current snapshot reconciliation](local_artifact_current.md) identifies
-  208 snapshot paths without individual review records, including a
-  category-derived set of 169 remaining data and related paths. This does not
+  205 snapshot paths without individual review records, including a
+  category-derived set of 166 remaining data and related paths. This does not
   exhaust ignored stores. Nine known later Model 2 files are listed in
   [its local manifest](local_model2_20261207.csv).
 

@@ -63,6 +63,11 @@ def test_restricted_inventory_paths_are_ignored_without_broad_data_exclusion(tmp
     with (ROOT / "docs" / "privacy_path_inventory.csv").open(encoding="utf-8-sig", newline="") as handle:
         paths = [row["path"] for row in csv.DictReader(handle)]
     assert len(paths) == 23
+    paths.extend([
+        "artifacts/experiments/controlled_few_shot/baseline_features.json",
+        "artifacts/experiments/controlled_few_shot/versions_metrics.json",
+        "artifacts/experiments/controlled_few_shot/control_checks.json",
+    ])
 
     check = subprocess.run(
         ["git", "-C", str(tmp_path), "check-ignore", "--no-index", "--stdin"],
@@ -71,6 +76,7 @@ def test_restricted_inventory_paths_are_ignored_without_broad_data_exclusion(tmp
     assert set(check.stdout.decode("utf-8").splitlines()) == set(paths)
     assert subprocess.run(
         ["git", "-C", str(tmp_path), "check-ignore", "--no-index", "--",
-         "data/raw/synthetic_fixture.csv", "artifacts/experiments/example/public_report.csv"],
+         "data/raw/synthetic_fixture.csv", "artifacts/experiments/example/public_report.csv",
+         "artifacts/experiments/controlled_few_shot/results.json"],
         capture_output=True,
     ).returncode == 1

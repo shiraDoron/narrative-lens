@@ -10,8 +10,9 @@ closed-Test reproduction command. See the [code reconciliation](docs/local_artif
 The review from integration commit `238cf8a` is recorded in
 [the closure remainder](docs/closure_remainder_20261207.md). A later
 [metadata-only reconciliation](docs/local_artifact_current.md) reconstructs
-a 189-path category-based candidate group with 169 unreviewed entries; exact
-identity with the earlier denominator is unverified. These remain uncleared.
+a 189-path category-based candidate group; 166 entries remain without review
+records after three producer-only local decisions. Exact identity with the
+earlier denominator is unverified. These remain uncleared.
 The Model 2 follow-up adds aggregate metrics; do not infer exact reproducibility
 from a code or aggregate pointer.
 
