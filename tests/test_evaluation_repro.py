@@ -1,12 +1,10 @@
 """Regression checks for the evaluation estimands and author contrasts."""
-import sys
-from pathlib import Path
-
 import numpy as np
 from scipy.sparse import csr_matrix
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/evaluation_repro"))
-from run import OuterRecord, conditional_author_contrasts, summarize
+from neutralization.author_invariance import conditional_author_contrasts
+from neutralization.evaluation.matched_metrics import summarize
+from neutralization.evaluation.protocol import OuterRecord
 
 
 def test_fold_auc_is_not_pooled_source_auc():
@@ -34,9 +32,16 @@ def test_mismatched_methods_do_not_enter_comparison():
         summarize(reference + [OuterRecord(0, "incomplete", "a", "a", 0, .2)])
 
 
-def test_cached_binary_mi_matches_historical_sklearn_scores():
-    from legacy import cached_discrete_mi
+def test_cached_binary_mi_matches_historical_sklearn_scores(monkeypatch):
+    import sys
+    from pathlib import Path
+
+    from experiments.evaluation_repro import run as evaluation_run
     from sklearn.feature_selection import mutual_info_classif
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "experiments/evaluation_repro"))
+    monkeypatch.setitem(sys.modules, "run", evaluation_run)
+    from experiments.evaluation_repro.legacy import cached_discrete_mi
 
     rng = np.random.default_rng(7)
     x = rng.integers(0, 2, size=(31, 25))

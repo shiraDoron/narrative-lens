@@ -21,6 +21,11 @@ the original remains in public Git history and in a restricted local backup.
 Two external-Development summaries also contained per-author breakdowns.
 Their current tracked versions omit these details; original values remain in
 restricted local backups and historical public Git objects.
+The final Model 2 branch also contains an LLM pilot summary with individual
+prompt hashes. The integration intake omits those hashes from the current
+aggregate and changes the publisher to emit counts only. The original remains
+in the Model 2 branch and its public Git history; its history was not merged
+as a new parent during this intake.
 
 ## Local material and publication decisions
 

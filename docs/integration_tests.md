@@ -1,5 +1,25 @@
 # Integration checks — 2026-12-07
 
+## Final Model 2 intake
+
+The full closed-Test offline selection passed **145 tests and 4 subtests**;
+Ruff passed on the intake code, registry publishers and changed tests. An
+initial single-process run exposed a collision between unrelated historical
+modules both named `run`; the evaluation test now confines the legacy import
+to its own test context, and the complete suite passes together.
+
+The 270 prior experiment rows and 3,233 prior metric rows were unchanged;
+four distinct experiment IDs and 117 aggregate metric rows were added. The
+new metric rows were compared exactly with the Model 2 handoff. The filtered
+LLM aggregate was checked against the original with only `input_hashes`
+removed; its manifest preserves both checksums. The current publisher emits
+counts rather than individual prompt hashes, covered by a synthetic test.
+The final nested-manifest execution code fingerprints matched; the preliminary
+run references an earlier version, while the LLM publisher differs solely
+from the historical execution version after privacy filtering. These are
+integrity checks, not reruns of the research experiments or a rights clearance.
+No Test data or mixed archive was opened.
+
 ## AI agreement privacy cleanup
 
 The previously tracked AI agreement summary contained four groups of

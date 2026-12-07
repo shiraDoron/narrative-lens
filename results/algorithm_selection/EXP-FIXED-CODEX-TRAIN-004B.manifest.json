@@ -1,0 +1,37 @@
+{
+  "experiment_id": "EXP-FIXED-CODEX-TRAIN-004B",
+  "date": "2026-12-07",
+  "base_commit": "b44bcb492b6ad8ae4d0bed47c9e37264d7ed2ac4",
+  "code": "experiments/algorithm_selection/aggregate_review.py",
+  "code_sha256_utf8_lf": "d4e1fe96658383d86c34d949729cedd32ec5d94af00c645b06fa8bbdaf5c8cf2",
+  "input": {
+    "description": "Local-only blinded-to-predictions AI decisions for three additional Train sources; source text and IDs are not published",
+    "sha256": "5397292098c0fcbbe137be2a4db425b39295a475bcaf24d1d4db7824292c30a9"
+  },
+  "dataset": {
+    "split": "Train",
+    "sources": 3,
+    "renderings": 6,
+    "fields_reviewed": 13
+  },
+  "reviewer": {
+    "identity": "Codex AI assistant",
+    "model_version": "not exposed",
+    "qwen_used_as_reviewer": false,
+    "classifier_predictions_viewed_before_decisions": false
+  },
+  "result": {
+    "results/algorithm_selection/fixed_codex_train_review_8_10.json": "36e670daa7966a2f8d54c82505ca378e49d17a911908d13ebe157a258044af7a"
+  },
+  "configuration": {
+    "protocol": "Compare Soft and Ultra against Original across 9 preservation axes; assess 13 Ultra fields for source support",
+    "selection": "hash-ranked Train-only sources ranks 8-10 from frozen EXP-FIXED-PAIR-002 ordering"
+  },
+  "limits": [
+    "AI exploratory review; not human validation or independent adjudication",
+    "Only three additional Train sources",
+    "Prior familiarity limits blinding",
+    "Text contains U+FFFD replacement characters for two reviewed source records; original inputs left unchanged"
+  ],
+  "reproduction": "python experiments/algorithm_selection/aggregate_review.py --local-review local/algorithm_selection/fixed_codex_train_review_8_10.json --out results/algorithm_selection/fixed_codex_train_review_8_10.json"
+}

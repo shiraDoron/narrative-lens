@@ -207,6 +207,65 @@ def model2_train_followup_metrics():
                        path.relative_to(ROOT).as_posix())
 
 
+def algorithm_selection_metrics():
+    root = ROOT / "results/algorithm_selection"
+    path = root / "fixed_codex_train_review_8_10.json"
+    if not path.exists():
+        return
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    source = path.relative_to(ROOT).as_posix()
+    common = ("EXP-FIXED-CODEX-TRAIN-004B", "soft_and_ultra_renderings",
+              "three_additional_train_sources", "prediction_blind_codex_ai_review", "judgment_count")
+    for axis, state, metric in (("claim_omission", "changed", "claim_omission_changed"),
+                                ("meaning_change", "changed", "meaning_change_changed"),
+                                ("number_omission", "unchanged", "number_unchanged")):
+        yield (*common, metric, data["axis_counts_by_both_renderings"][axis][state], source)
+    for support, count in data["field_support_counts"].items():
+        metric = "field_support_unsupported_or_wrong_role" if support == "unsupported_wrong_role" else f"field_support_{support}"
+        yield (*common, metric, count, source)
+
+    path = root / "combined_method_nested_fold_auc.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    source = path.relative_to(ROOT).as_posix()
+    for method, panel in data["classification"].items():
+        for metric in ("macro_f1", "roc_auc", "accuracy", "brier"):
+            yield ("EXP-ALG-COMBINED-001", method, "96_train_24_outer_LPAO",
+                   "nested_inner_LPAO_train_only", "source_averaged_overlapping_OOF",
+                   metric, panel[metric], source)
+        yield ("EXP-ALG-COMBINED-001", method, "96_train_24_outer_LPAO",
+               "nested_inner_LPAO_train_only", "mean_outer_fold", "mean_fold_auc",
+               panel["mean_fold_auc"], source)
+    for method, panel in data["mask_recovery"].items():
+        yield ("EXP-ALG-COMBINED-001", f"mask_recovery|{method}", "96_train_24_outer_LPAO",
+               "outer_LPAO_OOF", "macro_field_AUC_from_content_channel", "macro_field_auc",
+               panel["macro_field_auc"], source)
+
+    path = root / "combined_method_author_probe.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    source = path.relative_to(ROOT).as_posix()
+    for method, panel in data["author_recovery"].items():
+        for metric in ("accuracy", "macro_f1"):
+            yield ("EXP-ALG-AUTHOR-PROBE-001", method, "96_train_9_authors",
+                   "5_fold_closed_set_train", "author_identity", metric, panel[metric], source)
+    yield ("EXP-ALG-AUTHOR-PROBE-001", "explicit_mask_channel", "96_train",
+           "direct_observation", "field_presence_reconstruction", "accuracy",
+           data["explicit_mask_channel_recovery"]["accuracy"], source)
+
+    path = root / "llm_combined_pilot.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    source = path.relative_to(ROOT).as_posix()
+    for method, panel in data["arms"].items():
+        for metric in ("accuracy", "macro_f1"):
+            yield ("EXP-LLM-COMBINED-001", method, "8_train_held_out_sources",
+                   "single_outer_LPAO_fold_local_Qwen", "source_level", metric, panel[metric], source)
+    counts = set(data["distinct_representation_hash_counts"].values())
+    if len(counts) != 1:
+        raise ValueError("Cannot publish one distinct-representation count for unequal arms")
+    yield ("EXP-LLM-COMBINED-001", "all_arms", "8_train_held_out_sources",
+           "prompt_input_hash_audit", "distinct_query_representation_count_per_arm", "unique_count",
+           counts.pop(), source)
+
+
 def paired75_metrics():
     path = ROOT / "artifacts/experiments/train_paired_sensitivity_20261129/extension75_aggregate.json"
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -239,3 +298,4 @@ if __name__ == "__main__":
         rows.writerows(later_followup_metrics())
         rows.writerows(model2_train_followup_metrics())
         rows.writerows(paired75_metrics())
+        rows.writerows(algorithm_selection_metrics())

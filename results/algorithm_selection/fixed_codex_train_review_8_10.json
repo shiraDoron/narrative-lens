@@ -1,0 +1,58 @@
+{
+  "experiment_id": "EXP-FIXED-CODEX-TRAIN-004B",
+  "reviewer": "Codex AI assistant; model version not exposed",
+  "split": "Train",
+  "sources": 3,
+  "renderings": 6,
+  "axis_judgments": 54,
+  "field_cells": 39,
+  "field_support_counts": {
+    "direct": 11,
+    "partial": 11,
+    "unsupported_wrong_role": 1,
+    "empty": 12,
+    "reasonable_inference": 4
+  },
+  "axis_counts_by_both_renderings": {
+    "claim_omission": {
+      "changed": 6
+    },
+    "number_omission": {
+      "unchanged": 6
+    },
+    "meaning_change": {
+      "changed": 6
+    },
+    "attribution": {
+      "changed": 2,
+      "unchanged": 4
+    },
+    "stance": {
+      "unclear": 2,
+      "unchanged": 4
+    },
+    "responsibility": {
+      "unchanged": 4,
+      "changed": 2
+    },
+    "modality": {
+      "changed": 4,
+      "unclear": 2
+    },
+    "causality": {
+      "changed": 4,
+      "unchanged": 2
+    },
+    "strength": {
+      "changed": 6
+    }
+  },
+  "decision_sha256_local": "5397292098c0fcbbe137be2a4db425b39295a475bcaf24d1d4db7824292c30a9",
+  "protocol": "Compare each rendering to Original for omitted claims/numbers, meaning, attribution, stance, responsibility, modality, causality and strength. For each of 13 Ultra fields assess source support as direct, partial, reasonable inference, unsupported/wrong role, or empty. Do not use classifier output.",
+  "limitations": [
+    "AI exploratory review; not human validation or independent adjudication.",
+    "Three additional Train sources only; deterministic hash-order selection.",
+    "Classifier predictions were not viewed before these judgments.",
+    "Prior familiarity with these research materials limits blinding."
+  ]
+}

@@ -48,11 +48,19 @@ current next step. AI review is not human validation; the final Test remains clo
 | Additional Train AI review | 3 more sources, 6 renderings, 39 field cells | Direct, inferred and unsupported field support distinguished | AI only, small sample; source evidence stays local |
 | V2 Train gate | 96 Train originals | 0 candidates; 96 abstentions; all 5,893 tokens protected | Wrapper-only candidate generator; no matched intervention |
 | Historical LLM aggregate replay | 8 Development sources, five arms | All archived aggregate F1 and accuracy values matched | Fresh representations; historical per-source and input equality unverified |
+| Combined method, linear classifier | 96 Train sources, nested LPAO | Macro-F1 .593; mean-fold AUC .683 vs Soft .711 and nested Content and Mask .718 | No consistent improvement; mask weight positive in 22/24 folds |
+| Combined prompt-level LLM pilot | 8 Train sources, one LPAO fold, local Qwen 0.5B | Combined macro-F1 .200 vs Original .365 | Very small local pilot; not the linear feature-weighting method |
+| Additional Fixed Template AI review | 3 Train sources, 6 renderings | Claim omission and meaning change in all six | Exploratory AI review, not human verification |
 | Paired rewrite QC | Historical 75-source Train cohort, automated paired checks | Joint preservation and style check: Style 39/75, Paraphrase 6/75 | Automated checks, not human verification or classification performance; split attribution not independently reverified |
 
 Use the [metrics registry](results/metrics_registry.csv) for the corresponding
 estimands; pooled AUC, mean within-fold AUC and LOAO results are not interchangeable.
 Publication and data-rights review and human adjudication remain open.
+The [Model 2 final intake](docs/algorithm_selection.md) imports reviewed code and
+aggregate findings from `7f22ac7`, not its Git ancestry: the original branch
+contains per-source prompt hashes in public history. They are omitted from the
+current aggregate and its publisher. The branch and tags remain as historical
+references; this does not remediate public history.
 The later [Fixed Template workbook](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md)
 remains local; its AI judgments are not human validation.
 

@@ -2,6 +2,29 @@
 
 Snapshot dated 2026-12-07. Model 1 owns integration. The three research branches remain available independently.
 
+## Final algorithm-selection intake
+
+Model 2 completed its follow-up at `7f22ac7`, with annotated tags
+`thesis/combined-method-selection-v1` and `thesis/llm-combined-pilot-v1`.
+Reviewed code, four experiment records, 117 aggregate metric rows, manifests,
+tests and the [final report](results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md)
+are integrated by content, not by a merge parent: the original pilot result
+contains per-source prompt hashes. They remain in the original branch and
+public history but are omitted from the current result and its publisher.
+The [manifest](results/algorithm_selection/EXP-LLM-COMBINED-001.manifest.json)
+keeps both historical and filtered result hashes and distinguishes original
+execution code from the current privacy-filtered publisher. The historical
+preliminary run used an earlier `run_nested.py` version; its manifest points to
+that commit, not the current implementation.
+
+On Train, nested Combined reached Macro-F1 .593 but mean-fold AUC .683, below
+Soft .711 and nested Content and Mask .718. The mask had positive weight in
+22/24 folds; structural reliance was not eliminated. The local eight-source
+LLM pilot did not show a Combined gain. The three-source preservation review
+is AI-only, not independent human validation. No new experiments were run
+for this intake. The historical five-arm Dev replay matched aggregate metrics,
+not proven exact historical inputs or per-source predictions.
+
 ## Train follow-up for Model 1
 
 `EXP-SEM-V2-TRAIN-GATE-005` found zero V2 wrapper candidates in 96 verified
@@ -26,7 +49,7 @@ See `artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_R
 | --- | --- | --- |
 | `research/semantic-narrative` | `1c307c6` | Semantic decomposition, mechanisms, external probes, protection adapter and the historical catalog. |
 | `research/oracle-and-semantic-noise` | `0d5c12e` | Oracle diagnostics, selective mask audit, annotation workbook generator, strict GPT-6.2 reconciliation. |
-| `research/semantic-evidence-followup` | `5a5f735` | Synthetic replay, Development coverage, Fixed Template audit and safe historical local LLM replay. The handoff commit itself is at tag `thesis/model2-integration-handoff-v1`. |
+| `research/semantic-evidence-followup` | `7f22ac7` | Final Train selection, local LLM and AI review handoff, plus earlier follow-ups; the original history contains per-source hashes and is not merged as a parent. |
 | `research/integrated-narrative-neutralization` | `d03914b` | Existing model integration base used by the oracle branch. |
 | `research/feature-noise-v2` | `e582453` | Existing feature-noise and blind audit checkpoint in the shared checkout. |
 | `research/evaluation-and-reproducibility` | `46f2b97` | Model 1 dependency for verified Fixed Template exports and structural experiments. |

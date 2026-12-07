@@ -1,5 +1,18 @@
 # Experiment index
 
+## Final Model 2 intake
+
+The registry now contains 274 distinct records and the metric registry 3,350
+rows. Four added experiments are `EXP-ALG-COMBINED-001`,
+`EXP-ALG-AUTHOR-PROBE-001`, `EXP-LLM-COMBINED-001`, and
+`EXP-FIXED-CODEX-TRAIN-004B`; 117 aggregate metric rows match the original
+Model 2 handoff. Its per-source prompt hashes are not included in the current
+pilot result. [Protocol and reproduction](docs/algorithm_selection.md) and
+[final Train-only report](results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md)
+explain separate linear and LLM protocols, limitations and the AI-only review.
+This intake copies reviewed artifacts rather than importing a Git parent that
+contains individual input hashes; the historical branch and tags remain intact.
+
 The historical source of `EXP-LLM-HISTORICAL-DEV-001` is also preserved as
 [`llm_historical_checkpoint.py`](artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_checkpoint.py).
 Its historical loader can read mixed Test inputs; it is an archive, not a safe
@@ -18,7 +31,7 @@ from a code or aggregate pointer.
 
 ## Integration update — 2026-12-07
 
-The registry now has 270 unique entries, including the later workbook and V2
+Before the final Model 2 intake, the registry had 270 unique entries, including the later workbook and V2
 diagnostics and the 12 entries in the [Model 2 archive catalog](MODEL2_SEMANTIC_CATALOG.md).
 These catalog IDs may overlap conceptually with earlier registry entries;
 they are preserved separately pending run-level reconciliation. Most entries remain
@@ -42,7 +55,7 @@ and field-level adjudication remain pending.
 The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
 The [final status](FINAL_RESEARCH_STATUS_HE.md) records remaining unknown fields
 and the LLM aggregate replay. In the current registry, 150 rows have unknown code
-and 61 have unknown results. The original 243-entry snapshot had 210 entries
+and 61 have unknown results; those counts remain unchanged after the four additions. The original 243-entry snapshot had 210 entries
 unverified at run level; adding archive records does not verify those runs.
 Since `6f3683e`, 24 separately identified archive records were added: 20 have
 a known code path and 21 have a known result or local-only result pointer. Two

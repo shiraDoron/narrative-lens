@@ -1,0 +1,86 @@
+{
+  "experiment_id": "EXP-LLM-COMBINED-001",
+  "scope": "one deterministic outer fold from existing Train only; eight hash-selected sources; no Dev/Test",
+  "model": {
+    "family": "Qwen 2.5 0.5B Instruct Q8_0 (local GGUF)",
+    "model_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+    "server_sha256": "cc3a6ec4d181bd35c7edbabfdb76d8a17f555e3ef648d3196688b4d6f2ab47b0"
+  },
+  "prompt_sha256": "8a897d0e34b1d2252e694f2b20edcaa2b48e6978e2886a4642555fff128eef80",
+  "runtime": {
+    "server": "llama.cpp llama-server 0.7.0-dev build 11887 commit 6050b467c",
+    "threads": 4,
+    "context": 8192,
+    "temperature": 0,
+    "seed": 20261207,
+    "constrained_labels": true
+  },
+  "fold": 0,
+  "fit_demos": 2,
+  "combined_nested_selection": "Combined Method|C=1|lambda=0|q=0.75|mask=1",
+  "arms": {
+    "Original": {
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.36507936507936506
+    },
+    "Few-Shot": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Fixed Template Soft": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Evidence Only": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Field Values Only": {
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.36507936507936506
+    },
+    "Content and Mask": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Combined Method": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    }
+  },
+  "distinct_query_hash_counts": {
+    "Original": 8,
+    "Few-Shot": 8,
+    "Fixed Template Soft": 8,
+    "Evidence Only": 8,
+    "Field Values Only": 8,
+    "Content and Mask": 8,
+    "Combined Method": 8
+  },
+  "distinct_representation_hash_counts": {
+    "Original": 8,
+    "Few-Shot": 8,
+    "Fixed Template Soft": 8,
+    "Evidence Only": 8,
+    "Field Values Only": 8,
+    "Content and Mask": 8,
+    "Combined Method": 8
+  },
+  "mean_distinct_representations_per_source": 7.0,
+  "unique_prompt_hashes_across_arms_per_source": 7.0,
+  "local_prompts": "local/algorithm_selection/llm_combined_pilot/prompts.jsonl (private, ignored)",
+  "local_predictions": "local/algorithm_selection/llm_combined_pilot/predictions.jsonl (private, ignored)",
+  "interpretation_limits": [
+    "Prompt-level portability pilot, not the same feature-weighting operation used by the linear classifier.",
+    "Eight sources from one author-held-out fold cannot establish a stable ranking.",
+    "The 0.5B quantized local model is a low-capacity proxy; no paid service or external API was used.",
+    "Anchored excerpts are lexical source spans, not validated semantic claims."
+  ]
+}
