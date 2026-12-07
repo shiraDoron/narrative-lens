@@ -256,6 +256,16 @@ def inventory() -> list[dict[str, str]]:
             results="artifacts/experiments/narrative_guard_audit_20261129/REPORT_HE.md",
             label_verification="Automatic screening; no human validation",
             limits="Small historical cohort; row-level source and rewrite outputs remain local; not reproduced."),
+        row(id="fixed-direct-pilot-local", name="Direct rewrite four-source pilot",
+            dataset="Historical Train", n="4", split="Train pilot", status="exploratory",
+            code="artifacts/experiments/fixed_template_repair_20261130/direct_audit.py",
+            results="local only: final_project/artifacts/experiments/fixed_template_repair_20261130/DIRECT_REPORT_HE.md",
+            label_verification="AI and automatic checks; no human validation",
+            limits="Qwen baseline shares judge model; revision used prior pilot errors; no independent confirmation."),
+        row(id="fixed-direct20-pilot-local", name="Direct rewrite 20-source pilot",
+            dataset="Historical Train", n="20", split="Train pilot", status="exploratory",
+            code="local only: final_project/artifacts/experiments/fixed_template_repair_20261130/direct20.py",
+            limits="Case-specific rewrite fragments remain local pending rights review; run not verified."),
     ])
     archive = Path("artifacts/experiments/narrative_semantic_decomposition/model2_archive_manifest.json")
     if archive.exists():

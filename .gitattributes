@@ -21,3 +21,9 @@ artifacts/experiments/narrative_guard_audit_20261129/anchor_scores.json -text
 artifacts/experiments/fixed_template_20261130/audit_qc.py -text
 artifacts/experiments/fixed_template_20261130/llama_extract.py -text
 artifacts/experiments/fixed_template_20261130/plot.py -text
+artifacts/experiments/fixed_template_repair_20261130/compare.py -text
+artifacts/experiments/fixed_template_repair_20261130/diagnostics.py -text
+artifacts/experiments/fixed_template_repair_20261130/direct_audit.py -text
+artifacts/experiments/fixed_template_repair_20261130/direct_classifiers.py -text
+artifacts/experiments/fixed_template_repair_20261130/direct_frozen_audit.py -text
+artifacts/experiments/fixed_template_repair_20261130/DIRECT_PROTOCOL.md -text
