@@ -16,6 +16,7 @@ not real Test data. See the mixed-archive caveat below.
 | Metric registry | 3,188 entries; 24 latest entries match publisher output and aggregate source paths | Not a full numerical audit |
 | Model 2 archive and new manifests | 83 distinct normalized hash checks passed | Historical code, aggregate files and handoff; BOM removed and CRLF normalized to LF; no private data hashes read |
 | Model 2 tag updates | 8 annotated tag targets verified; 6 representative artifacts checked | Not full reproduction or privacy review |
+| Remote tag objects | 27 research tags match origin; one local archive tag absent remotely | Pre-clean archive not published pending rights/privacy review |
 | Research branch ancestry | 8 named/remote histories present | Local Git ancestry, not content-rights approval |
 | Research tags | 17 representative artifact paths present | One representative artifact per annotated tag; not full reproduction |
 | Raw data and review-key history | Paths found in public history | Content/rights not verified; main merge blocked |

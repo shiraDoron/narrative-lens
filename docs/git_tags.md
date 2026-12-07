@@ -3,6 +3,9 @@
 Targets are commit IDs; existing annotated tags were not changed. The archive
 tag is lightweight. Each listed research tag was checked for a representative
 artifact at its target, not for complete reproduction or distribution rights.
+All 27 research tags matched their remote tag objects at the integration check.
+The local `archive/pre-clean-history-2026-09-10` tag is not on origin; it was
+not pushed because the pre-clean history has not passed privacy and rights review.
 
 | Tag | Target | Representative artifact or scope |
 | --- | --- | --- |

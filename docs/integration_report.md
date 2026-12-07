@@ -15,7 +15,8 @@ probe) were merged subsequently, followed by handoff and partial replay
 checkpoint `a08104e`. The integration branch does not rewrite, delete or move
 historical branches or tags. Backup/rewrite history branches were not merged:
 their relationship to the cleaned baseline and publication rights require
-separate review.
+separate review. The local pre-clean archive tag is not present on origin and
+was intentionally not pushed without that review.
 
 The six pre-existing worktrees were inspected. Five had no tracked or
 non-ignored untracked changes; `final_project` had 2 modified and 305 untracked
