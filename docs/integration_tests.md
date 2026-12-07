@@ -234,3 +234,9 @@ prove that every remaining item is rights-cleared. The 21 identified paths in
 existing public `main` history and prior public Test-related exposure remain a
 separate historical issue. Squash does not rewrite that history. No Test data
 or mixed-split archive was opened in this checkpoint.
+
+
+
+## Final main verification - 2026-12-07
+
+PR #2 was squash-merged at `0020f67047d6ea712ec3e964ac2f2884634abfd6`. The post-merge documentation commit `c49375f5be80b795371d0081f4fe5df33d4bfdd8` passed GitHub Actions run `47909086178`; the complete CI job succeeded. The annotated central tag `thesis/consolidated-research-v1` points to `c49375f` and was verified on `origin`. The local suite passed 135 tests. Branch/worktree deletion followed verified opaque backups and a 100-ref pre-prune Git bundle; details and hashes are in `closure_remainder_20261207.md`.

@@ -1,13 +1,14 @@
 # Research tag map
 
 The integration closure remainder is documented at
-[`docs/closure_remainder_20261207.md`](closure_remainder_20261207.md). No
-consolidated-main tag is created while privacy and rights clearance is pending.
+[`docs/closure_remainder_20261207.md`](closure_remainder_20261207.md). The
+current-tree consolidation tag was created after the sanitized snapshot passed
+CI. It does not clear or rewrite historical public Git objects.
 
 Targets are commit IDs; existing annotated tags were not changed. The archive
 tag is lightweight. Each listed research tag was checked for a representative
 artifact at its target, not for complete reproduction or distribution rights.
-All 27 research tags matched their remote tag objects at the integration check.
+All 27 historical research tags matched their remote tag objects at the earlier integration check. The consolidated tag was verified remotely after creation.
 The local `archive/pre-clean-history-2026-09-10` tag is not on origin; it was
 not pushed because the pre-clean history has not passed privacy and rights review.
 
@@ -43,6 +44,7 @@ not pushed because the pre-clean history has not passed privacy and rights revie
 | thesis/full-integration-review-v2 | e513458 | Review snapshot following the first six Model 2 updates; before the handoff and checkpoint |
 | thesis/reviewed-local-code-v1 | b91b92b | All 79 absent code/document paths reviewed; 58 archived and 21 kept local; other artifact review incomplete |
 | thesis/model2-train-followup-replay-v1 | f007d98 | Train V2 gate diagnostic, direct AI review and five-arm aggregate replay; exact historical inputs unverified |
+| thesis/consolidated-research-v1 | c49375f | Sanitized, CI-verified consolidated `main` snapshot; historical rights remain unresolved |
 
 For safe reproduction, inspect the tag in a separate worktree and follow the
 specific report and [reproduction guide](reproducibility.md). Several historical

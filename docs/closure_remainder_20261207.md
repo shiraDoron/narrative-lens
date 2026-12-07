@@ -77,8 +77,7 @@ prove every uncommitted artifact was preserved, and the newer Model 2 branch
 has unique work not in this PR. Do not merge it without coordinating with
 Model 2. No branch or worktree is proposed for deletion on ancestry alone.
 
-PR #2 remains open. Do not merge it or create a consolidated `main` tag until
-the release blockers in `privacy_rights_assessment.md` are resolved. In
+At this earlier checkpoint, PR #2 was still open and the historical privacy/rights blockers had not been resolved. The final post-merge and tag state is recorded in the final checkpoints below. In
 particular, public history already contains raw-data paths and review-key-named
 files whose contents and licenses have not been established. Historical Test
 exposure is documented and cannot be undone by this inventory. No branch,
@@ -103,8 +102,7 @@ worktree, history, or existing tag was deleted, rewritten, or force-pushed.
    audit reports record prior Test access; no rerun can restore a closed-Test
    history.
 
-Until these items are answered, the safe disposition for unresolved content
-is local-only, and PR #2 stays unmerged. Do not delete local source material;
+At this earlier checkpoint, PR #2 remained unmerged pending the owner actions above. The final consolidation status is recorded below. Do not delete local source material;
 preserve it under the existing access controls pending review.
 
 ## Candidate cleanup and preservation checkpoint — 2026-12-07
@@ -130,4 +128,19 @@ preserve it under the existing access controls pending review.
 - PR #2 was marked ready and squash-merged to `main` at `0020f67047d6ea712ec3e964ac2f2884634abfd6`. The source branch was not used as a merge parent.
 - Candidate CI passed at `60ec893` (GitHub Actions run `47908086132`); local tests passed 135/135. The candidate cleanup checkpoint and backup hashes are in `privacy_rights_assessment.md` and `integration_tests.md`.
 - The merge removes the inventoried and filtered artifacts from the current `main` tree. It does not rewrite `main`'s older history. The 21 identified paths already in public `main` history and previously documented Test-related exposure remain historical rights questions.
-- The repository workflow policy is present in both `README.md` and `AGENTS.md`. Branch retirement is pending after verification of the local ref bundle and worktree backups.
+- The repository workflow policy is present in both `README.md` and `AGENTS.md`. Branch and worktree retirement was completed after verification of the local ref bundle and worktree backups, as detailed below.
+
+
+
+## Final branch and backup verification - 2026-12-07
+
+- Final `main` before this documentation update: `c49375f5be80b795371d0081f4fe5df33d4bfdd8`, confirmed equal to `origin/main`. The annotated tag `thesis/consolidated-research-v1` points to that commit; remote tag object `3106270716ecb2882218961ea91678108f748683` and peeled target were verified.
+- GitHub CI passed on the merged candidate (`60ec893`, run `47908086132`) and on `main` (`c49375f`, run `47909086178`). Local suite: 135 passed.
+- The all-refs pre-prune bundle verified with 100 refs; SHA-256 `eeb0de60061cea219db779d0cd7663af263e0cf643e5f9ad93d4bdd9e017b232`. Its checksum sidecar SHA-256 is `590e03f43b6870a3eaaabc57c94450f640efe1790133f0b784f1329150a86ec8`.
+- The seven worktrees were inventoried. Every modified, untracked or ignored file was covered by the opaque local backups; the final coverage check found zero unbacked status files. The additional ignored-file manifest has 17 files / 2,728 bytes and SHA-256 `c8b357d576936d4b78cec49579b29eb57055faa519e7588249d77e767160a987`.
+- Six linked worktrees were removed after backup verification. The primary `final_project` checkout was retained and switched to `main` after clearing only backed-up modifications and ignored/untracked material. Exactly one worktree remains.
+- All local and remote non-main branch refs, including `thesis-hardening`, were deleted after bundle verification. Only `main` remains locally and on `origin`; no `develop` branch exists. No tag was overwritten and no history was rewritten.
+
+### Historical-rights decision still required
+
+The owner/data steward must decide whether continued public availability is authorized for the 21 identified source/key paths already reachable from earlier public `main` commits, the two per-text audit records on prior public research refs, and the previously documented Test-related history. Confirming distribution rights permits the repository to remain public with existing history. If distribution is not authorized, a separate explicit approval is required for a scoped history-rewrite/removal plan; that would require rewriting/pushing new history, may invalidate existing commit IDs/tags, and cannot recall clones, caches or prior downloads. The current squash did not change any historical objects.

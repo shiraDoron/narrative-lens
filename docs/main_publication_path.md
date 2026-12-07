@@ -77,3 +77,11 @@ requires a separate owner decision and cannot be cleaned merely by squashing.
 PR #2 was squash-merged into public `main` at `0020f67047d6ea712ec3e964ac2f2884634abfd6`. The candidate current tree excluded the 23 inventoried paths and the additional backed-up unreviewed/sensitive artifacts described in `privacy_rights_assessment.md`. Candidate CI passed at `60ec893`; the local suite passed 135 tests. The merge did not rewrite history.
 
 A separate owner/data-steward decision remains for the identified material already reachable from public history: confirm that public redistribution may continue, or explicitly authorize a scoped history rewrite/removal plan. Without that decision, the repository's current snapshot is cleaner, but historical rights clearance cannot be claimed. A history rewrite would not recall clones, downloads, or caches and would require a separate operation after explicit approval.
+
+
+
+The legacy branch/worktree retirement has since completed after the pre-prune
+bundle and opaque artifact backups were verified. The public repository now has
+only `main`; no history was rewritten. The open decision is strictly about
+continued public availability of historical objects already reachable through
+older commits/tags, not the sanitized current snapshot.

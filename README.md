@@ -63,8 +63,7 @@ Publication and data-rights review and human adjudication remain open.
 The [Model 2 final intake](docs/algorithm_selection.md) imports reviewed code and
 aggregate findings from `7f22ac7`, not its Git ancestry: the original branch
 contains per-source prompt hashes in public history. They are omitted from the
-current aggregate and its publisher. The branch and tags remain as historical
-references; this does not remediate public history.
+current aggregate and its publisher. The remote research branch was retired after preserving its commits in a local pre-prune bundle; existing tags still reference historical public objects. This does not remediate public history.
 The later [Fixed Template workbook](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md)
 remains local; its AI judgments are not human validation.
 
@@ -98,11 +97,7 @@ final Test records has not been independently established.
   credentials, and unapproved material out of Git. Follow the task's frozen
   split rules; do not inspect Test data unless specifically authorized.
 
-This policy is effective immediately. Legacy research branches and worktrees
-from the earlier workflow still exist and have not been automatically pruned:
-some contain uncommitted work, unique commits, or unresolved privacy/rights
-review. Do not create additional branches; retire legacy references only after
-their contents and release status have been checked.
+This policy is effective immediately. The legacy research branch refs and linked worktrees were retired after checksum-verified backup of uncommitted/ignored artifacts and a complete local Git refs bundle. Only `main` remains locally and remotely; no `develop` branch exists. Existing tags and old commits remain public; historical rights issues are documented and unresolved.
 
 > Current working scope (2026-11-10): text-level Left/Right is provisional, not broad narrative classification. Author-ID predictability does not establish classifier reliance on author style or improved unseen-author generalization. See [task scope, proposed human criteria and training handoff](WORKING_TASK_AND_TRAINING_HANDOFF_HE.md). Historical results below are retained unchanged.
 
