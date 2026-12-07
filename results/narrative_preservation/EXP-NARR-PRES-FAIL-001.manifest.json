@@ -1,0 +1,32 @@
+{
+  "experiment_id": "EXP-NARR-PRES-FAIL-001",
+  "title": "Narrative preservation failure analysis and blind audit protocol",
+  "status": "completed_synthesis; no new source-level experiment",
+  "date": "2026-12-07",
+  "base_commit": "d75a5af",
+  "code": [
+    "experiments/narrative_preservation/prepare_blind_pack.py",
+    "tests/test_narrative_preservation_pack.py"
+  ],
+  "reports": [
+    "docs/narrative_preservation_failure_analysis_he.md",
+    "docs/narrative_preservation_protocol_he.md"
+  ],
+  "evidence_inputs": {
+    "results/workbook_reconciliation.json": "published aggregate; includes AI-only pair and span audit summaries",
+    "results/template_structure/aggregate.json": "published Train aggregate; no row-level outputs",
+    "results/semantic_audit/semantic_audit_aggregate.json": "published aggregate; GPT-6.2 AI span labels, not human validation",
+    "results/semantic_evidence_recheck_aggregate.json": "published aggregate; GPT-6.2 AI span labels, not human validation",
+    "results/structural_shortcut/PRESERVATION_HE.md": "historical aggregate interpretation",
+    "results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md": "Train-only aggregate comparison"
+  },
+  "split": "Train-only evidence where classifier results are discussed; no Test opened",
+  "privacy": "No source texts, row-level labels, predictions, matching keys, or local review files included",
+  "human_validation": "None found; existing preservation judgments are explicitly identified as AI or automated checks",
+  "limitations": [
+    "No source-level public join links preservation judgments to saved classifier decisions.",
+    "Historical AI audits are small, selected, and do not establish population rates.",
+    "The report synthesizes prior aggregates; it does not rerun their analyses.",
+    "The blind-pack utility has synthetic tests only and was not run on corpus data."
+  ]
+}
