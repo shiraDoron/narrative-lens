@@ -123,3 +123,7 @@ local/
 /artifacts/experiments/uniform_style_20261130/run01/embedding_sensitivity.json
 /artifacts/experiments/uniform_style_20261130/run01/predictions.json.gz
 /artifacts/experiments/uniform_style_20261130/run01/results.json
+
+# Independent AI review decisions and disagreement evidence are local-only.
+/artifacts/experiments/independent_evaluation/model2_blind_audit/blind_decisions_*.jsonl
+/artifacts/experiments/independent_evaluation/model2_blind_audit/human_review_queue.jsonl

@@ -15,6 +15,8 @@ replacements. The [per-path dependencies](docs/privacy_path_dependencies.csv)
 and [recovery guide](docs/reproducibility.md#restricted-historical-inputs)
 describe remaining local requirements. Other publication questions and public
 history remain unresolved.
+Another AI agreement summary now retains only the count of duplicate groups;
+its previously tracked per-item identifiers remain in public history.
 
 ## Research integration snapshot — 2026-12-07
 

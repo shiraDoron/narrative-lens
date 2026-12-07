@@ -15,6 +15,9 @@ CSVs and 17 key-named files. The two audit files occur on research branches.
 Their names and existence do not establish the nature of the data, consent,
 actual exposure of identities, or distribution rights. Content was not
 reopened for this assessment. Other sensitive paths may exist.
+Separately, a tracked historical AI agreement summary contained four groups
+of individual duplicate IDs. Its current version retains the group count only;
+the original remains in public Git history and in a restricted local backup.
 
 ## Local material and publication decisions
 
@@ -40,14 +43,13 @@ reopened for this assessment. Other sensitive paths may exist.
 - The historical `controlled_few_shot/export_versions.py` was individually
   inspected and preserved without data; its required inputs and outputs remain
   local. The script is an archive, not permission to publish its output.
-  Later individual decisions are recorded in [the artifact review](artifact_review_20261207.csv):
-  74 reviewed artifacts were preserved, 22 fully read artifacts and seven
-  partially or metadata-only reviewed artifacts remain local. The 165 other
-  paths not yet individually reviewed are not cleared for publication.
+  Later individual decisions are recorded in [the artifact review](artifact_review_20261207.csv).
+  Partial and metadata-only decisions are not full content reviews or publication
+  clearance.
   A `.py`, `.md` or `.json` extension alone is not permission to publish.
 - The [current snapshot reconciliation](local_artifact_current.md) identifies
-  204 snapshot paths without individual review records, including a
-  category-derived set of 165 remaining data and related paths. This does not
+  121 snapshot paths without individual review records, including a
+  category-derived set of 109 remaining data and related paths. This does not
   exhaust ignored stores. Nine known later Model 2 files are listed in
   [its local manifest](local_model2_20261207.csv).
 

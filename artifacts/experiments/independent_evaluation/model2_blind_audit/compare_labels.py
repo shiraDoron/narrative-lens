@@ -116,7 +116,7 @@ def main():
         "consensus_binary_coverage": round(len(consensus) / len(common), 3),
         "agreement_by_my_certainty": by_certainty,
         "confusion_rows_mine_cols_model2": confusion,
-        "text_duplicate_groups": text_duplicates(),
+        "text_duplicate_group_count": len(text_duplicates()),
     }
     (HERE / "label_agreement_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 

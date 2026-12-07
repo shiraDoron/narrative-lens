@@ -61,6 +61,15 @@ mixed holdout data and must not be opened during a closed-Test session.
 Uniform Style review packets, diagnostic pairs and detailed predictions also
 remain local. Its historical loader reads mixed splits before filtering.
 
+The historical AI label-agreement summary previously included four groups of
+individual duplicate IDs. The tracked summary now retains only the group
+count; all other aggregate fields are unchanged. The original is backed up
+under `thesis-private-backups-20261207/train-semantic-audits/model2-blind-agreement/`,
+with SHA-256 verified and access limited to the current Windows user and
+SYSTEM. AI decision files and the disagreement queue remain local and ignored.
+Previous Git commits still contain the original identifiers; this cleanup
+does not rewrite history or establish human validation.
+
 ## Restricted historical inputs
 
 The four mixed-split raw CSVs and 17 review keys are local-only. The originals

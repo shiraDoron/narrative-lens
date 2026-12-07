@@ -1,5 +1,16 @@
 # Integration checks — 2026-12-07
 
+## AI agreement privacy cleanup
+
+The previously tracked AI agreement summary contained four groups of
+individual duplicate identifiers. After a private checksum-verified backup,
+the current tracked summary retains the count only and every other aggregate
+field remains unchanged. Synthetic regression checks that future summaries do
+not include duplicate-group IDs; the decision and disagreement files remain
+local-only. The closed-Test offline suite passed **134 tests, 4 subtests**;
+Ruff passed on the updated publisher and tests. This does not remove identifiers
+from historical Git objects.
+
 ## Historical paired Train aggregate
 
 The offline integration suite passed **133 tests, 4 subtests** using the

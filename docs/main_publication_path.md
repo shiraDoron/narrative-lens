@@ -47,6 +47,9 @@ separate access-controlled local directory; each copy matched the source's
 SHA-256 before and after copying. Checksums and Git blob IDs are in the private
 backup manifest. The files remain present locally, but are removed from the
 index and ignored. Their content was not displayed, decoded or analyzed.
+Another historical AI agreement summary contained individual duplicate IDs;
+its original is privately backed up and its current tracked replacement contains
+only the duplicate-group count. Old commits still retain the original.
 The repository and historical commits remain public; this cleanup does not
 resolve historical exposure or prove the rest of the tree is cleared.
 

@@ -60,22 +60,5 @@
       "U": 20
     }
   },
-  "text_duplicate_groups": [
-    [
-      "D026",
-      "E05"
-    ],
-    [
-      "D045",
-      "E04"
-    ],
-    [
-      "D055",
-      "E01"
-    ],
-    [
-      "D066",
-      "E03"
-    ]
-  ]
+  "text_duplicate_group_count": 4
 }
