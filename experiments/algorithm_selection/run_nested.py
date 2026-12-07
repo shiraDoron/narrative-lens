@@ -7,6 +7,7 @@ import csv
 import hashlib
 import itertools
 import json
+from collections import OrderedDict
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -41,6 +42,8 @@ GROUPS = (FIELDS[:4], FIELDS[4:9], FIELDS[9:])
 TEXT_ARMS = ("Original", "Few-Shot", "Fixed Template Soft", "Evidence Only", "Field Values Only")
 FAMILY_ORDER = (*TEXT_ARMS, "Content and Mask", "Combined Method")
 C_FIXED = 1.0
+_TRAIN_CACHE: OrderedDict[tuple[tuple[str, ...], tuple[str, ...]], dict[str, Any]] = OrderedDict()
+_TRAIN_CACHE_LIMIT = 24
 
 
 @dataclass(frozen=True)
@@ -150,6 +153,20 @@ def _vectorize(train_texts: list[str], test_texts: list[str]):
         return csr_matrix((len(train_texts), 1)), csr_matrix((len(test_texts), 1))
 
 
+def _fit_vectorizer(train_texts: list[str]):
+    vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=2)
+    try:
+        return vectorizer, vectorizer.fit_transform(train_texts)
+    except ValueError as exc:
+        if "empty vocabulary" not in str(exc).lower() and "no terms remain" not in str(exc).lower():
+            raise
+        return None, csr_matrix((len(train_texts), 1))
+
+
+def _transform(vectorizer, texts: list[str]):
+    return vectorizer.transform(texts) if vectorizer is not None else csr_matrix((len(texts), 1))
+
+
 def _text_set(sources: list[Source]) -> TextSet:
     return TextSet(
         row_ids=[s.pair.row_id for s in sources],
@@ -163,20 +180,38 @@ def _text_set(sources: list[Source]) -> TextSet:
 
 
 def split_features(train: list[Source], test: list[Source]) -> dict[str, Any]:
-    cache: dict[str, Any] = {"matrix": {}, "combined": {}, "mask_train": np.stack([s.mask for s in train]),
-                             "mask_test": np.stack([s.mask for s in test])}
+    # Inner folds from different outer folds can share fit IDs while having different
+    # held-out sources. Key the fitted state by both sides so cached test transforms
+    # and masks can never leak across those distinct splits.
+    key = (tuple(sorted(s.pair.row_id for s in train)),
+           tuple(sorted(s.pair.row_id for s in test)))
+    base = _TRAIN_CACHE.get(key)
+    if base is None:
+        fitted = {}
+        for arm in TEXT_ARMS:
+            train_texts = ([s.pair.original for s in train] if arm == "Few-Shot"
+                           else [_arm_text(s, arm) for s in train])
+            fitted[arm] = _fit_vectorizer(train_texts)
+        state = build_state(_text_set(train), seed=SEED)
+        base = {"fitted": fitted, "state": state, "mask_train": np.stack([s.mask for s in train]),
+                "combined_content": {}}
+        _TRAIN_CACHE[key] = base
+        _TRAIN_CACHE.move_to_end(key)
+        while len(_TRAIN_CACHE) > _TRAIN_CACHE_LIMIT:
+            _TRAIN_CACHE.popitem(last=False)
+    else:
+        _TRAIN_CACHE.move_to_end(key)
+    matrix = {}
     for arm in TEXT_ARMS:
-        if arm == "Few-Shot":
-            # Match the frozen Model 1 baseline: fit Original, score Few-Shot rewrites.
-            cache["matrix"][arm] = _vectorize([s.pair.original for s in train],
-                                               [s.pair.few_shot for s in test])
-        else:
-            cache["matrix"][arm] = _vectorize([_arm_text(s, arm) for s in train],
-                                               [_arm_text(s, arm) for s in test])
-    state = build_state(_text_set(train), seed=SEED)
-    cache["state"] = state
-    cache["orig"] = (state.X, state.vectorizer.transform([s.pair.original for s in test]).toarray())
-    cache["mask_only"] = (cache["mask_train"], cache["mask_test"])
+        test_texts = ([s.pair.few_shot for s in test] if arm == "Few-Shot"
+                      else [_arm_text(s, arm) for s in test])
+        vectorizer, x_train = base["fitted"][arm]
+        matrix[arm] = (x_train, _transform(vectorizer, test_texts))
+    state = base["state"]
+    mask_test = np.stack([s.mask for s in test])
+    cache: dict[str, Any] = {"matrix": matrix, "combined": {}, "mask_train": base["mask_train"],
+                             "mask_test": mask_test, "state": state, "base": base,
+                             "orig": (state.X, state.vectorizer.transform([s.pair.original for s in test]).toarray())}
     return cache
 
 
@@ -186,26 +221,32 @@ def combined_matrix(cache: dict[str, Any], candidate: Candidate):
     if key in cache["combined"]:
         return cache["combined"][key]
     state = cache["state"]
-    noise = noise_score(state)
-    is_protected = protected_features(state)
-    eligible = ~is_protected
-    score_cut = float(np.quantile(noise[eligible], cfg["noise_quantile"])) if eligible.any() else 1.0
-    candidate_features = eligible & (noise >= score_cut)
-    effective = noise * candidate_features
-    factor_train = 1.0 - cfg["strength"] * effective[None, :] * (1.0 - state.sem)
-    test_texts = cache["test_texts"]
-    sem_test = protection_matrix(state.vectorizer, [s.evidence for s in test_texts])
-    factor_test = 1.0 - cfg["strength"] * effective[None, :] * (1.0 - sem_test)
-    content_train = state.X * factor_train
-    content_test = cache["orig"][1] * factor_test
+    content_key = (cfg["strength"], cfg["noise_quantile"])
+    content = cache["base"]["combined_content"].get(content_key)
+    if content is None:
+        noise = noise_score(state)
+        is_protected = protected_features(state)
+        eligible = ~is_protected
+        score_cut = float(np.quantile(noise[eligible], cfg["noise_quantile"])) if eligible.any() else 1.0
+        candidate_features = eligible & (noise >= score_cut)
+        effective = noise * candidate_features
+        factor_train = 1.0 - cfg["strength"] * effective[None, :] * (1.0 - state.sem)
+        test_texts = cache["test_texts"]
+        sem_test = protection_matrix(state.vectorizer, [s.evidence for s in test_texts])
+        factor_test = 1.0 - cfg["strength"] * effective[None, :] * (1.0 - sem_test)
+        content_train = state.X * factor_train
+        content_test = cache["orig"][1] * factor_test
+        content = {"fit": content_train, "test": content_test,
+                   "diagnostic": {"candidate_features": int(candidate_features.sum()),
+                                  "downweighted_features": int(np.any(factor_train < 1.0, axis=0).sum()),
+                                  "protection_rate": float(state.sem.mean()), "score_cut": score_cut}}
+        cache["base"]["combined_content"][content_key] = content
+    content_train, content_test = content["fit"], content["test"]
     beta = cfg["mask_weight"]
     x_train = np.hstack((content_train, cache["mask_train"] * beta))
     x_test = np.hstack((content_test, cache["mask_test"] * beta))
     result = {"fit": x_train, "test": x_test, "content_fit": content_train,
-              "content_test": content_test,
-              "diagnostic": {"candidate_features": int(candidate_features.sum()),
-                             "downweighted_features": int(np.any(factor_train < 1.0, axis=0).sum()),
-                             "protection_rate": float(state.sem.mean()), "score_cut": score_cut}}
+              "content_test": content_test, "diagnostic": content["diagnostic"]}
     cache["combined"][key] = result
     return result
 
@@ -284,6 +325,8 @@ def nested_train(sources: list[Source], output_dir: Path) -> dict[str, Any]:
         "Combined Method": "Combined Method|C=1|lambda=1|q=0.9|mask=0",
     }
     prob_records: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    fold_auc: dict[str, list[float]] = defaultdict(list)
+    fold_prediction_records: list[dict[str, Any]] = []
     y_by_id: dict[str, int] = {}
     author_by_id: dict[str, str] = {}
     selection_records = []
@@ -308,20 +351,33 @@ def nested_train(sources: list[Source], output_dir: Path) -> dict[str, Any]:
             if candidate.name in fixed_names.values():
                 pred = score(candidate, cache, y_fit)
                 arm = candidate.family
+                y_held = labels_to_binary([s.pair.label for s in held])
+                if len(np.unique(y_held)) == 2:
+                    fold_auc[arm].append(float(roc_auc_score(y_held, pred)))
                 for source, probability in zip(held, pred, strict=True):
                     prob_records[arm][source.pair.row_id].append(float(probability))
                     y_by_id[source.pair.row_id] = int(source.pair.label == "Right-wing")
                     author_by_id[source.pair.row_id] = source.pair.author
+                    fold_prediction_records.append({"fold": fold_idx, "method": arm,
+                                                    "row_id": source.pair.row_id,
+                                                    "y": int(source.pair.label == "Right-wing"),
+                                                    "p_right": float(probability)})
         chosen_this_fold = {}
         for family, candidate_name in selected["chosen"].items():
             candidate = lookup[candidate_name]
             matrices = matrices_for(candidate, cache)
             pred = score(candidate, cache, y_fit)
             key = "nested|" + family
+            if len(np.unique(y_held)) == 2:
+                fold_auc[key].append(float(roc_auc_score(y_held, pred)))
             for source, probability in zip(held, pred, strict=True):
                 prob_records[key][source.pair.row_id].append(float(probability))
                 y_by_id[source.pair.row_id] = int(source.pair.label == "Right-wing")
                 author_by_id[source.pair.row_id] = source.pair.author
+                fold_prediction_records.append({"fold": fold_idx, "method": key,
+                                                "row_id": source.pair.row_id,
+                                                "y": int(source.pair.label == "Right-wing"),
+                                                "p_right": float(probability)})
             mask_pred = _mask_predictions(matrices["content_fit"], matrices["content_test"],
                                           cache["mask_train"], len(FIELDS))
             for source, prediction in zip(held, mask_pred, strict=True):
@@ -339,6 +395,9 @@ def nested_train(sources: list[Source], output_dir: Path) -> dict[str, Any]:
         p = np.asarray([np.mean(rows[rid]) for rid in ids])
         methods[name] = classification_metrics(y, p)
         methods[name]["fixed_sources"] = len(ids)
+        methods[name]["mean_fold_auc"] = (float(np.mean(fold_auc[name]))
+                                           if fold_auc.get(name) else None)
+        methods[name]["fold_auc_count"] = len(fold_auc.get(name, []))
 
     mask_recovery = {}
     for family, rows in mask_prob.items():
@@ -365,6 +424,10 @@ def nested_train(sources: list[Source], output_dir: Path) -> dict[str, Any]:
     with private_path.open("x", encoding="utf-8") as handle:
         for record in private_predictions:
             handle.write(json.dumps(record) + "\n")
+    fold_path = output_dir / "nested_fold_predictions.jsonl"
+    with fold_path.open("x", encoding="utf-8") as handle:
+        for record in fold_prediction_records:
+            handle.write(json.dumps(record) + "\n")
     result = {
         "experiment_id": "EXP-ALG-COMBINED-001",
         "scope": "96 existing Train sources; 24 shared LPAO outer folds; inner Train-only LPAO selection",
@@ -385,6 +448,9 @@ def nested_train(sources: list[Source], output_dir: Path) -> dict[str, Any]:
                                        for j, field in enumerate(FIELDS)},
         "fold_selections": selection_records,
         "private_predictions_path": "local/algorithm_selection/nested_predictions.jsonl (local-only, ignored)",
+        "private_fold_predictions_path": "local/algorithm_selection/nested_fold_predictions.jsonl (local-only, ignored)",
+        "auc_estimands": {"roc_auc": "AUC of per-source probability averaged over overlapping outer folds",
+                          "mean_fold_auc": "Unweighted mean AUC across outer folds; matches Model 1 reporting"},
         "limitations": [
             "Lexical evidence detection is conservative and incomplete; it is not entailment or human validation.",
             "The explicit mask channel may carry narrative, author and extractor information; no causal interpretation is claimed.",

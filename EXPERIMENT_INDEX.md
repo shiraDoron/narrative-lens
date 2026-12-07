@@ -85,3 +85,13 @@ The configuration and checksums are available for [reproduction](docs/template_s
 | structural-extractor-stability-v1 | [Paired extractor pilot](results/structural_shortcut/EXTRACTOR_HE.md) | [Manifest](results/structural_shortcut/structural-extractor-stability-v1.manifest.json) |
 
 See the [reproduction instructions](docs/structural_shortcut.md).
+
+## Algorithm selection follow-up
+
+`EXP-FIXED-CODEX-TRAIN-004B` adds a blinded-to-classifier-output AI review of
+three additional Train sources (six Soft/Ultra renderings and 39 field cells).
+The local decisions and source text remain ignored; the [aggregate](results/algorithm_selection/fixed_codex_train_review_8_10.json)
+and [manifest](results/algorithm_selection/EXP-FIXED-CODEX-TRAIN-004B.manifest.json)
+are versioned. This is exploratory AI review, not human validation. Nested
+Train-only algorithm comparison and local LLM portability pilot are in progress;
+their reports will be linked here when complete.

@@ -1,4 +1,5 @@
 import unittest
+from types import SimpleNamespace
 
 from experiments.algorithm_selection.run_nested import (
     C_FIXED,
@@ -8,6 +9,7 @@ from experiments.algorithm_selection.run_nested import (
 )
 from neutralization.semantic_decomposition.anchored_evidence import extract_anchored_evidence
 from neutralization.semantic_decomposition.semantic_mask import protected_spans
+from experiments.algorithm_selection.run_llm_pilot import ARMS, build_prompt, representation
 
 
 class AlgorithmSelectionTests(unittest.TestCase):
@@ -34,6 +36,23 @@ class AlgorithmSelectionTests(unittest.TestCase):
         text = 'Morgan said "The measure may cost 20 dollars."'
         representation = extract_anchored_evidence(text)
         self.assertEqual(protected_spans(representation), [text])
+
+    def test_llm_arms_change_the_actual_query_representation(self):
+        text = "Morgan said the policy may affect 20 families."
+        source = SimpleNamespace(
+            pair=SimpleNamespace(original=text, few_shot="It may affect twenty families.", label="Left-wing"),
+            soft="Topic: public policy. Claim: a policy may affect 20 families.",
+            values="public policy affect 20 families",
+            mask=[1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+            evidence=extract_anchored_evidence(text),
+        )
+        views = {arm: representation(source, arm) for arm in ARMS}
+        self.assertEqual(len(views), 7)
+        self.assertGreaterEqual(len(set(views.values())), 6)
+        self.assertNotEqual(views["Original"], views["Combined Method"])
+        prompt = build_prompt("Combined Method", [], views["Combined Method"])
+        self.assertIn("Query representation (Combined Method)", prompt)
+        self.assertIn("Morgan said the policy may affect 20 families.", prompt)
 
 
 if __name__ == "__main__":

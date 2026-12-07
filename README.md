@@ -30,6 +30,7 @@ current next step. AI review is not human validation; the final Test remains clo
 | AI workbook reconciliation | 106 labels; 40 Original/Few-Shot pairs | 40/106 label agreement; 36/40 pairs marked preserved | AI-vs-AI, partial prior exposure; not human validation or Fixed Template review |
 | Semantic Protector V2 coverage | 43 Development sources and their 43 Few-Shot rewrites | 0 edits; all 30 AI-panel evidence texts broadly protected | No demonstrated selectivity, classification gain, or human verification |
 | Fixed Template qualitative AI review | 8 sources, 16 Soft/Ultra pairs | 72/144 axis judgments agreed between two AI reviews | Partial prior exposure; small sample, no human gold |
+| Additional prediction-blind Fixed Template review | 3 Train sources, 6 renderings, 39 field cells | 11 direct and 11 partial field supports; 12 empty; 4 reasonable inferences; 1 unsupported/wrong role | AI review only; not human validation; see [aggregate and manifest](results/algorithm_selection/fixed_codex_train_review_8_10.json) |
 
 Use the [metrics registry](results/metrics_registry.csv) for the corresponding
 estimands; pooled AUC, mean within-fold AUC and LOAO results are not interchangeable.
