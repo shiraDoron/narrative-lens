@@ -18,7 +18,8 @@ directory `thesis-private-backups-20261207/train-semantic-audits/` preserving
 their repository-relative paths. The original hashes are
 `3F48DE7531D657519005F4DB99B455DECC627CF03DD31FD4DB0F97CD358354D8`
 and `125F2F0250271F763877C4EC1D51B615DAB09EA7A82D7F4E5EB3E89C2B184F55`,
-respectively. This local backup is not a public release.
+respectively. This local backup is not a public release; its directory and
+files now permit only the current Windows account and SYSTEM.
 
 ## Restricted historical inputs
 
