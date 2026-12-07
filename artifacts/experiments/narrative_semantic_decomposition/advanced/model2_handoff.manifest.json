@@ -37,7 +37,8 @@
   },
   "local_model1_integration_observed": "18e034d",
   "documents_sha256_utf8_lf": {
-    "HANDOFF_MODEL2.md": "96679f97647b463777bb60e22a227ccdf0d2331861a51edf766cf18320465813"
+    "HANDOFF_MODEL2.md": "38acc09d2ed1d1d4e3e6a48f0864577c85e6594f1900ad1d622eca1ec9cc161d"
   },
-  "private_artifacts": "All workbooks, individual annotations, mapping keys, source material and predictions are local only."
+  "private_artifacts": "All workbooks, individual annotations, mapping keys, source material and predictions are local only.",
+  "post_archive_replay_metrics_sha256_utf8_lf": "0ea79e19a833dbfedbb39079a78c2f9f0ec1cfa078b4409cbf0f628c64b48d52"
 }

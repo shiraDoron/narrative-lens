@@ -27,7 +27,7 @@ Snapshot dated 2026-12-07. Model 1 owns integration. The three research branches
 | `EXP-LBL-WORKBOOK-003` | Use `MODEL2_WORKBOOK_RECONCILIATION.md`, `experiments/neutralization/reconcile_labeling_workbook.py` and `results/workbook_reconciliation.manifest.json` on the oracle branch. Provides key verification, narrative and preservation agreement, span adoption and incomplete-annotation coverage. |
 | `EXP-SEM-V2-003`, `EXP-LLM-PILOT-002`, `EXP-SEM-V2-DEV-004` | See [Protector V2](artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md). Exact six-case synthetic replay. Zero edits across 43 Original and 43 Few-Shot Dev texts. |
 | `EXP-FIXED-EVIDENCE-002`, `EXP-FIXED-PAIR-002`, `EXP-FIXED-CODEX-003` | See [Fixed Template](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md). 139 sources have field/cue checks, of which eight received qualitative AI review of both renderings and the recovered fields. |
-| `EXP-LLM-HISTORICAL-DEV-001` | See [historical local probe](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_HISTORICAL_DEV.md). Archived and local replay results stay exploratory. |
+| `EXP-LLM-HISTORICAL-DEV-001` | See [historical local probe](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_HISTORICAL_DEV.md). The partial safe replay reproduced Zero-shot and Few-shot exactly. The other three arms retain the archived metrics. |
 
 ## Local material
 

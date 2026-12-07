@@ -22,3 +22,5 @@ python "$p/llm_historical_replay.py" --cohort "$derived/cohort_train_dev.csv" --
 ```
 
 [Archived aggregate](llm_historical_archive.json)
+
+The prefiltered CPU replay reproduced Zero-shot and Few-shot exactly. The optional process was stopped after more than 12 minutes. The three remaining arms retain their archived metrics and can be replayed with the same command. [Replay checkpoint](llm_historical_replay_checkpoint.json)
