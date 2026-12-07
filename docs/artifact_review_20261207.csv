@@ -1,0 +1,5 @@
+source_worktree,relative_path,experiment_id,content_reviewed,disposition,duplicate_or_destination,reason
+final_project,artifacts/experiments/controlled_few_shot/profile_run.py,controlled-few-shot-local-20261130,yes,preserved,artifacts/experiments/controlled_few_shot/profile_run.py,Unique historical feature and ablation code; historical loader may read combined Test input
+final_project,artifacts/experiments/controlled_few_shot/pilot.py,controlled-few-shot-local-20261130,yes,preserved,artifacts/experiments/controlled_few_shot/pilot.py,Unique historical pilot code; private inputs and outputs not published
+final_project,artifacts/experiments/controlled_few_shot/control_checks.py,controlled-few-shot-local-20261130,yes,local_only,unknown,Contains source-derived quotation strings with distribution rights unverified
+final_project,artifacts/experiments/controlled_few_shot/REPORT_HE.md,controlled-few-shot-local-20261130,yes,local_only,unknown,Contains source-derived excerpts and per-case descriptions with distribution rights unverified

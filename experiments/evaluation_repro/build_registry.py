@@ -230,9 +230,9 @@ def inventory() -> list[dict[str, str]]:
             label_verification="Codex AI; human verification pending"),
         row(id="controlled-few-shot-local-20261130", name="Controlled Few-Shot Train pilot",
             date="unknown", dataset="Historical Train", n="8", authors="4", split="Train pilot",
-            status="exploratory", limits="Local unpublished report; file-level publication review pending.",
+            status="exploratory", limits="Local unpublished report; historical loader may read combined Test inputs.",
             label_verification="Self-review and AI review; no human verification",
-            code="artifacts/experiments/controlled_few_shot/PROTOCOL.md",
+            code="artifacts/experiments/controlled_few_shot/pilot.py",
             results="local only: final_project/artifacts/experiments/controlled_few_shot/REPORT_HE.md"),
     ])
     archive = Path("artifacts/experiments/narrative_semantic_decomposition/model2_archive_manifest.json")
