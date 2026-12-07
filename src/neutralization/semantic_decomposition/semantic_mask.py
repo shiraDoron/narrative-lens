@@ -39,7 +39,8 @@ def load_representations(path: Path) -> dict[str, dict[str, Any]]:
 
 
 def _has_cue(claim: dict[str, Any]) -> bool:
-    if claim.get("negated") or claim.get("uncertainty") or claim.get("sarcasm_candidate") or claim.get("quoted"):
+    if (claim.get("negated") or claim.get("uncertainty") or claim.get("sarcasm_candidate")
+            or claim.get("quoted") or claim.get("number_claim") or claim.get("attribution")):
         return True
     if claim.get("owner_role", AUTHOR_VOICE) != AUTHOR_VOICE:
         return True
