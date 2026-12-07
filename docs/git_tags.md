@@ -24,6 +24,7 @@ artifact at its target, not for complete reproduction or distribution rights.
 | thesis/structural-neutralization-v1 | 22b4439 | Structural neutralization |
 | thesis/structural-extractor-stability-v1 | 46f2b97 | Extractor sensitivity pilot |
 | thesis/semantic-evidence-followup-v1 | a02a38c | V2 and synthetic LLM follow-up |
+| thesis/full-integration-review-v1 | integration documentation snapshot | Review-only merge, registry and limitations; not a release |
 
 For safe reproduction, inspect the tag in a separate worktree and follow the
 specific report and [reproduction guide](reproducibility.md). Several historical
