@@ -34,21 +34,24 @@ text, identities or per-source output.
 ## EXP-FIXED-CODEX-TRAIN-004
 
 A direct AI review (not human validation) independently assessed the next
-previously unreviewed Train source in the frozen `EXP-FIXED-PAIR-002` hash
-order: rank five after the earlier four Train sources. Both Soft and Ultra
-were reviewed on claims, numbers, stance, attribution, responsibility,
-negation, modality, intensity and causality; all 13 fields were assessed.
+three previously unreviewed Train sources in the frozen `EXP-FIXED-PAIR-002`
+hash order: ranks five through seven after the earlier four Train sources.
+Both Soft and Ultra were reviewed on claims, numbers, stance, attribution,
+responsibility, negation, modality, intensity and causality; all 39 field
+cells were assessed, including empty fields.
 Classifier predictions were not displayed. Familiarity with prior research
 limits blinding.
 
-Both renderings omit the concrete example, a quantity and a qualifier. One
-field expresses a plausible inferred motivation rather than an explicit cause,
-and one priority field is unsupported as stated; other fields have direct,
-partial or uncertain support, or are empty. These observations concern one
-source and do not estimate population rates. Exact quotations, offsets,
+In the first case both renderings omit a concrete example, a quantity and a
+qualifier; a field gives an inferred motivation as cause. In the second, a
+question about a possible motive is transformed into an asserted conclusion.
+In the third, a claimed allocation becomes an asserted aim and a numerical
+proportion is omitted. Some other fields have direct, partial or uncertain
+support, or are empty. These observations concern three sources and do not
+estimate population rates. Exact quotations, offsets,
 field-level decisions and the separate workbook copy remain local under
 `oracle_wt/local/human_labeling/`. The source workbook was not overwritten.
-Together with the earlier review, five Train and four Development sources have
+Together with the earlier review, seven Train and four Development sources have
 received qualitative AI review; the approaches and axes differ, so their
 judgments should not be pooled without reconciliation.
 
