@@ -1,8 +1,17 @@
 # Experiment index
 
+## Selective neutralization
+
+`EXP-SEL-SYNTH-001` records the synthetic gate and sampling controls.
+`EXP-SEL-TRAIN-020` is preregistered but blocked: the verified Train-only join
+and a local independent reviewer are unavailable. No 20-source pilot or
+96-source expansion has run. The [protocol](docs/selective_neutralization.md)
+defines evidence and review requirements, six arms, metrics and a frozen
+success gate. Synthetic review judgments do not establish preservation.
+
 ## Final Model 2 intake
 
-The registry now contains 274 distinct records and the metric registry 3,350
+The final Model 2 intake contained 274 records and the metric registry 3,350
 rows. Four added experiments are `EXP-ALG-COMBINED-001`,
 `EXP-ALG-AUTHOR-PROBE-001`, `EXP-LLM-COMBINED-001`, and
 `EXP-FIXED-CODEX-TRAIN-004B`; 117 aggregate metric rows match the original

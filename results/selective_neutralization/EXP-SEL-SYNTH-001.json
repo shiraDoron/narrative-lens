@@ -1,0 +1,19 @@
+{
+  "experiment_id": "EXP-SEL-SYNTH-001",
+  "status": "completed",
+  "data": "synthetic fixtures only",
+  "tests_passed": 25,
+  "runtime": {
+    "python": "3.11.9",
+    "pytest": "9.1.1"
+  },
+  "code_git_blob": {
+    "src/neutralization/semantic_protection/selective.py": "f2add5cbe438cca1a8c9835f2d203e54021ff89a",
+    "experiments/selective_neutralization/sampling.py": "1bf3b3818e32931e2558d5038aa571d441db9e86"
+  },
+  "limits": [
+    "Review judgments and protected spans were injected by tests.",
+    "No real text, author probe, structural mask recovery or model-based semantic review was evaluated.",
+    "Passing controls does not establish real-world narrative preservation or style neutralization."
+  ]
+}

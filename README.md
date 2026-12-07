@@ -1,5 +1,9 @@
 # Narrative Lens: Meaning-Preserving Style Interventions and Unseen-Author Generalization
 
+The [selective neutralization protocol](docs/selective_neutralization.md)
+records synthetic controls and a blocked Train-only pilot. It does not claim
+real-text preservation or successful author-style neutralization.
+
 Current preservation/release status is documented in
 [the integration closure remainder](docs/closure_remainder_20261207.md).
 PR #2 was squash-merged to `main` on 2026-12-07 as `0020f67047d6ea712ec3e964ac2f2884634abfd6`.

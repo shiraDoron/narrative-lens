@@ -1,0 +1,35 @@
+{
+  "experiment_id": "EXP-SEL-TRAIN-020",
+  "status": "blocked_not_run",
+  "protocol": "docs/selective_neutralization.md",
+  "data": {
+    "split": "train",
+    "required_sources": 96,
+    "planned_pilot_sources": 20,
+    "planned_authors": 9,
+    "required_input": "local/algorithm_selection/train_only.csv",
+    "required_manifest": "local/algorithm_selection/train_only.manifest.json",
+    "availability": "not found"
+  },
+  "selection": {
+    "code": "experiments/selective_neutralization/sampling.py",
+    "seed": 20261207,
+    "uses_classifier_predictions": false
+  },
+  "arms": [
+    "Original",
+    "Few-Shot",
+    "Fixed Template Soft",
+    "Semantic Protector V2",
+    "Random matched editing",
+    "Selective Neutralization"
+  ],
+  "independent_reviewer": {
+    "model": "unknown",
+    "prompt": "not selected",
+    "status": "unavailable"
+  },
+  "results": null,
+  "test_data_opened": false,
+  "human_validation": false
+}
