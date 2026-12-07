@@ -35,3 +35,8 @@ cannot establish exact historical input reproduction for semantic arms. The
 output is written after each arm and is explicitly partial until all five
 complete. Preparation refuses to overwrite an existing output directory, and
 the runner refuses to overwrite results. [Earlier checkpoint](llm_historical_replay_checkpoint.json)
+
+The revised run completed all five arms and matched each archived aggregate
+Macro-F1 and accuracy. This is aggregate metric reproduction, not evidence of
+identical historical representations or per-source predictions. See the
+[fresh replay report](LLM_FRESH_REPLAY_HE.md).
