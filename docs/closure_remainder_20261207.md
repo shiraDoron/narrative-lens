@@ -46,13 +46,30 @@ rows are added because no experiment was run. See `integration_tests.md`,
 
 ## Branch and PR disposition
 
-At review, `research/full-thesis-integration` is at `238cf8a` and PR #2 targets
-`main` at `2f26588`. The named research branch tips and their archived histories
-are present in the integration ancestry per `integration_report.md`. This is
-an ancestry check, not proof that every uncommitted artifact was preserved.
-The public remote also contains `main`, eight research branches and
-`thesis-hardening`; local backup/rewrite branches and worktrees are not to be
-deleted on the basis of ancestry alone.
+At the final follow-up, `research/full-thesis-integration` is at `e6699d4` and
+PR #2 targets `main` at `2f26588`. Branch tips observed in the local/remote
+refs were:
+
+| Ref | Tip | In integration ancestry? | Disposition |
+| --- | --- | --- | --- |
+| `main` / `origin/main` | `2f26588` | yes | Existing baseline; do not merge PR until blockers clear. |
+| `research/feature-noise-v2` | `e582453` | yes | Preserved history. |
+| `research/evaluation-and-reproducibility` | `46f2b97` | yes | Preserved history. |
+| `research/integrated-narrative-neutralization` | `d03914b` | yes | Preserved history. |
+| `research/oracle-and-semantic-noise` | `0d5c12e` | yes | Preserved history. |
+| `research/semantic-narrative` | `1c307c6` | yes | Preserved history. |
+| `research/semantic-evidence-followup` / origin | `f39238e` | no | Active Model 2 update; newer than integrated `a08104e`, leave untouched. |
+| `research/full-thesis-integration` / origin | `e6699d4` | yes | Current PR head. |
+| `origin/thesis-hardening` | `5ed9ef5` | no | Separate remote history; not merged. |
+| `backup-original-history` | `255cac6` | no | Legacy data-bearing history; rights review required. |
+| `clean-main` | `5c9562a` | no | Historical baseline; review unique history before retirement. |
+| `rewrite-tmp` | `6f8debf` | no | Rewrite/reorganization history; preserve pending review. |
+
+All seven worktrees shown at inspection remain in place. The five research
+worktrees outside integration were not deleted. An ancestry check does not
+prove every uncommitted artifact was preserved, and the newer Model 2 branch
+has unique work not in this PR. Do not merge it without coordinating with
+Model 2. No branch or worktree is proposed for deletion on ancestry alone.
 
 PR #2 remains open. Do not merge it or create a consolidated `main` tag until
 the release blockers in `privacy_rights_assessment.md` are resolved. In
