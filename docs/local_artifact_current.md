@@ -21,7 +21,7 @@ clearance for other local files.
   outputs were copied or executed.
 
 The [current manifest](local_artifact_current.csv) joins the existing
-307-path source snapshot to 186 individual review records by worktree and
+307-path source snapshot to 193 individual review records by worktree and
 relative path. The original reconciliation checked non-ignored Git status
 and file existence without reading artifact contents, Test files or mixed
 archives. Snapshot hashes are historical, not evidence that current bytes match.
@@ -31,16 +31,16 @@ fails on unexpected rename/copy status and on unmatched review records.
 At the latest metadata-only refresh all 307 snapshot paths existed and were
 present in Git status. Of
 these, 74 have prior full reviews marked preserved, 22 have prior full reviews
-marked local-only, 60 have metadata-only reviews and 30 have partial reviews.
+marked local-only, 67 have metadata-only reviews and 30 have partial reviews.
 The 27 code comparisons are marked partial: byte and normalized-text matches
 confirm preserved counterparts, not independent rights or full run audits.
-The other 121 do not have a row in the individual review ledger; this does not
+The other 114 do not have a row in the individual review ledger; this does not
 mean all are unique or necessarily unpublished. Some have earlier byte or
 line-ending comparisons in the snapshot; those are not publication approval.
 
 The 189 entries whose original category was data/results, possible private
 data, runtime/figure, Test-named or unclassified form a reproducible
-snapshot-based candidate set. Eighty have review rows and 109 do not. This
+snapshot-based candidate set. Eighty-seven have review rows and 102 do not. This
 reconstructs a path set with the earlier totals; the old report did not
 preserve the selection expression, so identity with its exact historical
 denominator is not independently proved. Three are Test-named and were not
@@ -74,6 +74,9 @@ their actual files were not opened.
 Nine independent AI-decision and disagreement files are local-only and ignored;
 their roles were determined from the consumer or path metadata, not by opening
 the files. AI decisions are not human validation.
+Seven method-development artifacts are also local-only and ignored, based on
+their producer-defined individual review, text, mapping and prediction roles;
+the files themselves were not opened.
 
 The snapshot covers `final_project` non-ignored changes only. Other ignored
 stores are not exhaustively enumerated. The [ignored-root inventory](local_ignored_manifest.csv)

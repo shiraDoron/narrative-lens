@@ -60,6 +60,9 @@ numeric traces are also local-only. Historical FS209 rewrite inputs include
 mixed holdout data and must not be opened during a closed-Test session.
 Uniform Style review packets, diagnostic pairs and detailed predictions also
 remain local. Its historical loader reads mixed splits before filtering.
+Method-development review packets, mappings, candidate texts and individual
+selection predictions are local-only; their historical reports contain the
+publishable aggregate context.
 
 The historical AI label-agreement summary previously included four groups of
 individual duplicate IDs. The tracked summary now retains only the group

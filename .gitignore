@@ -127,3 +127,12 @@ local/
 # Independent AI review decisions and disagreement evidence are local-only.
 /artifacts/experiments/independent_evaluation/model2_blind_audit/blind_decisions_*.jsonl
 /artifacts/experiments/independent_evaluation/model2_blind_audit/human_review_queue.jsonl
+
+# Method-development review packets and individual candidate/prediction data.
+/artifacts/experiments/research_method_20261129/COORDINATOR_KEY.csv
+/artifacts/experiments/research_method_20261129/NARRATIVE_REVIEW_A.csv
+/artifacts/experiments/research_method_20261129/NARRATIVE_REVIEW_B.csv
+/artifacts/experiments/research_method_20261129/selection_results.json
+/artifacts/experiments/research_method_20261129/style_candidate_results.json
+/artifacts/experiments/research_method_20261129/style_candidates.json
+/artifacts/experiments/research_method_20261129/train200_priority.json

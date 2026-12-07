@@ -51,8 +51,8 @@ restricted local backups and historical public Git objects.
   clearance.
   A `.py`, `.md` or `.json` extension alone is not permission to publish.
 - The [current snapshot reconciliation](local_artifact_current.md) identifies
-  121 snapshot paths without individual review records, including a
-  category-derived set of 109 remaining data and related paths. This does not
+  114 snapshot paths without individual review records, including a
+  category-derived set of 102 remaining data and related paths. This does not
   exhaust ignored stores. Nine known later Model 2 files are listed in
   [its local manifest](local_model2_20261207.csv).
 

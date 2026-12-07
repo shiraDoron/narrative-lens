@@ -118,6 +118,13 @@ def test_restricted_inventory_paths_are_ignored_without_broad_data_exclusion(tmp
         "artifacts/experiments/independent_evaluation/model2_blind_audit/blind_decisions_external_D001_D040.jsonl",
         "artifacts/experiments/independent_evaluation/model2_blind_audit/blind_decisions_crossed_X001_X012.jsonl",
         "artifacts/experiments/independent_evaluation/model2_blind_audit/human_review_queue.jsonl",
+        "artifacts/experiments/research_method_20261129/COORDINATOR_KEY.csv",
+        "artifacts/experiments/research_method_20261129/NARRATIVE_REVIEW_A.csv",
+        "artifacts/experiments/research_method_20261129/NARRATIVE_REVIEW_B.csv",
+        "artifacts/experiments/research_method_20261129/selection_results.json",
+        "artifacts/experiments/research_method_20261129/style_candidate_results.json",
+        "artifacts/experiments/research_method_20261129/style_candidates.json",
+        "artifacts/experiments/research_method_20261129/train200_priority.json",
     ])
 
     check = subprocess.run(
