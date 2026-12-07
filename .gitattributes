@@ -78,3 +78,5 @@ artifacts/experiments/fixed_template_repair_20261130/fs_dev_historical_compariso
 artifacts/experiments/fixed_template_repair_20261130/revised_vs_soft_ci.json -text
 artifacts/experiments/fixed_template_repair_20261130/direct_audit_metadata.json -text
 artifacts/experiments/fixed_template_repair_20261130/direct_audit_v2_metadata.json -text
+artifacts/experiments/controlled_few_shot/importance.json -text
+artifacts/experiments/controlled_few_shot/results.json -text

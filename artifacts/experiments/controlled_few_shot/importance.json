@@ -1,0 +1,108 @@
+{
+  "Original": {
+    "full": 0.5978835978835979,
+    "groups": {
+      "sentence_length": {
+        "ablated": 0.6286061677904278,
+        "permutation_drop": 0.04526668623502916
+      },
+      "text_length": {
+        "ablated": 0.5691297208538588,
+        "permutation_drop": 0.00489550725723466
+      },
+      "sentence_count": {
+        "ablated": 0.588345244639912,
+        "permutation_drop": 0.009470364444019908
+      },
+      "lexical_diversity": {
+        "ablated": 0.6013986013986015,
+        "permutation_drop": 0.011170695349507515
+      },
+      "function_words": {
+        "ablated": 0.6653594771241831,
+        "permutation_drop": 0.00499670405572974
+      },
+      "connectives": {
+        "ablated": 0.6208863536638877,
+        "permutation_drop": -0.017664788312669693
+      },
+      "punctuation": {
+        "ablated": 0.5915784880549798,
+        "permutation_drop": 0.030866695764370778
+      },
+      "syntax": {
+        "ablated": 0.6235294117647059,
+        "permutation_drop": -0.0179500112790869
+      },
+      "pos": {
+        "ablated": 0.6350602802215706,
+        "permutation_drop": -0.013979361099677462
+      },
+      "complexity": {
+        "ablated": 0.6135349798716135,
+        "permutation_drop": -0.02297232661066139
+      },
+      "attribution": {
+        "ablated": 0.5915784880549798,
+        "permutation_drop": 0.010095179289554978
+      },
+      "repeated_sequences": {
+        "ablated": 0.5978835978835979,
+        "permutation_drop": 0.0
+      }
+    }
+  },
+  "FewShot": {
+    "full": 0.5937059142702116,
+    "groups": {
+      "sentence_length": {
+        "ablated": 0.5833333333333334,
+        "permutation_drop": 0.011080701827277684
+      },
+      "text_length": {
+        "ablated": 0.5833333333333334,
+        "permutation_drop": 0.024004714337024956
+      },
+      "sentence_count": {
+        "ablated": 0.5937059142702116,
+        "permutation_drop": 0.0011514046197607264
+      },
+      "lexical_diversity": {
+        "ablated": 0.5724991854024112,
+        "permutation_drop": 0.027781910969111985
+      },
+      "function_words": {
+        "ablated": 0.510363537710255,
+        "permutation_drop": 0.07636332724000347
+      },
+      "connectives": {
+        "ablated": 0.5623100303951367,
+        "permutation_drop": 0.006930056554975817
+      },
+      "punctuation": {
+        "ablated": 0.5728703201302224,
+        "permutation_drop": 0.021563978921223904
+      },
+      "syntax": {
+        "ablated": 0.6145415084102008,
+        "permutation_drop": -0.016362754785258216
+      },
+      "pos": {
+        "ablated": 0.5408695652173914,
+        "permutation_drop": 0.046197734150495
+      },
+      "complexity": {
+        "ablated": 0.5833333333333334,
+        "permutation_drop": -0.007681442234692382
+      },
+      "attribution": {
+        "ablated": 0.5516454871293581,
+        "permutation_drop": 0.02569284890171115
+      },
+      "repeated_sequences": {
+        "ablated": 0.6034782608695652,
+        "permutation_drop": -0.020631158058887888
+      }
+    }
+  }
+}
