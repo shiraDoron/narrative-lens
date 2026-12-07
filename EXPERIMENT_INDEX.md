@@ -40,4 +40,6 @@ The configuration and checksums are available for [reproduction](docs/template_s
 | structural-mask-audit-v1 | [Field and author audit](results/structural_shortcut/FIELDS_HE.md) | [Manifest](results/structural_shortcut/structural-mask-audit-v1.manifest.json) |
 | structural-preservation-v1 | [Preservation and annotation export](results/structural_shortcut/PRESERVATION_HE.md) | [Manifest](results/structural_shortcut/structural-preservation-v1.manifest.json) |
 
+| structural-neutralization-v1 | [Classification and mask recovery](results/structural_shortcut/NEUTRALIZATION_HE.md) | [Manifest](results/structural_shortcut/structural-neutralization-v1.manifest.json) |
+
 See the [reproduction instructions](docs/structural_shortcut.md).

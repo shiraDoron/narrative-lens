@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 from scipy.sparse import csr_matrix
 
 from neutralization.structural_shortcut import (
@@ -37,4 +37,3 @@ def test_preservation_flags_compare_tokens_and_counts():
     assert d["name_entity_candidates"]["removed"] == ["jane roe"]
     assert d["negation"]["removed"] == ["not"]
     assert d["attribution"]["removed"] == ["said"]
-

@@ -1,4 +1,4 @@
-﻿"""Content and presence controls, with fit-only estimation of mask directions."""
+"""Content and presence controls, with fit-only estimation of mask directions."""
 from collections import Counter
 import re
 
@@ -57,4 +57,3 @@ def preservation_flags(original, rewritten):
         result[key] = {"removed": sorted((before - after).elements()),
                        "added": sorted((after - before).elements())}
     return result
-

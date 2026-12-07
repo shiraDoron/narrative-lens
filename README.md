@@ -110,3 +110,5 @@ predictions are reused unchanged. [Hebrew report](results/template_structure/REP
 ## Structural Shortcut Bias
 
 The Train-only follow-up measures field-fill associations with authors, narrative labels and decisions. It includes the preservation audit and local Model 2 annotation export. [Experiment index](EXPERIMENT_INDEX.md#structural-shortcut-bias-follow-up) ? [Reproduction](docs/structural_shortcut.md)
+
+The prototype measures both narrative classification and field-fill recovery. [Comparison](results/structural_shortcut/NEUTRALIZATION_HE.md) ? [Algorithm](ALGORITHM_HE.md)

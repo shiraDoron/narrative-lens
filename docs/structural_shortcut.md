@@ -23,4 +23,3 @@ The model probe fits each vocabulary, classifier, presence-recovery probe and co
 - [Field audit](../results/structural_shortcut/FIELDS_HE.md)
 - [Narrative preservation and annotation export](../results/structural_shortcut/PRESERVATION_HE.md)
 - [Related literature](structural_shortcut_literature_HE.md)
-

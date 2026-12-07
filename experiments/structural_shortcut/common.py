@@ -1,4 +1,4 @@
-﻿"""Shared paths and safe matched-cohort inputs for structural shortcut studies."""
+"""Shared paths and safe matched-cohort inputs for structural shortcut studies."""
 import hashlib
 from pathlib import Path
 import sys
@@ -23,4 +23,3 @@ def inputs(derived, templates):
     pairs, _ = load_train_dev_pairs(derived / "cohort_train_dev.csv", derived / "corpus_train_dev.jsonl")
     train = [p for p in pairs if p.split == "train"]
     return train, pairs, load_templates(templates / "corpus.jsonl", pairs)
-
