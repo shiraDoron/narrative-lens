@@ -21,6 +21,10 @@ def digest(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
+def text_digest(path):
+    return hashlib.sha256(path.read_text(encoding="utf-8-sig").encode("utf-8")).hexdigest()
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--derived", type=Path, required=True)
@@ -55,16 +59,17 @@ def main():
         sources += ["src/neutralization/structural_shortcut.py", "src/neutralization/template_structure.py"]
         artifact_names = [result]
         if eid == "structural-extractor-stability-v1" and (OUTPUT / "extraction_alternate.json").exists():
-            artifact_names.append("extraction_alternate.json")
+            artifact_names.extend(("extraction_alternate.json", "EXTRACTOR_HE.md"))
+            sources.append("src/neutralization/extraction_stability.py")
         if eid == "structural-preservation-v1":
             artifact_names.append("PRESERVATION_HE.md")
         d = {
             "experiment_id": eid, "date": "2026-12-07", "base_commit": BASE,
-            "code": CODE + script, "code_sha256": {p: digest(ROOT / p) for p in sources},
+            "code": CODE + script, "code_sha256_utf8_lf": {p: text_digest(ROOT / p) for p in sources},
             "dataset": "historical sanitized matched Train/Dev handoff; analysis Train only",
             "data_sha256": {p.name: digest(p) for p in private},
             "configuration": config, "limits": limits,
-            "metrics": {n: digest(OUTPUT / n) for n in artifact_names},
+            "metrics": {n: text_digest(OUTPUT / n) for n in artifact_names},
             "software": {"python": platform.python_version(), "numpy": numpy.__version__,
                          "scipy": scipy.__version__, "scikit_learn": sklearn.__version__},
         }

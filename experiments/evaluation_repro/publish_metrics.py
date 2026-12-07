@@ -114,6 +114,15 @@ def structural_metrics():
                 yield ("structural-neutralization-v1", arm, "matched_train_96", "mask_probe_lpao",
                        "mean_across_fields_and_folds", metric, value, neutral.relative_to(ROOT).as_posix())
 
+    for extract in sorted(path.glob("extraction_*.json")):
+        data = json.loads(extract.read_text(encoding="utf-8"))
+        for arm, result in data["comparisons"].items():
+            panel = dict(valid_pairs=result["valid_pairs"], exact_mask_agreement=result["exact_mask_agreement"],
+                         changed_cells=sum(result["per_field_changes"].values()))
+            for metric, value in panel.items():
+                yield (data["experiment_id"], f"{extract.stem}|{arm}", "train_pilot", "paired_local_extraction",
+                       "valid_paired_masks", metric, value, extract.relative_to(ROOT).as_posix())
+
 
 if __name__ == "__main__":
     source = json.loads(SOURCE.read_text(encoding="utf-8"))

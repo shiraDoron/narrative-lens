@@ -112,3 +112,5 @@ predictions are reused unchanged. [Hebrew report](results/template_structure/REP
 The Train-only follow-up measures field-fill associations with authors, narrative labels and decisions. It includes the preservation audit and local Model 2 annotation export. [Experiment index](EXPERIMENT_INDEX.md#structural-shortcut-bias-follow-up) ? [Reproduction](docs/structural_shortcut.md)
 
 The prototype measures both narrative classification and field-fill recovery. [Comparison](results/structural_shortcut/NEUTRALIZATION_HE.md) ? [Algorithm](ALGORITHM_HE.md)
+
+The extractor pilot tests prompt and model changes on paired Train sources. [Extractor results](results/structural_shortcut/EXTRACTOR_HE.md) ? [Literature](docs/structural_shortcut_literature_HE.md)

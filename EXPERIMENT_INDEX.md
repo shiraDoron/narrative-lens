@@ -42,4 +42,6 @@ The configuration and checksums are available for [reproduction](docs/template_s
 
 | structural-neutralization-v1 | [Classification and mask recovery](results/structural_shortcut/NEUTRALIZATION_HE.md) | [Manifest](results/structural_shortcut/structural-neutralization-v1.manifest.json) |
 
+| structural-extractor-stability-v1 | [Paired extractor pilot](results/structural_shortcut/EXTRACTOR_HE.md) | [Manifest](results/structural_shortcut/structural-extractor-stability-v1.manifest.json) |
+
 See the [reproduction instructions](docs/structural_shortcut.md).

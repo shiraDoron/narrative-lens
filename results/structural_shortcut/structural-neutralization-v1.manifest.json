@@ -3,12 +3,12 @@
   "date": "2026-12-07",
   "base_commit": "7c496e1f6d5d4da9f858c68ded71b9a7bf113930",
   "code": "experiments/structural_shortcut/probe.py",
-  "code_sha256": {
-    "experiments/structural_shortcut/probe.py": "8e3e30d8934420ce4ed2eff177c668778af8d7a43ce3129c00d9418f1c02c5d6",
-    "experiments/structural_shortcut/common.py": "b2cef4115eb613f104c536f48a90b7630dad34e6510ead58d1ad44150bff4fcf",
-    "experiments/structural_shortcut/manifest.py": "1d2b96b539ca74a495efcff99f0ce2577be48c611b4b34977af9a010231884bc",
-    "src/neutralization/structural_shortcut.py": "cf861ba7c3a68fcf9a88bc259c851cb5978622d43545be164f2dde837939c7a6",
-    "src/neutralization/template_structure.py": "7cd3c79c07e923a56c20b9e703d9db792ae27fa77d9162d3a9a79ee6903c7a3d"
+  "code_sha256_utf8_lf": {
+    "experiments/structural_shortcut/probe.py": "15602642289579dc62d8113cbac44e591418086a9e4d95c92f73458150df58af",
+    "experiments/structural_shortcut/common.py": "a91c04c311fd03237e85f1213501b63828d2931011ee5e7b059e6c27c8260d76",
+    "experiments/structural_shortcut/manifest.py": "52008c72f3ae66d347e879386cf949e7a7415ca04ccde8bbe7977e2a14b09967",
+    "src/neutralization/structural_shortcut.py": "94c1c103951034e3196cc4155d608b7e719792c0494bb66399c3929741c91dcf",
+    "src/neutralization/template_structure.py": "c0a5172b38c06441b26070988daefa2ed1838eb8b7e036625f9d1be2acadc3cc"
   },
   "dataset": "historical sanitized matched Train/Dev handoff; analysis Train only",
   "data_sha256": {
@@ -22,7 +22,7 @@
   "configuration": "24 LPAO; C=1 balanced liblinear; word TF-IDF ngrams 1-2 min_df=2; lambda=.5/1; dropout=.25 x4; seed=7",
   "limits": "Small descriptive cohort; linear/RBF probes cannot bound all possible recovery methods",
   "metrics": {
-    "neutralization.json": "fbd0f06ef03c0301af3aa40e8b13cc3e0b50bd189ae0d5c25ccf27e2d3ed96c7"
+    "neutralization.json": "a2cea486bc03fe7371ad882323e50fc1453722f27c34565057b1d4d09d53e202"
   },
   "software": {
     "python": "3.11.9",
