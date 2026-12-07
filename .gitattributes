@@ -18,3 +18,6 @@ artifacts/experiments/narrative_guard_audit_20261129/controls.json -text
 artifacts/experiments/narrative_guard_audit_20261129/guard_results.json -text
 artifacts/experiments/narrative_guard_audit_20261129/anchor_pilot.json -text
 artifacts/experiments/narrative_guard_audit_20261129/anchor_scores.json -text
+artifacts/experiments/fixed_template_20261130/audit_qc.py -text
+artifacts/experiments/fixed_template_20261130/llama_extract.py -text
+artifacts/experiments/fixed_template_20261130/plot.py -text

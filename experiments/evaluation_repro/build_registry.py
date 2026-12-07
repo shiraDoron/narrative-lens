@@ -31,8 +31,12 @@ def inventory() -> list[dict[str, str]]:
             seen.add(path)
             commit, date = git("log", "-1", "--format=%H %cs", ref, "--", path).split()
             name = path.rsplit("/", 1)[-1]
-            rows.append(row(id=f"artifact-{name}", name=name, date=date, git_commit=commit, code=path,
-                            limits="Directory-level historical inventory; exact run metadata unverified. Date is Git provenance."))
+            entry = row(id=f"artifact-{name}", name=name, date=date, git_commit=commit, code=path,
+                        limits="Directory-level historical inventory; exact run metadata unverified. Date is Git provenance.")
+            if name == "fixed_template_20261130":
+                entry.update(results=f"{path}/ARCHIVE.md",
+                             limits="Historical mixed-split run; archive summary limited to Train QC. No new reproduction.")
+            rows.append(entry)
     seen_results: set[str] = set()
     result_pattern = re.compile(r"(?:^|[_.-])(?:results|metrics|aggregate|summary)(?:[_.-]|$)", re.I)
     for ref in REFS:

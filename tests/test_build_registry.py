@@ -41,3 +41,20 @@ def test_registry_rejects_duplicate_archive_ids(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError, match="Duplicate experiment identifiers"):
         module.inventory()
+
+
+def test_fixed_template_inventory_points_to_reviewed_summary(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    def fake_git(*args):
+        if args[:2] == ("ls-tree", "-d") and args[-1] == "artifacts/experiments/":
+            return "artifacts/experiments/fixed_template_20261130"
+        if args[0] == "log":
+            return "historical-commit 2026-11-30"
+        return ""
+
+    monkeypatch.setattr(module, "git", fake_git)
+    rows = {r["id"]: r for r in module.inventory()}
+    entry = rows["artifact-fixed_template_20261130"]
+    assert entry["results"] == "artifacts/experiments/fixed_template_20261130/ARCHIVE.md"
+    assert entry["status"] == "not_verified"
