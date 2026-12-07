@@ -1,5 +1,25 @@
 # Current local artifact reconciliation
 
+## Historical code preservation follow-up
+
+The 27 previously unreviewed research-code paths in this snapshot were
+compared again against the integration worktree: two were byte-identical,
+23 differed only by UTF-8 BOM or line endings, and two had substantive
+differences. This is code comparison, not a Test-data review or publication
+clearance for other local files.
+
+- The local historical `advanced/evidence_v2.py` matches the version already
+  reachable at commit `ce50eeb`; the integration version retains later numeric
+  cues, threshold validation and a different wrapper-output behavior.
+  Both versions are preserved, not treated as identical.
+- The local `advanced/llm.py` matches an otherwise unmerged host checkpoint and
+  differs from the integration copy by its `OLD` import. The reviewed source
+  is preserved separately as
+  [`llm_historical_checkpoint.py`](../artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_checkpoint.py)
+  for `EXP-LLM-HISTORICAL-DEV-001`. Its historical loader may read mixed Test
+  data: **do not run it in a closed-Test session**. No weights or experiment
+  outputs were copied or executed.
+
 The [current manifest](local_artifact_current.csv) joins the existing
 307-path source snapshot to the 99 individual review records by worktree and
 relative path, then checks current non-ignored Git status and file existence.

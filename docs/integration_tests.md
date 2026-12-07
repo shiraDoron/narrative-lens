@@ -24,6 +24,12 @@ The offline integration suite passed **129 tests, 4 subtests** after correcting
 a Windows newline issue in the new synthetic ignore-rule test. Ruff passed for
 the inventory and registry code.
 
+For the subsequent historical-code intake, 27 previously unreviewed code
+paths were compared without reading dataset files. The distinct historical
+LLM script was copied byte-for-byte, parsed as Python and not executed. The
+other distinct version of `evidence_v2.py` was verified in an integration
+ancestor commit. This does not certify unresolved local data or documents.
+
 These are checks of the integrated working tree, not certification of every
 historical experiment or its data permissions. The integration checks did not
 open a final Test dataset. Synthetic tests include mock records named Test,

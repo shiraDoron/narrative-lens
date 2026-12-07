@@ -1,5 +1,10 @@
 # Experiment index
 
+The historical source of `EXP-LLM-HISTORICAL-DEV-001` is also preserved as
+[`llm_historical_checkpoint.py`](artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_checkpoint.py).
+Its historical loader can read mixed Test inputs; it is an archive, not a safe
+closed-Test reproduction command. See the [code reconciliation](docs/local_artifact_current.md).
+
 ## Closure review remainder — 2026-12-07
 
 The review from integration commit `238cf8a` is recorded in
