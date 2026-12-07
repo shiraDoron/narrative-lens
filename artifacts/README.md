@@ -1,10 +1,13 @@
 # `artifacts/`
 
-Start with [CURRENT_STATE.md](../CURRENT_STATE.md) for the active question; use this page to locate evidence, not to choose a new experiment.
+Start with the [research status](../FINAL_RESEARCH_STATUS_HE.md) for current
+findings. This page is a historical artifact index, not a current work plan.
 
 ## Style follow-up navigation
 
-`Current` means the active research line, not a running process. `Superseded` identifies the development successor; historical results remain valid for their original scope. Paths and outputs are retained in place.
+The status labels in this table describe the historical style follow-up at the
+time of its reports, not the current research state. Historical results remain
+valid only for their original scope; some detailed artifacts are local-only.
 
 | Experiment | Status | Purpose | Main human-readable result | Raw artifacts | Reproduce |
 |---|---|---|---|---|---|
@@ -19,7 +22,7 @@ Start with [CURRENT_STATE.md](../CURRENT_STATE.md) for the active question; use 
 | v2 semantic verification + minimal repair | Current; run completed, external review Pending | Train-only two-stage intervention on fixed v2; process failures preserved | [Report](experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/REPORT_HE.md) | [Outputs](experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/) | [Reproduce](experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/REPRODUCTION.md) |
 | ChatGPT Style Rewrite, 30 TRAIN texts | Automatic screening complete; independent review Pending | Alternative generator, imported unchanged; preservation/style signals only | [Report](experiments/chatgpt_style_rewrite_30_20261102/REPORT_HE.md) | [Comparison](experiments/chatgpt_style_rewrite_30_20261102/COMPARISON_30.md) / [Blind package](experiments/chatgpt_style_rewrite_30_20261102/REVIEW_PACKAGE_BLIND_30.md) | [Reproduce](experiments/chatgpt_style_rewrite_30_20261102/REPRODUCTION.md) |
 
-**External LLM Review ≠ Human Validation.** Automated guards measure operational risks; model-generated labels are proposals; external LLM ratings are a separate diagnostic; only an actual human reviewer can supply Human Validation. That validation is **Pending** for the active follow-up; no LLM import changes `human_verified=False`.
+**External LLM Review ≠ Human Validation.** Automated guards measure operational risks; model-generated labels are proposals; external LLM ratings are a separate diagnostic; only an actual human reviewer can supply Human Validation. No LLM import changes `human_verified=False`.
 
 ## How this fits together with `experiments/`, `models/`, and `EXPERIMENTS.md`
 
@@ -70,4 +73,6 @@ Generated analysis outputs, split by purpose:
   exhaustive and grows as new experiments are run - check the scripts themselves for the
   authoritative mapping.
 
-Do not regenerate historical inputs to navigate the repository. Imported reviews are retained byte-for-byte; model/runtime downloads, caches and checkpoints may be excluded from Git. Each local guide states the required inputs and reproduction limits.
+Do not regenerate historical inputs to navigate the repository. Detailed
+reviews, model/runtime downloads, caches and checkpoints may be local-only.
+Each local guide states the required inputs and reproduction limits.

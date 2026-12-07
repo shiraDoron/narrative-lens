@@ -13,6 +13,12 @@ author-related signals can be predictive, but no evaluated intervention has
 established both narrative preservation and improved unseen-author
 generalization.
 
+`main` is the current public research snapshot, not a fully reproducible
+release: some inputs are local-only and historical rights limitations remain.
+The [research status](FINAL_RESEARCH_STATUS_HE.md) describes the present
+evidence; the [experiment narrative](EXPERIMENTS.md) is historical context,
+not the current workflow.
+
 ## Selected findings
 
 | Study | Population and evaluation | Result and limitation |
@@ -31,17 +37,19 @@ equivalent. See the [experiment index](EXPERIMENT_INDEX.md), [metrics registry](
 [research status](FINAL_RESEARCH_STATUS_HE.md), and
 [preservation analysis](docs/narrative_preservation_failure_analysis_he.md).
 
-## Methods and evidence
+## Reading guide
 
-- [Methods and limitations](METHODOLOGY.md) and [algorithm overview](ALGORITHM_HE.md).
-- [Template structure study](results/template_structure/REPORT_HE.md),
-  [structural neutralization](results/structural_shortcut/NEUTRALIZATION_HE.md),
-  and [extractor sensitivity](results/structural_shortcut/EXTRACTOR_HE.md).
-- [Train-only combined comparison](docs/algorithm_selection.md) and
-  [selective neutralization protocol](docs/selective_neutralization.md).
-- [Historical results](docs/results.md) and [experiment narrative](EXPERIMENTS.md).
-- [Data versions](docs/dataset_versions.md), [model versions](docs/model_versions.md),
-  and [known limitations](docs/known_limitations.md).
+| Topic | Starting point |
+| --- | --- |
+| Current findings and open limitations | [Research status](FINAL_RESEARCH_STATUS_HE.md) |
+| Experiments and aggregate results | [Experiment index](EXPERIMENT_INDEX.md) |
+| Narrative preservation | [Preservation failure analysis](docs/narrative_preservation_failure_analysis_he.md) |
+| Structural shortcuts and extractor sensitivity | [Structural shortcut studies](EXPERIMENT_INDEX.md#structural-shortcut-bias-follow-up) |
+| Algorithms and evaluation | [Algorithm overview](ALGORITHM_HE.md) and [methodology](METHODOLOGY.md) |
+| Selective neutralization | [Protocol and pilot status](docs/selective_neutralization.md) |
+| Historical research | [Experiment narrative](EXPERIMENTS.md) and [historical results](docs/results.md) |
+| Data and model provenance | [Dataset versions](docs/dataset_versions.md) and [model versions](docs/model_versions.md) |
+| Reproduction, privacy and limitations | [Reproduction guide](docs/reproducibility.md), [privacy assessment](docs/privacy_rights_assessment.md), [known limitations](docs/known_limitations.md) |
 
 ## Repository layout
 
@@ -55,20 +63,25 @@ equivalent. See the [experiment index](EXPERIMENT_INDEX.md), [metrics registry](
 | `tests/` | Automated software and synthetic controls |
 | `artifacts/` | Historical research artifacts and reports |
 
-## Installation and verification
+## Read results and verify software
 
-From the repository root, using an appropriate Python environment:
+Read the [experiment index](EXPERIMENT_INDEX.md) and
+[aggregate metrics](results/metrics_registry.csv) directly; no model, training
+or private dataset is needed. To check the selective-neutralization software
+with synthetic fixtures, from the repository root:
 
 ```powershell
 python -m pip install -e ".[dev]"
 $env:PYTHONPATH = "src"
-python -m pytest -q tests
+python -m pytest -q tests\test_selective_neutralization.py
 ```
 
-Individual historical pipelines may require additional dependencies and
-authorized local inputs. See [running instructions](docs/running.md) and the
-[reproduction guide](docs/reproducibility.md). Installing dependencies or
-passing synthetic tests does not reproduce an experiment.
+This is a software check, not a research reproduction. Historical training and
+evaluation commands are identified in the [running guide](docs/running.md);
+they may read mixed data, train models or evaluate holdouts and are not safe
+to run while Test is closed. Research reproduction requires the authorized,
+verified split-specific inputs and protocols in the
+[reproduction guide](docs/reproducibility.md).
 
 ## Data, privacy and evaluation
 

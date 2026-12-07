@@ -1,5 +1,7 @@
 # הכיוון המרכזי של התזה
 
+> מסמך היסטורי המתאר כיווני מחקר והחלטות לתאריכיהם. למצב המחקר הנוכחי ראו [סיכום המחקר](FINAL_RESEARCH_STATUS_HE.md).
+
 > מסירה לאימות אנושי17.11.2026: [החבילה הסופית וכלי מעקב200](artifacts/experiments/human_validation_final_20261117/README_HE.md). כל348 המקורות נמסרים לשני סוקרים בנפרד, עם122 המתועדפים בראש הרשימה ובלי הצעות AI. הסכמה תחושב על Left/Right/Unclear לפני הכרעה; אין להסיק ממנה זיהוי נרטיבים רחב, הסתמכות על סגנון או הכללה. Minimal נשאר כבקרה אפשרית לאחר ממצא שלילי: גם6.9% עריכה ב־v3 לא השיגו שינוי סגנוני מהותי בסף הקיים. לא הורצו מודלים או הערכת Test.
 
 > איסוף וביקורת17.11.2026: [348 מועמדי Train](artifacts/experiments/train_collection_v2_20261117/REPORT_HE.md) מוכנים לתיוג עצמאי.122 תיעדופים לשוניים אינם gold. בדיקת גוף מאמר חשפה13 חפיפות עם ההחזקה ו־5 חששות ייחוס, כולל9 מקורות מה־105; הם חסומים בחבילה החדשה בלי שינוי ההיסטוריה. נדרשת ביקורת על שימושים קודמים לפני טענות להכללה נקייה. זיהוי מחבר, הסתמכות על סגנון ושיפור הכללה נשארים שאלות נפרדות; Left/Right אינו נרטיב מלא. Minimal נשאר עצור עם ממצא שלילי מתועד.
@@ -13,7 +15,7 @@
 > Current working scope (2026-11-10): text-level Left/Right is provisional, not broad narrative classification. Author-ID predictability does not establish classifier reliance on author style or improved unseen-author generalization. See [task scope, proposed human criteria and training handoff](WORKING_TASK_AND_TRAINING_HANDOFF_HE.md). Historical results below are retained unchanged.
 
 
-עודכן ב־10.11.2026. מסמך זה מגדיר את שאלת המחקר, גבולות הטענה המדעית והניסוי המתוכנן. המצב התפעולי מתועד ב־[CURRENT_STATE.md](CURRENT_STATE.md), והיסטוריית הניסויים ב־[EXPERIMENTS.md](EXPERIMENTS.md).
+עודכן ב־10.11.2026. מסמך זה מתעד את שאלת המחקר, גבולות הטענה המדעית והניסוי שתוכנן אז. המצב הנוכחי ב[סיכום המחקר](FINAL_RESEARCH_STATUS_HE.md), והיסטוריית הניסויים ב־[EXPERIMENTS.md](EXPERIMENTS.md).
 
 ## שאלת המחקר והתרומה האפשרית
 

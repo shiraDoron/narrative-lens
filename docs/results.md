@@ -1,5 +1,11 @@
 # Results
 
+This page describes the historical seven-narrative study, not the current
+research protocol. Its training commands can read mixed inputs and evaluate a
+test split; do not run them while Test is closed. For current findings, see the
+[research status](../FINAL_RESEARCH_STATUS_HE.md) and
+[experiment index](../EXPERIMENT_INDEX.md).
+
 ## Random-split model comparison and reproduction baseline
 
 `train.py` trains/evaluates three models, selected via `--model` (or `config.py`'s

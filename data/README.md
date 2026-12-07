@@ -1,6 +1,11 @@
 # `data/`
 
-For the active study, first see [CURRENT_STATE.md](../CURRENT_STATE.md). The bylined-writer style follow-up is a **separate two-narrative corpus** under `artifacts/experiments/verified_human_style_followup_20261026/`, with [its own frozen author split](../artifacts/experiments/verified_human_style_followup_20261026/author_splits.csv). It does not replace the seven-label classifier inputs below. Current prompt development uses only its selected 30 train texts; validation/test assignments remain frozen. Its labels are model-generated proposals, **External LLM Review ≠ Human Validation**, and its Human Validation is **Pending**.
+For current research status, see [FINAL_RESEARCH_STATUS_HE.md](../FINAL_RESEARCH_STATUS_HE.md).
+The historical bylined-writer style follow-up is a **separate two-narrative
+corpus** under `artifacts/experiments/verified_human_style_followup_20261026/`,
+with [its own frozen author split](../artifacts/experiments/verified_human_style_followup_20261026/author_splits.csv).
+It does not replace the seven-label classifier inputs below. Its labels are
+model-generated proposals, and **External LLM Review ≠ Human Validation**.
 
 ## Which dataset should I use?
 

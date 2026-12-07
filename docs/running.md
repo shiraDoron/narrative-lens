@@ -1,5 +1,23 @@
 # Running the project
 
+## Read and check without training
+
+Read the [experiment index](../EXPERIMENT_INDEX.md),
+[research status](../FINAL_RESEARCH_STATUS_HE.md) and
+[aggregate metrics](../results/metrics_registry.csv) without running a model
+or accessing private data. After setup below, the following exercises
+synthetic fixtures only; it is not a research reproduction:
+
+```powershell
+python -m pytest -q tests\test_selective_neutralization.py
+```
+
+The final Test is closed. The historical commands below are preserved for
+provenance, **not recommended next steps**: they can train models, overwrite
+outputs, evaluate holdouts, read mixed-split data or contact external services.
+Do not run them while Test is closed without first auditing their inputs and
+obtaining the necessary authorization. See the [reproduction guide](reproducibility.md).
+
 ## Setup
 
 Run commands from the **repository root** (the directory containing `pyproject.toml`), after cloning and entering it. Use Python 3.11 for the active style-study environment. Choose the setup block for your shell; after activation, `python` refers to this environment.
@@ -29,18 +47,12 @@ only needed for the original data-collection scripts. See `pyproject.toml` for t
 dependency declaration and [`configs/README.md`](../configs/README.md) for the YAML config
 philosophy.
 
-```bash
-# Quick smoke test (random split - NOT the headline research result, see docs/results.md):
-python -m narrative_lens.train --model sbert_only --split random
+## Historical CLI commands — training, holdouts and data collection
 
-# Build the cross-model comparison table (artifacts/tables/model_comparison_results.json):
-python -m narrative_lens.evaluation.compare_models
-
-# Run the test suite:
-pytest tests/ -q
-```
-
-## All CLI commands
+These are archival examples, not safe verification commands. In particular,
+the random split trains and evaluates a test split; the generalization commands
+train and evaluate held-out authors or topics. Some loaders may read mixed
+inputs before splitting. Collection commands access external services.
 
 Package entry points run **from the repository root** as modules (`python -m
 narrative_lens...`); standalone experiment scripts use `python path/to/script.py`. Do not run from inside `src/` or `experiments/`, since internal paths
@@ -83,12 +95,13 @@ python -m narrative_lens.data.build_twitter_dataset
 python -m narrative_lens.data.build_telegram_dataset
 ```
 
-## Reproduce the headline finding
+## Historical reproduction examples — do not run while Test is closed
 
-This project's research focus moved from "which architecture wins on a random split" to "does
+The historical project's research focus moved from "which architecture wins on a random split" to "does
 the classifier generalize to an unseen author, or does it rely on an author-identity shortcut"
 (see [`EXPERIMENTS.md`](../EXPERIMENTS.md)'s "Research storyline" table and §18–§28). These 3
-commands, run in order, let you see that story directly instead of just reading about it:
+examples illustrate that historical context. They are not a current reproduction
+recommendation and require access to the original inputs:
 
 1. **Random-split baseline** (fast, a few minutes on CPU):
    ```bash
@@ -135,13 +148,16 @@ commands, run in order, let you see that story directly instead of just reading 
 ## Reproducing the experiments in `EXPERIMENTS.md`
 
 Most historical experiments documented in [`EXPERIMENTS.md`](../EXPERIMENTS.md) have code under
-`experiments/{topic_modeling,feature_ablation,author_generalization}/`, runnable the same way,
-e.g. `python experiments/topic_modeling/experiment_a_min_topic_size.py`. See
+`experiments/{topic_modeling,feature_ablation,author_generalization}/`.
+These scripts require the same input and split-safety review as the examples above. See
 [`experiments/README.md`](../experiments/README.md) for the full list and what each folder covers.
 
-## Active style follow-up reproduction
+## Historical style follow-up reproduction
 
-Start with [CURRENT_STATE.md](../CURRENT_STATE.md); select the exact version in the [artifact index](../artifacts/README.md#style-follow-up-navigation). Reading committed reports requires no model runtime. The recent prompt runs have **no new training results**; historical training commands below/elsewhere are reproduction options, not instructions to resume training now.
+Start with the [research status](../FINAL_RESEARCH_STATUS_HE.md); select the
+historical version in the [artifact index](../artifacts/README.md#style-follow-up-navigation).
+Reading committed reports requires no model runtime. Historical reproduction
+requires authorized inputs and a split audit; it is not an instruction to run.
 
 | Task | Required inputs | Output / guide |
 |---|---|---|
@@ -149,7 +165,10 @@ Start with [CURRENT_STATE.md](../CURRENT_STATE.md); select the exact version in 
 | Recompute prompt/style reports | Frozen generated rewrites, old/new comparison inputs, saved automatic scores, original train feature reference; existing study ML environment | [30-train local guide](../artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/README.md) lists each stage and outputs |
 | Reproduce generation / semantic screening | Pinned Qwen GGUF + llama.cpp runtime from the predecessor, cached MPNet/DeBERTa/NER models, protocol settings, Python/ML dependencies | [V2 guide](../artifacts/experiments/style_intervention_v2_20261026/README.md) and [runtime setup](../artifacts/experiments/verified_human_style_followup_20261026/README.md); keep a new versioned directory for fresh generation |
 
-The following import command is valid in PowerShell and Bash from the repository root. It uses the committed source copy and updates **derived review tables and documentation only**, with no LLM call, generation or training:
+The historical import command below writes derived review tables and documentation.
+Its required detailed inputs may be local-only; do not run it without checking
+their authorization and preserving existing outputs. It makes no LLM call,
+generates no text and performs no training:
 
 ```bash
 python artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/external_llm_review_20261101/import_review.py
