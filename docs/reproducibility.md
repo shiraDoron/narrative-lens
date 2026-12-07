@@ -1,5 +1,11 @@
 # Reproducing the evaluation
 
+**Closed-Test warning:** some historical preparation scripts and the archived
+template paths below read combined files before filtering. The commands below
+are historical reproduction instructions, not verified safe commands for a
+closed-Test session. Do not execute them until inputs are physically separated
+and every loader has been audited. See [integration tests](integration_tests.md).
+
 Use Python 3.11 and the software versions recorded alongside the results.
 Run from the evaluation worktree root. Supply the existing private sanitized
 integration data and optional historical rewrites by path.

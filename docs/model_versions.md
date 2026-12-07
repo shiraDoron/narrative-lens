@@ -22,3 +22,10 @@ centroid contrasts. Known-author probes use one-versus-rest logistic regression
 and a distinct stratified document split. Archived rewriting prompts and model
 configurations remain in their respective experiment folders. Missing prompt or
 model versions are marked unknown in the registry.
+
+The V2 evidence adapter under `artifacts/experiments/narrative_semantic_decomposition/advanced/`
+is distinct from `src/neutralization/semantic_decomposition/semantic_mask.py`:
+the former uses source offsets and a conservative edit gate, the latter protects
+features from cached claims. They are not interchangeable. The synthetic LLM
+pilot records the exact GGUF and runtime hashes in its results; it provides no
+real-text preservation accuracy.

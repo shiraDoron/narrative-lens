@@ -1,5 +1,27 @@
 # Narrative Lens: Meaning-Preserving Style Interventions and Unseen-Author Generalization
 
+## Research integration snapshot — 2026-12-07
+
+The current integration combines the histories of the evaluation, semantic,
+noise and oracle research branches; it is **not yet a validated release**.
+The [experiment index](EXPERIMENT_INDEX.md), [integration report](docs/integration_report.md),
+[limitations](docs/known_limitations.md), [versions](docs/git_tags.md), and
+[reproduction guide](docs/reproducibility.md) are the current entry points.
+Historical sections below describe their own protocols and may no longer be the
+current next step. AI review is not human validation; the final Test remains closed.
+
+| Study | Dataset and evaluation | Result | Interpretation |
+| --- | --- | --- | --- |
+| Original and Fixed Template Soft | 96 Train sources, 9 authors, 24 held-author-pair folds | mean within-fold AUC .652 vs .711 | Descriptive comparison, not proof of meaning preservation |
+| Filled/missing fields | Same Train cohort, nested selection | mean within-fold AUC .689 | Predictive structure; real evidence versus extractor effect not separated |
+| Semantic mask audit | 30 Train texts, AI-marked spans | token F1 .523 vs matched-random mean .509 | AI reference is incomplete and not human gold |
+| Local LLM preservation controls | 6 synthetic cases, no corpus | 6/6 in two matching runs | Smoke test only; not real-pair accuracy |
+
+Use the [metrics registry](results/metrics_registry.csv) for the corresponding
+estimands; pooled AUC, mean within-fold AUC and LOAO results are not interchangeable.
+Publication and data-rights review, an independent Train/Dev-only pair export,
+and human adjudication remain open.
+
 > Current working scope (2026-11-10): text-level Left/Right is provisional, not broad narrative classification. Author-ID predictability does not establish classifier reliance on author style or improved unseen-author generalization. See [task scope, proposed human criteria and training handoff](WORKING_TASK_AND_TRAINING_HANDOFF_HE.md). Historical results below are retained unchanged.
 
 

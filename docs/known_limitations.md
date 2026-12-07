@@ -1,0 +1,22 @@
+# Known limitations and release blockers
+
+- The repository is public. Raw dataset paths and review/key-named files are
+  already tracked in existing history. Their publication rights and content
+  were not established by this path-only audit. Review access and rights before
+  merging or republishing; no history rewrite is authorized here.
+- Local research includes 307 uncommitted paths in `final_project`; the
+  [manifest](local_uncommitted_manifest.csv) is an inventory, not publication
+  clearance. Ignored local worktrees and model weights are not covered by it.
+- Test-named local paths were not opened or hashed. Historical loaders can read
+  combined Train/Dev/Test inputs before filtering; do not run them under a
+  closed-Test protocol. Use independently prepared Train/Dev-only files.
+- The 225 registry entries include 198 unverified archive/notebook-level
+  records. They do not prove complete run-level coverage or reproducibility.
+- Most historical political labels are provisional. AI labels, AI agreement,
+  automated NLI/guard checks and self-review are not human validation.
+- Evidence spans do not link each Fixed Template field to a supported source
+  claim, so they cannot distinguish real field presence from extractor
+  interpretation on their own. Fixed Template paired audit remains pending.
+- Small author counts, overlapping folds, topic/author/label confounding,
+  prior Development exposure and inconsistent pooling estimands limit inference.
+  Semantic preservation is not equivalent to improved classification.

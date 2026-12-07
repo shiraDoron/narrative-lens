@@ -1,0 +1,33 @@
+# Research tag map
+
+Targets are commit IDs; existing annotated tags were not changed. The archive
+tag is lightweight. Each listed research tag was checked for a representative
+artifact at its target, not for complete reproduction or distribution rights.
+
+| Tag | Target | Representative artifact or scope |
+| --- | --- | --- |
+| archive/pre-clean-history-2026-09-10 | d87a5ba | Pre-clean historical archive |
+| thesis/dataset-baseline-v1 | 5c9562a | Initial dataset and pipeline README |
+| thesis/style-intervention-v1 | 1c06603 | Historical style prompt revision |
+| thesis/few-shot-gain-audit-v1 | 7569e09 | Few-Shot gain results |
+| thesis/feature-noise-v1 | 2f26588 | V1 feature-noise implementation |
+| thesis/feature-noise-v2 | 3357e55 | V2 feature-noise implementation |
+| thesis/semantic-decomposition-v1 | b4c336f | Semantic decomposition |
+| thesis/blind-audit-v1 | e582453 | Blind label comparison |
+| thesis/integration-v1 | 3e396e1 | Noise and semantic histories; before V3 |
+| thesis/feature-noise-v3 | fafdfb5 | Nested V3 aggregate |
+| thesis/evaluation-protocol-v2 | a8932e3 | Matched evaluation |
+| thesis/fixed-template-structure-v1 | 7c496e1 | Template structure report |
+| thesis/oracle-diagnostic-v1 | c93e8cf | Oracle and semantic audit |
+| thesis/ai-review-v1 | efffe90 | AI review and semantic recheck |
+| thesis/structural-mask-audit-v1 | 934198d | Field and preservation audit |
+| thesis/structural-neutralization-v1 | 22b4439 | Structural neutralization |
+| thesis/structural-extractor-stability-v1 | 46f2b97 | Extractor sensitivity pilot |
+| thesis/semantic-evidence-followup-v1 | a02a38c | V2 and synthetic LLM follow-up |
+
+For safe reproduction, inspect the tag in a separate worktree and follow the
+specific report and [reproduction guide](reproducibility.md). Several historical
+commands read combined files containing Test; do not run those commands while
+Test is closed. Many runs require private inputs and pinned local models, so a
+tag alone does not establish reproducibility. The archive tag was not reviewed
+for privacy, contents or compatibility.

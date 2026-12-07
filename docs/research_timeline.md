@@ -5,6 +5,12 @@
 - November 2026. Paired rewrite intake, human-validation preparation, minimal rewriting, formal note of access failures in StyleRemix, Uniform Style and template studies.
 - December 2026. Frozen Few-Shot evaluations, feature noise V1 and V2, semantic decomposition, external evidence windows, blind audit, integration and V3 nested LPAO.
 - Current evaluation branch. Starts at d03914be316e315c82df770121e079e88bd8355f. Uses fixed historical and nested Train-only comparisons on common folds.
+- 2026-12-06. Oracle diagnostic, AI span audit, human-labelling workbook and
+  AI review comparison. Human adjudication remains pending.
+- 2026-12-07. Structural neutralization and extractor sensitivity, workbook
+  feasibility, Semantic Protector V2 synthetic tests and local LLM synthetic
+  controls. The integration branch merges the research histories; it is not a
+  new experiment or a validated release.
 
 Dates in the registry are commit provenance where exact execution dates are unknown. Historical notebooks and data artifacts remain in their original paths.
 

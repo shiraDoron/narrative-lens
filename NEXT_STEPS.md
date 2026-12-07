@@ -1,5 +1,20 @@
 # NEXT_STEPS
 
+## Integration priorities — 2026-12-07
+
+1. Review public Git history and current tracked datasets/review keys for
+   permissions and privacy before merging to main. Do not rewrite history
+   without approval.
+2. Triage the [local uncommitted inventory](docs/local_uncommitted_manifest.csv)
+   and ignored worktrees individually; preserve permitted items and update
+   hashes and run-level provenance without publishing texts or private labels.
+3. Validate experiment records, manifests and reproducibility on physically
+   separated Train/Dev inputs; the final Test stays closed.
+4. Obtain the eligible Original/Soft/Ultra export and independent human review.
+   Do not treat AI review or a classification gain as preservation proof.
+
+The status below is a historical integration snapshot.
+
 Branch: `research/integrated-narrative-neutralization`
 Last verified commit on the remote: `4bbce0b` (Test-free loader and author-pair folds).
 

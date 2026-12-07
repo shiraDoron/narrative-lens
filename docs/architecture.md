@@ -1,5 +1,16 @@
 # Architecture
 
+## Current research extensions
+
+`src/neutralization/` contains the data loader, preprocessing, linear models,
+feature noise V3, author-invariance components, semantic mask and evaluation.
+Template and structural prototypes remain in `template_structure.py` and
+`structural_shortcut.py`; the separate offset-based V2 adapter is retained in
+`artifacts/experiments/narrative_semantic_decomposition/advanced/`. Research
+scripts, configs and aggregate results remain in their historical paths to
+preserve reproducibility. Raw texts, model weights and review keys require local
+handling and rights review; see [limitations](known_limitations.md).
+
 ## Pipeline overview
 
 1. **Data collection**: `data/build_twitter_dataset.py` / `data/build_telegram_dataset.py` scrape
