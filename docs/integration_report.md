@@ -98,3 +98,24 @@ experiment-level metadata. Verify the merged branch with the
 [test report](integration_tests.md). Obtain human review and adjudication
 of the existing Fixed Template pilot. Refresh the
 manifest if other worktrees continue to change.
+
+## Closure review update
+
+After fetching all branches, all remote branch tips were ancestors of the
+integration snapshot; six worktrees other than `final_project` had no
+non-ignored changes. The latter still had 307 changed/untracked paths. The
+[new per-path triage](local_artifact_triage.csv) compares 118 code/doc paths:
+2 byte-identical, 30 equal after BOM/line-ending normalization, 7 different,
+and 79 absent at the integration path. The other 189 paths were classified
+from names without opening their contents, including three Test-named paths.
+This is not a completed file-level publication review. The individually
+reviewed historical export script is now preserved; its private inputs and
+outputs remain local. The local older V2 code and protocol match `ce50eeb`
+after normalization; the newer V2 remains in the integrated tree.
+
+An existing preparation manifest records 70 Test corpus records read and
+discarded before the Train/Dev files were produced. This says nothing by itself
+about model use or human inspection. The separate Fixed Template mixed-archive
+pass and the complete representations file used by the partial LLM replay
+remain insufficiently characterized. See the [Test exposure assessment](test_exposure_assessment.md)
+and [privacy assessment](privacy_rights_assessment.md).

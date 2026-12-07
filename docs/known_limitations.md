@@ -9,9 +9,13 @@
   clearance. Ignored local worktrees and model weights are not covered by it.
 - Test-named local paths were not opened or hashed. Historical loaders can read
   combined Train/Dev/Test inputs before filtering; do not run them under a
-  closed-Test protocol. An initial Fixed Template development pass streamed a
+  closed-Test protocol. The preparation manifest records 70 Test corpus records
+  read and discarded; whether they entered a model is not established. An
+  initial Fixed Template development pass streamed a
   mixed archive outside Train/Dev; whether it included final Test is unverified.
-  Final outputs were regenerated from prefiltered files.
+  Final outputs were regenerated from prefiltered files. The historical LLM
+  replay also reads a complete representations file whose split provenance is
+  not established. See [assessment](test_exposure_assessment.md).
 - The 243 registry entries include 210 unverified archive/notebook-level
   records. They do not prove complete run-level coverage or reproducibility.
 - Most historical political labels are provisional. AI labels, AI agreement,
@@ -23,3 +27,8 @@
 - Small author counts, overlapping folds, topic/author/label confounding,
   prior Development exposure and inconsistent pooling estimands limit inference.
   Semantic preservation is not equivalent to improved classification.
+- The [local triage](local_artifact_triage.csv) classifies paths and compares
+  code/docs, not complete content, licensing or secret safety. Most local data,
+  outputs and 79 code/doc paths absent from the integration snapshot require
+  further individual review. The [ignored-root inventory](local_ignored_manifest.csv)
+  covers selected research stores, not all ignored paths.

@@ -86,6 +86,7 @@ def inventory() -> list[dict[str, str]]:
         row(id="semantic-loao", name="Few-Shot + Semantic", git_commit="ce50eeb",
             dataset="Historical 96 Train / 43 Development", n="96 / 43", split="LOAO / historical author holdout",
             model="TF-IDF + logistic regression", metrics="Train Macro-F1 0.310; Development 0.639",
+            code="artifacts/experiments/narrative_semantic_decomposition/advanced/experiment.py",
             results="artifacts/experiments/narrative_semantic_decomposition/advanced/results.json", status="exploratory",
             limits="Development improvement accompanied by worse LOAO; no final generalization claim."),
         row(id="integrated-v3", name="Feature Noise V3 integrated", git_commit="fafdfb5",

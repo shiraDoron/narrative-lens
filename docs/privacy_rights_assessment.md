@@ -1,0 +1,48 @@
+# Privacy and publication assessment
+
+The GitHub repository was public at the 2026-12-07 inspection. This is a
+path-based and selected-artifact review, not a legal opinion, exhaustive secret
+scan, or determination that a leak occurred. Do not interpret absence of
+credential-like filenames as proof that no credentials are embedded in files.
+
+## Already in remote history
+
+The [path inventory](privacy_path_inventory.csv) identifies 23 candidate
+paths in remotely reachable branch/tag history: four `data/raw` CSVs, 17
+review/label key-named files and two AI audit JSONs with per-text blind-ID and
+count metadata. Twenty-one of these paths occur on `origin/main`: the four raw
+CSVs and 17 key-named files. The two audit files occur on research branches.
+Their names and existence do not establish the nature of the data, consent,
+actual exposure of identities, or distribution rights. Content was not
+reopened for this assessment. Other sensitive paths may exist.
+
+## Local material and publication decisions
+
+- The [307-path triage](local_artifact_triage.csv) lists every current
+  non-ignored change in `final_project`, with conservative category, source
+  snapshot, safe code/document hash where applicable, and comparison to the
+  integration tree for code/documents only. Comparison is not a content,
+  copyright, credential or privacy clearance.
+- The [ignored-root manifest](local_ignored_manifest.csv) gives file counts
+  for eight known research stores. It is not a complete inventory of all
+  ignored paths, runtimes, caches, models or notebooks. Data and Test-named
+  files were not opened or hashed for these inventories.
+- Workbooks, paired texts, source data, review keys, per-item decisions,
+  predictions, traces, weights, unreviewed notebooks and logs remain local.
+  Their publication requires individual rights and sensitivity decisions.
+- The historical `controlled_few_shot/export_versions.py` was individually
+  inspected and preserved without data; its required inputs and outputs remain
+  local. The script is an archive, not permission to publish its output.
+  The other local code, reports and aggregates are not automatically approved
+  just because they have a `.py`, `.md` or `.json` extension.
+
+## Recommended handling
+
+Keep the PR in draft and do not merge until the owner and data steward review
+the current tree, relevant historical revisions, original source licenses,
+consent and review-key exposure. Preserve a restricted forensic copy and
+assess whether access controls or notifications are required. If remediation
+is needed, agree on its scope and consequences before changing visibility,
+deleting anything, rotating credentials, rewriting history, or asking users to
+replace clones. No such change is authorized or performed by this report.
+The local pre-clean archive tag remains unpushed pending that review.

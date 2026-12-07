@@ -9,7 +9,9 @@
    and ignored worktrees individually; preserve permitted items and update
    hashes and run-level provenance without publishing texts or private labels.
 3. Validate experiment records, manifests and reproducibility on physically
-   separated Train/Dev inputs; the final Test stays closed.
+   separated Train/Dev inputs, including the complete LLM representations
+   input; the final Test stays closed. An existing preparation manifest records
+   prior access to 70 discarded Test records. See [assessment](docs/test_exposure_assessment.md).
 4. Human-adjudicate the available local Original/Soft/Ultra workbook and
    expand review beyond its eight-source AI pilot where authorized. The AI
    review had partial prior exposure; it is not human validation or fully blind.

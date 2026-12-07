@@ -12,6 +12,11 @@
 
 No Original text was changed by the protector in this probe. The practical meaning of the comparison is limited by the eight sampled examples and provisional labels. Historical source code filtered a combined archive after loading it. The replay takes the sanitized 96/43 files, uses only local model weights and preserves the same hash-based two-per-author selection. No fitting or arm selection on Development is part of this reproduction.
 
+**Closed-Test warning:** the replay also reads the entire representations file.
+Its fingerprint does not establish that it contains only Train/Dev records.
+Do not run the command below until that separate input is independently
+attested as physically prefiltered. See the [exposure assessment](../../../../docs/test_exposure_assessment.md).
+
 ```powershell
 $p = 'artifacts/experiments/narrative_semantic_decomposition/advanced'
 $derived = '../integration_wt/local/neutralization'

@@ -2,6 +2,12 @@
 
 ## Research integration snapshot — 2026-12-07
 
+Start with the [final research status](FINAL_RESEARCH_STATUS_HE.md),
+[privacy and rights assessment](docs/privacy_rights_assessment.md), and
+[Test exposure assessment](docs/test_exposure_assessment.md).
+An earlier preparation manifest records 70 Test corpus records read and
+discarded before Train/Dev output; downstream model use is not established.
+
 The current integration combines the histories of the evaluation, semantic,
 noise and oracle research branches; it is **not yet a validated release**.
 The [experiment index](EXPERIMENT_INDEX.md), [integration report](docs/integration_report.md),

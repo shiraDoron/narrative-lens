@@ -24,6 +24,9 @@ performed AI qualitative review on 16 rows from eight sources. Human review
 and field-level adjudication remain pending.
 
 The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
+The [final status](FINAL_RESEARCH_STATUS_HE.md) records remaining unknown fields
+and the partial LLM replay. In the current registry, 145 rows have unknown code,
+60 have unknown results, and 210 are unverified at run level.
 It combines numbered lab-notebook sections, tracked experiment directories, and identifiable aggregate artifacts from
 integration d03914b and the model branches at ce50eeb and e582453. A directory
 entry identifies an archive, which may contain multiple runs. Only explicitly

@@ -42,3 +42,18 @@ The later Fixed Template report discloses an initial mixed-archive read outside
 the permitted Train/Dev split. The final workflow used prefiltered inputs, but
 whether that earlier pass opened final Test records has not been independently
 verified; these checks did not inspect that archive.
+
+## Closure review update
+
+The targeted offline suite for inventory, registry, workbook, loader, V2 and
+Fixed Template returned **24 passed, 4 subtests**. Ruff passed for the modified
+inventory/registry code and their tests. Syntax parsing passed for the retained
+historical export script; it was not run and its private inputs were not read.
+All 25 identified Model 2 handoff experiment IDs were present, known registry
+code paths existed, and CSV shapes and new documentation links passed. The
+Pylance service could not access the separate integration worktree; Python AST
+parsing and the targeted tests were used instead. No LLM replay was run.
+
+The separate earlier preparation manifest establishes that 70 Test corpus
+records were read and discarded. This is distinct from the integration tests
+above, which did not open Test. See [exposure assessment](test_exposure_assessment.md).
