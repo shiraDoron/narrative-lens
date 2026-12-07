@@ -2,6 +2,19 @@
 
 Snapshot dated 2026-12-07. Model 1 owns integration. The three research branches remain available independently.
 
+## Train follow-up for Model 1
+
+`EXP-SEM-V2-TRAIN-GATE-005` found zero V2 wrapper candidates in 96 verified
+Train originals, with all 5,893 word tokens protected and 96 abstentions.
+This identifies a candidate-generation limitation; it does not demonstrate
+that real safe noise does not exist. `EXP-FIXED-CODEX-TRAIN-004` adds direct AI
+review of two renderings and 13 fields for one previously unreviewed Train
+source, without showing classifier predictions. Quotes, offsets, decisions and
+the updated workbook copy remain local. See
+`artifacts/experiments/narrative_semantic_decomposition/advanced/TRAIN_RESEARCH_FOLLOWUP.md`.
+No new human validation, held-out evaluation or complete LLM replay is claimed.
+The historical representation cache remains unverified for split provenance.
+
 | Branch | Research tip for intake | What it supplies |
 | --- | --- | --- |
 | `research/semantic-narrative` | `1c307c6` | Semantic decomposition, mechanisms, external probes, protection adapter and the historical catalog. |
