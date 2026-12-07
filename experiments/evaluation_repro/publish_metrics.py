@@ -145,6 +145,40 @@ def followup_metrics():
            "count", sum(x["expected"] == x["decision"] for x in data["results"]), path.relative_to(ROOT).as_posix())
 
 
+def later_followup_metrics():
+    path = ROOT / "results/workbook_reconciliation.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    source = path.relative_to(ROOT).as_posix()
+    for metric in ("agreement_rate", "cohen_kappa"):
+        yield ("EXP-LBL-WORKBOOK-003", "AI_vs_prior_AI", "matched_106", "AI_label_agreement",
+               "labels", metric, data["narrative"][metric], source)
+    root = ROOT / "artifacts/experiments/narrative_semantic_decomposition/advanced"
+    path = root / "protector_dev_results.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    for arm, values in data["dev"].items():
+        yield ("EXP-SEM-V2-DEV-004", arm, "development_43", "coverage_diagnostic",
+               "texts", "abstained", values["current_abstained"], path.relative_to(ROOT).as_posix())
+    path = root / "llm_historical_archive.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    for arm, values in data["results"].items():
+        for metric in ("macro_f1", "accuracy"):
+            yield ("EXP-LLM-HISTORICAL-DEV-001", arm, "development_8", "historical_LLM_probe",
+                   "sample", metric, values[metric], path.relative_to(ROOT).as_posix())
+    path = root / "fixed_template_review_results.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    for split, panel in data["results"].items():
+        for status in ("empty", "literal_candidate", "needs_review"):
+            total = sum(field.get(status, 0) for field in panel["field_cues"].values())
+            yield ("EXP-FIXED-EVIDENCE-002", "ultra_fields", split, "literal_cue_screen",
+                   "field_cells", status, total, path.relative_to(ROOT).as_posix())
+    path = root / "fixed_codex_results.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    for split, panel in data["results"].items():
+        for metric, value in panel["qwen_codex_axis_agreement"].items():
+            yield ("EXP-FIXED-CODEX-003", "AI_vs_AI", split, "paired_AI_axis_agreement",
+                   "axis_judgments", metric, value, path.relative_to(ROOT).as_posix())
+
+
 if __name__ == "__main__":
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     write_comparison(source)
@@ -156,3 +190,4 @@ if __name__ == "__main__":
         rows.writerows(template_metrics())
         rows.writerows(structural_metrics())
         rows.writerows(followup_metrics())
+        rows.writerows(later_followup_metrics())
