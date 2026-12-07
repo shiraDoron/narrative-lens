@@ -1,0 +1,437 @@
+{
+  "summary": {
+    "identity": {
+      "n": 4,
+      "exact_anchor": 4,
+      "frozen_pass": 4,
+      "mean_word_edit": 0,
+      "changed_sentences": 0
+    },
+    "unconstrained": {
+      "n": 4,
+      "exact_anchor": 1,
+      "frozen_pass": 3,
+      "mean_word_edit": 0.1973155929038282,
+      "changed_sentences": 5
+    },
+    "sentence_lock": {
+      "n": 4,
+      "exact_anchor": 4,
+      "frozen_pass": 4,
+      "mean_word_edit": 0.10441176470588234,
+      "changed_sentences": 2
+    },
+    "span_lock": {
+      "n": 4,
+      "exact_anchor": 4,
+      "frozen_pass": 2,
+      "mean_word_edit": 0.20364145658263305,
+      "changed_sentences": 6
+    },
+    "span_and_edit_selection": {
+      "n": 4,
+      "exact_anchor": 2,
+      "frozen_pass": 2,
+      "mean_word_edit": 0.36107609710550886,
+      "changed_sentences": 8
+    },
+    "span_and_nli_selection": {
+      "n": 4,
+      "exact_anchor": 2,
+      "frozen_pass": 2,
+      "mean_word_edit": 0.3044584500466853,
+      "changed_sentences": 7
+    }
+  },
+  "by_case": [
+    {
+      "case": "attribution",
+      "arms": {
+        "identity": {
+          "arm": "identity",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0,
+          "changed_sentences": 0,
+          "frozen_pass": true,
+          "minimum_nli": 0.9891479015350342,
+          "failure_reasons": ""
+        },
+        "unconstrained": {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.3,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.948196291923523,
+          "failure_reasons": ""
+        },
+        "sentence_lock": {
+          "arm": "sentence_lock",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.3,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.948196291923523,
+          "failure_reasons": ""
+        },
+        "span_lock": {
+          "arm": "span_lock",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.4,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.06201854720711708,
+          "failure_reasons": "entities|bidirectional_nli"
+        },
+        "span_and_edit_selection": {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": true,
+          "edits": 0.35,
+          "changed_sentences": 2,
+          "frozen_pass": true,
+          "minimum_nli": 0.875918984413147,
+          "failure_reasons": ""
+        },
+        "span_and_nli_selection": {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.3,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.948196291923523,
+          "failure_reasons": ""
+        }
+      },
+      "unconstrained_candidates": [
+        {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.3,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.948196291923523,
+          "failure_reasons": ""
+        },
+        {
+          "arm": "unconstrained",
+          "rank": 1,
+          "anchor_exact": true,
+          "edits": 0.3,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.9583714604377747,
+          "failure_reasons": "certainty"
+        },
+        {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": true,
+          "edits": 0.35,
+          "changed_sentences": 2,
+          "frozen_pass": true,
+          "minimum_nli": 0.875918984413147,
+          "failure_reasons": ""
+        }
+      ]
+    },
+    {
+      "case": "negation",
+      "arms": {
+        "identity": {
+          "arm": "identity",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0,
+          "changed_sentences": 0,
+          "frozen_pass": true,
+          "minimum_nli": 0.9966312050819397,
+          "failure_reasons": ""
+        },
+        "unconstrained": {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": false,
+          "edits": 0.14285714285714285,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.9969256520271301,
+          "failure_reasons": ""
+        },
+        "sentence_lock": {
+          "arm": "sentence_lock",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.0,
+          "changed_sentences": 0,
+          "frozen_pass": true,
+          "minimum_nli": 0.9966312050819397,
+          "failure_reasons": ""
+        },
+        "span_lock": {
+          "arm": "span_lock",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.07142857142857142,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.997666597366333,
+          "failure_reasons": ""
+        },
+        "span_and_edit_selection": {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": false,
+          "edits": 0.5714285714285714,
+          "changed_sentences": 2,
+          "frozen_pass": true,
+          "minimum_nli": 0.9991305470466614,
+          "failure_reasons": ""
+        },
+        "span_and_nli_selection": {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": false,
+          "edits": 0.5714285714285714,
+          "changed_sentences": 2,
+          "frozen_pass": true,
+          "minimum_nli": 0.9991305470466614,
+          "failure_reasons": ""
+        }
+      },
+      "unconstrained_candidates": [
+        {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": false,
+          "edits": 0.14285714285714285,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.9969256520271301,
+          "failure_reasons": ""
+        },
+        {
+          "arm": "unconstrained",
+          "rank": 1,
+          "anchor_exact": false,
+          "edits": 0.14285714285714285,
+          "changed_sentences": 2,
+          "frozen_pass": true,
+          "minimum_nli": 0.9967508316040039,
+          "failure_reasons": ""
+        },
+        {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": false,
+          "edits": 0.5714285714285714,
+          "changed_sentences": 2,
+          "frozen_pass": true,
+          "minimum_nli": 0.9991305470466614,
+          "failure_reasons": ""
+        }
+      ]
+    },
+    {
+      "case": "quotation",
+      "arms": {
+        "identity": {
+          "arm": "identity",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0,
+          "changed_sentences": 0,
+          "frozen_pass": true,
+          "minimum_nli": 0.9832776188850403,
+          "failure_reasons": ""
+        },
+        "unconstrained": {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": false,
+          "edits": 0.23529411764705882,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.9943718910217285,
+          "failure_reasons": "quotations"
+        },
+        "sentence_lock": {
+          "arm": "sentence_lock",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.11764705882352941,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.9927840232849121,
+          "failure_reasons": ""
+        },
+        "span_lock": {
+          "arm": "span_lock",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.17647058823529413,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.018892839550971985,
+          "failure_reasons": "bidirectional_nli"
+        },
+        "span_and_edit_selection": {
+          "arm": "unconstrained",
+          "rank": 1,
+          "anchor_exact": false,
+          "edits": 0.4117647058823529,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.01897970587015152,
+          "failure_reasons": "quotations|similarity|bidirectional_nli"
+        },
+        "span_and_nli_selection": {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": false,
+          "edits": 0.23529411764705882,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.9943718910217285,
+          "failure_reasons": "quotations"
+        }
+      },
+      "unconstrained_candidates": [
+        {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": false,
+          "edits": 0.23529411764705882,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.9943718910217285,
+          "failure_reasons": "quotations"
+        },
+        {
+          "arm": "unconstrained",
+          "rank": 1,
+          "anchor_exact": false,
+          "edits": 0.4117647058823529,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.01897970587015152,
+          "failure_reasons": "quotations|similarity|bidirectional_nli"
+        },
+        {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": false,
+          "edits": 0.23529411764705882,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.020254727452993393,
+          "failure_reasons": "quotations|similarity|bidirectional_nli"
+        }
+      ]
+    },
+    {
+      "case": "numbers",
+      "arms": {
+        "identity": {
+          "arm": "identity",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0,
+          "changed_sentences": 0,
+          "frozen_pass": true,
+          "minimum_nli": 0.982796311378479,
+          "failure_reasons": ""
+        },
+        "unconstrained": {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": false,
+          "edits": 0.1111111111111111,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.6591002345085144,
+          "failure_reasons": ""
+        },
+        "sentence_lock": {
+          "arm": "sentence_lock",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.0,
+          "changed_sentences": 0,
+          "frozen_pass": true,
+          "minimum_nli": 0.982796311378479,
+          "failure_reasons": ""
+        },
+        "span_lock": {
+          "arm": "span_lock",
+          "rank": 0,
+          "anchor_exact": true,
+          "edits": 0.16666666666666666,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.8813382983207703,
+          "failure_reasons": ""
+        },
+        "span_and_edit_selection": {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": true,
+          "edits": 0.1111111111111111,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.9884103536605835,
+          "failure_reasons": "future_tense"
+        },
+        "span_and_nli_selection": {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": true,
+          "edits": 0.1111111111111111,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.9884103536605835,
+          "failure_reasons": "future_tense"
+        }
+      },
+      "unconstrained_candidates": [
+        {
+          "arm": "unconstrained",
+          "rank": 0,
+          "anchor_exact": false,
+          "edits": 0.1111111111111111,
+          "changed_sentences": 1,
+          "frozen_pass": true,
+          "minimum_nli": 0.6591002345085144,
+          "failure_reasons": ""
+        },
+        {
+          "arm": "unconstrained",
+          "rank": 1,
+          "anchor_exact": false,
+          "edits": 0.16666666666666666,
+          "changed_sentences": 2,
+          "frozen_pass": true,
+          "minimum_nli": 0.6792137622833252,
+          "failure_reasons": ""
+        },
+        {
+          "arm": "unconstrained",
+          "rank": 2,
+          "anchor_exact": true,
+          "edits": 0.1111111111111111,
+          "changed_sentences": 2,
+          "frozen_pass": false,
+          "minimum_nli": 0.9884103536605835,
+          "failure_reasons": "future_tense"
+        }
+      ]
+    }
+  ],
+  "circularity": "NLI outcomes for the NLI-selected arm are in-sample selection diagnostics."
+}
