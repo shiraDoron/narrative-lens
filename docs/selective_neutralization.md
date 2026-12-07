@@ -24,6 +24,123 @@ correct. Results and any source evidence, edits and review judgments remain
 local. Classification outputs must never be shown to the evidence annotator or
 preservation reviewer.
 
+## Exploratory contextual feature weighting
+
+This is a representation-level prototype, not a text rewrite or a validated
+noise detector. It extends the existing Feature Noise V3 statistics rather than
+replacing the frozen selective-edit pilot. For feature `j` and document `i`,
+let `A`, `R`, `U`, and `E` be the V3 fit-only rank scores in `[0,1]` for
+conditional author dependence, paired-rewrite sensitivity, cross-author
+coefficient instability, and error-directed contribution. Rewrites are not
+assumed to preserve meaning; unreliable rewrites can make `R` misleading.
+These are associations, not causal evidence that a feature is noise.
+
+For binary feature presence `B_j` and each nonconstant template field-presence
+mask `M_k` in the fit rows, define
+`S_j = mean_k(I(B_j; M_k) / H(M_k))` in `[0,1]`; if no field varies, `S` is
+unavailable and the computation fails. Estimate it only on fit authors. It
+measures structural association, not extractor bias; small and imbalanced
+samples can distort mutual information.
+
+V3's document-frequency reliability is `d_j = df_j / (df_j + 3)`. Given
+nonnegative weights `w` with positive sum, and a document-specific narrative
+importance `P_ij` in `[0,1]`, the proposed score and representation factor are:
+
+```
+N_ij = d_j * (w_A*A_j + w_R*R_j + w_U*U_j + w_E*E_j + w_S*S_j)
+              / sum(w) * (1 - P_ij)
+X'_ij = X_ij * (1 - lambda*N_ij),  0 <= lambda <= 1
+```
+
+Both `N` and the multiplicative factor lie in `[0,1]`. An unknown `P` is
+treated as fully protected. `P=1` protects a feature even if it identifies an
+author or structure. For the standard word/bigram vectorizer, the prototype
+can build binary `P` from explicitly reviewed spans: any feature sharing a
+token with a protected span is protected, including n-grams crossing its
+boundary. Missing or unknown facet assessments protect the whole document.
+This conservative lexical mapping can overprotect and cannot verify evidence
+completeness, irony or meaning; it is not permission to edit unprotected text.
+Text edits still require anchored evidence and the independent multifacet
+review in the frozen protocol. No classification prediction is a preservation
+judgment. The optional `candidate_noise_gate` only proposes edits whose
+in-vocabulary candidate score exceeds an explicitly supplied threshold; an
+out-of-vocabulary candidate is not selected. In particular, punctuation-only
+candidates are not scored by the standard word vectorizer. The original
+overlap and cumulative-review gates still apply. The score and threshold are
+not calibrated for a real-text pilot.
+
+No weights, strength or editing threshold are claimed calibrated for real
+Train data. The implementation requires explicit weights and strength. Any
+future choice must be selected inside author-disjoint Train folds, with all
+component estimates fitted within each fit partition, and evaluated on
+separately held authors. The real pilot remains blocked.
+
+### Synthetic calibration and ablation: EXP-CTX-SYNTH-001
+
+The frozen synthetic fixture has 96 fictional feature-context observations
+from eight fictional author groups: each group has three examples of each of
+four predeclared cases: style noise, author-associated non-noise, protected
+narrative, and stable non-noise. Five bounded component values and binary
+protection are injected, not inferred from real texts. Seed `20261208` adds
+independent Gaussian component perturbations with standard deviation 0.10,
+clipped to `[0,1]`. The narrative protection is an oracle in this simulation.
+
+Four outer group folds hold out two fictional authors at a time. Within each
+outer fit, nonnegative coefficients `b` minimize mean squared error against
+the injected noise labels subject to `sum(b) <= 1`. Inner leave-one-author-out
+scores fit a nonnegative scalar calibration, capped at 1; the final outer-fit
+coefficients are multiplied by it. Thus `lambda=sum(b)` and `w=b/sum(b)`;
+zero coefficients cause no attenuation. No classification or review decision
+uses an outer held-author label. Compare the full score, removing each
+component, removing narrative protection, no attenuation and a seeded random
+control that permutes full scores within each held author among unprotected
+examples. The permutation exactly matches the amount of attenuation within
+each author; it does not simulate text edits.
+The recorded run used Python 3.11.9, NumPy 2.2.5, SciPy 1.17.1 and
+scikit-learn 1.9.0.
+
+Report AUC and Brier for the **injected synthetic noise labels**, mean
+attenuation and attenuation of protected examples. These are implementation
+and controlled-mechanism checks, not narrative classification, preservation,
+author identification or proof of real-world utility. The ablation without
+protection is synthetic only.
+
+| Synthetic arm | Noise-label AUC | Brier | Mean attenuation on protected examples |
+| --- | ---: | ---: | ---: |
+| Full | 1.000 | 0.022 | 0.000 |
+| No author / no structure | 1.000 / 1.000 | 0.022 / 0.022 | 0.000 |
+| No rewrite / no instability / no error | 1.000 / 1.000 / 1.000 | 0.024 / 0.023 / 0.023 | 0.000 |
+| No narrative protection | 0.869 | 0.130 | 0.468 |
+| Matched random / unchanged | 0.758 / 0.500 | 0.200 / 0.250 | 0.000 |
+
+These intentionally separable synthetic cases saturate AUC and cannot rank
+the components in real data. In a separate **post-hoc stress check**, with
+fitting unchanged, marking protected held examples unknown caused zero
+attenuation, while incorrectly marking them unprotected caused mean
+attenuation 0.880. This exposes sensitivity to false absence; it does not
+measure changed meaning. [Complete aggregate](../results/selective_neutralization/EXP-CTX-SYNTH-001.json).
+
+For comparison, existing Feature Noise V3 fixed settings on 96 Train sources
+gave pooled source-averaged AUC/Macro-F1 of 0.500/0.527 for hard removal
+at 25%, 0.489/0.522 for random removal at the same nominal percentage,
+0.499/0.489 for soft weighting at 0.5, and 0.499/0.480 for Original.
+The interventions do not necessarily change the same features or amount of
+weight. Ablating the V3 rewrite or error component gave 0.498/0.506 and
+0.494/0.506; author-conditional or instability ablations gave 0.508/0.527
+and 0.506/0.527. These are prior V3 results, not results for the proposed
+formula, and pooled AUC is not the mean within-fold AUC in other reports.
+They do not establish that removal is superior to gradual weighting or that
+any component is causally necessary. [Recorded Train aggregates](../results/feature_noise_v3/aggregate.json).
+
+Reproduce the synthetic run in a fresh output location:
+
+```powershell
+$env:PYTHONPATH = "src"
+New-Item -ItemType Directory -Force local | Out-Null
+python experiments\selective_neutralization\contextual_synthetic.py --out local\contextual_synthetic.json
+python -m pytest -q tests\test_contextual_noise.py
+```
+
 ## Frozen pilot design: EXP-SEL-TRAIN-020
 
 Use the 96-source Train-only join and verifier described in

@@ -22,6 +22,9 @@ registry. See [running status](docs/running.md#execution-status) and
 ## Selective neutralization
 
 `EXP-SEL-SYNTH-001` records the synthetic gate and sampling controls.
+`EXP-CTX-SYNTH-001` is a synthetic-only contextual-weighting and ablation
+check; its [aggregate](results/selective_neutralization/EXP-CTX-SYNTH-001.json)
+does not establish real-text preservation or classification performance.
 `EXP-SEL-TRAIN-020` is preregistered but blocked: the verified Train-only join
 and a local independent reviewer are unavailable. No 20-source pilot or
 96-source expansion has run. The [protocol](docs/selective_neutralization.md)
@@ -30,8 +33,8 @@ success gate. Synthetic review judgments do not establish preservation.
 
 ## Registry and interpretation
 
-The [experiment registry](experiments/registry.csv) contains 276 records and
-the [metrics registry](results/metrics_registry.csv) contains 3,350 rows.
+The [experiment registry](experiments/registry.csv) contains 277 records and
+the [metrics registry](results/metrics_registry.csv) contains 3,361 rows.
 Many records describe directories or notebooks rather than verified individual
 runs; unknown metadata and potentially overlapping historical IDs are retained.
 A code or local-only path does not prove that a run is reproducible. See

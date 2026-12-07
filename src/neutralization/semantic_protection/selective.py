@@ -73,6 +73,7 @@ class Outcome:
 
 
 Reviewer = Callable[[str, str, Mapping[Facet, Evidence]], Mapping[Facet, Judgment]]
+CandidateGate = Callable[[Candidate], bool]
 
 _OPENING = re.compile(r"^(?:well|actually|basically),[ \t]+", re.IGNORECASE)
 _REPETITION = re.compile(r"!{2,}|\?{2,}")
@@ -94,13 +95,8 @@ def _validate_span(text: str, span: Span) -> None:
         raise ValueError("Span must match a nonempty interval in the original text")
 
 
-def neutralize(
-    text: str,
-    evidence: Mapping[Facet, Evidence],
-    candidates: Sequence[Candidate],
-    review: Reviewer,
-) -> Outcome:
-    """Review cumulative local edits against the same original; abstain on uncertainty."""
+def protected_evidence(text: str, evidence: Mapping[Facet, Evidence]) -> tuple[Span, ...] | None:
+    """Validate anchored evidence; return None if any required assessment is unknown."""
     if not text:
         raise ValueError("Original text must not be empty")
     if any(not isinstance(facet, Facet) for facet in evidence):
@@ -114,6 +110,25 @@ def neutralize(
             raise ValueError("Absent evidence cannot have spans")
         for span in item.spans:
             _validate_span(text, span)
+    if (
+        set(evidence) != set(Facet)
+        or evidence[Facet.FACTS].status != EvidenceStatus.PRESENT
+        or any(item.status == EvidenceStatus.UNKNOWN for item in evidence.values())
+    ):
+        return None
+    return tuple(span for item in evidence.values() for span in item.spans)
+
+
+def neutralize(
+    text: str,
+    evidence: Mapping[Facet, Evidence],
+    candidates: Sequence[Candidate],
+    review: Reviewer,
+    *,
+    candidate_gate: CandidateGate | None = None,
+) -> Outcome:
+    """Gate and review cumulative local edits against the same original; abstain on uncertainty."""
+    protected = protected_evidence(text, evidence)
     for candidate in candidates:
         _validate_span(text, candidate.span)
         if candidate.span.start == 0 and candidate.span.end == len(text):
@@ -121,17 +136,11 @@ def neutralize(
         if candidate.replacement == candidate.span.text:
             raise ValueError("Candidate must actually change its span")
 
-    complete = (
-        set(evidence) == set(Facet)
-        and evidence[Facet.FACTS].status == EvidenceStatus.PRESENT
-        and all(item.status != EvidenceStatus.UNKNOWN for item in evidence.values())
-    )
-    protected = [span for item in evidence.values() for span in item.spans]
     accepted: list[Candidate] = []
     decisions: list[Decision] = []
     for candidate in sorted(candidates, key=lambda item: (item.span.start, item.span.end)):
         span = candidate.span
-        if not complete:
+        if protected is None:
             decisions.append(Decision(candidate, False, "evidence_incomplete_or_uncertain"))
             continue
         if any(span.start < item.end and item.start < span.end for item in protected):
@@ -140,6 +149,13 @@ def neutralize(
         if any(span.start < item.span.end and item.span.start < span.end for item in accepted):
             decisions.append(Decision(candidate, False, "overlapping_accepted_edit"))
             continue
+        if candidate_gate is not None:
+            selected = candidate_gate(candidate)
+            if not isinstance(selected, bool):
+                raise ValueError("Candidate gate must return a boolean")
+            if not selected:
+                decisions.append(Decision(candidate, False, "candidate_not_selected"))
+                continue
         trial = sorted((*accepted, candidate), key=lambda item: item.span.start)
         pieces: list[str] = []
         cursor = 0

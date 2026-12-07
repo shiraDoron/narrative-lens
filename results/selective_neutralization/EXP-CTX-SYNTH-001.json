@@ -1,0 +1,82 @@
+{
+  "experiment_id": "EXP-CTX-SYNTH-001",
+  "data": "96 synthetic feature-context observations, 8 fictional author groups; no real text",
+  "seed": 20261208,
+  "protocol": "4 held-author outer folds; leave-one-author-out inner strength calibration",
+  "target": "injected synthetic noise labels, not narrative classification",
+  "control": "within-author permutation of full scores among unprotected examples",
+  "posthoc_stress": "The same fit and calibration are retained while protected held examples are marked unknown or incorrectly unprotected; no parameters are retuned.",
+  "limitations": [
+    "Components and evidence labels are simulated, not estimated from actual authors or texts.",
+    "Injected protected spans are an oracle, not verified evidence extraction.",
+    "These results do not measure text preservation, real author identification or downstream classification."
+  ],
+  "metrics": {
+    "full": {
+      "noise_label_auc": 1.0,
+      "noise_label_brier": 0.022193198678644954,
+      "mean_attenuation": 0.2841201671190032,
+      "protected_mean_attenuation": 0.0
+    },
+    "no_author": {
+      "noise_label_auc": 1.0,
+      "noise_label_brier": 0.022193198682178495,
+      "mean_attenuation": 0.2841201671214249,
+      "protected_mean_attenuation": 0.0
+    },
+    "no_rewrite": {
+      "noise_label_auc": 1.0,
+      "noise_label_brier": 0.024218629972092214,
+      "mean_attenuation": 0.26290654965649035,
+      "protected_mean_attenuation": 0.0
+    },
+    "no_instability": {
+      "noise_label_auc": 1.0,
+      "noise_label_brier": 0.023113916683799987,
+      "mean_attenuation": 0.2883056933070966,
+      "protected_mean_attenuation": 0.0
+    },
+    "no_error": {
+      "noise_label_auc": 1.0,
+      "noise_label_brier": 0.022635162226309125,
+      "mean_attenuation": 0.28830707583927057,
+      "protected_mean_attenuation": 0.0
+    },
+    "no_structure": {
+      "noise_label_auc": 1.0,
+      "noise_label_brier": 0.02219319868652514,
+      "mean_attenuation": 0.28412016701431003,
+      "protected_mean_attenuation": 0.0
+    },
+    "no_narrative_protection": {
+      "noise_label_auc": 0.8689236111111112,
+      "noise_label_brier": 0.1296433434895132,
+      "mean_attenuation": 0.28874776319936296,
+      "protected_mean_attenuation": 0.4680936491763374
+    },
+    "random_matched": {
+      "noise_label_auc": 0.7575231481481481,
+      "noise_label_brier": 0.19991447539799512,
+      "mean_attenuation": 0.2841201671190032,
+      "protected_mean_attenuation": 0.0
+    },
+    "unchanged": {
+      "noise_label_auc": 0.5,
+      "noise_label_brier": 0.25,
+      "mean_attenuation": 0.0,
+      "protected_mean_attenuation": 0.0
+    },
+    "posthoc_unknown_importance": {
+      "noise_label_auc": 1.0,
+      "noise_label_brier": 0.022193198678644954,
+      "mean_attenuation": 0.2841201671190032,
+      "protected_mean_attenuation": 0.0
+    },
+    "posthoc_false_absence": {
+      "noise_label_auc": 0.7459490740740742,
+      "noise_label_brier": 0.21646561011403898,
+      "mean_attenuation": 0.5042089636692006,
+      "protected_mean_attenuation": 0.8803551862007902
+    }
+  }
+}
