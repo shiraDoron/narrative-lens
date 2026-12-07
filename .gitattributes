@@ -45,3 +45,5 @@ artifacts/experiments/fixed_template_repair_20261130/select_direct20.py -text
 artifacts/experiments/fixed_template_repair_20261130/summary_run.py -text
 artifacts/experiments/fixed_template_repair_20261130/FS_DEV_PROTOCOL.md -text
 artifacts/experiments/fixed_template_repair_20261130/GATES.md -text
+artifacts/experiments/fixed_template_repair_20261130/ASSISTANT_PILOT_HE.md -text
+artifacts/experiments/fixed_template_repair_20261130/FS209_REPORT_HE.md -text
