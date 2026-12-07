@@ -6,3 +6,15 @@ experiments/author_generalization/author_style_controlled.py -text
 experiments/author_generalization/author_style_reporting.py -text
 experiments/author_generalization/finish_author_style_run.ps1 -text
 experiments/author_generalization/prepare_llama_runtime.py -text
+artifacts/experiments/controlled_few_shot/profile_run.py -text
+artifacts/experiments/controlled_few_shot/pilot.py -text
+artifacts/experiments/train200_calibration_20261129/smoke_backtranslation.py -text
+artifacts/experiments/narrative_guard_audit_20261129/audit_guards.py -text
+artifacts/experiments/narrative_guard_audit_20261129/pilot_anchors.py -text
+artifacts/experiments/narrative_guard_audit_20261129/pilot_train8.py -text
+artifacts/experiments/narrative_guard_audit_20261129/score_anchor_pilot.py -text
+artifacts/experiments/narrative_guard_audit_20261129/REPORT_HE.md -text
+artifacts/experiments/narrative_guard_audit_20261129/controls.json -text
+artifacts/experiments/narrative_guard_audit_20261129/guard_results.json -text
+artifacts/experiments/narrative_guard_audit_20261129/anchor_pilot.json -text
+artifacts/experiments/narrative_guard_audit_20261129/anchor_scores.json -text
