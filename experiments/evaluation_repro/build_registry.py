@@ -182,6 +182,7 @@ def inventory() -> list[dict[str, str]]:
             git_tag="thesis/model2-historical-local-probe-v1",
             code="artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_replay.py",
             results="artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_archive.json",
+            reproduction="Partial replay: 2 of 5 arms; see advanced/llm_historical_replay_checkpoint.json",
             limits="Previously indexed as LLM-SEMANTIC-DEV8-LOCAL. Historical loader may open Test; no human gold.",
             label_verification="Historical provisional labels"),
         row(id="EXP-LBL-WORKBOOK-003", name="AI workbook reconciliation", date="2026-12-07",

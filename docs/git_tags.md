@@ -30,8 +30,10 @@ artifact at its target, not for complete reproduction or distribution rights.
 | thesis/model2-noise-component-archive-v1 | 0d5c12e | Catalog of historical noise-component diagnostic |
 | thesis/model2-fixed-template-review-v1 | 0a720d7 | Local workbook and AI Fixed Template review |
 | thesis/model2-historical-local-probe-v1 | 5a5f735 | Historical LLM Development probe and replay script |
+| thesis/model2-integration-handoff-v1 | 7cf1919 | Research handoff |
+| thesis/model2-historical-replay-checkpoint-v1 | a08104e | Partial two-arm LLM replay checkpoint |
 | thesis/full-integration-review-v1 | 6248e12 | Earlier review snapshot; predates the three Model 2 updates above |
-| thesis/full-integration-review-v2 | Integration documentation snapshot following the six Model 2 updates above | Review-only snapshot; not a release |
+| thesis/full-integration-review-v2 | e513458 | Review snapshot following the first six Model 2 updates; before the handoff and checkpoint |
 
 For safe reproduction, inspect the tag in a separate worktree and follow the
 specific report and [reproduction guide](reproducibility.md). Several historical

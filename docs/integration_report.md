@@ -11,7 +11,8 @@ verified as ancestors. Subsequent research heads `1c307c6` (semantic catalog),
 `2f1f7c0` (workbook reconciliation), and `743ab7d` (V2 diagnostic) were
 also merged, retaining their histories. Later heads `0d5c12e` (noise
 component catalog) and `5a5f735` (Fixed Template review and historical local
-probe) were merged subsequently. The integration branch does not rewrite, delete or move
+probe) were merged subsequently, followed by handoff and partial replay
+checkpoint `a08104e`. The integration branch does not rewrite, delete or move
 historical branches or tags. Backup/rewrite history branches were not merged:
 their relationship to the cleaned baseline and publication rights require
 separate review.
@@ -82,6 +83,11 @@ include source excerpts and likewise need review before publication.
 The new reconciliation and V2 result files contain aggregate statistics and
 input fingerprints rather than raw text on inspection; this is not a complete
 privacy or rights assessment of the merged history.
+
+The [Model 2 handoff](../HANDOFF_MODEL2.md) records that two arms of the
+eight-source historical LLM probe matched the archived aggregate on replay;
+the other three arms were not replayed to completion. The integration did not
+repeat that resource-intensive run.
 
 ## Remaining work
 

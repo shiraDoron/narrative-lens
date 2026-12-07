@@ -14,8 +14,8 @@ not real Test data. See the mixed-archive caveat below.
 | Structural manifests | 28 checks passed | Four manifests; normalized code hashes and metric path existence, not private-data hashes |
 | Experiment registry | 243 distinct IDs; 0 missing local code paths | 210 records explicitly unverified |
 | Metric registry | 3,188 entries; 24 latest entries match publisher output and aggregate source paths | Not a full numerical audit |
-| Model 2 archive and new manifests | 81 normalized hash checks passed | Historical code and aggregate files; BOM removed and CRLF normalized to LF; no private data hashes read |
-| Model 2 tag updates | 6 annotated tags and representative artifacts verified | Not full reproduction or privacy review |
+| Model 2 archive and new manifests | 83 distinct normalized hash checks passed | Historical code, aggregate files and handoff; BOM removed and CRLF normalized to LF; no private data hashes read |
+| Model 2 tag updates | 8 annotated tag targets verified; 6 representative artifacts checked | Not full reproduction or privacy review |
 | Research branch ancestry | 8 named/remote histories present | Local Git ancestry, not content-rights approval |
 | Research tags | 17 representative artifact paths present | One representative artifact per annotated tag; not full reproduction |
 | Raw data and review-key history | Paths found in public history | Content/rights not verified; main merge blocked |
@@ -34,6 +34,9 @@ python -m ruff check experiments\evaluation_repro\inventory_local.py experiments
 Full reproduction was not attempted because
 historical scripts can read combined Test inputs and private inputs are not
 present in this worktree. Model weights and data were not downloaded.
+The [LLM replay checkpoint](../artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_replay_checkpoint.json)
+reports two of five arms reproduced by the other workstream; this integration
+did not rerun them.
 The later Fixed Template report discloses an initial mixed-archive read outside
 the permitted Train/Dev split. The final workflow used prefiltered inputs, but
 whether that earlier pass opened final Test records has not been independently
