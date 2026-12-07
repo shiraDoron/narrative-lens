@@ -1,0 +1,75 @@
+{
+  "experiment_id": "EXP-SEM-V2-DEV-004",
+  "config": {
+    "candidate_minimum": 0.85,
+    "historic_v2_commit": "ce50eeb",
+    "current_v2_parent": "a02a38c"
+  },
+  "inputs_sha256": {
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+    "evidence_v2_ce50eeb.py": "430d6118adfac96d5b54002064e2e976adef018d4291bf372ab1561421b221a2",
+    "human_labeling_AI_review.xlsx": "b4e67bb525817975a44ea6053c3a5bfcaba03ca0f341de60f37e43e4754fa153",
+    "workbook_reconciliation.json": "16bef87668ff96a5e56a4e9e3610d5dc7605fe1cce26be05074b50aa710d0dbb"
+  },
+  "dev": {
+    "original": {
+      "texts": 43,
+      "prior_abstained": 43,
+      "current_abstained": 43,
+      "prior_edits": 0,
+      "current_edits": 0,
+      "edited_outputs_differ": 0,
+      "tokens": 2689,
+      "protected": 2689,
+      "texts_with_number_cue": 12,
+      "number_cues": 23,
+      "texts_with_author_commitment": 0,
+      "whole_source_candidate_blocked": 43
+    },
+    "few_shot": {
+      "texts": 43,
+      "prior_abstained": 43,
+      "current_abstained": 43,
+      "prior_edits": 0,
+      "current_edits": 0,
+      "edited_outputs_differ": 0,
+      "tokens": 2510,
+      "protected": 2510,
+      "texts_with_number_cue": 12,
+      "number_cues": 23,
+      "texts_with_author_commitment": 1,
+      "whole_source_candidate_blocked": 43
+    }
+  },
+  "separate_ai_evidence_panel": {
+    "texts": 30,
+    "roles": {
+      "Narrative evidence": {
+        "spans": 66,
+        "span_tokens": 756,
+        "protected_span_tokens": 756,
+        "spans_with_hit": 66
+      },
+      "Stylistic": {
+        "spans": 16,
+        "span_tokens": 91,
+        "protected_span_tokens": 91,
+        "spans_with_hit": 16
+      },
+      "Topical": {
+        "spans": 8,
+        "span_tokens": 48,
+        "protected_span_tokens": 48,
+        "spans_with_hit": 8
+      },
+      "Ambiguous": {
+        "spans": 4,
+        "span_tokens": 35,
+        "protected_span_tokens": 35,
+        "spans_with_hit": 4
+      }
+    },
+    "overlapping_spans_count_tokens_repeatedly": true
+  },
+  "limits": "Intervention coverage only. No classifier, gold labels, threshold tuning or human evidence."
+}
