@@ -2,8 +2,8 @@
 
 ## Historical code preservation follow-up
 
-The 27 previously unreviewed research-code paths in this snapshot were
-compared again against the integration worktree: two were byte-identical,
+The 27 research-code paths in this snapshot were individually recorded after
+comparison against the integration worktree: two were byte-identical,
 23 differed only by UTF-8 BOM or line endings, and two had substantive
 differences. This is code comparison, not a Test-data review or publication
 clearance for other local files.
@@ -21,7 +21,7 @@ clearance for other local files.
   outputs were copied or executed.
 
 The [current manifest](local_artifact_current.csv) joins the existing
-307-path source snapshot to 105 individual review records by worktree and
+307-path source snapshot to 132 individual review records by worktree and
 relative path. The original reconciliation checked non-ignored Git status
 and file existence without reading artifact contents, Test files or mixed
 archives. Snapshot hashes are historical, not evidence that current bytes match.
@@ -31,8 +31,10 @@ fails on unexpected rename/copy status and on unmatched review records.
 At the latest metadata-only refresh all 307 snapshot paths existed and were
 present in Git status. Of
 these, 74 have prior full reviews marked preserved, 22 have prior full reviews
-marked local-only, six have metadata-only reviews and three have a partial review.
-The other 202 do not have a row in the individual review ledger; this does not
+marked local-only, six have metadata-only reviews and 30 have partial reviews.
+The 27 code comparisons are marked partial: byte and normalized-text matches
+confirm preserved counterparts, not independent rights or full run audits.
+The other 175 do not have a row in the individual review ledger; this does not
 mean all are unique or necessarily unpublished. Some have earlier byte or
 line-ending comparisons in the snapshot; those are not publication approval.
 

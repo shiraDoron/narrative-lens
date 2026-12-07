@@ -41,6 +41,9 @@ paths were compared without reading dataset files. The distinct historical
 LLM script was copied byte-for-byte, parsed as Python and not executed. The
 other distinct version of `evidence_v2.py` was verified in an integration
 ancestor commit. This does not certify unresolved local data or documents.
+Each of these 27 paths was subsequently re-compared and individually linked to
+its experiment and tracked or historical counterpart in the review ledger;
+this is a partial comparison, not a full research or rights audit.
 The fingerprinted historical eight-source Dev LLM result was also checked
 against the stored aggregate; its per-example identifier hashes were not printed.
 
