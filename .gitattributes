@@ -72,3 +72,9 @@ artifacts/experiments/research_method_20261129/foregrounding_results.json -text
 artifacts/experiments/research_method_20261129/hard_controls.json -text
 artifacts/experiments/research_method_20261129/hard_results.json -text
 artifacts/experiments/train200_calibration_20261129/BACKTRANSLATION_SMOKE.json -text
+artifacts/experiments/fixed_template_repair_20261130/direct_style.json -text
+artifacts/experiments/fixed_template_repair_20261130/fs96_cohort_comparison.json -text
+artifacts/experiments/fixed_template_repair_20261130/fs_dev_historical_comparison.json -text
+artifacts/experiments/fixed_template_repair_20261130/revised_vs_soft_ci.json -text
+artifacts/experiments/fixed_template_repair_20261130/direct_audit_metadata.json -text
+artifacts/experiments/fixed_template_repair_20261130/direct_audit_v2_metadata.json -text

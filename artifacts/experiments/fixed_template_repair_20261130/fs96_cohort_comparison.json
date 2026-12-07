@@ -1,0 +1,78 @@
+{
+  "previous20": {
+    "full": {
+      "Original": {
+        "pair": 1.278227777643759,
+        "cross_author": 1.27825611906928,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.0464714304611156,
+        "cross_author": 1.049275482625841,
+        "from_source": 0.8329561836764293
+      }
+    },
+    "author_phrase": {
+      "Original": {
+        "pair": 1.278227777643759,
+        "cross_author": 1.27825611906928,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.112312235345627,
+        "cross_author": 1.115035818031115,
+        "from_source": 0.8400706261996277
+      }
+    },
+    "ngram": {
+      "Original": {
+        "pair": 1.278227777643759,
+        "cross_author": 1.27825611906928,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.0774754692928432,
+        "cross_author": 1.0800460365561184,
+        "from_source": 0.8375130548155795
+      }
+    }
+  },
+  "new76": {
+    "full": {
+      "Original": {
+        "pair": 1.3831509893889498,
+        "cross_author": 1.3883142971517068,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.1941131705656851,
+        "cross_author": 1.1957431115479036,
+        "from_source": 0.9464584416259436
+      }
+    },
+    "author_phrase": {
+      "Original": {
+        "pair": 1.3831509893889498,
+        "cross_author": 1.3883142971517068,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.2802585135535978,
+        "cross_author": 1.2816580099533277,
+        "from_source": 0.9610120551539706
+      }
+    },
+    "ngram": {
+      "Original": {
+        "pair": 1.3831509893889498,
+        "cross_author": 1.3883142971517068,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.2242285585563988,
+        "cross_author": 1.225635650349577,
+        "from_source": 0.9519696328078522
+      }
+    }
+  }
+}
