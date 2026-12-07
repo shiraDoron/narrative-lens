@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-07",
+  "parent": "743ab7d",
+  "experiments": {
+    "EXP-FIXED-EVIDENCE-002": {
+      "dimensions": 13,
+      "sources": 139,
+      "metric": "literal source candidates only"
+    },
+    "EXP-FIXED-PAIR-002": {
+      "model": "Qwen2.5-3B Q4_K_M",
+      "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "server_sha256": "cc3a6ec4d181bd35c7edbabfdb76d8a17f555e3ef648d3196688b4d6f2ab47b0",
+      "temperature": 0,
+      "seed": 20261207,
+      "sample": "four per split, by SHA-256"
+    },
+    "EXP-FIXED-CODEX-003": {
+      "source": "Codex qualitative AI review",
+      "reviewed_sources": 8,
+      "decisions_sha256": "c45ad7662a23d93844214e7d8bf83e80b4b32be7cd68b7377d9ec57024c5c06b"
+    }
+  },
+  "data_sha256": {
+    "model2_original_soft_ultra_train.csv": "47d7caeee7ee55996140e9fb3c7a85fadb2ce3cc7bdfd076f9ccc01914fbc314",
+    "model2_original_soft_ultra_dev.csv": "1a44710b14b151ba2def8b934cf2fda8915b7e5106a4d4c62c6c6d0d3c68cbeb",
+    "cohort_train_dev.csv": "378e8c142d5d4b969b133c5ddd270cff54efb01f832c5f91b8e9a189ef21617e",
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848"
+  },
+  "workbooks_sha256": {
+    "human_labeling_AI_review.xlsx": "b4e67bb525817975a44ea6053c3a5bfcaba03ca0f341de60f37e43e4754fa153",
+    "human_labeling_AI_review_fixed_template.xlsx": "bea1660918890425066e87c43f83778e3ab35f71ebfdd04b66d2c8dec661b0e8"
+  },
+  "metrics_sha256_utf8_lf": {
+    "fixed_template_review_results.json": "c812682f626dac6067083e50c5d37112adc32cfa096dc79c94c7e8898f3d6a6d",
+    "fixed_codex_results.json": "dbe6c834bbf7d7f8f49acad7e713f01d0351144fc0406f2b2d6881095708a7fd"
+  },
+  "code_sha256_utf8_lf": {
+    "fixed_template_review.py": "2b1f08aac0421c5c45714cc0d0ad0c8242cdcf0369928812699f3e4a71262b74",
+    "fixed_workbook_data.py": "aa01d285021526bdc82edc6becc23ba326a8d529fa3cb3776a42882c2492dcc7",
+    "fixed_workbook.mjs": "cb8b68c657316a03d93a2db937ae9251182bb22faeba67393df65af359117cc1",
+    "verify_fixed_workbook.py": "63cd75b540ff2f27ba6f92f6d3c59270017149e2859da76fca574043953810b7",
+    "test_fixed_template_review.py": "8eca6439b3d597ff23dc5e933417ffd81da44f0e30f632ac7cc663b81ee2036d"
+  },
+  "tests": "13 passed, 4 subtests; workbook values and validations checked separately",
+  "limitations": "All 139 screened; 8 qualitative AI reviews; rendering-derived fields; mixed archive read during initial iteration then replaced by prefiltered inputs."
+}
