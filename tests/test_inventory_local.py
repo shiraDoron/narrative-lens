@@ -75,6 +75,16 @@ def test_restricted_inventory_paths_are_ignored_without_broad_data_exclusion(tmp
         "artifacts/experiments/narrative_semantic_decomposition/advanced/llm_results.json",
         "artifacts/experiments/train_paired_sensitivity_20261129/extension75_results.json",
         "artifacts/experiments/train_paired_sensitivity_20261129/extension75_by_source.json",
+        "artifacts/experiments/fixed_template_repair_20261130/fs209_results/absolute_ci.json",
+        "artifacts/experiments/fixed_template_repair_20261130/fs209_results/corpus.jsonl",
+        "artifacts/experiments/fixed_template_repair_20261130/fs209_results/manifest.json",
+        "artifacts/experiments/fixed_template_repair_20261130/fs209_results/model2_blind.csv",
+        "artifacts/experiments/fixed_template_repair_20261130/fs209_results/predictions.json.gz",
+        "artifacts/experiments/fixed_template_repair_20261130/fs209_results/results.json",
+        "artifacts/experiments/fixed_template_repair_20261130/fs209_results/review_key.json",
+        "artifacts/experiments/fixed_template_repair_20261130/fs96_results/predictions.json.gz",
+        "artifacts/experiments/fixed_template_repair_20261130/fs96_results/results.json",
+        "artifacts/experiments/fixed_template_repair_20261130/fs96_results/results_v1.json",
     ])
 
     check = subprocess.run(

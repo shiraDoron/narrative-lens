@@ -49,6 +49,11 @@ ignored and remain local; obtain them only with the owner's authorization.
 The producer was inspected, but the files themselves were not opened, so
 their exact contents and current reproducibility remain unverified.
 
+FS96 and FS209 detailed outputs are also local-only and ignored. Their
+producers write individual predictions and source-linked numeric checks; the
+FS209 producers additionally process mixed splits, including Test. Do not run
+those historical producers or open their outputs during a closed-Test session.
+
 ## Restricted historical inputs
 
 The four mixed-split raw CSVs and 17 review keys are local-only. The originals
