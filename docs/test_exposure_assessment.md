@@ -1,8 +1,8 @@
 # Final Test exposure assessment
 
-Assessment from existing code, a local preparation manifest, and published
-run documentation. No Test records or Test-labelled local files were opened
-for this assessment.
+The initial assessment used existing code, a local preparation manifest, and
+published run documentation, without opening Test records. Subsequent
+historical-report review revealed the additional exposure below.
 
 ## What is established
 
@@ -24,6 +24,19 @@ for this assessment.
   the approved split. The final workflow was regenerated from prefiltered
   inputs. The surviving report does not establish whether that earlier
   extraction archive contained final Test records or how many.
+- A local historical AI-audit report
+  (`final_project/artifacts/experiments/independent_evaluation/FS209_H113_RESULTS_HE.md`)
+  states that an AI reviewer assessed 113 blinded rewrite pairs, subsequently
+  mapped to 43 Validation and 70 historical Test pairs. This is report-level
+  evidence of historical Test use for AI preservation assessment, not proof
+  of human review or model training. The underlying pairs, decisions and
+  split key were not reopened to verify the report.
+- During the current document review the assistant read that report, which
+  contains short quoted fragments from two of the mixed 113 pairs. The report
+  does not identify their individual splits; current exposure to Test text
+  therefore cannot be excluded. No Test corpus or review key was opened for
+  this document review. The case-level report remains local because its text
+  distribution rights are unverified.
 - The historical [semantic generator](../artifacts/experiments/narrative_semantic_decomposition/semantic.py)
   reads its full corpus before discarding Test and can reuse an existing
   representations cache. The [LLM replay](../artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_replay.py)
