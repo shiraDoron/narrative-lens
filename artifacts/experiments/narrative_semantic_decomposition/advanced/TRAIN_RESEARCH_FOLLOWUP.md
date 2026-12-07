@@ -51,17 +51,42 @@ support, or are empty. These observations concern three sources and do not
 estimate population rates. Exact quotations, offsets,
 field-level decisions and the separate workbook copy remain local under
 `oracle_wt/local/human_labeling/`. The source workbook was not overwritten.
+[Aggregate field counts and manifest](fixed_codex_train_review_results.json).
 Together with the earlier review, seven Train and four Development sources have
 received qualitative AI review; the approaches and axes differ, so their
 judgments should not be pooled without reconciliation.
 
+## Bounded combination hypothesis — not evaluated
+
+One proposed, bounded comparison is to run the existing Model 1 structured
+evidence representation on V2-neutralized originals, with unchanged
+author-grouped Train folds. Its hypothesis is that removal of supported
+stylistic wrappers can reduce author information while retaining narrative
+evidence. Compare the original structured representation, V2-gated version,
+Model 1's existing semantic feature mask, and random removal matched to the
+same number and length of actual edits. Report author prediction separately
+from narrative classification and independent field/axis preservation;
+compare field-presence masks and extraction stability, not just classifier
+scores. Fit feature extraction, thresholds and any selection within training
+folds. The available structured representation uses literal span matches and
+heuristic facets, not proven entailment; extraction bias cannot be separated
+causally without independently judged evidence and controlled repeated
+extractions.
+
+On these 96 originals V2 changes no text, so this proposed combination would
+receive the same input as the original structured representation and no
+nonzero matched random removal is available. That is a negative feasibility
+result for this specific gate and cohort, not a result for a different
+candidate generator. It is not evidence that no safe intervention exists.
+No combined method is selected and no comparative linear or LLM result is
+claimed. In particular, no Five-arm LLM comparison including this
+unjustified combined method was run.
+
 ## Remaining work
 
-The current V2 wrapper gate cannot justify a combined representation or
-matched random-edit comparison on this Train set. The 96-source result does
-not prove that all structural signal is noise, that extraction is unbiased,
-or that a structured representation preserves narrative. A combined method
-and its linear/LLM evaluation remain untested. The historical LLM replay
-still requires physically separated, independently attested representation
-inputs: the existing representation cache has unverified split provenance and
-must not be opened for this purpose.
+The 96-source result does not prove that all structural signal is noise, that
+extraction is unbiased, or that a structured representation preserves
+narrative. Extend the independent review and obtain human adjudication. The
+historical representation cache has unverified split provenance and must not
+be opened for replay; the revised replay uses only independently separated
+inputs and fresh representations.
