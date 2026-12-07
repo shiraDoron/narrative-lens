@@ -1,0 +1,46 @@
+# Model 2 integration handoff
+
+Snapshot dated 2026-12-07. Model 1 owns integration. The three research branches remain available independently.
+
+| Branch | Research tip for intake | What it supplies |
+| --- | --- | --- |
+| `research/semantic-narrative` | `1c307c6` | Semantic decomposition, mechanisms, external probes, protection adapter and the historical catalog. |
+| `research/oracle-and-semantic-noise` | `0d5c12e` | Oracle diagnostics, selective mask audit, annotation workbook generator, strict GPT-6.2 reconciliation. |
+| `research/semantic-evidence-followup` | `5a5f735` | Synthetic replay, Development coverage, Fixed Template audit and safe historical local LLM replay. The handoff commit itself is at tag `thesis/model2-integration-handoff-v1`. |
+| `research/integrated-narrative-neutralization` | `d03914b` | Existing model integration base used by the oracle branch. |
+| `research/feature-noise-v2` | `e582453` | Existing feature-noise and blind audit checkpoint in the shared checkout. |
+| `research/evaluation-and-reproducibility` | `46f2b97` | Model 1 dependency for verified Fixed Template exports and structural experiments. |
+
+## Tags
+
+- Semantic archive and follow-up: `thesis/semantic-decomposition-v1` (`b4c336f`), `thesis/semantic-evidence-followup-v1` (`a02a38c`), `thesis/model2-semantic-archive-v1` (`1c307c6`), `thesis/model2-protector-v2-complete` (`743ab7d`), `thesis/model2-fixed-template-review-v1` (`0a720d7`), `thesis/model2-historical-local-probe-v1` (`5a5f735`), `thesis/model2-integration-handoff-v1`.
+- Oracle and annotation: `thesis/oracle-diagnostic-v1` (`c93e8cf`), `thesis/ai-review-v1` (`efffe90`), `thesis/model2-workbook-reconciliation-v1` (`2f1f7c0`), `thesis/model2-noise-component-archive-v1` (`0d5c12e`).
+- Related inherited research: `thesis/dataset-baseline-v1`, `thesis/style-intervention-v1`, `thesis/few-shot-gain-audit-v1`, `thesis/feature-noise-v1`, `thesis/feature-noise-v2`, `thesis/feature-noise-v3`, `thesis/blind-audit-v1`, `thesis/integration-v1`.
+- Model 1 evaluation dependencies: `thesis/evaluation-protocol-v2`, `thesis/fixed-template-structure-v1`, `thesis/structural-mask-audit-v1`, `thesis/structural-neutralization-v1`, `thesis/structural-extractor-stability-v1`.
+
+## Experiment intake and reproduction
+
+| Cohort and experiments | Code, metrics, limits and reproduction |
+| --- | --- |
+| Twelve historical semantic experiments under IDs `EXP-M2-*` | Use `MODEL2_SEMANTIC_CATALOG.md` and `artifacts/experiments/narrative_semantic_decomposition/model2_archive_manifest.json` on the semantic branch. The manifest fingerprints the code, aggregate artifacts and protocols. |
+| Oracle, noise components and historic selective mask | `EXP-ORC-001`, `EXP-M2-NOISE-COMPONENTS-001`, `EXP-SEM-001` and `EXP-LBL-002` / `EXP-SEM-002-RECHECK` on the oracle branch. Code lives in `experiments/neutralization`. Read `ORACLE_ANALYSIS_HE.md`, `SEMANTIC_AUDIT_HE.md`, and `results/ai_review_manifest.json`. Oracle conditions are diagnostic, and AI annotations remain provisional. |
+| `EXP-LBL-WORKBOOK-003` | Use `MODEL2_WORKBOOK_RECONCILIATION.md`, `experiments/neutralization/reconcile_labeling_workbook.py` and `results/workbook_reconciliation.manifest.json` on the oracle branch. Provides key verification, narrative and preservation agreement, span adoption and incomplete-annotation coverage. |
+| `EXP-SEM-V2-003`, `EXP-LLM-PILOT-002`, `EXP-SEM-V2-DEV-004` | See [Protector V2](artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md). Exact six-case synthetic replay. Zero edits across 43 Original and 43 Few-Shot Dev texts. |
+| `EXP-FIXED-EVIDENCE-002`, `EXP-FIXED-PAIR-002`, `EXP-FIXED-CODEX-003` | See [Fixed Template](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md). 139 sources have field/cue checks, of which eight received qualitative AI review of both renderings and the recovered fields. |
+| `EXP-LLM-HISTORICAL-DEV-001` | See [historical local probe](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_HISTORICAL_DEV.md). Archived and local replay results stay exploratory. |
+
+## Local material
+
+Paths are relative to the sibling worktree root above these checkouts.
+
+- `oracle_wt/local/human_labeling/` contains the blank human workbook, the original GPT-6.2 workbook copied from Downloads, the original and Fixed Template mapping keys, the qualitative decisions and field matrices, and the exact synthetic replay. The new deliverable is `outputs/model2_handoff/human_labeling_AI_review_fixed_template.xlsx` inside that directory.
+- `oracle_wt/local/semantic_audit/` contains the independent AI annotations, local texts and mask key. `integration_wt/local/neutralization/` contains the sanitized Train/Dev cohort and corpus.
+- `evaluation-repro-wt/local/structural_shortcut/` contains the two Model 1 CSV exports. `final_project/artifacts/experiments/narrative_semantic_decomposition/local/` and `advanced/local/` contain historical private representations, evidence packets, review notes, masks and prediction traces that support replay. Retain explicit path arguments and the appropriate access restrictions.
+- The shared dirty checkout contains duplicate Model 2 notes and tracked semantic versions, plus local labels and results from multiple workstreams. The additional untracked historical `advanced/llm.py` and `llm_results.json` were recognized and represented in the safe versioned replay and archived aggregate. The original shared worktree remains available for Model 1.
+
+## Open work and integration order
+
+1. The local Model 1 branch `research/full-thesis-integration` at `18e034d` already contains the semantic archive, oracle and semantic follow-up research tips in the table. Bring in the subsequent handoff commit and any later explicitly listed results. Preserve the branch/tag checkpoints. Use `git merge-base` to find commits already present on the integration branch. The follow-up contains historical semantic research through `ce50eeb`. Bring in the semantic archive-only catalog commit `1c307c6` separately if that catalog is missing after taking the follow-up. The oracle branch contains the prior `d03914b` integration work, so it also needs a merge-base check.
+2. Model 1 should integrate the code and aggregate results before resolving overlapping `NEXT_STEPS_MODEL2.md` and `WORK_LOG_MODEL2.md` notes. Preserve Model 1’s current version and incorporate any distinct Model 2 findings. Keep Model 1's experiment registry as the central inventory and append the IDs here.
+3. Finish qualitative field entailment and preservation for the remaining 131 Fixed Template sources, then seek independent human judgments. Human review also remains pending on the 106 labels, 40 pairs and 94 spans. Unmarked spans remain unknown. The original fixed field check initially read a mixed archive before filtering, and the corrected complete run used prefiltered Train/Dev files exclusively. Preserve this provenance when reporting the work.
+4. Evaluate V2 on a frozen set with real eligible interventions and meaningful controls before comparing selective protection or classification. Current evidence supports software behavior, abstention and review feasibility.
