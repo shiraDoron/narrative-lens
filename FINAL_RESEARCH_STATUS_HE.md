@@ -74,7 +74,7 @@
 
 The follow-up from `238cf8a` ran no experiments and opened no Test or mixed
 archives. A later metadata-only reconciliation reconstructs a candidate
-189-path set with 163 unreviewed paths after subsequent decisions; exact identity
+189-path set with 158 unreviewed paths after subsequent decisions; exact identity
 to the old denominator is not independently established. See
 [current manifest](docs/local_artifact_current.md).
 PR #2 remains unmerged pending rights and privacy clearance; see the

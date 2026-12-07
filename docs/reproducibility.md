@@ -43,6 +43,12 @@ breakdowns, excluded source identifiers and input hashes. Never publish the
 detailed input or use the historical analysis runner in a closed-Test session.
 The output path must not already exist; the exporter refuses to overwrite it.
 
+The historical Controlled Few-Shot `export_versions.py` reads and writes
+local blind-review texts, rewrites and mapping keys. These five files are
+ignored and remain local; obtain them only with the owner's authorization.
+The producer was inspected, but the files themselves were not opened, so
+their exact contents and current reproducibility remain unverified.
+
 ## Restricted historical inputs
 
 The four mixed-split raw CSVs and 17 review keys are local-only. The originals

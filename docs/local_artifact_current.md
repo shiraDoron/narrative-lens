@@ -21,7 +21,7 @@ clearance for other local files.
   outputs were copied or executed.
 
 The [current manifest](local_artifact_current.csv) joins the existing
-307-path source snapshot to 132 individual review records by worktree and
+307-path source snapshot to 137 individual review records by worktree and
 relative path. The original reconciliation checked non-ignored Git status
 and file existence without reading artifact contents, Test files or mixed
 archives. Snapshot hashes are historical, not evidence that current bytes match.
@@ -31,16 +31,16 @@ fails on unexpected rename/copy status and on unmatched review records.
 At the latest metadata-only refresh all 307 snapshot paths existed and were
 present in Git status. Of
 these, 74 have prior full reviews marked preserved, 22 have prior full reviews
-marked local-only, six have metadata-only reviews and 30 have partial reviews.
+marked local-only, 11 have metadata-only reviews and 30 have partial reviews.
 The 27 code comparisons are marked partial: byte and normalized-text matches
 confirm preserved counterparts, not independent rights or full run audits.
-The other 175 do not have a row in the individual review ledger; this does not
+The other 170 do not have a row in the individual review ledger; this does not
 mean all are unique or necessarily unpublished. Some have earlier byte or
 line-ending comparisons in the snapshot; those are not publication approval.
 
 The 189 entries whose original category was data/results, possible private
 data, runtime/figure, Test-named or unclassified form a reproducible
-snapshot-based candidate set. Twenty-six have review rows and 163 do not. This
+snapshot-based candidate set. Thirty-one have review rows and 158 do not. This
 reconstructs a path set with the earlier totals; the old report did not
 preserve the selection expression, so identity with its exact historical
 denominator is not independently proved. Three are Test-named and were not
@@ -48,6 +48,9 @@ opened. No reviewed status is inferred from filenames or matching counts.
 The three latest metadata-only decisions keep Controlled Few-Shot feature
 caches and quotation-check output local because their producers may write
 source text or quotation data; the output files themselves were not opened.
+Five further Controlled Few-Shot files remain local and ignored: their producer
+reads or writes source/candidate texts or mapping keys. Those files were not
+opened.
 The historical eight-source Dev LLM result was separately fingerprinted and
 its aggregate matched against the stored archive. Its per-example identifier
 hashes were not displayed and the detailed file remains local-only.
