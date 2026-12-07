@@ -1,4 +1,5 @@
 """Evidence spans and conservative semantic protection, independent of model labels."""
+import math
 import re
 
 QUOTE=re.compile(r'"[^"\n]+"|\u201c[^\u201d\n]+\u201d')
@@ -10,6 +11,7 @@ VALUES=re.compile(r"\b(?:equal rights|justice|freedom|liberty|security|unfair|fa
 RESP=re.compile(r"\b(?:blame|responsib\w+|fault|accountab\w+|duty)\b",re.I)
 STATE=re.compile(r"\b(?:government|congress|federal|court|legislature|tax|regulat\w+)\b",re.I)
 TIME=re.compile(r"\b(?:yesterday|tomorrow|last (?:year|week|month)|next (?:year|week|month)|in [12]\d{3})\b",re.I)
+NUMBER=re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*(?:\s*%)?(?!\w)")
 IRONY=re.compile(r"\b(?:sarcastically|supposedly|as if|what a surprise|yeah, right)\b",re.I)
 WRAPPER=re.compile(r"^(?:In this column|In this article|In this piece),\s*",re.I)
 LEGIT=re.compile(r"\b(?:legitimate|illegitimate|lawful|unlawful|constitutional|illegal|justified)\b",re.I)
@@ -47,7 +49,8 @@ def build(source_id,text):
                     stance='explicit_qualification'
             scope=local_quotes[0] if len(local_quotes)==1 else [a+marker.end(),b] if not local_quotes else None
         facets={k:cue(p,s,a) for k,p in dict(modality=MODAL,negation=NEG,causal=CAUSAL,values=VALUES,
-                                            responsibility=RESP,state=STATE,legitimacy=LEGIT,time=TIME,sarcasm=IRONY).items()}
+                                            responsibility=RESP,state=STATE,legitimacy=LEGIT,time=TIME,
+                                            numbers=NUMBER,sarcasm=IRONY).items()}
         for nm in facets['negation']:
             nm['scope_candidate']=[nm['span'][0],b]
             nm['support']='scope_unresolved'
@@ -82,8 +85,7 @@ def neutralized(text,mask):
         return text
     a,b=mask['suspect'][0]['span']
     assert a==0 and all(x>=b for x,_ in mask['protected'])
-    rest=text[b:]
-    return rest[0].upper()+rest[1:] if rest else text
+    return text[b:] if text[b:] else text
 
 
 def token_roles(text,mask):
@@ -104,6 +106,8 @@ def token_roles(text,mask):
 
 def gate_candidates(mask, candidates, minimum=.85):
     """Gate Model 1's scored spans without depending on its implementation."""
+    if not math.isfinite(minimum) or not 0<=minimum<=1:
+        raise ValueError('Invalid minimum score')
     allowed=[]
     blocked=[]
     for candidate in candidates:

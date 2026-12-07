@@ -48,5 +48,19 @@ class ProtectionTests(unittest.TestCase):
         a=build('a',x)
         self.assertEqual(neutralized(x,a),'I reject the repeal.')
         self.assertFalse(a['abstain'])
+    def test_wrapper_removal_preserves_case(self):
+        x='In this article, iPhone sales fell.'
+        self.assertEqual(neutralized(x,build('x',x)),'iPhone sales fell.')
+    def test_invalid_threshold_cannot_allow_low_score(self):
+        mask=build('x','In this article, I reject the proposal.')
+        for minimum in (float('nan'),float('inf'),-1,1.1):
+            with self.subTest(minimum=minimum), self.assertRaises(ValueError):
+                gate_candidates(mask,[{'span':[0,15],'score':.1}],minimum)
+    def test_number_cues_have_exact_offsets(self):
+        text='In 2016, the rate was 2.7% and 1,200 people agreed.'
+        mask=build('x',text)
+        spans=mask['sentences'][0]['facets']['numbers']
+        self.assertEqual([text[slice(*entry['span'])] for entry in spans],['2016','2.7%','1,200'])
+        self.assertTrue(mask['abstain'])
 if __name__=='__main__':
     unittest.main()
