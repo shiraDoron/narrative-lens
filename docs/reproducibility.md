@@ -55,6 +55,9 @@ FS209 producers additionally process mixed splits, including Test. Do not run
 those historical producers or open their outputs during a closed-Test session.
 The historical Fixed Template corpus, detailed reviews, predictions and QC
 inputs are local-only as well; its original loaders may read mixed Test data.
+Template-repair pilot cards, mappings, rewrites, individual predictions and
+numeric traces are also local-only. Historical FS209 rewrite inputs include
+mixed holdout data and must not be opened during a closed-Test session.
 
 ## Restricted historical inputs
 

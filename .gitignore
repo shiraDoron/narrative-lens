@@ -97,3 +97,20 @@ local/
 /artifacts/experiments/fixed_template_20261130/full_run/predictions.json.gz
 /artifacts/experiments/fixed_template_20261130/full_run/results.json
 /artifacts/experiments/fixed_template_20261130/full_run/review_key.json
+
+# Repair pilots contain text, review keys, per-source checks and predictions.
+/artifacts/experiments/fixed_template_repair_20261130/assistant_qwen_blind.csv
+/artifacts/experiments/fixed_template_repair_20261130/assistant_qwen_key.json
+/artifacts/experiments/fixed_template_repair_20261130/direct_repairs.json
+/artifacts/experiments/fixed_template_repair_20261130/direct_classifiers.json
+/artifacts/experiments/fixed_template_repair_20261130/direct_frozen_audit_v2.json
+/artifacts/experiments/fixed_template_repair_20261130/numeric_trace.json
+/artifacts/experiments/fixed_template_repair_20261130/direct20_source_map.json
+/artifacts/experiments/fixed_template_repair_20261130/target_model2_blind.csv
+/artifacts/experiments/fixed_template_repair_20261130/target_model2_key.json
+/artifacts/experiments/fixed_template_repair_20261130/target_rewrites.tsv
+/artifacts/experiments/fixed_template_repair_20261130/fs96_blind.csv
+/artifacts/experiments/fixed_template_repair_20261130/fs96_review_key.json
+/artifacts/experiments/fixed_template_repair_20261130/fs96_rewrites.jsonl
+/artifacts/experiments/fixed_template_repair_20261130/fs96_new.tsv
+/artifacts/experiments/fixed_template_repair_20261130/fs209_new.tsv
