@@ -65,7 +65,7 @@ refs were:
 | `clean-main` | `5c9562a` | no | Historical baseline; review unique history before retirement. |
 | `rewrite-tmp` | `6f8debf` | no | Rewrite/reorganization history; preserve pending review. |
 
-All seven worktrees shown at inspection remain in place. The five research
+All seven worktrees shown at inspection remain in place. The six research
 worktrees outside integration were not deleted. An ancestry check does not
 prove every uncommitted artifact was preserved, and the newer Model 2 branch
 has unique work not in this PR. Do not merge it without coordinating with
