@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-LLM-HISTORICAL-DEV-001",
+  "parent": "0a720d7",
+  "status": "archived historical aggregate; safe replay runner available",
+  "code_sha256_utf8_lf": {
+    "llm_historical_replay.py": "1d4ae3984329034cc736813db1bf25704517bf9bf10ad9d085474cd3539a4adf",
+    "fixed_template_review.py": "2b1f08aac0421c5c45714cc0d0ad0c8242cdcf0369928812699f3e4a71262b74"
+  },
+  "metrics_sha256_utf8_lf": {
+    "llm_historical_archive.json": "7bf123ed392938c5840024b54adb24e0ee594989dfacfc24669ad605a04aae7e"
+  },
+  "data": "Historical matched cohort; 96 Train / 43 Dev, eight Dev texts in classification probe, Train-only prompt examples.",
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "input_scope": "prefiltered cohort and corpus; required local representations",
+    "threads": 3
+  },
+  "limits": "Small retrospective panel, provisional labels, no edits in the protector arm, historical loader was mixed before filtering."
+}
