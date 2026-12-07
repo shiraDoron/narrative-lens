@@ -3,7 +3,7 @@
 The integration branch has the research histories, including all commits from
 `origin/thesis-hardening`, and the reviewed Model 2 follow-up. It is not a
 publication-cleared tree. The [path inventory](privacy_path_inventory.csv)
-identifies 23 candidate restricted paths in the integration tree: four raw
+identifies 23 candidate restricted paths originally in the integration tree: four raw
 corpora, 17 review-key-named files and two per-text audit metadata files.
 The first 21 are already on public `main`. These are path-based findings, not
 an exhaustive content or rights audit. Removing a path from the latest commit
@@ -34,6 +34,17 @@ does not remove access to older public commits, tags, clones or downloads.
    branches merely because their commits are ancestors: ignored local
    artifacts and other uncommitted changes must also be preserved.
 
-No new repository, visibility change, index removal, history rewrite or merge
-was performed by this document. Those actions remain subject to the owner's
-decision and data-steward clearance.
+## Audit-output cleanup checkpoint
+
+The two Train audit outputs were separately copied outside Git and their
+SHA-256 hashes verified against their original worktree files. Their original
+paths remain local and ignored, while aggregate-only replacements retain the
+same summary values; their per-text metadata is excluded. See
+[reproduction instructions](reproducibility.md#audit-metadata-and-aggregate-outputs).
+The other 21 identified paths have not yet been removed or backed up in this
+checkpoint. The raw datasets are mixed-split, so no content was read or copied
+while preparing this checkpoint. The repository and historical commits remain
+public; this cleanup does not resolve historical exposure.
+
+No new repository, visibility change, history rewrite or merge was performed.
+Those actions remain subject to the owner's decision and data-steward clearance.

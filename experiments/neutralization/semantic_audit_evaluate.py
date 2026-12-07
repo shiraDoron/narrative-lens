@@ -5,8 +5,9 @@ Inputs (local only, never committed):
   local/semantic_audit/gold_annotations.json  AI span annotation (cat N/S/T/A)
   local/semantic_audit/mask_key.json       protector cue spans per blind_id
 
-Outputs (aggregate only, no text):
-  results/semantic_audit/semantic_audit_metrics.json
+Output (per-text metadata, local only):
+  local/semantic_audit/semantic_audit_metrics.json
+An aggregate-only summary can be written with --aggregate-out.
 
 The gold annotation is an AI annotation and is not human validation.
 """
@@ -22,7 +23,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / "local" / "semantic_audit"
-OUT = ROOT / "results" / "semantic_audit" / "semantic_audit_metrics.json"
+OUT = LOCAL / "semantic_audit_metrics.json"
 TOKEN = re.compile(r"\w+")
 
 
@@ -181,6 +182,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--local", type=Path, default=LOCAL)
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--aggregate-out", type=Path)
     parser.add_argument("--reps", type=int, default=200)
     parser.add_argument("--seed", type=int, default=20260101)
     args = parser.parse_args()
@@ -194,7 +196,11 @@ def main() -> None:
     result = evaluate(texts, gold, keys, args.reps, args.seed)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({k: v for k, v in result.items() if k != "per_text"}, ensure_ascii=False, indent=2))
+    summary = {k: v for k, v in result.items() if k != "per_text"}
+    if args.aggregate_out:
+        args.aggregate_out.parent.mkdir(parents=True, exist_ok=True)
+        args.aggregate_out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

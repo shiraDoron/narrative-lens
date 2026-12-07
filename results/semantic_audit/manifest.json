@@ -23,7 +23,8 @@
     "unit": "lowercase \\w+ tokens",
     "random_baseline": "coverage-matched random masks, 200 repetitions, seed 20260101"
   },
-  "outputs": ["results/semantic_audit/semantic_audit_metrics.json"],
+  "outputs": ["results/semantic_audit/semantic_audit_aggregate.json"],
+  "private_output": "local/semantic_audit/semantic_audit_metrics.json",
   "known_limitations": [
     "AI annotation only; no inter-annotator agreement",
     "Whole-clause narrative spans may inflate random recall",

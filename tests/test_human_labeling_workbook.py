@@ -1,4 +1,6 @@
 import importlib.util
+import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,3 +58,21 @@ def test_offset_mask_covers_only_tokens_inside_marked_span():
     mask = recheck.offset_mask(tokens, [(0, 5)])
 
     assert mask.tolist() == [True, True, False]
+
+
+def test_recheck_cli_separates_private_details_from_aggregate(tmp_path, monkeypatch):
+    recheck = _load("semantic_evidence_recheck")
+    detailed = tmp_path / "local" / "semantic_audit" / "recheck.json"
+    aggregate = tmp_path / "results" / "aggregate.json"
+    result = {"n_texts_evaluated": 1, "per_text": [{"blind_id": "X", "tokens": 2}]}
+    monkeypatch.setattr(recheck, "OUT", detailed)
+    monkeypatch.setattr(recheck, "run", lambda *args, **kwargs: result)
+    monkeypatch.setattr(sys, "argv", [
+        "recheck", "--workbook", "unused.xlsx", "--key", "unused.json",
+        "--aggregate-out", str(aggregate),
+    ])
+
+    recheck.main()
+
+    assert json.loads(detailed.read_text(encoding="utf-8")) == result
+    assert json.loads(aggregate.read_text(encoding="utf-8")) == {"n_texts_evaluated": 1}

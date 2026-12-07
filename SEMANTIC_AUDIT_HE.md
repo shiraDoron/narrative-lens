@@ -3,7 +3,7 @@
 **Experiment ID:** EXP-SEM-001
 **סטטוס:** בוצע. זו ביקורת AI ולא אימות אנושי. תיוג אנושי טרם בוצע.
 **קוד:** `experiments/neutralization/semantic_audit_sample.py` (דגימה), `experiments/neutralization/semantic_audit_evaluate.py` (מדדים), `tests/test_semantic_audit_metrics.py`
-**תוצאות:** `results/semantic_audit/semantic_audit_metrics.json` (מצרפי בלבד, ללא טקסט)
+**תוצאות:** `results/semantic_audit/semantic_audit_aggregate.json` (מצרפי בלבד). הפלט ההיסטורי המפורט מכיל מטא־דאטה לכל טקסט ונשמר מקומית בלבד.
 **Manifest:** `results/semantic_audit/manifest.json`
 
 ## 1. שאלת המחקר
@@ -66,7 +66,7 @@
 
 ## 9. בדיקה חוזרת מול סימון AI (EXP-SEM-002-RECHECK)
 הסימון: לשונית Evidence_Marking בקובץ ה-Excel שתויג על ידי GPT-6.2. זהו תיוג AI ולא אנושי, ואינו מוגדר כמקור אמת. יש 94 טווחים ב-30 טקסטים (66 נרטיב, 16 סגנון, 8 נושא, 4 עמום). הסימון אינו ממצה, ולכן טוקנים שלא סומנו אינם נחשבים שליליים. מדד הדיוק (Precision) הוא לכן הערכה תחתונה.
-סקריפט: `experiments/neutralization/semantic_evidence_recheck.py`. פלט מצטבר: `results/semantic_evidence_recheck.json`.
+סקריפט: `experiments/neutralization/semantic_evidence_recheck.py`. פלט מצטבר: `results/semantic_evidence_recheck_aggregate.json`. הפלט המפורט נשמר מקומית.
 
 | מדד (Protector מול נרטיב מסומן) | Protector | אקראי בכיסוי זהה (ממוצע, p05–p95) |
 |---|---|---|

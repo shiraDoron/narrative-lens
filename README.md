@@ -9,6 +9,10 @@ The [current local manifest](docs/local_artifact_current.md) reconciles the
 [concrete publication path](docs/main_publication_path.md) addresses both the
 current tree and already-public history.
 
+The two Train semantic-audit outputs now have aggregate-only published
+replacements; per-text metadata stays in ignored local files and a verified
+separate local backup. Remaining publication and history blockers still apply.
+
 ## Research integration snapshot — 2026-12-07
 
 Start with the [final research status](FINAL_RESEARCH_STATUS_HE.md),

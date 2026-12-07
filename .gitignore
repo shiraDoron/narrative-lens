@@ -31,3 +31,7 @@ reports/_tmp_report.html
 
 # Local-only derived research data (Train/Dev prep output, never committed)
 local/
+
+# Per-text audit metadata remains local; only aggregate summaries are published.
+/results/semantic_audit/semantic_audit_metrics.json
+/results/semantic_evidence_recheck.json

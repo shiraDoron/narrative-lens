@@ -1,5 +1,16 @@
 # Integration checks — 2026-12-07
 
+## Train audit cleanup
+
+The targeted synthetic audit, publisher and registry tests passed: **15
+passed**. Ruff passed for the modified audit scripts, registry scripts and
+tests. The full previously documented offline integration suite also passed:
+**128 passed, 4 subtests**. The two Train per-text files were verified against separate local
+backups; each aggregate-only JSON was checked for equality with its original
+except for the omitted `per_text` field. The metric and experiment registry
+source pointers were updated without changing numeric values. No experiment,
+Test dataset or mixed archive was opened in this checkpoint.
+
 These are checks of the integrated working tree, not certification of every
 historical experiment or its data permissions. The integration checks did not
 open a final Test dataset. Synthetic tests include mock records named Test,

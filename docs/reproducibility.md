@@ -1,5 +1,25 @@
 # Reproducing the evaluation
 
+## Audit metadata and aggregate outputs
+
+The semantic audit and evidence recheck scripts write per-text metadata under
+`local/semantic_audit/` by default. Keep these files private; their two
+historical `results/` paths are also ignored. To produce a publishable
+aggregate in addition to the local detail, pass `--aggregate-out` with
+`results/semantic_audit/semantic_audit_aggregate.json` or
+`results/semantic_evidence_recheck_aggregate.json`, respectively. The
+aggregate excludes the entire `per_text` field; it does not convert an AI
+annotation into human validation. These commands require the local Train-only
+audit inputs and do not authorize reading a mixed dataset. Do not select an
+output path for the detailed file outside private storage.
+For this cleanup, the original two result files also remain in their ignored
+historical paths and were backed up, with matching SHA-256, under the sibling
+directory `thesis-private-backups-20261207/train-semantic-audits/` preserving
+their repository-relative paths. The original hashes are
+`3F48DE7531D657519005F4DB99B455DECC627CF03DD31FD4DB0F97CD358354D8`
+and `125F2F0250271F763877C4EC1D51B615DAB09EA7A82D7F4E5EB3E89C2B184F55`,
+respectively. This local backup is not a public release.
+
 **Closed-Test warning:** some historical preparation scripts and the archived
 template paths below read combined files before filtering. The commands below
 are historical reproduction instructions, not verified safe commands for a

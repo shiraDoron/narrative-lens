@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -57,3 +58,29 @@ def test_protector_perfect_match_scores_one_and_random_is_lower():
     result = audit.evaluate({"X": text}, gold, keys, reps=20, seed=1)
     assert result["protector"]["f1"] == 1.0
     assert result["coverage_matched_random"]["f1"]["mean"] < 1.0
+
+
+def test_cli_separates_private_details_from_aggregate(tmp_path, monkeypatch):
+    private = tmp_path / "local" / "semantic_audit"
+    private.mkdir(parents=True)
+    (private / "blind_texts.jsonl").write_text(
+        json.dumps({"blind_id": "X", "text": "Alpha beta"}) + "\n", encoding="utf-8"
+    )
+    (private / "gold_annotations.json").write_text(
+        json.dumps({"spans": {"X": [{"text": "beta", "cat": "N"}]}}), encoding="utf-8"
+    )
+    (private / "mask_key.json").write_text(
+        json.dumps([{"blind_id": "X", "has_representation": True, "cue_spans": ["beta"]}]),
+        encoding="utf-8",
+    )
+    detailed = private / "semantic_audit_metrics.json"
+    aggregate = tmp_path / "results" / "aggregate.json"
+    monkeypatch.setattr(audit, "OUT", detailed)
+    monkeypatch.setattr(sys, "argv", ["audit", "--local", str(private), "--aggregate-out", str(aggregate)])
+
+    audit.main()
+
+    full = json.loads(detailed.read_text(encoding="utf-8"))
+    summary = json.loads(aggregate.read_text(encoding="utf-8"))
+    assert full["per_text"][0]["blind_id"] == "X"
+    assert summary == {key: value for key, value in full.items() if key != "per_text"}

@@ -6,7 +6,8 @@ Inputs (local only, never committed):
   local/semantic_audit/blind_texts.jsonl   text per source blind ID
   local/semantic_audit/mask_key.json       protector cue spans per source blind ID
 
-Output (aggregate only, no text): results/semantic_evidence_recheck.json
+Output (per-text metadata, local only): local/semantic_audit/semantic_evidence_recheck.json
+An aggregate-only summary can be written with --aggregate-out.
 
 Marked spans are not exhaustive, so unmarked tokens are never treated as negatives
 for the narrative-evidence target. Precision is therefore a lower-bound estimate.
@@ -27,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from semantic_audit_evaluate import counts, mark_spans, prf, random_baseline, tokenize  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "results" / "semantic_evidence_recheck.json"
+OUT = ROOT / "local" / "semantic_audit" / "semantic_evidence_recheck.json"
 NARRATIVE = "Narrative evidence"
 
 
@@ -155,12 +156,16 @@ def main() -> None:
     ap.add_argument("--reps", type=int, default=200)
     ap.add_argument("--seed", type=int, default=20260101)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--aggregate-out", type=Path)
     args = ap.parse_args()
 
     report = run(args.workbook, args.key, args.local, args.reps, args.seed)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     summary = {k: v for k, v in report.items() if k != "per_text"}
+    if args.aggregate_out:
+        args.aggregate_out.parent.mkdir(parents=True, exist_ok=True)
+        args.aggregate_out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

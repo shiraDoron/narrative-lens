@@ -20,5 +20,5 @@ data/raw/gemini_natural_dataset.csv,raw_data,yes,yes,yes,unknown; path-based cla
 data/raw/gpt_natural_dataset.csv,raw_data,yes,yes,yes,unknown; path-based classification only
 data/raw/telegram_natural_dataset.csv,raw_data,yes,yes,yes,unknown; path-based classification only
 data/raw/twitter_natural_dataset.csv,raw_data,yes,yes,yes,unknown; path-based classification only
-results/semantic_audit/semantic_audit_metrics.json,per_text_audit_metadata,no,yes,yes,unknown; path-based classification only
-results/semantic_evidence_recheck.json,per_text_audit_metadata,no,yes,yes,unknown; path-based classification only
+results/semantic_audit/semantic_audit_metrics.json,per_text_audit_metadata,no,yes,yes,local only; verified backup; aggregate results/semantic_audit/semantic_audit_aggregate.json
+results/semantic_evidence_recheck.json,per_text_audit_metadata,no,yes,yes,local only; verified backup; aggregate results/semantic_evidence_recheck_aggregate.json

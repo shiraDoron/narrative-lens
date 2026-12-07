@@ -125,14 +125,14 @@ def structural_metrics():
 
 
 def followup_metrics():
-    path = ROOT / "results/semantic_audit/semantic_audit_metrics.json"
+    path = ROOT / "results/semantic_audit/semantic_audit_aggregate.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     source = path.relative_to(ROOT).as_posix()
     yield ("EXP-SEM-001", "protector", "train_ai_spans_30", "ai_span_audit", "token_level",
            "f1", data["protector"]["f1"], source)
     yield ("EXP-SEM-001", "coverage_matched_random", "train_ai_spans_30", "ai_span_audit",
            "mean_over_random_masks", "f1", data["coverage_matched_random"]["f1"]["mean"], source)
-    path = ROOT / "results/semantic_evidence_recheck.json"
+    path = ROOT / "results/semantic_evidence_recheck_aggregate.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     source = path.relative_to(ROOT).as_posix()
     yield ("EXP-SEM-002-RECHECK", "protector", "train_ai_spans_30", "ai_span_audit", "token_level",
