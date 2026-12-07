@@ -29,6 +29,8 @@ paths were compared without reading dataset files. The distinct historical
 LLM script was copied byte-for-byte, parsed as Python and not executed. The
 other distinct version of `evidence_v2.py` was verified in an integration
 ancestor commit. This does not certify unresolved local data or documents.
+The fingerprinted historical eight-source Dev LLM result was also checked
+against the stored aggregate; its per-example identifier hashes were not printed.
 
 These are checks of the integrated working tree, not certification of every
 historical experiment or its data permissions. The integration checks did not

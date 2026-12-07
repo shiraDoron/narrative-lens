@@ -63,3 +63,6 @@ local/
 /artifacts/experiments/controlled_few_shot/baseline_features.json
 /artifacts/experiments/controlled_few_shot/versions_metrics.json
 /artifacts/experiments/controlled_few_shot/control_checks.json
+
+# Historical local LLM result includes per-example identifier hashes.
+/artifacts/experiments/narrative_semantic_decomposition/advanced/llm_results.json

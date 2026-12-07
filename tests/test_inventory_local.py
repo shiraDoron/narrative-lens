@@ -67,6 +67,7 @@ def test_restricted_inventory_paths_are_ignored_without_broad_data_exclusion(tmp
         "artifacts/experiments/controlled_few_shot/baseline_features.json",
         "artifacts/experiments/controlled_few_shot/versions_metrics.json",
         "artifacts/experiments/controlled_few_shot/control_checks.json",
+        "artifacts/experiments/narrative_semantic_decomposition/advanced/llm_results.json",
     ])
 
     check = subprocess.run(

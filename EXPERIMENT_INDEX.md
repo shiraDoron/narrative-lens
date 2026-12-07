@@ -10,8 +10,9 @@ closed-Test reproduction command. See the [code reconciliation](docs/local_artif
 The review from integration commit `238cf8a` is recorded in
 [the closure remainder](docs/closure_remainder_20261207.md). A later
 [metadata-only reconciliation](docs/local_artifact_current.md) reconstructs
-a 189-path category-based candidate group; 166 entries remain without review
-records after three producer-only local decisions. Exact identity with the
+a 189-path category-based candidate group; 165 entries remain without review
+records after three producer-only local decisions and a partial LLM result
+comparison. Exact identity with the
 earlier denominator is unverified. These remain uncleared.
 The Model 2 follow-up adds aggregate metrics; do not infer exact reproducibility
 from a code or aggregate pointer.
@@ -51,6 +52,8 @@ path. Pointers to local material do not imply publication or reproducibility.
 The three latest Model 2 records cover the Train V2 gate, additional AI
 preservation review and five-arm aggregate LLM replay; the latter does not
 establish equality of historical representations or per-source predictions.
+The stored historical Dev aggregate also matches its fingerprinted local result;
+the original per-example identifier hashes remain local.
 It combines numbered lab-notebook sections, tracked experiment directories, and identifiable aggregate artifacts from
 integration d03914b and the model branches at ce50eeb and e582453. A directory
 entry identifies an archive, which may contain multiple runs. Only explicitly
