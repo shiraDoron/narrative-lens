@@ -1,0 +1,44 @@
+{
+  "handoff_id": "MODEL2-HANDOFF-20261207",
+  "snapshot_date": "2026-12-07",
+  "prerequisite_tips": {
+    "research/semantic-narrative": "1c307c673691702d0b1442e769dfc0eebd3f0a56",
+    "research/oracle-and-semantic-noise": "0d5c12e424ec78db1e1f2c6ec33b4b6167e90af0",
+    "research/semantic-evidence-followup": "5a5f735305d1e461e09dd732b9413300da592554",
+    "research/evaluation-and-reproducibility": "46f2b972b45fd8ce473f2a5e00b49a1fd04df6be",
+    "research/feature-noise-v2": "e582453aa75b10ebfe10b30f1e2d0e1e918a9ffa",
+    "research/integrated-narrative-neutralization": "d03914be316e315c82df770121e079e88bd8355f"
+  },
+  "verified_annotated_tags": {
+    "model2-semantic-archive-v1": {
+      "tag_object": "fc88416e2b405407abac493acbd5b0d4addc1fa7",
+      "commit": "1c307c673691702d0b1442e769dfc0eebd3f0a56"
+    },
+    "model2-workbook-reconciliation-v1": {
+      "tag_object": "374a08d95b7c700c8d500d1640caf1be25b7ace0",
+      "commit": "2f1f7c0dd5fc0033f5aa3f4e353f129793528dba"
+    },
+    "model2-noise-component-archive-v1": {
+      "tag_object": "6ea7b7a4c243a633c3f396efe58a1f31296ba70b",
+      "commit": "0d5c12e424ec78db1e1f2c6ec33b4b6167e90af0"
+    },
+    "model2-protector-v2-complete": {
+      "tag_object": "4e8e97adc33e4bec714c2e6dc993fa3bbf668e0b",
+      "commit": "743ab7d11cad8323e715cae51a63401ead20099d"
+    },
+    "model2-fixed-template-review-v1": {
+      "tag_object": "5343a6cc43eae46b4b2601fa64c29cc3ff53ca71",
+      "commit": "0a720d7261ab48d6118c01560d9f092155b21268"
+    },
+    "model2-historical-local-probe-v1": {
+      "tag_object": "d3134c196bbe04684dddcb8344516586bee6ef42",
+      "commit": "5a5f735305d1e461e09dd732b9413300da592554"
+    }
+  },
+  "local_model1_integration_observed": "18e034d",
+  "documents_sha256_utf8_lf": {
+    "HANDOFF_MODEL2.md": "38acc09d2ed1d1d4e3e6a48f0864577c85e6594f1900ad1d622eca1ec9cc161d"
+  },
+  "private_artifacts": "All workbooks, individual annotations, mapping keys, source material and predictions are local only.",
+  "post_archive_replay_metrics_sha256_utf8_lf": "0ea79e19a833dbfedbb39079a78c2f9f0ec1cfa078b4409cbf0f628c64b48d52"
+}
