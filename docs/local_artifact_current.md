@@ -21,24 +21,24 @@ clearance for other local files.
   outputs were copied or executed.
 
 The [current manifest](local_artifact_current.csv) joins the existing
-307-path source snapshot to 103 individual review records by worktree and
+307-path source snapshot to 105 individual review records by worktree and
 relative path. The original reconciliation checked non-ignored Git status
 and file existence without reading artifact contents, Test files or mixed
 archives. Snapshot hashes are historical, not evidence that current bytes match.
 The [builder](../experiments/evaluation_repro/reconcile_local_inventory.py)
 fails on unexpected rename/copy status and on unmatched review records.
 
-At the original reconciliation all 307 snapshot paths existed and were present
-in Git status; this was not refreshed after the three producer-only decisions. Of
+At the latest metadata-only refresh all 307 snapshot paths existed and were
+present in Git status. Of
 these, 74 have prior full reviews marked preserved, 22 have prior full reviews
-marked local-only, five have metadata-only reviews and two have a partial review.
-The other 204 do not have a row in the individual review ledger; this does not
+marked local-only, six have metadata-only reviews and three have a partial review.
+The other 202 do not have a row in the individual review ledger; this does not
 mean all are unique or necessarily unpublished. Some have earlier byte or
 line-ending comparisons in the snapshot; those are not publication approval.
 
 The 189 entries whose original category was data/results, possible private
 data, runtime/figure, Test-named or unclassified form a reproducible
-snapshot-based candidate set. Twenty-four have review rows and 165 do not. This
+snapshot-based candidate set. Twenty-six have review rows and 163 do not. This
 reconstructs a path set with the earlier totals; the old report did not
 preserve the selection expression, so identity with its exact historical
 denominator is not independently proved. Three are Test-named and were not
@@ -49,6 +49,11 @@ source text or quotation data; the output files themselves were not opened.
 The historical eight-source Dev LLM result was separately fingerprinted and
 its aggregate matched against the stored archive. Its per-example identifier
 hashes were not displayed and the detailed file remains local-only.
+The historical paired 75-source sensitivity result was inspected for aggregate
+export only; per-author values, identifiers and input hashes remain local. The
+separate per-source file was classified from its producer and not opened. The
+Train split attribution follows the historical producer, not an independently
+verified split key.
 
 The snapshot covers `final_project` non-ignored changes only. Other ignored
 stores are not exhaustively enumerated. The [ignored-root inventory](local_ignored_manifest.csv)

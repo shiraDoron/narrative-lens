@@ -10,9 +10,8 @@ closed-Test reproduction command. See the [code reconciliation](docs/local_artif
 The review from integration commit `238cf8a` is recorded in
 [the closure remainder](docs/closure_remainder_20261207.md). A later
 [metadata-only reconciliation](docs/local_artifact_current.md) reconstructs
-a 189-path category-based candidate group; 165 entries remain without review
-records after three producer-only local decisions and a partial LLM result
-comparison. Exact identity with the
+a 189-path category-based candidate group; 163 entries remain without review
+records after producer-based decisions and partial result comparisons. Exact identity with the
 earlier denominator is unverified. These remain uncleared.
 The Model 2 follow-up adds aggregate metrics; do not infer exact reproducibility
 from a code or aggregate pointer.
@@ -43,15 +42,21 @@ and field-level adjudication remain pending.
 The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
 The [final status](FINAL_RESEARCH_STATUS_HE.md) records remaining unknown fields
 and the LLM aggregate replay. In the current registry, 150 rows have unknown code
-and 62 have unknown results. The original 243-entry snapshot had 210 entries
+and 61 have unknown results. The original 243-entry snapshot had 210 entries
 unverified at run level; adding archive records does not verify those runs.
 Since `6f3683e`, 24 separately identified archive records were added: 20 have
-a known code path and 21 have a known result or local-only result pointer. One
-existing record gained a result pointer and no existing record gained a code
+a known code path and 21 have a known result or local-only result pointer. Two
+existing records gained a result pointer and no existing record gained a code
 path. Pointers to local material do not imply publication or reproducibility.
 The three latest Model 2 records cover the Train V2 gate, additional AI
 preservation review and five-arm aggregate LLM replay; the latter does not
 establish equality of historical representations or per-source predictions.
+The historical `train-paired75-local` result now links to an aggregate-only
+record: Style passed the joint automated preservation/style check for 39/75
+sources and Paraphrase for 6/75. The producer checked Train eligibility, but
+the split key and actual historical execution were not independently verified.
+These are automatic checks, not human validation or classification outcomes;
+the per-source and author-specific details remain local.
 The stored historical Dev aggregate also matches its fingerprinted local result;
 the original per-example identifier hashes remain local.
 It combines numbered lab-notebook sections, tracked experiment directories, and identifiable aggregate artifacts from

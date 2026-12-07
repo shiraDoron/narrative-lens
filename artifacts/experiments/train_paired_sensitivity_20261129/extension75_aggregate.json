@@ -1,0 +1,301 @@
+{
+  "experiment_id": "train-paired75-local",
+  "scope": "Historical 75-source Train sensitivity; producer checks Train split, not independently reverified",
+  "annotation": "Automatic checks; no human validation established",
+  "n": 75,
+  "authors": 9,
+  "metrics": {
+    "joint": {
+      "exact_author_signflip_p": 0.015625,
+      "style_only": 34,
+      "macro_author_delta": 0.3864397460888689,
+      "style_pass": 39,
+      "paraphrase_pass": 6,
+      "neither_pass": 35,
+      "both_pass": 5,
+      "exact_mcnemar_p": 2.0954757928848267e-09,
+      "paraphrase_only": 1,
+      "leave_one_author_out_delta_range": [
+        0.4032258064516129,
+        0.5230769230769231
+      ]
+    },
+    "narrative_guard_bundle": {
+      "exact_author_signflip_p": 0.0703125,
+      "style_only": 9,
+      "macro_author_delta": -0.13567501374518917,
+      "style_pass": 43,
+      "paraphrase_pass": 54,
+      "neither_pass": 12,
+      "both_pass": 34,
+      "exact_mcnemar_p": 0.06142834573984146,
+      "paraphrase_only": 20,
+      "leave_one_author_out_delta_range": [
+        -0.16901408450704225,
+        -0.12307692307692308
+      ]
+    },
+    "preservation": {
+      "exact_author_signflip_p": 0.84375,
+      "style_only": 15,
+      "macro_author_delta": -0.01714899785075223,
+      "style_pass": 42,
+      "paraphrase_pass": 43,
+      "neither_pass": 17,
+      "both_pass": 27,
+      "exact_mcnemar_p": 1,
+      "paraphrase_only": 16,
+      "leave_one_author_out_delta_range": [
+        -0.04838709677419355,
+        0.03076923076923077
+      ]
+    },
+    "substantial_style": {
+      "exact_author_signflip_p": 0.00390625,
+      "style_only": 50,
+      "macro_author_delta": 0.6919303243864647,
+      "style_pass": 71,
+      "paraphrase_pass": 23,
+      "neither_pass": 2,
+      "both_pass": 21,
+      "exact_mcnemar_p": 6.123990203832363e-13,
+      "paraphrase_only": 2,
+      "leave_one_author_out_delta_range": [
+        0.6212121212121212,
+        0.676923076923077
+      ]
+    }
+  },
+  "error_patterns": {
+    "Style": {
+      "narrative_pass_among_noncopies": 43,
+      "noncopies": 75,
+      "narrative_pass_among_exact_copies": 0,
+      "exact_copies": 0,
+      "guard_failure_counts": {
+        "attribution": 1,
+        "bidirectional_nli": 1,
+        "certainty": 6,
+        "framing_anchors": 1,
+        "future_tense": 6,
+        "negation": 16,
+        "quotations": 6,
+        "similarity": 4
+      },
+      "narrative_failure_signatures": {
+        "attribution+negation+future_tense": 1,
+        "certainty": 6,
+        "framing_anchors": 1,
+        "future_tense": 5,
+        "negation": 13,
+        "negation+quotations": 2,
+        "quotations": 4
+      },
+      "joint_failure_reasons": {
+        "preservation": 32,
+        "preservation+substantial_style": 1,
+        "substantial_style": 3
+      }
+    },
+    "Paraphrase": {
+      "narrative_pass_among_noncopies": 42,
+      "noncopies": 63,
+      "narrative_pass_among_exact_copies": 12,
+      "exact_copies": 12,
+      "guard_failure_counts": {
+        "attribution": 4,
+        "bidirectional_nli": 16,
+        "certainty": 4,
+        "entities": 6,
+        "framing_anchors": 1,
+        "future_tense": 4,
+        "negation": 6,
+        "numbers": 2,
+        "quotations": 9,
+        "similarity": 3
+      },
+      "narrative_failure_signatures": {
+        "attribution": 1,
+        "attribution+negation+future_tense": 1,
+        "attribution+negation+quotations": 1,
+        "attribution+quotations": 1,
+        "certainty": 2,
+        "certainty+quotations": 1,
+        "framing_anchors": 1,
+        "future_tense": 3,
+        "negation": 3,
+        "negation+certainty": 1,
+        "quotations": 6
+      },
+      "joint_failure_reasons": {
+        "preservation": 17,
+        "preservation+substantial_style": 15,
+        "substantial_style": 37
+      }
+    },
+    "narrative_flag_contrasts": {
+      "attribution": {
+        "exact_author_signflip_p": 0.25,
+        "style_only": 3,
+        "holm_mcnemar_p": 1,
+        "style_pass": 74,
+        "paraphrase_pass": 71,
+        "both_pass": 71,
+        "neither_pass": 1,
+        "macro_author_delta": 0.04473684210526316,
+        "exact_mcnemar_p": 0.25,
+        "paraphrase_only": 0,
+        "leave_one_author_out_delta_range": [
+          0.028169014084507043,
+          0.04838709677419355
+        ]
+      },
+      "certainty": {
+        "exact_author_signflip_p": 0.5,
+        "style_only": 1,
+        "holm_mcnemar_p": 1,
+        "style_pass": 69,
+        "paraphrase_pass": 71,
+        "both_pass": 68,
+        "neither_pass": 3,
+        "macro_author_delta": -0.04814814814814815,
+        "exact_mcnemar_p": 0.625,
+        "paraphrase_only": 3,
+        "leave_one_author_out_delta_range": [
+          -0.03571428571428571,
+          -0.013888888888888888
+        ]
+      },
+      "framing_anchors": {
+        "exact_author_signflip_p": 1.0,
+        "style_only": 0,
+        "holm_mcnemar_p": 1,
+        "style_pass": 74,
+        "paraphrase_pass": 74,
+        "both_pass": 74,
+        "neither_pass": 1,
+        "macro_author_delta": 0,
+        "exact_mcnemar_p": 1,
+        "paraphrase_only": 0,
+        "leave_one_author_out_delta_range": [
+          0,
+          0
+        ]
+      },
+      "future_tense": {
+        "exact_author_signflip_p": 1.0,
+        "style_only": 2,
+        "holm_mcnemar_p": 1,
+        "style_pass": 69,
+        "paraphrase_pass": 71,
+        "both_pass": 67,
+        "neither_pass": 2,
+        "macro_author_delta": 0.01299545159194282,
+        "exact_mcnemar_p": 0.6875,
+        "paraphrase_only": 4,
+        "leave_one_author_out_delta_range": [
+          -0.041666666666666664,
+          0
+        ]
+      },
+      "negation": {
+        "exact_author_signflip_p": 0.078125,
+        "style_only": 3,
+        "holm_mcnemar_p": 0.12762451171875,
+        "style_pass": 59,
+        "paraphrase_pass": 69,
+        "both_pass": 56,
+        "neither_pass": 3,
+        "macro_author_delta": -0.12346428749937521,
+        "exact_mcnemar_p": 0.021270751953125,
+        "paraphrase_only": 13,
+        "leave_one_author_out_delta_range": [
+          -0.16071428571428573,
+          -0.11290322580645161
+        ]
+      },
+      "quotations": {
+        "exact_author_signflip_p": 0.375,
+        "style_only": 7,
+        "holm_mcnemar_p": 1,
+        "style_pass": 69,
+        "paraphrase_pass": 66,
+        "both_pass": 62,
+        "neither_pass": 2,
+        "macro_author_delta": 0.04487179487179487,
+        "exact_mcnemar_p": 0.548828125,
+        "paraphrase_only": 4,
+        "leave_one_author_out_delta_range": [
+          0.016129032258064516,
+          0.06153846153846154
+        ]
+      }
+    }
+  },
+  "quarantine_sensitivity": {
+    "n": 67,
+    "excluded_count": 8,
+    "metrics": {
+      "joint": {
+        "exact_author_signflip_p": 0.015625,
+        "style_only": 30,
+        "macro_author_delta": 0.39377289377289376,
+        "style_pass": 34,
+        "paraphrase_pass": 5,
+        "neither_pass": 32,
+        "both_pass": 4,
+        "exact_mcnemar_p": 2.9802322387695312e-08,
+        "paraphrase_only": 1,
+        "leave_one_author_out_delta_range": [
+          0.3888888888888889,
+          0.5263157894736842
+        ]
+      },
+      "narrative_guard_bundle": {
+        "exact_author_signflip_p": 0.046875,
+        "style_only": 7,
+        "macro_author_delta": -0.16013431013431012,
+        "style_pass": 37,
+        "paraphrase_pass": 49,
+        "neither_pass": 11,
+        "both_pass": 30,
+        "exact_mcnemar_p": 0.028959274291992188,
+        "paraphrase_only": 19,
+        "leave_one_author_out_delta_range": [
+          -0.20634920634920634,
+          -0.15789473684210525
+        ]
+      },
+      "preservation": {
+        "exact_author_signflip_p": 0.671875,
+        "style_only": 12,
+        "macro_author_delta": -0.039519739519739513,
+        "style_pass": 36,
+        "paraphrase_pass": 39,
+        "neither_pass": 16,
+        "both_pass": 24,
+        "exact_mcnemar_p": 0.7011080384254456,
+        "paraphrase_only": 15,
+        "leave_one_author_out_delta_range": [
+          -0.09259259259259259,
+          0
+        ]
+      },
+      "substantial_style": {
+        "exact_author_signflip_p": 0.00390625,
+        "style_only": 46,
+        "macro_author_delta": 0.71996336996337,
+        "style_pass": 64,
+        "paraphrase_pass": 20,
+        "neither_pass": 1,
+        "both_pass": 18,
+        "exact_mcnemar_p": 8.363087999896379e-12,
+        "paraphrase_only": 2,
+        "leave_one_author_out_delta_range": [
+          0.6229508196721312,
+          0.7017543859649122
+        ]
+      }
+    }
+  }
+}

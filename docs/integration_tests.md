@@ -1,5 +1,17 @@
 # Integration checks — 2026-12-07
 
+## Historical paired Train aggregate
+
+The offline integration suite passed **133 tests, 4 subtests** using the
+previously documented closed-Test selection. Ruff passed for the changed
+exporter, inventory and registry scripts and their tests. The new exporter
+was independently compared with the historical local result: retained
+aggregate values matched, while author breakdowns, source identifiers and
+input hashes were omitted. The registry has 270 entries and the metric
+registry 3,233 rows, including 16 paired Train aggregate counts. No historical
+experiment was rerun, and Train attribution follows the producer's check,
+not independent revalidation of the private split.
+
 ## Train audit cleanup
 
 The targeted synthetic audit, publisher and registry tests passed: **15

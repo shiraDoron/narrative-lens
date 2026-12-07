@@ -24,6 +24,7 @@
 | Fixed Template | נוספו מקומית 278 שורות Soft/Ultra על 139 מקורות. שמונה מקורות קיבלו ביקורת AI קודמת ושלושה מקורות Train נוספים נבדקו ישירות, ללא תחזיות מסווג. | 128 מקורות טרם קיבלו ביקורת איכותנית; הביקורת אינה אנושית או עיוורת לחלוטין. [דוח נוסף](artifacts/experiments/narrative_semantic_decomposition/advanced/TRAIN_RESEARCH_FOLLOWUP.md) |
 | פיילוט LLM סינתטי | שש בקרות שימור סינתטיות תועדו כ־6/6 בשתי הרצות זהות. | בדיקת עשן בלבד; לא מדד דיוק לטקסטים אמיתיים. [דוח](artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md) |
 | פיילוט LLM היסטורי | חמש הזרועות על שמונה מקורות Dev הושלמו מחדש עם קלטים מופרדים; המדדים המאוגדים תואמים לארכיון. | הייצוגים חושבו מחדש; זהותם למטמון ההיסטורי וזהות תחזיות פרטניות לא אומתו. [דוח](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md) |
+| בדיקות שכתוב מצומדות | בתוצאה היסטורית של 75 מקורות Train, בדיקת שימור וסגנון אוטומטית משותפת עברה ב־39 גרסאות Style וב־6 גרסאות Paraphrase. | אינו מדד סיווג או אימות אנושי; שיוך החלוקה מבוסס על קוד היצרן ולא על בדיקה חוזרת עצמאית. [תוצאה מצטברת](artifacts/experiments/train_paired_sensitivity_20261129/extension75_aggregate.json) |
 | תוצאות שליליות | Feature Noise V3 לא הציג שיפור עקבי; מעריך תוויות עצמאי נכשל בבקרות; Controlled Few-Shot לא הורחב בעקבות תוצאות הפיילוט. | מסקנות לכל שיטה תלויות בפרוטוקול ובמדגם. [דוח תוצאות](RESULTS_SUMMARY_HE.md) |
 
 אין להשוות ישירות בין LOAO ל־LPAO, בין Train ל־Development או בין AUC מאוגם
@@ -49,16 +50,17 @@
 - חוברת התיוג, טקסטים, מפתחות, תחזיות, משקולות והחלטות פרטניות נשארים
   מקומיים. [מיפוי 307 נתיבים](docs/local_artifact_triage.csv) ו[מיפוי
   תיקיות מוחרגות](docs/local_ignored_manifest.csv) אינם אישור לפרסום.
-- נבדקו בתוכן כל 79 נתיבי הקוד והתיעוד החסרים: 58 נשמרו ו־21 נשארו
+- בסקירה קודמת נבדקו בתוכן כל 79 נתיבי הקוד והתיעוד החסרים: 58 נשמרו ו־21 נשארו
   מקומיים בשל טקסטים, פרטי מקרה או זכויות לא ברורות. מבין 189 נתיבי
   הנתונים והחומרים האחרים נבדקו במידה כלשהי 20: 16 נשמרו, ארבעה נשארו
   מקומיים, ו־169 טרם נבדקו פרטנית. שתי בדיקות היו מטא־דאטה בלבד ואחת
-  חלקית. [פירוט](docs/artifact_review_20261207.csv).
+  חלקית. ההשלמות והמספרים העדכניים מופיעים ב[מניפסט הנוכחי](docs/local_artifact_current.md).
+  [פירוט החלטות](docs/artifact_review_20261207.csv).
 - לפני קליטת מודל 2 האינדקס כלל 267 רשומות, מהן 24 חדשות מאז `6f3683e`. ל־20 מהחדשות נתיב
   קוד ידוע ול־21 תוצאה ידועה או הפניה מקומית; רשומה קיימת אחת קיבלה נתיב
   תוצאה ואף רשומה קיימת לא קיבלה נתיב קוד חדש. כעת 149 רשומות ללא נתיב
   קוד ידוע ו־62 ללא תוצאה ידועה. האינדקס העדכני כולל 270 רשומות, בהן
-  150 ללא קוד ידוע ו־62 ללא תוצאה ידועה. 210 מהרשומות המקוריות לא אומתו
+  150 ללא קוד ידוע ו־61 ללא תוצאה ידועה. 210 מהרשומות המקוריות לא אומתו
   ברמת הרצה; אין בסיס לטעון שכל ניסוי שוחזר.
 - נדרש אישור פרטיות וזכויות על חומרים שכבר בהיסטוריה הציבורית ועל חומר
   מקומי לפני פרסום נוסף או מיזוג ל־main. [דוח](docs/privacy_rights_assessment.md).
@@ -72,7 +74,8 @@
 
 The follow-up from `238cf8a` ran no experiments and opened no Test or mixed
 archives. A later metadata-only reconciliation reconstructs a candidate
-189-path set with 169 unreviewed paths; exact identity to the old denominator
-is not independently established. See [current manifest](docs/local_artifact_current.md).
+189-path set with 163 unreviewed paths after subsequent decisions; exact identity
+to the old denominator is not independently established. See
+[current manifest](docs/local_artifact_current.md).
 PR #2 remains unmerged pending rights and privacy clearance; see the
 [practical publication path](docs/main_publication_path.md).

@@ -39,6 +39,28 @@ def test_followup_metrics_use_aggregate_only_files(tmp_path, monkeypatch):
     ]
 
 
+def test_paired75_metrics_keep_quarantine_sensitivity_separate(tmp_path, monkeypatch):
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    path = tmp_path / "artifacts" / "experiments" / "train_paired_sensitivity_20261129" / "extension75_aggregate.json"
+    path.parent.mkdir(parents=True)
+    metrics = {name: {"style_pass": 4, "paraphrase_pass": 3} for name in (
+        "preservation", "substantial_style", "joint", "narrative_guard_bundle"
+    )}
+    path.write_text(json.dumps({
+        "experiment_id": "train-paired75-local", "n": 75, "metrics": metrics,
+        "quarantine_sensitivity": {"metrics": metrics},
+    }), encoding="utf-8")
+
+    rows = list(module.paired75_metrics())
+
+    assert len(rows) == 16
+    assert {row[2] for row in rows} == {"historical_train_75", "train_excluding_quarantine"}
+    assert {row[3] for row in rows} == {
+        "paired_automatic_screen", "paired_automatic_screen_quarantine_sensitivity",
+    }
+    assert all(row[7].endswith("extension75_aggregate.json") for row in rows)
+
+
 def test_fresh_replay_metrics_are_distinct_from_historical(tmp_path, monkeypatch):
     monkeypatch.setattr(module, "ROOT", tmp_path)
     root = tmp_path / "artifacts" / "experiments" / "narrative_semantic_decomposition" / "advanced"

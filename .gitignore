@@ -66,3 +66,7 @@ local/
 
 # Historical local LLM result includes per-example identifier hashes.
 /artifacts/experiments/narrative_semantic_decomposition/advanced/llm_results.json
+
+# Local Train sensitivity outputs include identifiers and author-level results.
+/artifacts/experiments/train_paired_sensitivity_20261129/extension75_results.json
+/artifacts/experiments/train_paired_sensitivity_20261129/extension75_by_source.json

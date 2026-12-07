@@ -5,7 +5,7 @@ Current preservation/release status is documented in
 The integration PR remains unmerged pending privacy, rights and unresolved
 artifact review.
 The [current local manifest](docs/local_artifact_current.md) reconciles the
-307-path source snapshot without opening artifacts. A
+307-path source snapshot and records the scope of subsequent reviews. A
 [concrete publication path](docs/main_publication_path.md) addresses both the
 current tree and already-public history.
 
@@ -44,6 +44,7 @@ current next step. AI review is not human validation; the final Test remains clo
 | Additional Train AI review | 3 more sources, 6 renderings, 39 field cells | Direct, inferred and unsupported field support distinguished | AI only, small sample; source evidence stays local |
 | V2 Train gate | 96 Train originals | 0 candidates; 96 abstentions; all 5,893 tokens protected | Wrapper-only candidate generator; no matched intervention |
 | Historical LLM aggregate replay | 8 Development sources, five arms | All archived aggregate F1 and accuracy values matched | Fresh representations; historical per-source and input equality unverified |
+| Paired rewrite QC | Historical 75-source Train cohort, automated paired checks | Joint preservation and style check: Style 39/75, Paraphrase 6/75 | Automated checks, not human verification or classification performance; split attribution not independently reverified |
 
 Use the [metrics registry](results/metrics_registry.csv) for the corresponding
 estimands; pooled AUC, mean within-fold AUC and LOAO results are not interchangeable.

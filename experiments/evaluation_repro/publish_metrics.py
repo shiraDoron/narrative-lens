@@ -207,6 +207,24 @@ def model2_train_followup_metrics():
                        path.relative_to(ROOT).as_posix())
 
 
+def paired75_metrics():
+    path = ROOT / "artifacts/experiments/train_paired_sensitivity_20261129/extension75_aggregate.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data["experiment_id"] != "train-paired75-local" or data["n"] != 75:
+        raise ValueError("Unexpected paired Train aggregate")
+    source = path.relative_to(ROOT).as_posix()
+    panels = (
+        ("historical_train_75", "paired_automatic_screen", data["metrics"]),
+        ("train_excluding_quarantine", "paired_automatic_screen_quarantine_sensitivity",
+         data["quarantine_sensitivity"]["metrics"]),
+    )
+    for dataset, protocol, panel in panels:
+        for metric in ("preservation", "substantial_style", "joint", "narrative_guard_bundle"):
+            for method, key in (("Style", "style_pass"), ("Paraphrase", "paraphrase_pass")):
+                yield ("train-paired75-local", method, dataset, protocol, "matched_sources",
+                       f"{metric}_pass_count", panel[metric][key], source)
+
+
 if __name__ == "__main__":
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     write_comparison(source)
@@ -220,3 +238,4 @@ if __name__ == "__main__":
         rows.writerows(followup_metrics())
         rows.writerows(later_followup_metrics())
         rows.writerows(model2_train_followup_metrics())
+        rows.writerows(paired75_metrics())

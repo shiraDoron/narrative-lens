@@ -21,6 +21,28 @@ and `125F2F0250271F763877C4EC1D51B615DAB09EA7A82D7F4E5EB3E89C2B184F55`,
 respectively. This local backup is not a public release; its directory and
 files now permit only the current Windows account and SYSTEM.
 
+## Historical paired Train sensitivity aggregate
+
+`train-paired75-local` has an aggregate-only result under
+`artifacts/experiments/train_paired_sensitivity_20261129/extension75_aggregate.json`.
+Its detailed `extension75_results.json` and `extension75_by_source.json`
+remain local and ignored because they contain or may contain source identifiers
+and per-author or per-source records. The historical producer checks that its
+75 sources are Train, but neither the split key nor historical execution was
+independently reverified. The checks are automatic, not human validation.
+
+With the authorized local historical result and no mixed archive or key access,
+the aggregate can be regenerated with:
+
+```powershell
+python experiments\evaluation_repro\publish_paired75_aggregate.py --source <private-extension75-results.json> --out <aggregate-output.json>
+```
+
+The exporter retains allowlisted aggregate fields and removes per-author
+breakdowns, excluded source identifiers and input hashes. Never publish the
+detailed input or use the historical analysis runner in a closed-Test session.
+The output path must not already exist; the exporter refuses to overwrite it.
+
 ## Restricted historical inputs
 
 The four mixed-split raw CSVs and 17 review keys are local-only. The originals
