@@ -19,7 +19,10 @@ from sklearn.metrics import accuracy_score, f1_score
 from neutralization.data.loader import leave_pair_of_authors_out_folds
 from neutralization.semantic_decomposition.anchored_evidence import evidence_text
 from neutralization.template_structure import FIELDS
-from experiments.algorithm_selection.run_nested import load_sources
+try:
+    from experiments.algorithm_selection.run_nested import load_sources
+except ModuleNotFoundError:
+    from run_nested import load_sources  # type: ignore[no-redef]
 
 ARMS = ("Original", "Few-Shot", "Fixed Template Soft", "Evidence Only",
         "Field Values Only", "Content and Mask", "Combined Method")

@@ -1,12 +1,19 @@
 import unittest
 from types import SimpleNamespace
 
+import numpy as np
+
 from experiments.algorithm_selection.run_nested import (
     C_FIXED,
+    Candidate,
     FAMILY_ORDER,
     candidates,
+    combined_matrix,
     parse_ultra,
+    split_features,
+    Source,
 )
+from neutralization.data.loader import Pair
 from neutralization.semantic_decomposition.anchored_evidence import extract_anchored_evidence
 from neutralization.semantic_decomposition.semantic_mask import protected_spans
 from experiments.algorithm_selection.run_llm_pilot import ARMS, build_prompt, representation
@@ -53,6 +60,31 @@ class AlgorithmSelectionTests(unittest.TestCase):
         prompt = build_prompt("Combined Method", [], views["Combined Method"])
         self.assertIn("Query representation (Combined Method)", prompt)
         self.assertIn("Morgan said the policy may affect 20 families.", prompt)
+
+    def test_feature_cache_separates_distinct_held_out_sets(self):
+        train = []
+        for i, (author, label) in enumerate((("a", "Left-wing"), ("a", "Left-wing"),
+                                              ("b", "Left-wing"), ("b", "Left-wing"),
+                                              ("c", "Right-wing"), ("c", "Right-wing"),
+                                              ("d", "Right-wing"), ("d", "Right-wing"))):
+            text = f"I support this public policy and shared rights for group {author} item {i}."
+            pair = Pair(f"cache-train-{i}", author, label, "train", text, text)
+            train.append(Source(pair, text, "", text, np.zeros(13),
+                                extract_anchored_evidence(text)))
+        test_a = Source(Pair("cache-test-a", "e", "Left-wing", "train", "Public policy supports rights.", "Public policy supports rights."),
+                        "", "", "policy rights", np.zeros(13), extract_anchored_evidence("Public policy supports rights."))
+        test_b1 = Source(Pair("cache-test-b1", "f", "Right-wing", "train", "Public policy denies rights.", "Public policy denies rights."),
+                         "", "", "policy rights", np.zeros(13), extract_anchored_evidence("Public policy denies rights."))
+        test_b2 = Source(Pair("cache-test-b2", "g", "Right-wing", "train", "Public policy protects rights.", "Public policy protects rights."),
+                         "", "", "policy rights", np.zeros(13), extract_anchored_evidence("Public policy protects rights."))
+        first = split_features(train, [test_a])
+        first["test_texts"] = [test_a]
+        second = split_features(train, [test_b1, test_b2])
+        second["test_texts"] = [test_b1, test_b2]
+        candidate = Candidate("Combined Method", "cache-test", {
+            "C": 1.0, "strength": 0.5, "noise_quantile": 0.9, "mask_weight": 0.5})
+        self.assertEqual(combined_matrix(first, candidate)["test"].shape[0], 1)
+        self.assertEqual(combined_matrix(second, candidate)["test"].shape[0], 2)
 
 
 if __name__ == "__main__":
