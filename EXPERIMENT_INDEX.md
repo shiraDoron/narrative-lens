@@ -1,5 +1,14 @@
 # Experiment index
 
+## Closure review remainder — 2026-12-07
+
+The review from integration commit `238cf8a` is recorded in
+[the closure remainder](docs/closure_remainder_20261207.md). The 169 artifacts
+remaining from the earlier 189-item group are not uniquely identifiable from
+the current manifests; they remain uncleared. This pass ran no experiments and
+adds no metrics. Do not infer reproducibility from a code or aggregate pointer:
+see the explicit evidence levels and blockers in the closure note.
+
 ## Integration update — 2026-12-07
 
 The registry now has 267 unique entries, including the later workbook and V2

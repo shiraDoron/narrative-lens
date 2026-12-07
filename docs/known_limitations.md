@@ -1,5 +1,11 @@
 # Known limitations and release blockers
 
+The 169 artifacts left from the earlier 189-item review group are still not
+individually cleared. The current artifact review and 307-path worktree
+inventory are different sets and cannot be reconciled one-to-one; see the
+[closure review](closure_remainder_20261207.md). Rights and historical public
+exposure remain unresolved release blockers.
+
 - The repository is public. Raw dataset paths and review/key-named files are
   already tracked in existing history. Their publication rights and content
   were not established by this path-only audit. Review access and rights before

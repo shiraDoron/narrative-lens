@@ -1,0 +1,85 @@
+# Integration closure remainder — 2026-12-07
+
+## Scope and result
+
+This is a preservation and release-readiness pass from integration commit
+`238cf8a`. It does not run historical experiments, open Test or mixed-split
+archives, or alter Model 2's active worktree.
+
+The prior review records 79 code/document paths individually reviewed and 74
+preserved, plus 20 of 189 other artifacts examined (16 preserved, four kept
+local). The remaining 169 are not individually cleared. The extant
+`artifact_review_20261207.csv` has 99 rows (79 code/document and 20 other
+items); it is not a row-level ledger of the 169. The 307-row
+`local_uncommitted_manifest.csv` inventories a different set of current
+uncommitted paths. It is not safe to infer a one-to-one mapping between these
+sets. No paths are marked reviewed by inference, and no content hashes are
+claimed for uninspected artifacts.
+
+The ignored-path manifest enumerates eight selected local research stores and
+their file counts, not a complete ignored-file inventory. It explicitly leaves
+Test-named files, text, keys and per-source artifacts unopened. Expand it only
+after the data steward identifies the permitted roots and a split-safe
+inventory procedure.
+
+## Experiment index and reproducibility
+
+The registry contains 267 unique records and the metric registry contains
+3,188 rows. The catalog additions improve path attribution where known; they
+do not establish that all records are distinct experiments. Historical
+records with `unknown` paths or metadata remain unknown. The current checks
+distinguish:
+
+- code archived in Git;
+- historical aggregate outputs archived in Git;
+- normalized artifact hashes checked against available manifests;
+- the two-arm historical replay checkpoint observed in a prior workstream;
+- runs not reproducible because inputs, model dependencies, provenance or
+  permission are missing.
+
+The previous integration record reports 83 normalized Model 2 artifact hash
+checks, 28 structural-manifest checks, 24 latest metric rows tied to publisher
+outputs, and two of five historical LLM replay arms reproduced. These are
+the recorded checkpoints, not fresh executions in this pass. No new metric
+rows are added because no experiment was run. See `integration_tests.md`,
+`known_limitations.md`, and `test_exposure_assessment.md`.
+
+## Branch and PR disposition
+
+At review, `research/full-thesis-integration` is at `238cf8a` and PR #2 targets
+`main` at `2f26588`. The named research branch tips and their archived histories
+are present in the integration ancestry per `integration_report.md`. This is
+an ancestry check, not proof that every uncommitted artifact was preserved.
+The public remote also contains `main`, eight research branches and
+`thesis-hardening`; local backup/rewrite branches and worktrees are not to be
+deleted on the basis of ancestry alone.
+
+PR #2 remains open. Do not merge it or create a consolidated `main` tag until
+the release blockers in `privacy_rights_assessment.md` are resolved. In
+particular, public history already contains raw-data paths and review-key-named
+files whose contents and licenses have not been established. Historical Test
+exposure is documented and cannot be undone by this inventory. No branch,
+worktree, history, or existing tag was deleted, rewritten, or force-pushed.
+
+## Owner actions required
+
+1. The data steward or rights holder must provide written distribution status
+   (or an explicit no-publication decision) for each source corpus, derived
+   text, rewrite, quote and image collection implicated by public history and
+   the remaining artifacts.
+2. The owner and data steward must identify which historical review keys,
+   blind decisions, predictions and per-source outputs are sensitive, and
+   authorize a scoped forensic/privacy review of those already-published
+   revisions. No key contents were opened in this pass.
+3. The owner must identify the exact 169-path inventory represented by the
+   earlier `189 other paths` denominator, or authorize rebuilding that
+   denominator from the originating worktree snapshot. The current manifests
+   do not uniquely identify it.
+4. A custodian must attest which physically separate source files are
+   Train/Dev-only before any future reproduction. Existing preparation and
+   audit reports record prior Test access; no rerun can restore a closed-Test
+   history.
+
+Until these items are answered, the safe disposition for unresolved content
+is local-only, and PR #2 stays unmerged. Do not delete local source material;
+preserve it under the existing access controls pending review.

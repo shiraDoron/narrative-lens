@@ -67,3 +67,8 @@
   מדדים לשתי זרועות, לא מצב תהליך שניתן להמשיכו; הסקריפט כותב תוצאות רק
   לאחר כל חמש הזרועות. המשך עתידי ידרוש הרצה מלאה או מנגנון שחזור נפרד
   לאחר אימות קובץ הייצוגים, ללא גישה ל־Test.
+
+
+## Integration closure update ? 2026-12-07
+
+The follow-up from `238cf8a` ran no experiments and opened no Test or mixed archives. The 169 residual items from the earlier 189-item group cannot be uniquely mapped from current manifests and are not cleared for publication. PR #2 remains open and unmerged because distribution rights and historical public exposure are unresolved. See [closure remainder](docs/closure_remainder_20261207.md).

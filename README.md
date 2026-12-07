@@ -1,5 +1,10 @@
 # Narrative Lens: Meaning-Preserving Style Interventions and Unseen-Author Generalization
 
+Current preservation/release status is documented in
+[the integration closure remainder](docs/closure_remainder_20261207.md).
+The integration PR remains unmerged pending privacy, rights and unresolved
+artifact review.
+
 ## Research integration snapshot — 2026-12-07
 
 Start with the [final research status](FINAL_RESEARCH_STATUS_HE.md),

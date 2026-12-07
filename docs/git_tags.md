@@ -1,5 +1,9 @@
 # Research tag map
 
+The integration closure remainder is documented at
+[`docs/closure_remainder_20261207.md`](closure_remainder_20261207.md). No
+consolidated-main tag is created while privacy and rights clearance is pending.
+
 Targets are commit IDs; existing annotated tags were not changed. The archive
 tag is lightweight. Each listed research tag was checked for a representative
 artifact at its target, not for complete reproduction or distribution rights.

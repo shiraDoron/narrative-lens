@@ -60,6 +60,17 @@ above, which did not open Test. See [exposure assessment](test_exposure_assessme
 
 ## Artifact preservation milestone
 
+### Closure review follow-up
+
+From the follow-up worktree at `238cf8a`, the offline integration command above
+completed with **119 passed, 4 subtests passed** in 165.36 seconds; Ruff
+reported **All checks passed** for the listed files. These checks used the
+repository's synthetic/offline suite. No experiment, historical loader, Test
+record, or mixed archive was opened or executed. Earlier hash and replay
+results below remain historical checkpoints, not fresh reruns. See the
+[closure remainder](closure_remainder_20261207.md) for the unmatched 169
+artifacts, reproducibility distinctions and release blockers.
+
 The latest targeted offline run of inventory, registry, V2 and Fixed Template
 tests returned **18 passed, 4 subtests**; Ruff passed for the inventory and
 registry scripts and tests. The later Controlled Few-Shot aggregate JSON files
