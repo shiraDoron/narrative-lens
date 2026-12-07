@@ -14,6 +14,10 @@ the updated workbook copy remain local. See
 `artifacts/experiments/narrative_semantic_decomposition/advanced/TRAIN_RESEARCH_FOLLOWUP.md`.
 No new human validation, held-out evaluation or complete LLM replay is claimed.
 The historical representation cache remains unverified for split provenance.
+The revised replay requires separate Train and Dev files made from the
+fingerprinted prefiltered handoff and recomputes selected representations
+without opening the cache. Fresh representation equality to the historical
+cache is unverified; compare metrics without claiming exact semantic replay.
 
 | Branch | Research tip for intake | What it supplies |
 | --- | --- | --- |
