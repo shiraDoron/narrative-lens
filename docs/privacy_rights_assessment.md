@@ -33,8 +33,11 @@ reopened for this assessment. Other sensitive paths may exist.
 - The historical `controlled_few_shot/export_versions.py` was individually
   inspected and preserved without data; its required inputs and outputs remain
   local. The script is an archive, not permission to publish its output.
-  The other local code, reports and aggregates are not automatically approved
-  just because they have a `.py`, `.md` or `.json` extension.
+  Later individual decisions are recorded in [the artifact review](artifact_review_20261207.csv):
+  74 reviewed artifacts were preserved, 22 fully read artifacts and three
+  partially or metadata-only reviewed artifacts remain local. The 169 other
+  paths not yet individually reviewed are not cleared for publication.
+  A `.py`, `.md` or `.json` extension alone is not permission to publish.
 
 ## Recommended handling
 

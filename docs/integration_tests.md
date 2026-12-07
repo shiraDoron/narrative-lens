@@ -57,3 +57,21 @@ parsing and the targeted tests were used instead. No LLM replay was run.
 The separate earlier preparation manifest establishes that 70 Test corpus
 records were read and discarded. This is distinct from the integration tests
 above, which did not open Test. See [exposure assessment](test_exposure_assessment.md).
+
+## Artifact preservation milestone
+
+The latest targeted offline run of inventory, registry, V2 and Fixed Template
+tests returned **18 passed, 4 subtests**; Ruff passed for the inventory and
+registry scripts and tests. The later Controlled Few-Shot aggregate JSON files
+were parsed and their staged blobs matched the originals byte-for-byte; the
+archived historical programs were not executed. The registry has 267 entries;
+an entry with a local-only result pointer does not mean that result is public
+or reproducible. The 79 code/document paths and 20 of 189 other paths are
+individually recorded in [the review](artifact_review_20261207.csv); 169
+other paths have not received individual review.
+
+The document review additionally read two short quotations from a mixed
+Validation/Test historical AI-audit report. Their individual split is unknown,
+so exposure to Test text in this review cannot be excluded. No Test corpus or
+split key was opened for this review. The report also describes historical AI
+preservation assessment of 70 Test pairs; see the exposure assessment.

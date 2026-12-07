@@ -2,7 +2,7 @@
 
 ## Integration update — 2026-12-07
 
-The registry now has 243 unique entries, including the later workbook and V2
+The registry now has 267 unique entries, including the later workbook and V2
 diagnostics and the 12 entries in the [Model 2 archive catalog](MODEL2_SEMANTIC_CATALOG.md).
 These catalog IDs may overlap conceptually with earlier registry entries;
 they are preserved separately pending run-level reconciliation. Most entries remain
@@ -25,8 +25,13 @@ and field-level adjudication remain pending.
 
 The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
 The [final status](FINAL_RESEARCH_STATUS_HE.md) records remaining unknown fields
-and the partial LLM replay. In the current registry, 145 rows have unknown code,
-60 have unknown results, and 210 are unverified at run level.
+and the partial LLM replay. In the current registry, 149 rows have unknown code
+and 62 have unknown results. The original 243-entry snapshot had 210 entries
+unverified at run level; adding archive records does not verify those runs.
+Since `6f3683e`, 24 separately identified archive records were added: 20 have
+a known code path and 21 have a known result or local-only result pointer. One
+existing record gained a result pointer and no existing record gained a code
+path. Pointers to local material do not imply publication or reproducibility.
 It combines numbered lab-notebook sections, tracked experiment directories, and identifiable aggregate artifacts from
 integration d03914b and the model branches at ce50eeb and e582453. A directory
 entry identifies an archive, which may contain multiple runs. Only explicitly

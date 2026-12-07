@@ -37,6 +37,7 @@ not pushed because the pre-clean history has not passed privacy and rights revie
 | thesis/model2-historical-replay-checkpoint-v1 | a08104e | Partial two-arm LLM replay checkpoint |
 | thesis/full-integration-review-v1 | 6248e12 | Earlier review snapshot; predates the three Model 2 updates above |
 | thesis/full-integration-review-v2 | e513458 | Review snapshot following the first six Model 2 updates; before the handoff and checkpoint |
+| thesis/reviewed-local-code-v1 | b91b92b | All 79 absent code/document paths reviewed; 58 archived and 21 kept local; other artifact review incomplete |
 
 For safe reproduction, inspect the tag in a separate worktree and follow the
 specific report and [reproduction guide](reproducibility.md). Several historical
