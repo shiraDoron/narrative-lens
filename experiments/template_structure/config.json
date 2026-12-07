@@ -1,0 +1,1 @@
+﻿{"experiment_id":"fixed-template-structure-v1","seed":7,"c":[0.1,1.0,10.0],"fixed_reference_c":1.0,"preservation_partial":"nli_pass OR narrative_pass, excluding full_pass","preservation_subset":"evaluate frozen fold predictions; require both labels within each scored fold"}

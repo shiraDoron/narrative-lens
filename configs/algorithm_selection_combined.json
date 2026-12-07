@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-ALG-COMBINED-001",
+  "split": "train_only",
+  "sources": 96,
+  "outer_protocol": "24 Leave-Pair-of-Authors-Out folds",
+  "inner_protocol": "Leave-Pair-of-Authors-Out within each outer fit partition",
+  "selection_metric": "pooled macro-F1",
+  "selection_tie_break": "lower Brier",
+  "seed": 7,
+  "classifier_C": 1.0,
+  "baseline_C_policy": "fixed at 1.0 to match existing Model 1 structural probes",
+  "content_and_mask_weights": [0.25, 1.0],
+  "combined_strengths": [0.0, 0.5, 1.0],
+  "combined_noise_quantiles": [0.75, 0.9],
+  "combined_mask_weights": [0.0, 0.5, 1.0],
+  "arms": [
+    "Original",
+    "Few-Shot",
+    "Fixed Template Soft",
+    "Evidence Only",
+    "Field Values Only",
+    "Content and Mask",
+    "Combined Method"
+  ],
+  "development_used_for_selection": false,
+  "test_access": false
+}

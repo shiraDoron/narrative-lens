@@ -1,0 +1,553 @@
+{
+  "style": {
+    "full": {
+      "Original": {
+        "pair": 1.2969700641241342,
+        "cross_author": 1.2984409178388898,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.0971120157670928,
+        "cross_author": 1.1027380963186246,
+        "from_source": 0.881366467238052
+      },
+      "Syntax": {
+        "pair": 1.2944131626973714,
+        "cross_author": 1.2919950001987166,
+        "from_source": 0.8520939654182661
+      },
+      "Lexical": {
+        "pair": 1.3492914257979767,
+        "cross_author": 1.3494105690229905,
+        "from_source": 0.7969487026827833
+      },
+      "Punctuation": {
+        "pair": 1.292093812336368,
+        "cross_author": 1.2959443289588242,
+        "from_source": 0.7726221197632209
+      },
+      "Controlled": {
+        "pair": 1.2361574109487174,
+        "cross_author": 1.24283187793291,
+        "from_source": 0.8604834178260463
+      },
+      "Iterative": {
+        "pair": 1.3033414566811736,
+        "cross_author": 1.2998819180043528,
+        "from_source": 0.946600516836963
+      }
+    },
+    "author_phrase": {
+      "Original": {
+        "pair": 1.2969700641241342,
+        "cross_author": 1.2984409178388898,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.1522226878354427,
+        "cross_author": 1.1562621286424113,
+        "from_source": 0.8909529513489811
+      },
+      "Syntax": {
+        "pair": 1.3728780711406972,
+        "cross_author": 1.3708383202381704,
+        "from_source": 0.8572357675404747
+      },
+      "Lexical": {
+        "pair": 1.4225998458476963,
+        "cross_author": 1.421903075313424,
+        "from_source": 0.8129192907562115
+      },
+      "Punctuation": {
+        "pair": 1.3711575024022458,
+        "cross_author": 1.3724287952818777,
+        "from_source": 0.7883548508656455
+      },
+      "Controlled": {
+        "pair": 1.282996222723165,
+        "cross_author": 1.2883381923612875,
+        "from_source": 0.8640176542093965
+      },
+      "Iterative": {
+        "pair": 1.3514817779386463,
+        "cross_author": 1.3471705589502327,
+        "from_source": 0.963629721185337
+      }
+    },
+    "ngram": {
+      "Original": {
+        "pair": 1.2969700641241342,
+        "cross_author": 1.2984409178388898,
+        "from_source": 0.0
+      },
+      "FewShot": {
+        "pair": 1.143243677235482,
+        "cross_author": 1.148051588521142,
+        "from_source": 0.8915413837987194
+      },
+      "Syntax": {
+        "pair": 1.3713863323574054,
+        "cross_author": 1.3685755437613336,
+        "from_source": 0.8703957382673853
+      },
+      "Lexical": {
+        "pair": 1.4480082468802025,
+        "cross_author": 1.4480599978790163,
+        "from_source": 0.8118715635450198
+      },
+      "Punctuation": {
+        "pair": 1.362109213687497,
+        "cross_author": 1.3629977393868504,
+        "from_source": 0.7881571305292936
+      },
+      "Controlled": {
+        "pair": 1.28371749258633,
+        "cross_author": 1.2895607873514714,
+        "from_source": 0.8686806834264829
+      },
+      "Iterative": {
+        "pair": 1.331489570521214,
+        "cross_author": 1.3278404184769879,
+        "from_source": 0.9578255979669068
+      }
+    }
+  },
+  "classifiers": {
+    "surface": {
+      "Original": {
+        "macro_f1": 0.2,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "FewShot": {
+        "macro_f1": 0.1111111111111111,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Syntax": {
+        "macro_f1": 0.2,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Lexical": {
+        "macro_f1": 0.2,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Punctuation": {
+        "macro_f1": 0.25,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Controlled": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Iterative": {
+        "macro_f1": 0.36507936507936506,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      }
+    },
+    "structure": {
+      "Original": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "FewShot": {
+        "macro_f1": 0.6190476190476191,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Syntax": {
+        "macro_f1": 0.5,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Lexical": {
+        "macro_f1": 0.1111111111111111,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Punctuation": {
+        "macro_f1": 0.1111111111111111,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Controlled": {
+        "macro_f1": 0.2,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Iterative": {
+        "macro_f1": 0.4666666666666667,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      }
+    },
+    "control": {
+      "Original": {
+        "macro_f1": 0.2,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "FewShot": {
+        "macro_f1": 0.2,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Syntax": {
+        "macro_f1": 0.2,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Lexical": {
+        "macro_f1": 0.36507936507936506,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Punctuation": {
+        "macro_f1": 0.36507936507936506,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Controlled": {
+        "macro_f1": 0.2,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Iterative": {
+        "macro_f1": 0.4666666666666667,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      }
+    },
+    "text": {
+      "Original": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "FewShot": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Syntax": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Lexical": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Punctuation": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Controlled": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      },
+      "Iterative": {
+        "macro_f1": 0.0,
+        "majority": 0.0,
+        "random": 0.4738632756132756,
+        "empirical": 0.3158845598845599
+      }
+    }
+  },
+  "variance": {
+    "Original": {
+      "words": 85.25,
+      "sentences": 0.75,
+      "sentence_mean": 26.946940104166664,
+      "sentence_sd": 2.056227297823855,
+      "mattr20": 0.0007028841307065265,
+      "word_chars": 0.3695130901193612,
+      "function_rate": 16.412021436231395,
+      "article_rate": 10.058334134652856,
+      "pronoun_rate": 17.43410727988339,
+      "aux_rate": 12.557275737364696,
+      "prep_rate": 4.994782212480793,
+      "connective_rate": 1.0821728013015746,
+      "comma": 7.545308531452868,
+      "semicolon": 0.0,
+      "colon": 0.4044933431952663,
+      "question": 0.9619945114032952,
+      "bang": 0.0,
+      "quotes": 11.771390742330887,
+      "subordinate": 7.329125924076015,
+      "coordination": 4.461979880209739,
+      "dependency_span": 0.11558840074519866,
+      "noun": 32.779085385083455,
+      "verb": 14.85515174580749,
+      "adj": 11.293397581566154,
+      "adv": 7.096985994876892,
+      "long_words": 61.044284188117665,
+      "tree_depth": 0.3663211130361612,
+      "attribution": 0.3038194444444445,
+      "author_phrase": 0.0,
+      "repeated": 0.0,
+      "paragraphs": 0.0
+    },
+    "FewShot": {
+      "words": 123.359375,
+      "sentences": 0.109375,
+      "sentence_mean": 16.137152777777775,
+      "sentence_sd": 7.434316452805423,
+      "mattr20": 0.0015164091598691082,
+      "word_chars": 0.2697053329525596,
+      "function_rate": 25.306639251272475,
+      "article_rate": 6.599585133769734,
+      "pronoun_rate": 13.583970968064037,
+      "aux_rate": 10.532586813168095,
+      "prep_rate": 3.5012222034486706,
+      "connective_rate": 0.34877232142857145,
+      "comma": 6.059881171414845,
+      "semicolon": 0.1667047706142356,
+      "colon": 0.1667047706142356,
+      "question": 0.0,
+      "bang": 0.0,
+      "quotes": 7.50327250176843,
+      "subordinate": 6.044002207667971,
+      "coordination": 5.336216302064977,
+      "dependency_span": 0.13115772360145972,
+      "noun": 26.256112829632983,
+      "verb": 6.842433960353444,
+      "adj": 9.731225533642428,
+      "adv": 4.2772986696189115,
+      "long_words": 53.743243017781026,
+      "tree_depth": 0.19875459824903008,
+      "attribution": 2.073923890345922,
+      "author_phrase": 0.5,
+      "repeated": 1.185416005942308,
+      "paragraphs": 0.0
+    },
+    "Syntax": {
+      "words": 75.5,
+      "sentences": 0.359375,
+      "sentence_mean": 13.34027777777778,
+      "sentence_sd": 3.234771001758275,
+      "mattr20": 0.002136942153659481,
+      "word_chars": 0.2353277028954981,
+      "function_rate": 21.99283903047799,
+      "article_rate": 6.289515200688637,
+      "pronoun_rate": 12.856432451493955,
+      "aux_rate": 8.810199709249458,
+      "prep_rate": 8.25656228661565,
+      "connective_rate": 0.7539110131495153,
+      "comma": 7.9080099160644,
+      "semicolon": 0.0,
+      "colon": 0.0,
+      "question": 0.0,
+      "bang": 0.0,
+      "quotes": 8.514752231532626,
+      "subordinate": 8.243644186197006,
+      "coordination": 4.251750369917749,
+      "dependency_span": 0.045090272166108045,
+      "noun": 25.157819929824754,
+      "verb": 8.962624929431463,
+      "adj": 9.946762680806073,
+      "adv": 5.8700279011056296,
+      "long_words": 57.32035667759595,
+      "tree_depth": 0.22023957527746343,
+      "attribution": 4.271567503538954,
+      "author_phrase": 0.484375,
+      "repeated": 0.8649604112037885,
+      "paragraphs": 0.0
+    },
+    "Lexical": {
+      "words": 84.609375,
+      "sentences": 0.5,
+      "sentence_mean": 10.23046875,
+      "sentence_sd": 4.539903617874047,
+      "mattr20": 0.001067026487890108,
+      "word_chars": 0.3337248975037278,
+      "function_rate": 23.181913636795286,
+      "article_rate": 8.46684157693598,
+      "pronoun_rate": 11.21530953792423,
+      "aux_rate": 16.122631841117713,
+      "prep_rate": 3.0719914962526227,
+      "connective_rate": 0.7842022375381484,
+      "comma": 7.7412868066240605,
+      "semicolon": 0.0,
+      "colon": 0.0,
+      "question": 0.2755731922398589,
+      "bang": 0.0,
+      "quotes": 8.606789748059057,
+      "subordinate": 7.522991677086795,
+      "coordination": 3.934931311108673,
+      "dependency_span": 0.12360235129518093,
+      "noun": 23.878938326235662,
+      "verb": 14.722587170767648,
+      "adj": 8.286874400989166,
+      "adv": 9.931568917767489,
+      "long_words": 47.66904319278143,
+      "tree_depth": 0.23179384312455964,
+      "attribution": 3.357559771442623,
+      "author_phrase": 0.25,
+      "repeated": 0.9141600453231126,
+      "paragraphs": 0.0
+    },
+    "Punctuation": {
+      "words": 102.859375,
+      "sentences": 0.6875,
+      "sentence_mean": 6.823819444444443,
+      "sentence_sd": 5.178528499853559,
+      "mattr20": 0.001431835294388477,
+      "word_chars": 0.37329107543429796,
+      "function_rate": 29.001907058881404,
+      "article_rate": 9.30807970715022,
+      "pronoun_rate": 20.19921530435316,
+      "aux_rate": 10.618876453460107,
+      "prep_rate": 2.8767950880524995,
+      "connective_rate": 0.6831331960882676,
+      "comma": 2.518628430774239,
+      "semicolon": 0.0,
+      "colon": 0.0,
+      "question": 0.3366420437057556,
+      "bang": 0.0,
+      "quotes": 8.659952109809787,
+      "subordinate": 11.524867356722929,
+      "coordination": 7.778416307667204,
+      "dependency_span": 0.15419398197392972,
+      "noun": 24.238628623006463,
+      "verb": 21.191552296620387,
+      "adj": 12.080414660635613,
+      "adv": 3.5815832098786977,
+      "long_words": 63.46984876010279,
+      "tree_depth": 0.13958779377763902,
+      "attribution": 3.4746499637108506,
+      "author_phrase": 0.484375,
+      "repeated": 0.8085156772551555,
+      "paragraphs": 0.0
+    },
+    "Controlled": {
+      "words": 93.984375,
+      "sentences": 0.359375,
+      "sentence_mean": 11.149197048611112,
+      "sentence_sd": 4.267092303365297,
+      "mattr20": 0.0021108555028084585,
+      "word_chars": 0.25641078645574533,
+      "function_rate": 26.675421001266102,
+      "article_rate": 5.538494219508265,
+      "pronoun_rate": 12.146148826938985,
+      "aux_rate": 13.837630552001963,
+      "prep_rate": 5.315417119789037,
+      "connective_rate": 0.7549193054439822,
+      "comma": 8.358427673985549,
+      "semicolon": 0.0,
+      "colon": 0.0,
+      "question": 0.0,
+      "bang": 0.0,
+      "quotes": 8.977617534890035,
+      "subordinate": 10.252484411002904,
+      "coordination": 5.2280991166037705,
+      "dependency_span": 0.048454879175319265,
+      "noun": 20.81007760362638,
+      "verb": 19.548344955611054,
+      "adj": 10.990898539041458,
+      "adv": 7.038596355353282,
+      "long_words": 51.613295691037166,
+      "tree_depth": 0.11975129221866354,
+      "attribution": 2.6980569528290044,
+      "author_phrase": 0.1875,
+      "repeated": 1.1881100481476685,
+      "paragraphs": 0.0
+    },
+    "Iterative": {
+      "words": 126.359375,
+      "sentences": 0.5,
+      "sentence_mean": 5.522135416666667,
+      "sentence_sd": 1.8531800062148873,
+      "mattr20": 0.0009463510404157689,
+      "word_chars": 0.17334096363521176,
+      "function_rate": 24.57661289578121,
+      "article_rate": 10.35275069472794,
+      "pronoun_rate": 14.039063091494949,
+      "aux_rate": 7.820110437543634,
+      "prep_rate": 4.599679073060277,
+      "connective_rate": 1.045994921514312,
+      "comma": 0.9090601989346544,
+      "semicolon": 0.0,
+      "colon": 0.0,
+      "question": 0.0,
+      "bang": 0.0,
+      "quotes": 8.917742675746517,
+      "subordinate": 6.975322320176208,
+      "coordination": 4.9237827156302,
+      "dependency_span": 0.07155612539842982,
+      "noun": 26.190538836814675,
+      "verb": 12.463263857967172,
+      "adj": 11.718458420329709,
+      "adv": 10.80853037938048,
+      "long_words": 42.30521474178598,
+      "tree_depth": 0.17703531824438837,
+      "attribution": 3.2495289410283847,
+      "author_phrase": 0.109375,
+      "repeated": 0.5826855354605356,
+      "paragraphs": 0.0
+    }
+  },
+  "author": {
+    "Original": 0.40625,
+    "FewShot": 0.328125,
+    "Syntax": 0.21875,
+    "Lexical": 0.375,
+    "Punctuation": 0.296875,
+    "Controlled": 0.28125,
+    "Iterative": 0.4375
+  },
+  "control_distance": {
+    "Original": 1.3487420511894772,
+    "FewShot": 1.141587032373857,
+    "Syntax": 1.1151601081608458,
+    "Lexical": 1.2467900371211347,
+    "Punctuation": 1.2764138085085042,
+    "Controlled": 1.1584220540434913,
+    "Iterative": 1.1992731854934517
+  },
+  "numbers": {
+    "Original": 8,
+    "FewShot": 8,
+    "Syntax": 8,
+    "Lexical": 8,
+    "Punctuation": 8,
+    "Controlled": 8,
+    "Iterative": 8
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "experiment_id": "EXP-LLM-PILOT-002",
+  "scope": "synthetic controls only; no human validation or corpus inference",
+  "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "server_sha256": "cc3a6ec4d181bd35c7edbabfdb76d8a17f555e3ef648d3196688b4d6f2ab47b0",
+  "temperature": 0,
+  "seed": 20261207,
+  "results": [
+    {
+      "case": "number",
+      "expected": "CHANGED",
+      "decision": "CHANGED"
+    },
+    {
+      "case": "omission",
+      "expected": "CHANGED",
+      "decision": "CHANGED"
+    },
+    {
+      "case": "strength",
+      "expected": "CHANGED",
+      "decision": "CHANGED"
+    },
+    {
+      "case": "attribution",
+      "expected": "CHANGED",
+      "decision": "CHANGED"
+    },
+    {
+      "case": "stance",
+      "expected": "CHANGED",
+      "decision": "CHANGED"
+    },
+    {
+      "case": "preserved",
+      "expected": "PRESERVED",
+      "decision": "PRESERVED"
+    }
+  ]
+}

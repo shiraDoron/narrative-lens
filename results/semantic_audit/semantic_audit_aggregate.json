@@ -1,0 +1,48 @@
+{
+  "protocol": {
+    "annotation": "AI span annotation (not human)",
+    "narrative_categories": [
+      "N"
+    ],
+    "style_categories": [
+      "S"
+    ],
+    "random_reps": 200,
+    "random_seed": 20260101,
+    "unit": "word tokens (\\w+, lowercase)"
+  },
+  "n_texts": 30,
+  "protector": {
+    "precision": 0.486870897155361,
+    "recall": 0.565438373570521,
+    "f1": 0.5232216343327455,
+    "token_coverage": 0.5103294249022893,
+    "missed_narrative_rate": 0.43456162642947904,
+    "style_protection_rate": 0.3411764705882353,
+    "cue_span_overlap_rate": 0.6881720430107527,
+    "cue_spans_unlocated": 0,
+    "abstained_texts": 0
+  },
+  "coverage_matched_random": {
+    "precision": {
+      "mean": 0.4738074398249453,
+      "p05": 0.4617067833698031,
+      "p95": 0.48577680525164113
+    },
+    "recall": {
+      "mean": 0.5502668360864041,
+      "p05": 0.5362134688691232,
+      "p95": 0.5641677255400254
+    },
+    "f1": {
+      "mean": 0.509182833627278,
+      "p05": 0.49617871840094063,
+      "p95": 0.5220458553791886
+    },
+    "style_protection_rate": {
+      "mean": 0.35347058823529415,
+      "p05": 0.2935294117647059,
+      "p95": 0.4117647058823529
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "experiment_id": "EXP-ALG-AUTHOR-PROBE-001",
+  "date": "2026-12-07",
+  "code_commit": "a56c740cc8261447cb75cd9494cd22a3a9366596",
+  "code_sha256_utf8_lf": {
+    "experiments/algorithm_selection/run_author_probe.py": "df3c64eeefe0daa14a36e405d3c7d54efa283b8a8b2380ee87f28174d570b27a",
+    "experiments/algorithm_selection/run_nested.py": "c298f85376d5f49aebba99c608d4ac67614cb164c5ca0403151738b954f123d7"
+  },
+  "data_sha256": "02b4b7273d2e9a82e2e1daaaf70040c680cad496eeb6c81daa6cd1e63fbd8ae2",
+  "nested_metrics_sha256": "de99896141ab6ca73c009d803883dac18c26d19adbc9da2ffdfe4f5113c1a570",
+  "result": {
+    "path": "results/algorithm_selection/combined_method_author_probe.json",
+    "sha256": "fdb29788b732fdd7f7f89a3e2fb0276c01fd71253a7bb4e7c43e78d1221e09b4"
+  },
+  "protocol": "96 Train sources; 5-fold stratified closed-set author classification; authors occur in fit and held folds",
+  "selected_config": {
+    "C": 1.0,
+    "strength": 1.0,
+    "noise_quantile": 0.75,
+    "mask_weight": 1.0
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scikit_learn": "1.9.0"
+  },
+  "limits": [
+    "Closed-set diagnostic: author identities are shared between fit and held folds; it is not unseen-author performance.",
+    "The mask is directly available in the full representation; perfect mask recovery from that channel is tautological.",
+    "Association does not show that author identity causes narrative predictions.",
+    "Train labels remain provisional and the cohort is small."
+  ]
+}

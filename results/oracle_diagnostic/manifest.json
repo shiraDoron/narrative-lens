@@ -1,0 +1,34 @@
+{
+  "experiment_id": "EXP-ORC-001",
+  "title": "Oracle noise-neutralization diagnostic (Train OOF and Dev)",
+  "status": "completed (diagnostic only; not a generalisation result)",
+  "research_question": "Can neutralising features correct misclassifications, and does a label-aware oracle show that the bottleneck is noise identification or the classifier itself?",
+  "base_commit": "f8bff9b",
+  "code": "experiments/neutralization/diagnose_oracle_neutralization.py",
+  "tests": "tests/test_oracle_and_noise_audit.py",
+  "data": {
+    "source": "Train and Dev pairs loaded via loader.load_train_dev_pairs (split filter train/val; raises on mismatch)",
+    "train_rows": 96,
+    "train_wrong": 59,
+    "dev_rows": 43,
+    "dev_wrong": 24,
+    "train_authors": 9,
+    "dev_authors": 4,
+    "test_opened": false
+  },
+  "protocol": {
+    "train_scoring": "leave-one-author-out",
+    "dev_scoring": "coefficients fitted on all Train rows",
+    "budgets": [5, 10, 20],
+    "controls": ["oracle_unrestricted (uses true labels, diagnostic only)", "oracle_restricted", "v3", "v3_unprotected", "random", "random_unprotected", "weight_only"],
+    "bootstrap": "author-clustered"
+  },
+  "outputs": ["results/oracle_diagnostic/oracle.json"],
+  "known_limitations": [
+    "vocabulary_and_protection_fit is fitted on all Train rows, not nested",
+    "oracle harm target uses the true label, so it is circular",
+    "Dev has 4 authors; bootstrap intervals are wide",
+    "Train advantage of V3 over random at budget 10 does not replicate on Dev"
+  ],
+  "test_exposure_disclosure": "Earlier derived corpus integration_wt/local/neutralization/corpus_train_dev.jsonl was built from a combined file containing Test lines and was read once during preparation. Historical loaders read Test. This experiment does not read Test."
+}

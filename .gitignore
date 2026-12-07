@@ -30,4 +30,114 @@ reports/_tmp_report.html
 # New local research runtime artifacts
 *.gguf
 *.safetensors
+*.pth
 *.joblib
+/models/experiments/lda_baseline/lda_k50_seed42.expElogbeta.npy
+
+# Local-only derived research data (Train/Dev prep output, never committed)
+local/
+
+# Per-text audit metadata remains local; only aggregate summaries are published.
+/results/semantic_audit/semantic_audit_metrics.json
+/results/semantic_evidence_recheck.json
+
+# Local-only historical source corpora and review keys; Git history is unchanged.
+/data/raw/gemini_natural_dataset.csv
+/data/raw/gpt_natural_dataset.csv
+/data/raw/telegram_natural_dataset.csv
+/data/raw/twitter_natural_dataset.csv
+/artifacts/experiments/author_style_controlled_20261026/human_review_key.csv
+/artifacts/experiments/chatgpt_style_rewrite_30_20261102/rewrite_human_review_key.csv
+/artifacts/experiments/data_completion_20261109/PRIVATE_SPLIT_AND_LABEL_KEY_75.csv
+/artifacts/experiments/data_expansion_plan_20261117/LABEL_STARTER_PRIVATE_KEY_119.csv
+/artifacts/experiments/human_validation_final_20261117/COORDINATOR_PRIVATE_KEY.csv
+/artifacts/experiments/minimal_followup_20261117/LABEL_97_PRIVATE_KEY.csv
+/artifacts/experiments/minimal_followup_20261117/rewrite_human_review_key.csv
+/artifacts/experiments/minimal_meaning_v1_20261117/HUMAN_REVIEW_KEY.csv
+/artifacts/experiments/minimal_meaning_v1_20261117/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/human_labels_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/normalized_screen/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/semantic_repair_debug_subset_20261102/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_v3_30_20261102/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/rewrite_human_review_key.csv
+/artifacts/experiments/train_collection_v2_20261117/PRIVATE_REVIEW_KEY.csv
+/artifacts/experiments/verified_human_style_followup_20261026/rewrite_human_review_key.csv
+
+# Local Controlled Few-Shot caches and review output may contain source text.
+/artifacts/experiments/controlled_few_shot/baseline_features.json
+/artifacts/experiments/controlled_few_shot/versions_metrics.json
+/artifacts/experiments/controlled_few_shot/control_checks.json
+/artifacts/experiments/controlled_few_shot/all_versions_key.json
+/artifacts/experiments/controlled_few_shot/model2_all_versions_blind.csv
+/artifacts/experiments/controlled_few_shot/model2_blind.csv
+/artifacts/experiments/controlled_few_shot/model2_key.json
+/artifacts/experiments/controlled_few_shot/rewrites.tsv
+
+# Historical local LLM result includes per-example identifier hashes.
+/artifacts/experiments/narrative_semantic_decomposition/advanced/llm_results.json
+
+# Local Train sensitivity outputs include identifiers and author-level results.
+/artifacts/experiments/train_paired_sensitivity_20261129/extension75_results.json
+/artifacts/experiments/train_paired_sensitivity_20261129/extension75_by_source.json
+
+# Historical Few-Shot outputs may contain mixed Test data or per-source records.
+/artifacts/experiments/fixed_template_repair_20261130/fs209_results/absolute_ci.json
+/artifacts/experiments/fixed_template_repair_20261130/fs209_results/corpus.jsonl
+/artifacts/experiments/fixed_template_repair_20261130/fs209_results/manifest.json
+/artifacts/experiments/fixed_template_repair_20261130/fs209_results/model2_blind.csv
+/artifacts/experiments/fixed_template_repair_20261130/fs209_results/predictions.json.gz
+/artifacts/experiments/fixed_template_repair_20261130/fs209_results/results.json
+/artifacts/experiments/fixed_template_repair_20261130/fs209_results/review_key.json
+/artifacts/experiments/fixed_template_repair_20261130/fs96_results/predictions.json.gz
+/artifacts/experiments/fixed_template_repair_20261130/fs96_results/results.json
+/artifacts/experiments/fixed_template_repair_20261130/fs96_results/results_v1.json
+
+# Historical Fixed Template inputs, reviews and per-source results stay local.
+/artifacts/experiments/fixed_template_20261130/corpus.jsonl
+/artifacts/experiments/fixed_template_20261130/extractions.jsonl
+/artifacts/experiments/fixed_template_20261130/quality_train18.json
+/artifacts/experiments/fixed_template_20261130/full_run/REVIEW_A.csv
+/artifacts/experiments/fixed_template_20261130/full_run/REVIEW_B.csv
+/artifacts/experiments/fixed_template_20261130/full_run/predictions.json.gz
+/artifacts/experiments/fixed_template_20261130/full_run/results.json
+/artifacts/experiments/fixed_template_20261130/full_run/review_key.json
+
+# Repair pilots contain text, review keys, per-source checks and predictions.
+/artifacts/experiments/fixed_template_repair_20261130/assistant_qwen_blind.csv
+/artifacts/experiments/fixed_template_repair_20261130/assistant_qwen_key.json
+/artifacts/experiments/fixed_template_repair_20261130/direct_repairs.json
+/artifacts/experiments/fixed_template_repair_20261130/direct_classifiers.json
+/artifacts/experiments/fixed_template_repair_20261130/direct_frozen_audit_v2.json
+/artifacts/experiments/fixed_template_repair_20261130/numeric_trace.json
+/artifacts/experiments/fixed_template_repair_20261130/direct20_source_map.json
+/artifacts/experiments/fixed_template_repair_20261130/target_model2_blind.csv
+/artifacts/experiments/fixed_template_repair_20261130/target_model2_key.json
+/artifacts/experiments/fixed_template_repair_20261130/target_rewrites.tsv
+/artifacts/experiments/fixed_template_repair_20261130/fs96_blind.csv
+/artifacts/experiments/fixed_template_repair_20261130/fs96_review_key.json
+/artifacts/experiments/fixed_template_repair_20261130/fs96_rewrites.jsonl
+/artifacts/experiments/fixed_template_repair_20261130/fs96_new.tsv
+/artifacts/experiments/fixed_template_repair_20261130/fs209_new.tsv
+
+# Historical Uniform Style review packets and detailed prediction results.
+/artifacts/experiments/uniform_style_20261130/run01/COORDINATOR_KEY.json
+/artifacts/experiments/uniform_style_20261130/run01/REVIEW_A.csv
+/artifacts/experiments/uniform_style_20261130/run01/REVIEW_B.csv
+/artifacts/experiments/uniform_style_20261130/run01/diagnostic_pairs.json
+/artifacts/experiments/uniform_style_20261130/run01/embedding_sensitivity.json
+/artifacts/experiments/uniform_style_20261130/run01/predictions.json.gz
+/artifacts/experiments/uniform_style_20261130/run01/results.json
+
+# Independent AI review decisions and disagreement evidence are local-only.
+/artifacts/experiments/independent_evaluation/model2_blind_audit/blind_decisions_*.jsonl
+/artifacts/experiments/independent_evaluation/model2_blind_audit/human_review_queue.jsonl
+
+# Method-development review packets and individual candidate/prediction data.
+/artifacts/experiments/research_method_20261129/COORDINATOR_KEY.csv
+/artifacts/experiments/research_method_20261129/NARRATIVE_REVIEW_A.csv
+/artifacts/experiments/research_method_20261129/NARRATIVE_REVIEW_B.csv
+/artifacts/experiments/research_method_20261129/selection_results.json
+/artifacts/experiments/research_method_20261129/style_candidate_results.json
+/artifacts/experiments/research_method_20261129/style_candidates.json
+/artifacts/experiments/research_method_20261129/train200_priority.json

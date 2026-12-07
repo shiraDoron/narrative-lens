@@ -1,0 +1,33 @@
+{
+  "experiment_id": "EXP-M2-NOISE-COMPONENTS-001",
+  "original_code_commit": "f0bbeea",
+  "date_cataloged": "2026-12-07",
+  "code_sha256_utf8_lf": {
+    "experiments/neutralization/diagnose_noise_components.py": "e8ee9d260dd45af184a30a56b7989c28efec6d1d646e98713805e7e5d2d758e5"
+  },
+  "config_sha256_utf8_lf": {
+    "configs/feature_noise_v3.json": "0f3e99485dd03c024c91953f2e2b157f82d19772834d753b6c505bfaa39aa130"
+  },
+  "dataset": {
+    "split": "Train",
+    "n": 96,
+    "protocol": "same historical paired cohort as EXP-ORC-001",
+    "archive_ref": "results/oracle_diagnostic/manifest.json"
+  },
+  "metrics_sha256_utf8_lf": {
+    "results/noise_component_audit/noise_component_audit.json": "e8b2f40c3146366a9838cab2c6de99a53a4646de4cd7e134be19f53388f390de"
+  },
+  "configuration": {
+    "split": "train only",
+    "target": "mean margin change on Train when the feature is removed (LOAO coefficients); label-aware, diagnostic",
+    "baseline": "document frequency (rank of df)",
+    "features_total": 916,
+    "valid_rows": 96,
+    "top_k": 100,
+    "rare_max_df": 5,
+    "common_min_df": 20,
+    "split_half_stability": "author halves; Spearman of component values on shared vocabulary"
+  },
+  "limits": "Label-aware diagnostic of margin removal using LOAO coefficients; not deployment or causal effect.",
+  "reproduction": "python experiments/neutralization/diagnose_noise_components.py --derived <sanitized-train-dev-directory>"
+}

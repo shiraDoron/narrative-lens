@@ -1,0 +1,58 @@
+{
+  "parent": "a02a38c",
+  "date": "2026-12-07",
+  "tests": "11 passed, 4 subtests",
+  "experiments": {
+    "EXP-SEM-V2-003": {
+      "config": {
+        "type": "software fixes and synthetic unit checks"
+      },
+      "code_sha256_utf8_lf": {
+        "evidence_v2.py": "9a3ed6630a23185825d84bc7ca0ae1beba4c55454cddac9302c8f5bc22a8b42b",
+        "test_evidence.py": "7d339aa31b575e95194eae3d824b60561a8fc78a86f5e5dea35bba96be787d5b"
+      },
+      "metrics_sha256_utf8_lf": {},
+      "limits": "No classification gain or human verification claimed"
+    },
+    "EXP-LLM-PILOT-002": {
+      "config": {
+        "replay": "Fresh run exactly matched archived JSON",
+        "cases": 6,
+        "temperature": 0,
+        "seed": 20261207
+      },
+      "code_sha256_utf8_lf": {
+        "llm_synthetic_pilot.py": "75d0bc67b1db0f4b6c10bfef915d7d4f54198fbc6ee10f2c0dc1c04c56084e70"
+      },
+      "metrics_sha256_utf8_lf": {
+        "llm_synthetic_results.json": "bdf3597d2386c8ac5f8be9b6c60bda8da45d8aac2c18901e41593a8895c8b33f"
+      },
+      "limits": "No classification gain or human verification claimed",
+      "runtime_sha256": {
+        "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+        "server_sha256": "cc3a6ec4d181bd35c7edbabfdb76d8a17f555e3ef648d3196688b4d6f2ab47b0"
+      }
+    },
+    "EXP-SEM-V2-DEV-004": {
+      "config": {
+        "dev_sources": 43,
+        "candidate_minimum": 0.85,
+        "earlier_v2": "ce50eeb"
+      },
+      "code_sha256_utf8_lf": {
+        "protector_dev_pilot.py": "808066f6ce55bc31e820257f642e21dbc8521e636e275d5ccc12d574a4d8d36f",
+        "evidence_v2.py": "9a3ed6630a23185825d84bc7ca0ae1beba4c55454cddac9302c8f5bc22a8b42b"
+      },
+      "metrics_sha256_utf8_lf": {
+        "protector_dev_results.json": "70264ba6efbd2ae224ce090f5380be48451610c26f623e2d2ad915d7843ce89d"
+      },
+      "limits": "No classification gain or human verification claimed",
+      "data_sha256": {
+        "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+        "evidence_v2_ce50eeb.py": "430d6118adfac96d5b54002064e2e976adef018d4291bf372ab1561421b221a2",
+        "human_labeling_AI_review.xlsx": "b4e67bb525817975a44ea6053c3a5bfcaba03ca0f341de60f37e43e4754fa153",
+        "workbook_reconciliation.json": "16bef87668ff96a5e56a4e9e3610d5dc7605fe1cce26be05074b50aa710d0dbb"
+      }
+    }
+  }
+}

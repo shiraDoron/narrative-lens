@@ -1,0 +1,51 @@
+{
+  "created_at_utc": "2026-12-06T15:22:04+00:00",
+  "workbook_sheets": [
+    "Instructions",
+    "Narrative_Labels",
+    "Preservation_OrigFewShot",
+    "Evidence_Marking",
+    "Preservation_FixedTemplate"
+  ],
+  "rows": {
+    "narrative_labels": 106,
+    "pairs_original_fewshot": 40,
+    "pairs_available_train_dev": 139,
+    "evidence_marking_texts": 30,
+    "fixed_template": 0
+  },
+  "dedupe": {
+    "external100": 100,
+    "blind_batch": 15,
+    "exact_duplicates_removed": 9,
+    "overlap_sources": {
+      "external100<->blind_batch": 9
+    },
+    "unique_texts": 106
+  },
+  "loader_audit": {
+    "cohort_rows_tv": 148,
+    "corpus_rows_tv": 139,
+    "excluded_no_rewrite": 9,
+    "split_counts": {
+      "train": 96,
+      "val": 43
+    }
+  },
+  "sample_seed": "human-labeling-pairs-v1",
+  "source_sha256": {
+    "external100": "47b4aca794c4068d21c84dd71e374cbfbd9654733e1d501cab3edcfd6b6cb5d2",
+    "blind_batch": "568b65bdb3775057f03b6614ffa42b41b2a5ca87322cfb15377e5353d3d3c49f",
+    "audit_texts": "3ecb192d9f407465009bdfec3cf7fad1fe57c6a47c20c6097279b1d55ea50fbe"
+  },
+  "blindness_limits": [
+    "Texts may contain author names or identifying phrases; the annotator must report them.",
+    "Audit texts S01-S30 were read by the auditor in earlier sessions, so blindness is partial.",
+    "Pair sample comes from Train/Dev only; Test was never loaded by this script."
+  ],
+  "overlap": {
+    "audit_texts_in_pair_sheet": 8,
+    "audit_texts_in_narrative_sheet": 0
+  },
+  "note": "external100 ids are D-series and blind_batch ids E-series from earlier blind labelling; prior exposure is partial."
+}

@@ -1,0 +1,29 @@
+{
+  "experiment_id": "EXP-LLM-HISTORICAL-DEV-001",
+  "status": "partial runtime replay",
+  "input_scope": "sanitized prefiltered Train/Dev corpus, eight Dev classification sources",
+  "source_sha256": {
+    "cohort_train_dev.csv": "378e8c142d5d4b969b133c5ddd270cff54efb01f832c5f91b8e9a189ef21617e",
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+    "representations.jsonl": "1e9efe2e9ad80a9b1ef571bd68e15250cae233b17c12a947ab7d3877f87d7000"
+  },
+  "observed_console_metrics": {
+    "zero_shot": {
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 0.5,
+      "n": 8
+    },
+    "few_shot": {
+      "macro_f1": 0.6190476190476191,
+      "accuracy": 0.625,
+      "n": 8
+    }
+  },
+  "matches_archived_aggregate": true,
+  "unfinished": [
+    "original_and_semantic",
+    "semantic_only",
+    "neutralized"
+  ],
+  "limitation": "Stopped the optional CPU replay after more than 12 minutes; the remaining three arms retain historical results only."
+}

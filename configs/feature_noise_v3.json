@@ -1,0 +1,30 @@
+{
+  "description": "Candidate grid for Feature Noise V3 and Semantic-Aware Noise Neutralization. Each family's parameter is selected by nested Leave-Pair-of-Authors-Out on Train only.",
+  "seed": 7,
+  "families": [
+    {"name": "prior_only", "method": "prior_only", "params": [null]},
+    {"name": "original", "method": "original", "params": [null]},
+    {"name": "few_shot", "method": "few_shot", "params": [null]},
+    {"name": "calibrated_original", "method": "calibrated_original", "params": [null]},
+    {"name": "standard_reg", "method": "standard_reg", "params": [0.1, 0.3]},
+    {"name": "hard_remove", "method": "hard_remove", "params": [0.1, 0.25, 0.5]},
+    {"name": "soft_weight", "method": "soft_weight", "params": [0.5, 0.9]},
+    {"name": "adaptive_reg", "method": "adaptive_reg", "params": [0.5, 2.0]},
+    {"name": "pair_stability", "method": "pair_stability", "params": [0.5, 2.0]},
+    {"name": "random_removal", "method": "random_removal", "params": [0.1, 0.25, 0.5], "seeds": 5},
+    {"name": "random_reweight", "method": "random_reweight", "params": [0.5, 0.9], "seeds": 5},
+    {"name": "semantic_only", "method": "semantic_only", "params": [0.5, 1.0]},
+    {"name": "noise_only", "method": "noise_only", "params": [0.5, 1.0]},
+    {"name": "semantic_aware", "method": "semantic_aware", "params": [0.5, 1.0]},
+    {"name": "fewshot_semantic_aware", "method": "fewshot_semantic_aware", "params": [0.5, 1.0]},
+    {"name": "random_semantic_mask", "method": "random_semantic_mask", "params": [0.5, 1.0]},
+    {"name": "random_noise_score", "method": "random_noise_score", "params": [0.5, 1.0]},
+    {"name": "ablate_no_author_marg", "method": "hard_remove", "params": [0.25], "weights": {"author_marg": 0.0}},
+    {"name": "ablate_no_author_cond", "method": "hard_remove", "params": [0.25], "weights": {"author_cond": 0.0}},
+    {"name": "ablate_no_pair", "method": "hard_remove", "params": [0.25], "weights": {"pair": 0.0}},
+    {"name": "ablate_no_unstable", "method": "hard_remove", "params": [0.25], "weights": {"unstable": 0.0}},
+    {"name": "ablate_no_error", "method": "hard_remove", "params": [0.25], "weights": {"error": 0.0}},
+    {"name": "ablate_no_helpful", "method": "hard_remove", "params": [0.25], "weights": {"helpful": 0.0}},
+    {"name": "ablate_no_reliability", "method": "hard_remove", "params": [0.25], "reliability": false}
+  ]
+}

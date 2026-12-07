@@ -1,0 +1,804 @@
+{
+  "experiment_id": "EXP-ALG-COMBINED-001",
+  "scope": "96 existing Train sources; 24 shared LPAO outer folds; inner Train-only LPAO selection",
+  "selection": {
+    "metric": "pooled macro-F1",
+    "tie_break": "lower Brier",
+    "seed": 7,
+    "classifier_C": "fixed at 1.0 to match Model 1; not tuned",
+    "combined_strength": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "noise_quantiles": [
+      0.75,
+      0.9
+    ],
+    "mask_weights": [
+      0.0,
+      0.5,
+      1.0
+    ]
+  },
+  "classification": {
+    "Original": {
+      "n": 96,
+      "macro_f1": 0.4800486349065989,
+      "roc_auc": 0.49869565217391304,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.031239728738835015,
+      "balanced_accuracy": 0.48478260869565215,
+      "brier": 0.25333720609366983,
+      "mean_p_right": 0.49296694425195264,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.6524581520818468,
+      "fold_auc_count": 24
+    },
+    "Few-Shot": {
+      "n": 96,
+      "macro_f1": 0.5831524099001303,
+      "roc_auc": 0.5465217391304348,
+      "accuracy": 0.5833333333333334,
+      "mcc": 0.17088114247200822,
+      "balanced_accuracy": 0.5852173913043479,
+      "brier": 0.250003882160897,
+      "mean_p_right": 0.5060909793312814,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.6485326263992078,
+      "fold_auc_count": 24
+    },
+    "Fixed Template Soft": {
+      "n": 96,
+      "macro_f1": 0.5414676508901433,
+      "roc_auc": 0.5934782608695652,
+      "accuracy": 0.5416666666666666,
+      "mcc": 0.0871842563632695,
+      "balanced_accuracy": 0.5434782608695652,
+      "brier": 0.24483522094734467,
+      "mean_p_right": 0.494654524910406,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.7112931401594285,
+      "fold_auc_count": 24
+    },
+    "Evidence Only": {
+      "n": 96,
+      "macro_f1": 0.4991304347826087,
+      "roc_auc": 0.44999999999999996,
+      "accuracy": 0.5,
+      "mcc": -0.0017391304347826088,
+      "balanced_accuracy": 0.4991304347826087,
+      "brier": 0.2575731080876349,
+      "mean_p_right": 0.5008824826304638,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.5966595561311302,
+      "fold_auc_count": 24
+    },
+    "Field Values Only": {
+      "n": 96,
+      "macro_f1": 0.5461242440901595,
+      "roc_auc": 0.5708695652173913,
+      "accuracy": 0.5520833333333334,
+      "mcc": 0.09817916294875087,
+      "balanced_accuracy": 0.5482608695652174,
+      "brier": 0.24570406443522855,
+      "mean_p_right": 0.48752591387475297,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.6879144007101168,
+      "fold_auc_count": 24
+    },
+    "Content and Mask": {
+      "n": 96,
+      "macro_f1": 0.6039947894051237,
+      "roc_auc": 0.6378260869565218,
+      "accuracy": 0.6041666666666666,
+      "mcc": 0.20851441405707477,
+      "balanced_accuracy": 0.6043478260869566,
+      "brier": 0.23547330478030246,
+      "mean_p_right": 0.49431699972862014,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.7339113883091665,
+      "fold_auc_count": 24
+    },
+    "Combined Method": {
+      "n": 96,
+      "macro_f1": 0.5012711396042887,
+      "roc_auc": 0.48739130434782607,
+      "accuracy": 0.5104166666666666,
+      "mcc": 0.011603327817281578,
+      "balanced_accuracy": 0.5056521739130435,
+      "brier": 0.25404531142132464,
+      "mean_p_right": 0.49480874038515216,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.6383138954896734,
+      "fold_auc_count": 24
+    },
+    "nested|Original": {
+      "n": 96,
+      "macro_f1": 0.4800486349065989,
+      "roc_auc": 0.49869565217391304,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.031239728738835015,
+      "balanced_accuracy": 0.48478260869565215,
+      "brier": 0.25333720609366983,
+      "mean_p_right": 0.49296694425195264,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.6524581520818468,
+      "fold_auc_count": 24
+    },
+    "nested|Few-Shot": {
+      "n": 96,
+      "macro_f1": 0.5831524099001303,
+      "roc_auc": 0.5465217391304348,
+      "accuracy": 0.5833333333333334,
+      "mcc": 0.17088114247200822,
+      "balanced_accuracy": 0.5852173913043479,
+      "brier": 0.250003882160897,
+      "mean_p_right": 0.5060909793312814,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.6485326263992078,
+      "fold_auc_count": 24
+    },
+    "nested|Fixed Template Soft": {
+      "n": 96,
+      "macro_f1": 0.5414676508901433,
+      "roc_auc": 0.5934782608695652,
+      "accuracy": 0.5416666666666666,
+      "mcc": 0.0871842563632695,
+      "balanced_accuracy": 0.5434782608695652,
+      "brier": 0.24483522094734467,
+      "mean_p_right": 0.494654524910406,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.7112931401594285,
+      "fold_auc_count": 24
+    },
+    "nested|Evidence Only": {
+      "n": 96,
+      "macro_f1": 0.4991304347826087,
+      "roc_auc": 0.44999999999999996,
+      "accuracy": 0.5,
+      "mcc": -0.0017391304347826088,
+      "balanced_accuracy": 0.4991304347826087,
+      "brier": 0.2575731080876349,
+      "mean_p_right": 0.5008824826304638,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.5966595561311302,
+      "fold_auc_count": 24
+    },
+    "nested|Field Values Only": {
+      "n": 96,
+      "macro_f1": 0.5461242440901595,
+      "roc_auc": 0.5708695652173913,
+      "accuracy": 0.5520833333333334,
+      "mcc": 0.09817916294875087,
+      "balanced_accuracy": 0.5482608695652174,
+      "brier": 0.24570406443522855,
+      "mean_p_right": 0.48752591387475297,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.6879144007101168,
+      "fold_auc_count": 24
+    },
+    "nested|Content and Mask": {
+      "n": 96,
+      "macro_f1": 0.5833333333333334,
+      "roc_auc": 0.6334782608695653,
+      "accuracy": 0.5833333333333334,
+      "mcc": 0.16869565217391305,
+      "balanced_accuracy": 0.5843478260869566,
+      "brier": 0.2363899926282433,
+      "mean_p_right": 0.4947166462836714,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.717946305937834,
+      "fold_auc_count": 24
+    },
+    "nested|Combined Method": {
+      "n": 96,
+      "macro_f1": 0.5933528836754643,
+      "roc_auc": 0.6169565217391304,
+      "accuracy": 0.59375,
+      "mcc": 0.18683471272083113,
+      "balanced_accuracy": 0.5934782608695652,
+      "brier": 0.24293707487449137,
+      "mean_p_right": 0.4984458619918742,
+      "label_prevalence_right": 0.4791666666666667,
+      "fixed_sources": 96,
+      "mean_fold_auc": 0.6829206560584437,
+      "fold_auc_count": 24
+    }
+  },
+  "author_recovery": {
+    "Original": {
+      "accuracy": 0.4791666666666667,
+      "macro_f1": 0.38769459521390054,
+      "n": 96,
+      "protocol": "5-fold stratified within Train; author classes shared"
+    },
+    "Few-Shot": {
+      "accuracy": 0.5208333333333334,
+      "macro_f1": 0.4313866181319297,
+      "n": 96,
+      "protocol": "5-fold stratified within Train; author classes shared"
+    },
+    "Fixed Template Soft": {
+      "accuracy": 0.2604166666666667,
+      "macro_f1": 0.1946288024719397,
+      "n": 96,
+      "protocol": "5-fold stratified within Train; author classes shared"
+    },
+    "Evidence Only": {
+      "accuracy": 0.28125,
+      "macro_f1": 0.24882962171414716,
+      "n": 96,
+      "protocol": "5-fold stratified within Train; author classes shared"
+    },
+    "Field Values Only": {
+      "accuracy": 0.2916666666666667,
+      "macro_f1": 0.2157102157102157,
+      "n": 96,
+      "protocol": "5-fold stratified within Train; author classes shared"
+    },
+    "Combined content": {
+      "accuracy": 0.4583333333333333,
+      "macro_f1": 0.38182639097970905,
+      "n": 96,
+      "protocol": "5-fold stratified within Train; author classes shared"
+    },
+    "Mask only": {
+      "accuracy": 0.09375,
+      "macro_f1": 0.08790354525648643,
+      "n": 96,
+      "protocol": "5-fold stratified within Train; author classes shared"
+    }
+  },
+  "mask_recovery": {
+    "Original": {
+      "macro_field_auc": 0.3973867950759376,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.8494623655913978,
+        "position": 0.5478723404255319,
+        "support": 0.08421052631578947,
+        "values": 0.48558758314855877,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.37849650349650354,
+        "cause": 0.4433802816901409,
+        "framing": 0.2806712962962963,
+        "legitimacy": 0.4022988505747126,
+        "qualifications": 0.43750000000000006,
+        "conclusion": 0.6907407407407408,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Few-Shot": {
+      "macro_field_auc": 0.38623983085588587,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.5448028673835126,
+        "position": 0.4946808510638298,
+        "support": 0.08421052631578947,
+        "values": 0.5343680709534369,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.3955419580419581,
+        "cause": 0.5284507042253521,
+        "framing": 0.38483796296296297,
+        "legitimacy": 0.388250319284802,
+        "qualifications": 0.40390625,
+        "conclusion": 0.7074074074074075,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Fixed Template Soft": {
+      "macro_field_auc": 0.7290195962304619,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.6487455197132616,
+        "position": 1.0,
+        "support": 0.08421052631578947,
+        "values": 0.9569844789356984,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.9943181818181819,
+        "cause": 0.9898591549295774,
+        "framing": 0.9525462962962963,
+        "legitimacy": 0.9987228607918264,
+        "qualifications": 0.9710937500000001,
+        "conclusion": 0.9833333333333334,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Evidence Only": {
+      "macro_field_auc": 0.34204155886156845,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.5591397849462365,
+        "position": 0.09574468085106383,
+        "support": 0.08421052631578947,
+        "values": 0.5388026607538803,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.385270979020979,
+        "cause": 0.3845070422535211,
+        "framing": 0.26822916666666663,
+        "legitimacy": 0.5478927203065134,
+        "qualifications": 0.5796875,
+        "conclusion": 0.4925925925925926,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Field Values Only": {
+      "macro_field_auc": 0.3918657849191636,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.15770609318996417,
+        "position": 0.1702127659574468,
+        "support": 0.08421052631578947,
+        "values": 0.5831485587583148,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.5895979020979021,
+        "cause": 0.611830985915493,
+        "framing": 0.4050925925925926,
+        "legitimacy": 0.6922094508301404,
+        "qualifications": 0.69921875,
+        "conclusion": 0.5407407407407407,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Content and Mask": {
+      "macro_field_auc": 0.3918657849191636,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.15770609318996417,
+        "position": 0.1702127659574468,
+        "support": 0.08421052631578947,
+        "values": 0.5831485587583148,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.5895979020979021,
+        "cause": 0.611830985915493,
+        "framing": 0.4050925925925926,
+        "legitimacy": 0.6922094508301404,
+        "qualifications": 0.69921875,
+        "conclusion": 0.5407407407407407,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Combined Method": {
+      "macro_field_auc": 0.38740216930485755,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.8279569892473119,
+        "position": 0.4734042553191489,
+        "support": 0.08421052631578947,
+        "values": 0.47671840354767187,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.37281468531468537,
+        "cause": 0.44788732394366193,
+        "framing": 0.28530092592592593,
+        "legitimacy": 0.40357598978288634,
+        "qualifications": 0.42890625000000004,
+        "conclusion": 0.6796296296296296,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    }
+  },
+  "combined_outer_diagnostics": {
+    "folds": 24,
+    "mean_selected_noise_features": 108.95833333333333,
+    "mean_downweighted_features": 71.33333333333333,
+    "mean_source_protection_rate": 0.1694221660692776
+  },
+  "field_presence_prevalence": {
+    "topic": 1.0,
+    "claim": 0.96875,
+    "position": 0.9791666666666666,
+    "support": 0.9895833333333334,
+    "values": 0.4270833333333333,
+    "actors": 0.9895833333333334,
+    "responsibility": 0.4583333333333333,
+    "cause": 0.2604166666666667,
+    "framing": 0.75,
+    "legitimacy": 0.09375,
+    "qualifications": 0.16666666666666666,
+    "conclusion": 0.9375,
+    "priority": 0.9895833333333334
+  },
+  "fold_selections": [
+    {
+      "fold": 0,
+      "fit_sources": 76,
+      "held_sources": 20,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 1,
+      "fit_sources": 72,
+      "held_sources": 24,
+      "inner_folds": 12,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.9|mask=1"
+      }
+    },
+    {
+      "fold": 2,
+      "fit_sources": 65,
+      "held_sources": 31,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 3,
+      "fit_sources": 66,
+      "held_sources": 30,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=0.25",
+        "Combined Method": "Combined Method|C=1|lambda=0.5|q=0.9|mask=0.5"
+      }
+    },
+    {
+      "fold": 4,
+      "fit_sources": 77,
+      "held_sources": 19,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.9|mask=1"
+      }
+    },
+    {
+      "fold": 5,
+      "fit_sources": 77,
+      "held_sources": 19,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 6,
+      "fit_sources": 80,
+      "held_sources": 16,
+      "inner_folds": 12,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.9|mask=1"
+      }
+    },
+    {
+      "fold": 7,
+      "fit_sources": 81,
+      "held_sources": 15,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 8,
+      "fit_sources": 84,
+      "held_sources": 12,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 9,
+      "fit_sources": 73,
+      "held_sources": 23,
+      "inner_folds": 12,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 10,
+      "fit_sources": 66,
+      "held_sources": 30,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0.5|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 11,
+      "fit_sources": 67,
+      "held_sources": 29,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.9|mask=0.5"
+      }
+    },
+    {
+      "fold": 12,
+      "fit_sources": 78,
+      "held_sources": 18,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 13,
+      "fit_sources": 69,
+      "held_sources": 27,
+      "inner_folds": 12,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0.5|q=0.75|mask=0.5"
+      }
+    },
+    {
+      "fold": 14,
+      "fit_sources": 70,
+      "held_sources": 26,
+      "inner_folds": 12,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=0.25",
+        "Combined Method": "Combined Method|C=1|lambda=0|q=0.75|mask=0"
+      }
+    },
+    {
+      "fold": 15,
+      "fit_sources": 77,
+      "held_sources": 19,
+      "inner_folds": 12,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 16,
+      "fit_sources": 81,
+      "held_sources": 15,
+      "inner_folds": 12,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.9|mask=1"
+      }
+    },
+    {
+      "fold": 17,
+      "fit_sources": 80,
+      "held_sources": 16,
+      "inner_folds": 12,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 18,
+      "fit_sources": 70,
+      "held_sources": 26,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0.5|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 19,
+      "fit_sources": 73,
+      "held_sources": 23,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 20,
+      "fit_sources": 71,
+      "held_sources": 25,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=0.25",
+        "Combined Method": "Combined Method|C=1|lambda=0|q=0.75|mask=0"
+      }
+    },
+    {
+      "fold": 21,
+      "fit_sources": 74,
+      "held_sources": 22,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=0.5|q=0.9|mask=0.5"
+      }
+    },
+    {
+      "fold": 22,
+      "fit_sources": 82,
+      "held_sources": 14,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.75|mask=1"
+      }
+    },
+    {
+      "fold": 23,
+      "fit_sources": 85,
+      "held_sources": 11,
+      "inner_folds": 15,
+      "chosen": {
+        "Original": "Original|C=1",
+        "Few-Shot": "Few-Shot|C=1",
+        "Fixed Template Soft": "Fixed Template Soft|C=1",
+        "Evidence Only": "Evidence Only|C=1",
+        "Field Values Only": "Field Values Only|C=1",
+        "Content and Mask": "Content and Mask|C=1|mask=1",
+        "Combined Method": "Combined Method|C=1|lambda=1|q=0.75|mask=1"
+      }
+    }
+  ],
+  "private_predictions_path": "local/algorithm_selection/nested_predictions.jsonl (local-only, ignored)",
+  "private_fold_predictions_path": "local/algorithm_selection/nested_fold_predictions.jsonl (local-only, ignored)",
+  "auc_estimands": {
+    "roc_auc": "AUC of per-source probability averaged over overlapping outer folds",
+    "mean_fold_auc": "Unweighted mean AUC across outer folds; matches Model 1 reporting"
+  },
+  "limitations": [
+    "Lexical evidence detection is conservative and incomplete; it is not entailment or human validation.",
+    "The explicit mask channel may carry narrative, author and extractor information; no causal interpretation is claimed.",
+    "Author recovery is a closed-set diagnostic with overlapping authors; it is not unseen-author generalization.",
+    "Train labels are provisional and the 96-source cohort is small.",
+    "No Development or Test scores were used for selection or reported."
+  ]
+}

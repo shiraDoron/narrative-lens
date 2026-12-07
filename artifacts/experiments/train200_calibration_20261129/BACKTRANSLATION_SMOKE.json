@@ -1,0 +1,91 @@
+{
+  "models": [
+    {
+      "repo": "Helsinki-NLP/opus-mt-en-fr",
+      "revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18"
+    },
+    {
+      "repo": "Helsinki-NLP/opus-mt-fr-en",
+      "revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02"
+    }
+  ],
+  "device": "cpu",
+  "python": "3.11.9",
+  "torch": "2.13.0+cpu",
+  "transformers": "5.15.0",
+  "generation": {
+    "num_beams": 4,
+    "max_new_tokens": 96,
+    "do_sample": false
+  },
+  "cases": [
+    {
+      "case": "attribution",
+      "original": "According to Dr. Mira Lane, the board may delay the decision. That possibility matters because the next meeting is soon.",
+      "anchor": "According to Dr. Mira Lane",
+      "arms": {
+        "unconstrained": {
+          "text": "According to Dr. Mira Lane, the board may delay the decision. This possibility is important because the next meeting is soon under way.",
+          "exact_anchor_retained": true,
+          "changed_sentence_count": 1
+        },
+        "locked_first_sentence": {
+          "text": "According to Dr. Mira Lane, the board may delay the decision. This possibility is important because the next meeting is soon under way.",
+          "exact_anchor_retained": true,
+          "changed_sentence_count": 1
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "original": "The committee did not endorse the revised proposal. The discussion lasted longer than expected.",
+      "anchor": "did not endorse",
+      "arms": {
+        "unconstrained": {
+          "text": "The Committee did not approve the revised proposal. The discussion lasted longer than expected.",
+          "exact_anchor_retained": false,
+          "changed_sentence_count": 1
+        },
+        "locked_first_sentence": {
+          "text": "The committee did not endorse the revised proposal. The discussion lasted longer than expected.",
+          "exact_anchor_retained": true,
+          "changed_sentence_count": 0
+        }
+      }
+    },
+    {
+      "case": "quotation",
+      "original": "The chair said, \"We will review the appeal next week.\" The announcement closed a lengthy public meeting.",
+      "anchor": "We will review the appeal next week.",
+      "arms": {
+        "unconstrained": {
+          "text": "The Chair said, \"We will consider the appeal next week.\" The announcement concludes a long public meeting.",
+          "exact_anchor_retained": false,
+          "changed_sentence_count": 2
+        },
+        "locked_first_sentence": {
+          "text": "The chair said, \"We will review the appeal next week.\" The announcement concludes a long public meeting.",
+          "exact_anchor_retained": true,
+          "changed_sentence_count": 1
+        }
+      }
+    },
+    {
+      "case": "numbers",
+      "original": "The report records 17 approvals and 4 rejections. The figures will be discussed at the next public meeting.",
+      "anchor": "17 approvals and 4 rejections",
+      "arms": {
+        "unconstrained": {
+          "text": "The report recorded 17 approvals and 4 refusals. The figures will be discussed at the next public meeting.",
+          "exact_anchor_retained": false,
+          "changed_sentence_count": 1
+        },
+        "locked_first_sentence": {
+          "text": "The report records 17 approvals and 4 rejections. The figures will be discussed at the next public meeting.",
+          "exact_anchor_retained": true,
+          "changed_sentence_count": 0
+        }
+      }
+    }
+  ]
+}

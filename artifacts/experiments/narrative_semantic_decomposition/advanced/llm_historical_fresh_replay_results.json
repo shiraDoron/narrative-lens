@@ -1,0 +1,47 @@
+{
+  "experiment_id": "EXP-LLM-HISTORICAL-DEV-001",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "data_sha256": {
+    "train.jsonl": "35b43e6fe506473b53902bcbd1c7a112c3323724e9b8e060dde95ec4cb56e350",
+    "val.jsonl": "5cf8f8b5e073c990c2faafcdfd13f326f84fab1ad474be0ce54dde73314bec69",
+    "manifest.json": "e6bbd34c354d2aa35debebe4a821502bddceaebbecbba6d5772fb310ce2c9261"
+  },
+  "config": {
+    "threads": 3,
+    "device": "cpu",
+    "decision": "two-logit A/B softmax >= .5",
+    "sample": "two Dev rows per author by hashed ID; one Train demo per label",
+    "representation": "fresh 3.8.0 parser, no historical cache"
+  },
+  "results": {
+    "zero_shot": {
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 0.5,
+      "n": 8
+    },
+    "few_shot": {
+      "macro_f1": 0.6190476190476191,
+      "accuracy": 0.625,
+      "n": 8
+    },
+    "original_and_semantic": {
+      "macro_f1": 0.36507936507936506,
+      "accuracy": 0.375,
+      "n": 8
+    },
+    "semantic_only": {
+      "macro_f1": 0.5636363636363637,
+      "accuracy": 0.625,
+      "n": 8
+    },
+    "neutralized": {
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 0.5,
+      "n": 8
+    }
+  },
+  "changed_inputs": 0,
+  "status": "complete",
+  "limitation": "Fresh representation equality to the historical cache is unverified."
+}

@@ -1,0 +1,33 @@
+{
+  "gate": "Expand only if all four pass audit or one repair per source, controls are correct, and mean pairwise surface distance falls at least 15% from Original.",
+  "metrics": {
+    "Original": {
+      "pair_distance": 1.1942394916979475,
+      "distance_from_source": 0.0
+    },
+    "Uniform": {
+      "pair_distance": 1.1683849913363218,
+      "distance_from_source": 0.3967081338604196
+    },
+    "Soft": {
+      "pair_distance": 0.7964749281140169,
+      "distance_from_source": 1.5886515471196845
+    },
+    "Strict": {
+      "pair_distance": 0.6220684549949995,
+      "distance_from_source": 1.5946927528403945
+    },
+    "Codex": {
+      "pair_distance": 1.0929114044614536,
+      "distance_from_source": 0.8550714790120396
+    },
+    "Qwen": {
+      "pair_distance": 1.1553816088934434,
+      "distance_from_source": 1.0141782201121015
+    },
+    "CodexRepair": {
+      "pair_distance": 0.9184994503411891,
+      "distance_from_source": 0.8409973777134407
+    }
+  }
+}

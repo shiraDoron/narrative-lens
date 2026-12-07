@@ -1,0 +1,36 @@
+{
+  "experiment_id": "EXP-LBL-WORKBOOK-003",
+  "parent": "efffe90",
+  "date": "2026-12-07",
+  "code_sha256_utf8_lf": {
+    "experiments/neutralization/reconcile_labeling_workbook.py": "0b98d0cc0387f8a71e012c7fc29ef05f7220d1e0ba281608794bba2a3b69dd4f"
+  },
+  "dataset_sha256": {
+    "human_labeling_AI_review.xlsx": "b4e67bb525817975a44ea6053c3a5bfcaba03ca0f341de60f37e43e4754fa153",
+    "key.json": "96bd8013ab14c50684013b91e9ba8d8eaa3f453af980e84daba8853deda0d2e9",
+    "external100_blind.jsonl": "47b4aca794c4068d21c84dd71e374cbfbd9654733e1d501cab3edcfd6b6cb5d2",
+    "blind_batch.jsonl": "568b65bdb3775057f03b6614ffa42b41b2a5ca87322cfb15377e5353d3d3c49f",
+    "external100_suggestions.jsonl": "516fe8016bc4d2c2d4bdc6164d4091e7688a4a0f41871e54b1633cf74d9cfea5",
+    "independent_ai.jsonl": "aee224de90a85d5430128fea8fead3f9ebe2ed3b4667e9ffce455efa9985a0be",
+    "cohort_train_dev.csv": "378e8c142d5d4b969b133c5ddd270cff54efb01f832c5f91b8e9a189ef21617e",
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+    "blind_decisions_preservation_P001_P043.jsonl": "cb0fc10011ea3276644172f25b3034d2c33033b8335ee776ecf74ac9651bbc45",
+    "preservation_key.jsonl": "9deaf26e1a0d11ae779a0ea6fb84b01b5a5b39503cbd84adacbd6890ded40ebe",
+    "preservation_blind.jsonl": "84d4ceba920f2c131b913b29478c6d1dc1a8aa9f71f2f8a6bd6f385114f3ef48",
+    "blind_texts.jsonl": "3ecb192d9f407465009bdfec3cf7fad1fe57c6a47c20c6097279b1d55ea50fbe",
+    "mask_key.json": "1765a8162743e224af3defb5e10bc481a9f02dd87ab75f22618de05f28521d86",
+    "gold_annotations.json": "cf3a2d0066b83edafe7fc5e4a21975ce64eb775932fb6c15ea7d5f37664901eb"
+  },
+  "metrics_sha256_utf8_lf": {
+    "results/workbook_reconciliation.json": "7c4324fc0baab01c3fb00519f92c2db8de53d5ea3ddef5a2a10e5e6e9c3a1fed"
+  },
+  "config": {
+    "offset_unit": "Python Unicode character, zero-based half-open",
+    "narrative_matching": "blind ID plus source text",
+    "preservation_prior": "same row ID and both unchanged texts",
+    "evidence_roles": "joint single-role tokens; positive-only mask auditing"
+  },
+  "runtime": "3.11.9",
+  "limits": "Evidence coverage is incomplete. Unmarked tokens are unknown. Role agreement conditions on both reviews marking one role.",
+  "test_result": "14 passed"
+}

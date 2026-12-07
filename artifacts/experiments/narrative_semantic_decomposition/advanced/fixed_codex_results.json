@@ -1,0 +1,286 @@
+{
+  "experiment_id": "EXP-FIXED-CODEX-003",
+  "reviewer": "Codex, AI",
+  "config": {
+    "sample_id": "EXP-FIXED-PAIR-002",
+    "sources_per_split": 4,
+    "axes": [
+      "claim_omission",
+      "number_omission",
+      "meaning_change",
+      "attribution",
+      "stance",
+      "responsibility",
+      "modality",
+      "causality",
+      "strength"
+    ]
+  },
+  "decisions_sha256": "c45ad7662a23d93844214e7d8bf83e80b4b32be7cd68b7377d9ec57024c5c06b",
+  "workbook": {
+    "sources": 139,
+    "pair_rows": 278,
+    "field_rows": 1807
+  },
+  "results": {
+    "Train": {
+      "axes_by_variant": {
+        "soft": {
+          "claim_omission": {
+            "Changed": 4
+          },
+          "number_omission": {
+            "No change noted": 3,
+            "Changed": 1
+          },
+          "meaning_change": {
+            "Changed": 4
+          },
+          "attribution": {
+            "No change noted": 2,
+            "Changed": 2
+          },
+          "stance": {
+            "Changed": 4
+          },
+          "responsibility": {
+            "Changed": 3,
+            "No change noted": 1
+          },
+          "modality": {
+            "No change noted": 3,
+            "Unclear": 1
+          },
+          "causality": {
+            "No change noted": 3,
+            "Changed": 1
+          },
+          "strength": {
+            "Changed": 4
+          }
+        },
+        "ultra": {
+          "claim_omission": {
+            "Changed": 4
+          },
+          "number_omission": {
+            "No change noted": 3,
+            "Changed": 1
+          },
+          "meaning_change": {
+            "Changed": 4
+          },
+          "attribution": {
+            "No change noted": 2,
+            "Changed": 2
+          },
+          "stance": {
+            "Changed": 4
+          },
+          "responsibility": {
+            "Changed": 3,
+            "No change noted": 1
+          },
+          "modality": {
+            "No change noted": 3,
+            "Unclear": 1
+          },
+          "causality": {
+            "No change noted": 3,
+            "Changed": 1
+          },
+          "strength": {
+            "Changed": 4
+          }
+        }
+      },
+      "fields": {
+        "topic": {
+          "supported": 4
+        },
+        "claim": {
+          "supported": 1,
+          "partly_supported": 3
+        },
+        "position": {
+          "partly_supported": 3,
+          "unclear": 1
+        },
+        "support": {
+          "supported": 3,
+          "unsupported_or_wrong_role": 1
+        },
+        "values": {
+          "empty": 3,
+          "supported": 1
+        },
+        "actors": {
+          "supported": 4
+        },
+        "responsibility": {
+          "partly_supported": 1,
+          "empty": 3
+        },
+        "cause": {
+          "empty": 4
+        },
+        "framing": {
+          "partly_supported": 1,
+          "empty": 1,
+          "supported": 2
+        },
+        "legitimacy": {
+          "empty": 4
+        },
+        "qualifications": {
+          "empty": 3,
+          "partly_supported": 1
+        },
+        "conclusion": {
+          "supported": 3,
+          "partly_supported": 1
+        },
+        "priority": {
+          "supported": 1,
+          "partly_supported": 3
+        }
+      },
+      "reviewed_sources": 4,
+      "qwen_codex_axis_agreement": {
+        "compared": 72,
+        "matched": 40
+      }
+    },
+    "Dev": {
+      "axes_by_variant": {
+        "soft": {
+          "claim_omission": {
+            "Changed": 4
+          },
+          "number_omission": {
+            "Changed": 2,
+            "No change noted": 2
+          },
+          "meaning_change": {
+            "Changed": 4
+          },
+          "attribution": {
+            "No change noted": 1,
+            "Changed": 2,
+            "Unclear": 1
+          },
+          "stance": {
+            "Changed": 4
+          },
+          "responsibility": {
+            "Changed": 3,
+            "No change noted": 1
+          },
+          "modality": {
+            "Changed": 2,
+            "No change noted": 2
+          },
+          "causality": {
+            "No change noted": 4
+          },
+          "strength": {
+            "Changed": 4
+          }
+        },
+        "ultra": {
+          "claim_omission": {
+            "Changed": 4
+          },
+          "number_omission": {
+            "Changed": 2,
+            "No change noted": 2
+          },
+          "meaning_change": {
+            "Changed": 4
+          },
+          "attribution": {
+            "No change noted": 1,
+            "Changed": 2,
+            "Unclear": 1
+          },
+          "stance": {
+            "Changed": 4
+          },
+          "responsibility": {
+            "Changed": 3,
+            "No change noted": 1
+          },
+          "modality": {
+            "Changed": 2,
+            "No change noted": 2
+          },
+          "causality": {
+            "No change noted": 4
+          },
+          "strength": {
+            "Changed": 4
+          }
+        }
+      },
+      "fields": {
+        "topic": {
+          "supported": 4
+        },
+        "claim": {
+          "partly_supported": 2,
+          "supported": 1,
+          "unsupported_or_wrong_role": 1
+        },
+        "position": {
+          "partly_supported": 1,
+          "unsupported_or_wrong_role": 3
+        },
+        "support": {
+          "supported": 1,
+          "unsupported_or_wrong_role": 1,
+          "partly_supported": 1,
+          "empty": 1
+        },
+        "values": {
+          "empty": 3,
+          "supported": 1
+        },
+        "actors": {
+          "supported": 4
+        },
+        "responsibility": {
+          "partly_supported": 1,
+          "empty": 3
+        },
+        "cause": {
+          "empty": 4
+        },
+        "framing": {
+          "partly_supported": 1,
+          "supported": 2,
+          "empty": 1
+        },
+        "legitimacy": {
+          "empty": 4
+        },
+        "qualifications": {
+          "empty": 4
+        },
+        "conclusion": {
+          "partly_supported": 2,
+          "supported": 2
+        },
+        "priority": {
+          "partly_supported": 3,
+          "supported": 1
+        }
+      },
+      "reviewed_sources": 4,
+      "qwen_codex_axis_agreement": {
+        "compared": 72,
+        "matched": 32
+      }
+    }
+  },
+  "limits": "One qualitative AI reviewer, same-source and paired renderings. Remaining rows contain automated cues only."
+}

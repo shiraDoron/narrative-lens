@@ -1,0 +1,191 @@
+{
+  "experiment_id": "EXP-LBL-WORKBOOK-003",
+  "annotation": "GPT-6.2 (workbook metadata)",
+  "human_verification": "Pending",
+  "inputs_sha256": {
+    "human_labeling_AI_review.xlsx": "b4e67bb525817975a44ea6053c3a5bfcaba03ca0f341de60f37e43e4754fa153",
+    "key.json": "96bd8013ab14c50684013b91e9ba8d8eaa3f453af980e84daba8853deda0d2e9",
+    "external100_blind.jsonl": "47b4aca794c4068d21c84dd71e374cbfbd9654733e1d501cab3edcfd6b6cb5d2",
+    "blind_batch.jsonl": "568b65bdb3775057f03b6614ffa42b41b2a5ca87322cfb15377e5353d3d3c49f",
+    "external100_suggestions.jsonl": "516fe8016bc4d2c2d4bdc6164d4091e7688a4a0f41871e54b1633cf74d9cfea5",
+    "independent_ai.jsonl": "aee224de90a85d5430128fea8fead3f9ebe2ed3b4667e9ffce455efa9985a0be",
+    "cohort_train_dev.csv": "378e8c142d5d4b969b133c5ddd270cff54efb01f832c5f91b8e9a189ef21617e",
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+    "blind_decisions_preservation_P001_P043.jsonl": "cb0fc10011ea3276644172f25b3034d2c33033b8335ee776ecf74ac9651bbc45",
+    "preservation_key.jsonl": "9deaf26e1a0d11ae779a0ea6fb84b01b5a5b39503cbd84adacbd6890ded40ebe",
+    "preservation_blind.jsonl": "84d4ceba920f2c131b913b29478c6d1dc1a8aa9f71f2f8a6bd6f385114f3ef48",
+    "blind_texts.jsonl": "3ecb192d9f407465009bdfec3cf7fad1fe57c6a47c20c6097279b1d55ea50fbe",
+    "mask_key.json": "1765a8162743e224af3defb5e10bc481a9f02dd87ab75f22618de05f28521d86",
+    "gold_annotations.json": "cf3a2d0066b83edafe7fc5e4a21975ce64eb775932fb6c15ea7d5f37664901eb"
+  },
+  "narrative": {
+    "n_workbook_rows": 106,
+    "unresolved_blind_ids": 0,
+    "text_mismatch_with_source": 0,
+    "n_matched_to_prior_labels": 106,
+    "n_without_prior_label": 0,
+    "agreement_rate": 0.3774,
+    "cohen_kappa": 0.1099236641221375,
+    "confusion_ai_vs_prior": {
+      "Insufficient Evidence|Insufficient Evidence": 30,
+      "Insufficient Evidence|Left-wing": 1,
+      "Left-wing|Ambiguous": 3,
+      "Right-wing|Insufficient Evidence": 23,
+      "Left-wing|Insufficient Evidence": 6,
+      "Right-wing|Right-wing": 1,
+      "Ambiguous|Insufficient Evidence": 30,
+      "Ambiguous|Ambiguous": 9,
+      "Ambiguous|Right-wing": 2,
+      "Right-wing|Ambiguous": 1
+    },
+    "ai_label_distribution": {
+      "Insufficient Evidence": 31,
+      "Left-wing": 9,
+      "Right-wing": 25,
+      "Ambiguous": 41
+    },
+    "ai_confidence_distribution": {
+      "High": 54,
+      "Medium": 46,
+      "Low": 6
+    },
+    "prior_label_distribution_matched": {
+      "Insufficient Evidence": 89,
+      "Left-wing": 1,
+      "Ambiguous": 13,
+      "Right-wing": 3
+    },
+    "human_verification_values": {
+      "Pending": 106
+    }
+  },
+  "preservation": {
+    "n": 40,
+    "overall": {
+      "Preserved": 36,
+      "Partially Preserved": 4
+    },
+    "dimensions": {
+      "Stance": {
+        "Preserved": 40
+      },
+      "Values": {
+        "Preserved": 32,
+        "Not Applicable": 8
+      },
+      "Attribution": {
+        "Preserved": 40
+      },
+      "Responsibility": {
+        "Preserved": 37,
+        "Not Applicable": 3
+      },
+      "Causality": {
+        "Not Applicable": 31,
+        "Preserved": 9
+      },
+      "Strength": {
+        "Preserved": 36,
+        "Partially Preserved": 4
+      },
+      "Time": {
+        "Not Applicable": 8,
+        "Preserved": 32
+      },
+      "Hedging": {
+        "Preserved": 19,
+        "Not Applicable": 20,
+        "Partially Preserved": 1
+      },
+      "Legitimacy": {
+        "Preserved": 38,
+        "Not Applicable": 2
+      }
+    },
+    "previous_ai_review": {
+      "n": 9,
+      "exact": 8,
+      "cohen_kappa": 0.0,
+      "confusion_current_vs_prior": {
+        "Preserved|Preserved": 8,
+        "Partially Preserved|Preserved": 1
+      }
+    },
+    "uncompared": {
+      "no_prior_pair": 31
+    }
+  },
+  "evidence": {
+    "n_spans": 94,
+    "texts": 30,
+    "roles": {
+      "N": 66,
+      "S": 16,
+      "T": 8,
+      "A": 4
+    },
+    "coverage_counts": {
+      "tokens": 1791,
+      "protected": 914,
+      "protected_unmarked": 416,
+      "unresolved_mask_cues": 0
+    },
+    "by_role": {
+      "N": {
+        "marked_tokens": 756,
+        "protected_marked_tokens": 407,
+        "prior_marked_tokens": 787,
+        "intersection_prior": 560,
+        "spans": 66,
+        "spans_with_mask_hit": 36,
+        "marked_token_protection": 0.5383597883597884
+      },
+      "S": {
+        "marked_tokens": 91,
+        "protected_marked_tokens": 50,
+        "prior_marked_tokens": 85,
+        "intersection_prior": 41,
+        "spans": 16,
+        "spans_with_mask_hit": 10,
+        "marked_token_protection": 0.5494505494505495
+      },
+      "T": {
+        "marked_tokens": 48,
+        "protected_marked_tokens": 18,
+        "prior_marked_tokens": 74,
+        "intersection_prior": 3,
+        "spans": 8,
+        "spans_with_mask_hit": 2,
+        "marked_token_protection": 0.375
+      },
+      "A": {
+        "marked_tokens": 35,
+        "protected_marked_tokens": 23,
+        "prior_marked_tokens": 104,
+        "intersection_prior": 0,
+        "spans": 4,
+        "spans_with_mask_hit": 3,
+        "marked_token_protection": 0.6571428571428571
+      }
+    },
+    "agreement_on_joint_single_role_tokens": {
+      "n": 712,
+      "exact": 604,
+      "cohen_kappa": 0.4258407502538677,
+      "confusion_current_vs_prior": {
+        "N|N": 560,
+        "S|S": 41,
+        "S|N": 5,
+        "T|A": 9,
+        "N|A": 49,
+        "N|T": 15,
+        "T|N": 2,
+        "A|N": 11,
+        "T|T": 3,
+        "N|S": 15,
+        "A|S": 2
+      }
+    }
+  },
+  "limits": "Evidence coverage is incomplete. Unmarked tokens are unknown. Role agreement conditions on both reviews marking one role."
+}

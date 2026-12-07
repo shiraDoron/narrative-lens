@@ -4,12 +4,19 @@ For the active study, first see [CURRENT_STATE.md](../CURRENT_STATE.md). The byl
 
 ## Which dataset should I use?
 
+The historical raw files and review keys below are **local only** in the
+current integration tree. They remain in public Git history; untracking them
+does not remediate that history. A fresh checkout requires separately
+authorized local inputs. Do not run historical loaders against mixed-split data
+while final Test is closed: use physically separated Train/Dev inputs and an
+audited loader. See [restricted-input recovery](../docs/reproducibility.md#restricted-historical-inputs).
+
 Quick orientation for anyone new to the repo — what each thing under `data/` (plus two
 experiment-output locations referenced below) actually is, and whether you're allowed to touch it:
 
 | What | Path | Purpose | Safe to edit/regenerate? | Role |
 |---|---|---|---|---|
-| Raw human-authored data | `data/raw/twitter_natural_dataset.csv`, `data/raw/telegram_natural_dataset.csv` | Real scraped Twitter/Telegram posts, the human-authored half of the corpus | **No** — not reproducible from code (scraped from a live source at collection time); committed as-is | Train/val/test (via `train.load_raw_data()`, combined with the synthetic files below) |
+| Raw human-authored data | `data/raw/twitter_natural_dataset.csv`, `data/raw/telegram_natural_dataset.csv` | Real scraped Twitter/Telegram posts, the human-authored half of the corpus | **No** — not reproducible from code; local only | Train/val/test (via `train.load_raw_data()`, combined with the synthetic files below) |
 | Synthetic (LLM-generated) data | `data/raw/gemini_natural_dataset.csv`, `data/raw/gpt_natural_dataset.csv` | LLM-generated text targeting a specific narrative, used to supplement human-authored volume. **Note the filenames are legacy/misleading** — despite containing `natural` in the name, this is 100% synthetic, LLM-generated text, not naturally-occurring social-media posts; the name predates a later naming convention and was never renamed to avoid breaking existing cached-feature/experiment paths | **No** — regenerable only by re-running `narrative_lens.data.build_ai_dataset` against the Gemini/GPT APIs (not bit-identical, since generation is non-deterministic) | Train/val/test (same role as the human-authored files — see "Label provenance" below for why this matters) |
 | Processed/training dataset | *(no separate file — built in-memory)* | `train.load_raw_data()` reads all 4 raw CSVs above and concatenates them at runtime; there is no separate merged/processed CSV on disk. The closest thing to a materialized "processed" artifact is the per-model feature cache in `data/cache/cached_features_*.pt` (see below) | Cache files: yes, safe to delete/regenerate (see `data/cache/` section) | Train/val/test, split by `train.split_random()` / `split_leave_one_author()` / `split_leave_one_topic()` |
 | Human-validation files | `data/annotation/human_validation_pilot_300*.csv` | A 300-row blind pilot (narrative/author/platform redacted) used to check whether `narrative_name` labels are actually text-supported, independent of account provenance — see [`docs/label_quality_audit.md`](../docs/label_quality_audit.md) | No — these are frozen annotation artifacts; re-generating would require re-running the blind sampling + re-annotating | **Audit only** — never used for training/evaluation of the classifier itself |
@@ -21,12 +28,12 @@ via `train.load_raw_data()` — nothing else listed above is part of the trainin
 except as a held-out test set (fresh-author holdout) or an offline audit (human-validation,
 matched-event candidates). Standalone research experiments may use their own frozen corpora, as documented in their local protocols; this does not change the main pipeline's inputs.
 
-## `data/raw/` (tracked in git)
+## `data/raw/` (local only)
 
 The 4 source datasets the whole project is built on. **Not reproducible from code alone** -
 they were collected via scraping/API calls (Twitter/Telegram, live at collection time) and a
-synthetic-generation step (Gemini/GPT), so they are committed to git as-is rather than
-regenerated:
+synthetic-generation step (Gemini/GPT). Current copies are not tracked and
+cannot be regenerated bit-for-bit:
 
 | File | Produced by |
 |---|---|
@@ -48,8 +55,10 @@ Non-English rows in these were translated in place by `narrative_lens.data.trans
 Derived, machine-generated feature caches and embeddings. **Every `.pt`/`.npy` file here is
 reproducible** from `data/raw/` + a documented command below, with no hand-authored/unique
 content - so they are excluded from git (`data/cache/**/*.pt`, `data/cache/**/*.npy` in
-`.gitignore`) to keep the repo small. If a file listed below is missing, just re-run its
-command; the producing script will recreate it automatically (all cache writes are
+`.gitignore`) to keep the repo small. The historical commands below are not
+authorized to run against mixed Train/Dev/Test files during a closed-Test
+session. With separately authorized inputs, the producing script can recreate
+the cache (all cache writes are
 `os.makedirs(..., exist_ok=True)` + overwrite-safe).
 
 | File | Regenerate with |

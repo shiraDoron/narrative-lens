@@ -1,0 +1,26 @@
+{
+  "experiment_id": "EXP-LLM-HISTORICAL-DEV-001",
+  "parent": "0a720d7",
+  "status": "historical archive and two-arm exact replay; three arms pending",
+  "code_sha256_utf8_lf": {
+    "llm_historical_replay.py": "1d4ae3984329034cc736813db1bf25704517bf9bf10ad9d085474cd3539a4adf",
+    "fixed_template_review.py": "2b1f08aac0421c5c45714cc0d0ad0c8242cdcf0369928812699f3e4a71262b74"
+  },
+  "metrics_sha256_utf8_lf": {
+    "llm_historical_archive.json": "7bf123ed392938c5840024b54adb24e0ee594989dfacfc24669ad605a04aae7e",
+    "llm_historical_replay_checkpoint.json": "0ea79e19a833dbfedbb39079a78c2f9f0ec1cfa078b4409cbf0f628c64b48d52"
+  },
+  "data": "Historical matched cohort; 96 Train / 43 Dev, eight Dev texts in classification probe, Train-only prompt examples.",
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "input_scope": "prefiltered cohort and corpus; required local representations",
+    "threads": 3
+  },
+  "limits": "Small retrospective panel, provisional labels, no edits in the protector arm, historical loader was mixed before filtering.",
+  "replay_inputs_sha256": {
+    "cohort_train_dev.csv": "378e8c142d5d4b969b133c5ddd270cff54efb01f832c5f91b8e9a189ef21617e",
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+    "representations.jsonl": "1e9efe2e9ad80a9b1ef571bd68e15250cae233b17c12a947ab7d3877f87d7000"
+  }
+}

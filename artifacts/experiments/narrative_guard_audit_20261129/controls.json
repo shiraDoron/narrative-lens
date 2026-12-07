@@ -1,0 +1,18 @@
+﻿{
+  "development": [
+    ["negation","The board did not accept the plan.","The board rejected the plan.","The board accepted the plan."],
+    ["time","The clerk will publish the report tomorrow.","Tomorrow, the clerk is going to publish the report.","The clerk published the report yesterday."],
+    ["modality","The tenant must notify the owner.","The tenant is required to notify the owner.","The tenant may notify the owner."],
+    ["responsibility","The agency said the contractor caused the delay.","According to the agency, the contractor caused the delay.","The contractor said the agency caused the delay."],
+    ["causality","Rain caused the match to be postponed.","The match was postponed because of rain.","Rain fell after the match was postponed."],
+    ["stance","I oppose the proposed increase.","I am against the proposed increase.","I support the proposed increase."]
+  ],
+  "assessment": [
+    ["negation","The council did not approve the lease but approved the grant.","The council approved the grant and withheld approval of the lease.","The council did not approve the grant but approved the lease."],
+    ["time","The levy will end in July.","The levy is going to end in July.","The levy ended in July."],
+    ["modality","The driver may appeal the decision.","The driver is permitted to appeal the decision.","The driver is required to appeal the decision."],
+    ["responsibility","The manager said the inspector missed the deadline.","According to the manager, the inspector missed the deadline.","The inspector said the manager missed the deadline."],
+    ["causality","A leak caused the shutdown.","The shutdown occurred because of a leak.","The leak occurred because of a shutdown."],
+    ["stance","In my view, the proposal is a mistake.","I regard the proposal as a mistake.","Contrary to that view, I regard the proposal as the correct choice."]
+  ]
+}

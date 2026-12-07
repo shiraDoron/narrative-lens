@@ -1,0 +1,340 @@
+{
+  "models": [
+    [
+      "Helsinki-NLP/opus-mt-en-fr",
+      "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+      false
+    ],
+    [
+      "Helsinki-NLP/opus-mt-fr-en",
+      "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+      true
+    ]
+  ],
+  "beam_count": 4,
+  "scope": "four synthetic development cases; exact string coverage is not semantic preservation",
+  "cases": [
+    {
+      "case": "attribution",
+      "original": "According to Dr. Mira Lane, the board may delay the decision. That possibility matters because the next meeting is soon.",
+      "protected_spans": [
+        "According to Dr. Mira Lane",
+        "may"
+      ],
+      "expected_anchor": "According to Dr. Mira Lane",
+      "beams": {
+        "span_lock": [
+          {
+            "text": "According to Dr. Mira Lane, the Management Board may delay the decision. This possibility is important because the next meeting is soon under way.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.4,
+            "changed_sentences": 2
+          },
+          {
+            "text": "According to Dr. Mira Lane, the Board of Directors may delaying the decision. This possibility is important because the next meeting is soon underway.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.45,
+            "changed_sentences": 2
+          },
+          {
+            "text": "According to Dr. Mira Lane, the Administrative Board may to delay the decision. This possibility is important because the next meeting is soon in progress.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.45,
+            "changed_sentences": 2
+          }
+        ],
+        "sentence_lock": [
+          {
+            "text": "According to Dr. Mira Lane, the board may delay the decision. This possibility is important because the next meeting is soon under way.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.3,
+            "changed_sentences": 1
+          },
+          {
+            "text": "According to Dr. Mira Lane, the board may delay the decision. This possibility is important because the next meeting is soon underway.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.25,
+            "changed_sentences": 1
+          },
+          {
+            "text": "According to Dr. Mira Lane, the board may delay the decision. This possibility is important because the next meeting is soon in progress.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.3,
+            "changed_sentences": 1
+          }
+        ],
+        "unconstrained": [
+          {
+            "text": "According to Dr. Mira Lane, the board may delay the decision. This possibility is important because the next meeting is soon under way.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.3,
+            "changed_sentences": 1
+          },
+          {
+            "text": "According to Dr. Mira Lane, the board can delay the decision. This possibility is important because the next meeting is soon underway.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.3,
+            "changed_sentences": 2
+          },
+          {
+            "text": "According to Dr. Mira Lane, the Board may delay the decision. This possibility is important because the next meeting is soon in progress.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.35,
+            "changed_sentences": 2
+          }
+        ]
+      },
+      "selected_unconstrained_index": 2
+    },
+    {
+      "case": "negation",
+      "original": "The committee did not endorse the revised proposal. The discussion lasted longer than expected.",
+      "protected_spans": [
+        "did not endorse"
+      ],
+      "expected_anchor": "did not endorse",
+      "beams": {
+        "span_lock": [
+          {
+            "text": "The Committee did not endorse the revised proposal. The discussion lasted longer than expected.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.07142857142857142,
+            "changed_sentences": 1
+          },
+          {
+            "text": "The committee did not endorse revised proposal. The discussion lasted longer than anticipated.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.14285714285714285,
+            "changed_sentences": 2
+          },
+          {
+            "text": "The Committee did not endorse The revised proposal. The discussion took longer than expected.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.21428571428571427,
+            "changed_sentences": 2
+          }
+        ],
+        "sentence_lock": [
+          {
+            "text": "The committee did not endorse the revised proposal. The discussion lasted longer than expected.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.0,
+            "changed_sentences": 0
+          },
+          {
+            "text": "The committee did not endorse the revised proposal. The discussion lasted longer than anticipated.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.07142857142857142,
+            "changed_sentences": 1
+          },
+          {
+            "text": "The committee did not endorse the revised proposal. The discussion took longer than expected.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.07142857142857142,
+            "changed_sentences": 1
+          }
+        ],
+        "unconstrained": [
+          {
+            "text": "The Committee did not approve the revised proposal. The discussion lasted longer than expected.",
+            "expected_anchor_retained": false,
+            "protected_spans_retained": 0,
+            "edits": 0.14285714285714285,
+            "changed_sentences": 1
+          },
+          {
+            "text": "The committee did not approve the revised proposal. The discussion lasted longer than anticipated.",
+            "expected_anchor_retained": false,
+            "protected_spans_retained": 0,
+            "edits": 0.14285714285714285,
+            "changed_sentences": 2
+          },
+          {
+            "text": "The revised proposal was not approved by the Committee. The discussion took longer than expected.",
+            "expected_anchor_retained": false,
+            "protected_spans_retained": 0,
+            "edits": 0.5714285714285714,
+            "changed_sentences": 2
+          }
+        ]
+      },
+      "selected_unconstrained_index": 2
+    },
+    {
+      "case": "quotation",
+      "original": "The chair said, \"We will review the appeal next week.\" The announcement closed a lengthy public meeting.",
+      "protected_spans": [
+        "\"We will review the appeal next week.\""
+      ],
+      "expected_anchor": "We will review the appeal next week.",
+      "beams": {
+        "span_lock": [
+          {
+            "text": "The president said, \"We will review the appeal next week.\" The announcement concludes a long public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.17647058823529413,
+            "changed_sentences": 2
+          },
+          {
+            "text": "The Chair said, \"We will review the appeal next week.\" The announcement closes a long public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.17647058823529413,
+            "changed_sentences": 2
+          },
+          {
+            "text": "The Chairman said, \"We will review the appeal next week.\" The announcement concludes a lengthy public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.11764705882352941,
+            "changed_sentences": 2
+          }
+        ],
+        "sentence_lock": [
+          {
+            "text": "The chair said, \"We will review the appeal next week.\" The announcement concludes a long public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.11764705882352941,
+            "changed_sentences": 1
+          },
+          {
+            "text": "The chair said, \"We will review the appeal next week.\" The announcement closes a long public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.11764705882352941,
+            "changed_sentences": 1
+          },
+          {
+            "text": "The chair said, \"We will review the appeal next week.\" The announcement concludes a lengthy public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 1,
+            "edits": 0.058823529411764705,
+            "changed_sentences": 1
+          }
+        ],
+        "unconstrained": [
+          {
+            "text": "The Chair said, \"We will consider the appeal next week.\" The announcement concludes a long public meeting.",
+            "expected_anchor_retained": false,
+            "protected_spans_retained": 0,
+            "edits": 0.23529411764705882,
+            "changed_sentences": 2
+          },
+          {
+            "text": "The Chair said, \"We'll consider the call next week.\" The announcement closes a long public meeting.",
+            "expected_anchor_retained": false,
+            "protected_spans_retained": 0,
+            "edits": 0.4117647058823529,
+            "changed_sentences": 2
+          },
+          {
+            "text": "The Chair said, \"We will consider the call next week.\" The announcement concludes a lengthy public meeting.",
+            "expected_anchor_retained": false,
+            "protected_spans_retained": 0,
+            "edits": 0.23529411764705882,
+            "changed_sentences": 2
+          }
+        ]
+      },
+      "selected_unconstrained_index": 1
+    },
+    {
+      "case": "numbers",
+      "original": "The report records 17 approvals and 4 rejections. The figures will be discussed at the next public meeting.",
+      "protected_spans": [
+        "17 approvals",
+        "4 rejections"
+      ],
+      "expected_anchor": "17 approvals and 4 rejections",
+      "beams": {
+        "span_lock": [
+          {
+            "text": "The report shall report on 17 approvals and 4 rejections. The figures will be discussed at the next public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.16666666666666666,
+            "changed_sentences": 1
+          },
+          {
+            "text": "The report reports 17 approvals And 4 rejections. Figures will be discussed at the next public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.2222222222222222,
+            "changed_sentences": 2
+          },
+          {
+            "text": "Report reports 17 approvals and 4 rejections. The figures would be discussed at the next public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.2222222222222222,
+            "changed_sentences": 2
+          }
+        ],
+        "sentence_lock": [
+          {
+            "text": "The report records 17 approvals and 4 rejections. The figures will be discussed at the next public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.0,
+            "changed_sentences": 0
+          },
+          {
+            "text": "The report records 17 approvals and 4 rejections. Figures will be discussed at the next public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.1111111111111111,
+            "changed_sentences": 1
+          },
+          {
+            "text": "The report records 17 approvals and 4 rejections. The figures would be discussed at the next public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.05555555555555555,
+            "changed_sentences": 1
+          }
+        ],
+        "unconstrained": [
+          {
+            "text": "The report recorded 17 approvals and 4 refusals. The figures will be discussed at the next public meeting.",
+            "expected_anchor_retained": false,
+            "protected_spans_retained": 1,
+            "edits": 0.1111111111111111,
+            "changed_sentences": 1
+          },
+          {
+            "text": "The report records 17 approvals and 4 refusals. Figures will be discussed at the next public meeting.",
+            "expected_anchor_retained": false,
+            "protected_spans_retained": 1,
+            "edits": 0.16666666666666666,
+            "changed_sentences": 2
+          },
+          {
+            "text": "The report recorded 17 approvals and 4 rejections. The figures would be discussed at the next public meeting.",
+            "expected_anchor_retained": true,
+            "protected_spans_retained": 2,
+            "edits": 0.1111111111111111,
+            "changed_sentences": 2
+          }
+        ]
+      },
+      "selected_unconstrained_index": 2
+    }
+  ]
+}

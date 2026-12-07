@@ -1,0 +1,38 @@
+{
+  "full": {
+    "Original": {
+      "pair": 1.2969700641241342,
+      "cross_author": 1.2984409178388898,
+      "from_source": 0.0
+    },
+    "HistoricalA3": {
+      "pair": 1.0971120157670928,
+      "cross_author": 1.1027380963186246,
+      "from_source": 0.881366467238052
+    }
+  },
+  "author_phrase": {
+    "Original": {
+      "pair": 1.2969700641241342,
+      "cross_author": 1.2984409178388898,
+      "from_source": 0.0
+    },
+    "HistoricalA3": {
+      "pair": 1.1522226878354427,
+      "cross_author": 1.1562621286424113,
+      "from_source": 0.8909529513489811
+    }
+  },
+  "ngram": {
+    "Original": {
+      "pair": 1.2969700641241342,
+      "cross_author": 1.2984409178388898,
+      "from_source": 0.0
+    },
+    "HistoricalA3": {
+      "pair": 1.1301027616646135,
+      "cross_author": 1.1334723970456946,
+      "from_source": 0.8908688500814681
+    }
+  }
+}

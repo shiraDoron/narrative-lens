@@ -1,5 +1,79 @@
 # Narrative Lens: Meaning-Preserving Style Interventions and Unseen-Author Generalization
 
+Current preservation/release status is documented in
+[the integration closure remainder](docs/closure_remainder_20261207.md).
+The integration PR remains unmerged pending privacy, rights and unresolved
+artifact review.
+The [current local manifest](docs/local_artifact_current.md) reconciles the
+307-path source snapshot and records the scope of subsequent reviews. A
+[concrete publication path](docs/main_publication_path.md) addresses both the
+current tree and already-public history.
+
+The 23 inventoried source, key and per-text-audit paths are local-only, ignored
+and separately backed up; the two Train audits have aggregate-only published
+replacements. The [per-path dependencies](docs/privacy_path_dependencies.csv)
+and [recovery guide](docs/reproducibility.md#restricted-historical-inputs)
+describe remaining local requirements. Other publication questions and public
+history remain unresolved.
+Another AI agreement summary now retains only the count of duplicate groups;
+its previously tracked per-item identifiers remain in public history.
+Two external-Development summaries now also omit per-author details, with
+originals privately backed up; their historical Git versions remain public.
+
+## Research integration snapshot — 2026-12-07
+
+Start with the [final research status](FINAL_RESEARCH_STATUS_HE.md),
+[privacy and rights assessment](docs/privacy_rights_assessment.md), and
+[Test exposure assessment](docs/test_exposure_assessment.md).
+An earlier preparation manifest records 70 Test corpus records read and
+discarded before Train/Dev output; downstream model use is not established.
+
+The current integration combines the histories of the evaluation, semantic,
+noise and oracle research branches; it is **not yet a validated release**.
+The [experiment index](EXPERIMENT_INDEX.md), [integration report](docs/integration_report.md),
+[limitations](docs/known_limitations.md), [versions](docs/git_tags.md), and
+[reproduction guide](docs/reproducibility.md) are the current entry points.
+Historical sections below describe their own protocols and may no longer be the
+current next step. AI review is not human validation; the final Test remains closed.
+
+| Study | Dataset and evaluation | Result | Interpretation |
+| --- | --- | --- | --- |
+| Original and Fixed Template Soft | 96 Train sources, 9 authors, 24 held-author-pair folds | mean within-fold AUC .652 vs .711 | Descriptive comparison, not proof of meaning preservation |
+| Filled/missing fields | Same Train cohort, nested selection | mean within-fold AUC .689 | Predictive structure; real evidence versus extractor effect not separated |
+| Semantic mask audit | 30 Train texts, AI-marked spans | token F1 .523 vs matched-random mean .509 | AI reference is incomplete and not human gold |
+| Local LLM preservation controls | 6 synthetic cases, no corpus | 6/6 in two matching runs | Smoke test only; not real-pair accuracy |
+| AI workbook reconciliation | 106 labels; 40 Original/Few-Shot pairs | 40/106 label agreement; 36/40 pairs marked preserved | AI-vs-AI, partial prior exposure; not human validation or Fixed Template review |
+| Semantic Protector V2 coverage | 43 Development sources and their 43 Few-Shot rewrites | 0 edits; all 30 AI-panel evidence texts broadly protected | No demonstrated selectivity, classification gain, or human verification |
+| Fixed Template qualitative AI review | 8 sources, 16 Soft/Ultra pairs | 72/144 axis judgments agreed between two AI reviews | Partial prior exposure; small sample, no human gold |
+| Additional Train AI review | 3 more sources, 6 renderings, 39 field cells | Direct, inferred and unsupported field support distinguished | AI only, small sample; source evidence stays local |
+| V2 Train gate | 96 Train originals | 0 candidates; 96 abstentions; all 5,893 tokens protected | Wrapper-only candidate generator; no matched intervention |
+| Historical LLM aggregate replay | 8 Development sources, five arms | All archived aggregate F1 and accuracy values matched | Fresh representations; historical per-source and input equality unverified |
+| Combined method, linear classifier | 96 Train sources, nested LPAO | Macro-F1 .593; mean-fold AUC .683 vs Soft .711 and nested Content and Mask .718 | No consistent improvement; mask weight positive in 22/24 folds |
+| Combined prompt-level LLM pilot | 8 Train sources, one LPAO fold, local Qwen 0.5B | Combined macro-F1 .200 vs Original .365 | Very small local pilot; not the linear feature-weighting method |
+| Additional Fixed Template AI review | 3 Train sources, 6 renderings | Claim omission and meaning change in all six | Exploratory AI review, not human verification |
+| Paired rewrite QC | Historical 75-source Train cohort, automated paired checks | Joint preservation and style check: Style 39/75, Paraphrase 6/75 | Automated checks, not human verification or classification performance; split attribution not independently reverified |
+
+Use the [metrics registry](results/metrics_registry.csv) for the corresponding
+estimands; pooled AUC, mean within-fold AUC and LOAO results are not interchangeable.
+Publication and data-rights review and human adjudication remain open.
+The [Model 2 final intake](docs/algorithm_selection.md) imports reviewed code and
+aggregate findings from `7f22ac7`, not its Git ancestry: the original branch
+contains per-source prompt hashes in public history. They are omitted from the
+current aggregate and its publisher. The branch and tags remain as historical
+references; this does not remediate public history.
+The later [Fixed Template workbook](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md)
+remains local; its AI judgments are not human validation.
+
+The [Model 2 catalog](MODEL2_SEMANTIC_CATALOG.md), [workbook reconciliation](MODEL2_WORKBOOK_RECONCILIATION.md)
+and [V2 diagnostic](artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md)
+record the latest archived follow-ups. Historical human-validation descriptions
+below are reported as originally documented; annotator provenance has not been
+independently verified in this integration.
+The Fixed Template report also discloses an initial development pass streaming
+a mixed archive containing records outside the permitted split; the final
+workflow was regenerated from prefiltered inputs. Whether that pass opened
+final Test records has not been independently established.
+
 ## Repository workflow (Production policy)
 
 - `main` is the stable, public Production branch and the source of truth.
@@ -124,3 +198,19 @@ The smoke test above only confirms the pipeline runs. For setup, all `--model`/`
 ## Current bylined-opinion study
 
 The active follow-up asks whether a targeted edit can reduce a model's reliance on presentation cues while preserving claim, stance and attribution. The 209-source historical Few-Shot experiment and the later Controlled Few-Shot pilot are separate from the legacy seven-label study. The current reproducibility map records metrics, comparison groups, limitations, failed experiments and which inputs are required locally. See [research workflow](docs/research_workflow.md).
+
+The matched Train-only author-pair evaluation, historical experiment inventory, and reproduction instructions are linked from the [experiment index](EXPERIMENT_INDEX.md).
+
+## Template structure study
+
+The matched Train ablation compares field presence, extracted text, ordering,
+length, lexical frequency, and source-grounded evidence. The historical
+predictions are reused unchanged. [Hebrew report](results/template_structure/REPORT_HE.md) · [Reproduction](docs/template_structure.md)
+
+## Structural Shortcut Bias
+
+The Train-only follow-up measures field-fill associations with authors, narrative labels and decisions. It includes the preservation audit and local Model 2 annotation export. [Experiment index](EXPERIMENT_INDEX.md#structural-shortcut-bias-follow-up) ? [Reproduction](docs/structural_shortcut.md)
+
+The prototype measures both narrative classification and field-fill recovery. [Comparison](results/structural_shortcut/NEUTRALIZATION_HE.md) ? [Algorithm](ALGORITHM_HE.md)
+
+The extractor pilot tests prompt and model changes on paired Train sources. [Extractor results](results/structural_shortcut/EXTRACTOR_HE.md) ? [Literature](docs/structural_shortcut_literature_HE.md)

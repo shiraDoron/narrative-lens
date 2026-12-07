@@ -1,0 +1,33 @@
+{
+  "experiment_id": "structural-neutralization-v1",
+  "date": "2026-12-07",
+  "base_commit": "7c496e1f6d5d4da9f858c68ded71b9a7bf113930",
+  "code": "experiments/structural_shortcut/probe.py",
+  "code_sha256_utf8_lf": {
+    "experiments/structural_shortcut/probe.py": "15602642289579dc62d8113cbac44e591418086a9e4d95c92f73458150df58af",
+    "experiments/structural_shortcut/common.py": "a91c04c311fd03237e85f1213501b63828d2931011ee5e7b059e6c27c8260d76",
+    "experiments/structural_shortcut/manifest.py": "52008c72f3ae66d347e879386cf949e7a7415ca04ccde8bbe7977e2a14b09967",
+    "src/neutralization/structural_shortcut.py": "94c1c103951034e3196cc4155d608b7e719792c0494bb66399c3929741c91dcf",
+    "src/neutralization/template_structure.py": "c0a5172b38c06441b26070988daefa2ed1838eb8b7e036625f9d1be2acadc3cc"
+  },
+  "dataset": "historical sanitized matched Train/Dev handoff; analysis Train only",
+  "data_sha256": {
+    "corpus.jsonl": "98ada86afb2eddcfe37fcb8986d8a2e2eacd7c4b8cf36b5174bef01ba77d9562",
+    "corpus.manifest.json": "c0e1295ff3162f98c97fc8df807cfefa28e2d34ded6ecc0595ca85c05be8fb60",
+    "cohort_train_dev.csv": "378e8c142d5d4b969b133c5ddd270cff54efb01f832c5f91b8e9a189ef21617e",
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+    "predictions.json": "a7ba4ad241054c68e7df47416ff82d57b108abdcc2dacad72c3c1fbdaa30e472",
+    "representations.jsonl": "1e9efe2e9ad80a9b1ef571bd68e15250cae233b17c12a947ab7d3877f87d7000"
+  },
+  "configuration": "24 LPAO; C=1 balanced liblinear; word TF-IDF ngrams 1-2 min_df=2; lambda=.5/1; dropout=.25 x4; seed=7",
+  "limits": "Small descriptive cohort; linear/RBF probes cannot bound all possible recovery methods",
+  "metrics": {
+    "neutralization.json": "a2cea486bc03fe7371ad882323e50fc1453722f27c34565057b1d4d09d53e202"
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0"
+  }
+}

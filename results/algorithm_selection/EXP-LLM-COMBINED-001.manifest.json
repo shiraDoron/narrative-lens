@@ -1,0 +1,96 @@
+{
+  "experiment_id": "EXP-LLM-COMBINED-001",
+  "date": "2026-12-07",
+  "code_commit": "a56c740cc8261447cb75cd9494cd22a3a9366596",
+  "code_sha256_utf8_lf": {
+    "experiments/algorithm_selection/run_llm_pilot.py": "d578d57f75f6059f9878c4c5df450de6aef247a9ea2b3f993337b879779fb181",
+    "experiments/algorithm_selection/prompts/llm_combined_pilot.txt": "8a897d0e34b1d2252e694f2b20edcaa2b48e6978e2886a4642555fff128eef80"
+  },
+  "data_sha256": "02b4b7273d2e9a82e2e1daaaf70040c680cad496eeb6c81daa6cd1e63fbd8ae2",
+  "model": {
+    "family": "Qwen 2.5 0.5B Instruct Q8_0 (local GGUF)",
+    "model_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+    "server_sha256": "cc3a6ec4d181bd35c7edbabfdb76d8a17f555e3ef648d3196688b4d6f2ab47b0"
+  },
+  "runtime": {
+    "server": "llama.cpp llama-server 0.7.0-dev build 11887 commit 6050b467c",
+    "threads": 4,
+    "context": 8192,
+    "temperature": 0,
+    "seed": 20261207,
+    "constrained_labels": true
+  },
+  "prompt_sha256": "8a897d0e34b1d2252e694f2b20edcaa2b48e6978e2886a4642555fff128eef80",
+  "result": {
+    "path": "results/algorithm_selection/llm_combined_pilot.json",
+    "sha256": "56eccedb2c898e7fce3dc3f32c8c03b539843caa96290c6a75c48c825b30bdaa",
+    "sha256_normalization": "UTF-8 bytes with CRLF normalized to LF",
+    "historical_sha256_before_privacy_filter": "7c84a11bb8c9faed167da82ecc25eb9ec4d6ce59370dd0d7eba2f23c66fbb3da",
+    "privacy_filter": "Per-source input prompt hashes omitted; all other historical fields retained unchanged."
+  },
+  "report_sha256": "c6b778b9a5fb343608491e14f2fb41d8ea546fa7777c303433d3bfd99a75c1cb",
+  "private_outputs_sha256": {
+    "prompts": "52469cc11bf50170aac39501f8b399cdcf43cd64efb6d3dbca6a5e280e209d4e",
+    "predictions": "79bd367d7ba1948149ea936f316f83c4d2f9199d88f33d2e0dbe5214fb3ae2b6"
+  },
+  "protocol": "one deterministic outer fold from existing Train only; eight hash-selected sources; no Dev/Test",
+  "fold": 0,
+  "arms": {
+    "Original": {
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.36507936507936506
+    },
+    "Few-Shot": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Fixed Template Soft": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Evidence Only": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Field Values Only": {
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.36507936507936506
+    },
+    "Content and Mask": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Combined Method": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    }
+  },
+  "representation_hash_counts": {
+    "Original": 8,
+    "Few-Shot": 8,
+    "Fixed Template Soft": 8,
+    "Evidence Only": 8,
+    "Field Values Only": 8,
+    "Content and Mask": 8,
+    "Combined Method": 8
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scikit_learn": "1.9.0"
+  },
+  "limits": [
+    "Prompt-level portability pilot, not the same feature-weighting operation used by the linear classifier.",
+    "Eight sources from one author-held-out fold cannot establish a stable ranking.",
+    "The 0.5B quantized local model is a low-capacity proxy; no paid service or external API was used.",
+    "Anchored excerpts are lexical source spans, not validated semantic claims."
+  ],
+  "current_publisher_sha256_utf8_lf": "661c04d5b4026b2c35ebd8fe41fd6ea255e957737c5410c5d1221f572d4f2eab"
+}

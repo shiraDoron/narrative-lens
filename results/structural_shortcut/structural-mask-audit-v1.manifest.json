@@ -1,0 +1,39 @@
+{
+  "experiment_id": "structural-mask-audit-v1",
+  "date": "2026-12-07",
+  "base_commit": "7c496e1f6d5d4da9f858c68ded71b9a7bf113930",
+  "code": "experiments/structural_shortcut/audit.py",
+  "code_sha256_utf8_lf": {
+    "experiments/structural_shortcut/audit.py": "bfbf4f583eb5a3b5f7696fc05818744ace5bd9b43a3688fbc8d7d0765a2edfc3",
+    "experiments/structural_shortcut/common.py": "a91c04c311fd03237e85f1213501b63828d2931011ee5e7b059e6c27c8260d76",
+    "experiments/structural_shortcut/manifest.py": "52008c72f3ae66d347e879386cf949e7a7415ca04ccde8bbe7977e2a14b09967",
+    "src/neutralization/structural_shortcut.py": "94c1c103951034e3196cc4155d608b7e719792c0494bb66399c3929741c91dcf",
+    "src/neutralization/template_structure.py": "c0a5172b38c06441b26070988daefa2ed1838eb8b7e036625f9d1be2acadc3cc"
+  },
+  "dataset": "historical sanitized matched Train/Dev handoff; analysis Train only",
+  "data_sha256": {
+    "corpus.jsonl": "98ada86afb2eddcfe37fcb8986d8a2e2eacd7c4b8cf36b5174bef01ba77d9562",
+    "corpus.manifest.json": "c0e1295ff3162f98c97fc8df807cfefa28e2d34ded6ecc0595ca85c05be8fb60",
+    "cohort_train_dev.csv": "378e8c142d5d4b969b133c5ddd270cff54efb01f832c5f91b8e9a189ef21617e",
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+    "predictions.json": "a7ba4ad241054c68e7df47416ff82d57b108abdcc2dacad72c3c1fbdaa30e472"
+  },
+  "configuration": "96 Train; 9 authors; 24 LPAO; closed-set author probe with stratified 5-fold; C=1; threshold=.5; seed=7",
+  "limits": "Provisional labels; author/label/topic confounding; overlapping folds; lexical overlapping topic buckets",
+  "metrics": {
+    "audit.json": "d2a12403645a402f78561456e5fcfb5af80ad12a164fc3ed4cf4436ae743fb83"
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0"
+  },
+  "publication_replacements": {
+    "scope": "Current code and result omit per-author details; original hashes describe the historical run.",
+    "sha256_utf8_lf": {
+      "experiments/structural_shortcut/audit.py": "b4693c04a6570ca31aa54d30474fd4b3a085d830e58dd30f16f99f02617f60a6",
+      "results/structural_shortcut/audit.json": "7a884932bf72c5dd74973f374209d5ad01402565dd816049e15b0d7bb374e44b"
+    }
+  }
+}

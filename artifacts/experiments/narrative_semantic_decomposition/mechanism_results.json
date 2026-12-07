@@ -1,0 +1,40 @@
+{
+  "occlusion": {
+    "error": {
+      "quoted": {
+        "n": 10,
+        "flips": 1,
+        "mean_abs_logit_delta": 0.014060907209184214
+      },
+      "near_scope_cue": {
+        "n": 9,
+        "flips": 0,
+        "mean_abs_logit_delta": 0.013300010175594089
+      },
+      "other": {
+        "n": 23,
+        "flips": 3,
+        "mean_abs_logit_delta": 0.025291878393133044
+      }
+    },
+    "correct": {
+      "quoted": {
+        "n": 2,
+        "flips": 0,
+        "mean_abs_logit_delta": 0.012208215103765078
+      },
+      "near_scope_cue": {
+        "n": 4,
+        "flips": 0,
+        "mean_abs_logit_delta": 0.007266646916234545
+      },
+      "other": {
+        "n": 20,
+        "flips": 2,
+        "mean_abs_logit_delta": 0.024809274772364675
+      }
+    }
+  },
+  "harmed": 0,
+  "corrected_count": 6
+}

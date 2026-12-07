@@ -57,6 +57,7 @@ selenium==4.46.0              # build_twitter_dataset.py
 webdriver-manager==4.1.2      # build_twitter_dataset.py (Microsoft Edge driver)
 
 # --- Development / CI tooling ----------------------------------------------------------------
+openpyxl==3.1.5              # workbook creation and reconciliation tests
 pytest==9.1.1                 # tests/ suite
 ruff==0.16.6                  # lint/format check (see .github/workflows/ci.yml)
 

@@ -1,0 +1,188 @@
+{
+  "experiment_id": "EXP-ALG-COMBINED-001",
+  "date": "2026-12-07",
+  "execution_code_commit": "da1e634171fb4736deb9ce77475611ebd7ec3e4d",
+  "code_sha256_utf8_lf": {
+    "experiments/algorithm_selection/prepare_train_only.py": "ed62aaebead34e32cd1c39ba14abf608f1d2cafc670903045b95ca826ffc680c",
+    "experiments/algorithm_selection/run_nested.py": "c298f85376d5f49aebba99c608d4ac67614cb164c5ca0403151738b954f123d7",
+    "configs/algorithm_selection_combined.json": "117c53ffa74f6fdf00ffcf8157bb394e0269c8737b07b148e3479fe94f8f57a9",
+    "src/neutralization/semantic_decomposition/anchored_evidence.py": "ec7505f4e5241ce60663e96e245f79d14e4cf6a6ba365f1c9e67022cc4cd64bb",
+    "src/neutralization/semantic_decomposition/semantic_mask.py": "6f7133847e0096b44156d7a7925118b1f134731d3dfb4c72420b041131d2abe6",
+    "src/neutralization/noise_detection/feature_noise_v3.py": "9dab138b4b22c342a47dfbb22edb36ce0ed0c002ec807d23ea424e0fcd546451",
+    "src/neutralization/data/loader.py": "f33249ad2d8261bc6c296a0c7dc5f1da176bd0f43b8bf34b5ee4e7c495660fd2",
+    "src/neutralization/models/linear.py": "3c5e09722ce320952fed4964508c9f82c66d2ddfa0d48cab8be21338cc41554e",
+    "src/neutralization/evaluation/metrics.py": "6e8a25c4e9907630513e653c3b76ac79b4357d734a78c38102557b4feb4c9832",
+    "src/neutralization/template_structure.py": "c0a5172b38c06441b26070988daefa2ed1838eb8b7e036625f9d1be2acadc3cc"
+  },
+  "configuration": {
+    "path": "configs/algorithm_selection_combined.json",
+    "sha256": "117c53ffa74f6fdf00ffcf8157bb394e0269c8737b07b148e3479fe94f8f57a9"
+  },
+  "data": {
+    "description": "96-source Train-only joined export; text-bearing CSV local and ignored",
+    "split": "train",
+    "sources": 96,
+    "sha256": "02b4b7273d2e9a82e2e1daaaf70040c680cad496eeb6c81daa6cd1e63fbd8ae2",
+    "manifest_sha256": "b85c6edf173df3730ddacdcf9e6208c05768e3c944b950986201a42c834c319b"
+  },
+  "protocol": {
+    "outer": "24 Leave-Pair-of-Authors-Out folds",
+    "inner": "LPAO within every outer fit partition",
+    "selection_metric": "pooled inner macro-F1; Brier tie-break",
+    "selection_scope": "Train only",
+    "classifier_C": 1.0,
+    "combined_strength": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "noise_quantiles": [
+      0.75,
+      0.9
+    ],
+    "mask_weights": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "seed": 7,
+    "development_used": false,
+    "test_access": false
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scikit_learn": "1.9.0"
+  },
+  "results": {
+    "aggregate": "results/algorithm_selection/combined_method_nested_fold_auc.json",
+    "sha256": "de99896141ab6ca73c009d803883dac18c26d19adbc9da2ffdfe4f5113c1a570",
+    "report": "results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md",
+    "report_sha256": "c6b778b9a5fb343608491e14f2fb41d8ea546fa7777c303433d3bfd99a75c1cb"
+  },
+  "metrics_summary": {
+    "Original": {
+      "macro_f1": 0.4800486349065989,
+      "roc_auc": 0.49869565217391304,
+      "mean_fold_auc": 0.6524581520818468,
+      "accuracy": 0.4895833333333333,
+      "brier": 0.25333720609366983,
+      "fold_auc_count": 24
+    },
+    "Few-Shot": {
+      "macro_f1": 0.5831524099001303,
+      "roc_auc": 0.5465217391304348,
+      "mean_fold_auc": 0.6485326263992078,
+      "accuracy": 0.5833333333333334,
+      "brier": 0.250003882160897,
+      "fold_auc_count": 24
+    },
+    "Fixed Template Soft": {
+      "macro_f1": 0.5414676508901433,
+      "roc_auc": 0.5934782608695652,
+      "mean_fold_auc": 0.7112931401594285,
+      "accuracy": 0.5416666666666666,
+      "brier": 0.24483522094734467,
+      "fold_auc_count": 24
+    },
+    "Evidence Only": {
+      "macro_f1": 0.4991304347826087,
+      "roc_auc": 0.44999999999999996,
+      "mean_fold_auc": 0.5966595561311302,
+      "accuracy": 0.5,
+      "brier": 0.2575731080876349,
+      "fold_auc_count": 24
+    },
+    "Field Values Only": {
+      "macro_f1": 0.5461242440901595,
+      "roc_auc": 0.5708695652173913,
+      "mean_fold_auc": 0.6879144007101168,
+      "accuracy": 0.5520833333333334,
+      "brier": 0.24570406443522855,
+      "fold_auc_count": 24
+    },
+    "Content and Mask": {
+      "macro_f1": 0.6039947894051237,
+      "roc_auc": 0.6378260869565218,
+      "mean_fold_auc": 0.7339113883091665,
+      "accuracy": 0.6041666666666666,
+      "brier": 0.23547330478030246,
+      "fold_auc_count": 24
+    },
+    "Combined Method": {
+      "macro_f1": 0.5012711396042887,
+      "roc_auc": 0.48739130434782607,
+      "mean_fold_auc": 0.6383138954896734,
+      "accuracy": 0.5104166666666666,
+      "brier": 0.25404531142132464,
+      "fold_auc_count": 24
+    },
+    "nested|Original": {
+      "macro_f1": 0.4800486349065989,
+      "roc_auc": 0.49869565217391304,
+      "mean_fold_auc": 0.6524581520818468,
+      "accuracy": 0.4895833333333333,
+      "brier": 0.25333720609366983,
+      "fold_auc_count": 24
+    },
+    "nested|Few-Shot": {
+      "macro_f1": 0.5831524099001303,
+      "roc_auc": 0.5465217391304348,
+      "mean_fold_auc": 0.6485326263992078,
+      "accuracy": 0.5833333333333334,
+      "brier": 0.250003882160897,
+      "fold_auc_count": 24
+    },
+    "nested|Fixed Template Soft": {
+      "macro_f1": 0.5414676508901433,
+      "roc_auc": 0.5934782608695652,
+      "mean_fold_auc": 0.7112931401594285,
+      "accuracy": 0.5416666666666666,
+      "brier": 0.24483522094734467,
+      "fold_auc_count": 24
+    },
+    "nested|Evidence Only": {
+      "macro_f1": 0.4991304347826087,
+      "roc_auc": 0.44999999999999996,
+      "mean_fold_auc": 0.5966595561311302,
+      "accuracy": 0.5,
+      "brier": 0.2575731080876349,
+      "fold_auc_count": 24
+    },
+    "nested|Field Values Only": {
+      "macro_f1": 0.5461242440901595,
+      "roc_auc": 0.5708695652173913,
+      "mean_fold_auc": 0.6879144007101168,
+      "accuracy": 0.5520833333333334,
+      "brier": 0.24570406443522855,
+      "fold_auc_count": 24
+    },
+    "nested|Content and Mask": {
+      "macro_f1": 0.5833333333333334,
+      "roc_auc": 0.6334782608695653,
+      "mean_fold_auc": 0.717946305937834,
+      "accuracy": 0.5833333333333334,
+      "brier": 0.2363899926282433,
+      "fold_auc_count": 24
+    },
+    "nested|Combined Method": {
+      "macro_f1": 0.5933528836754643,
+      "roc_auc": 0.6169565217391304,
+      "mean_fold_auc": 0.6829206560584437,
+      "accuracy": 0.59375,
+      "brier": 0.24293707487449137,
+      "fold_auc_count": 24
+    }
+  },
+  "private_outputs_sha256": {
+    "local/algorithm_selection/run2/nested_predictions.jsonl": "3f0e60604345d020c0b3709765865b2096dd2c4875fd91bc430d54ec9f815e06",
+    "local/algorithm_selection/run2/nested_fold_predictions.jsonl": "7ffe6ed1692be54db5d15708a58d1af1d2dc5e2bb43367a3838e3ed39951ca41"
+  },
+  "limits": [
+    "96 provisional Train labels; nine authors",
+    "One seed; no confidence intervals",
+    "Pooled AUC and mean-fold AUC are different estimands",
+    "Mask predictability is not causal evidence",
+    "Lexical anchoring is incomplete and not semantic entailment"
+  ]
+}

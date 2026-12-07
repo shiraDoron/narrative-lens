@@ -1,0 +1,24 @@
+path,category,in_origin_main,in_integration_before_cleanup,in_remote_history,rights_or_sensitivity
+artifacts/experiments/author_style_controlled_20261026/human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/chatgpt_style_rewrite_30_20261102/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/data_completion_20261109/PRIVATE_SPLIT_AND_LABEL_KEY_75.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/data_expansion_plan_20261117/LABEL_STARTER_PRIVATE_KEY_119.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/human_validation_final_20261117/COORDINATOR_PRIVATE_KEY.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/minimal_followup_20261117/LABEL_97_PRIVATE_KEY.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/minimal_followup_20261117/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/minimal_meaning_v1_20261117/HUMAN_REVIEW_KEY.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/minimal_meaning_v1_20261117/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/style_intervention_v2_20261026/human_labels_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/style_intervention_v2_20261026/normalized_screen/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/style_intervention_v2_20261026/semantic_repair_debug_subset_20261102/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_v3_30_20261102/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/train_collection_v2_20261117/PRIVATE_REVIEW_KEY.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+artifacts/experiments/verified_human_style_followup_20261026/rewrite_human_review_key.csv,review_key,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+data/raw/gemini_natural_dataset.csv,raw_data,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+data/raw/gpt_natural_dataset.csv,raw_data,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+data/raw/telegram_natural_dataset.csv,raw_data,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+data/raw/twitter_natural_dataset.csv,raw_data,yes,yes,yes,local only; verified opaque backup; SHA-256 in private backup manifest
+results/semantic_audit/semantic_audit_metrics.json,per_text_audit_metadata,no,yes,yes,local only; verified backup; aggregate results/semantic_audit/semantic_audit_aggregate.json
+results/semantic_evidence_recheck.json,per_text_audit_metadata,no,yes,yes,local only; verified backup; aggregate results/semantic_evidence_recheck_aggregate.json

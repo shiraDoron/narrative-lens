@@ -1,0 +1,29 @@
+{
+  "experiment_id": "EXP-ALG-COMBINED-001",
+  "artifact_stage": "pooled-estimand preliminary run; superseded by the fold-AUC rerun",
+  "date": "2026-12-07",
+  "code_commit": "b44bcb492b6ad8ae4d0bed47c9e37264d7ed2ac4",
+  "code_sha256_utf8_lf": {
+    "experiments/algorithm_selection/run_nested.py": "8983e60b6e15a43b3f6a6202371cbc2c52b87a73fbe80c63c73be54d4f374c41"
+  },
+  "configuration": {
+    "path": "configs/algorithm_selection_combined.json",
+    "sha256": "117c53ffa74f6fdf00ffcf8157bb394e0269c8737b07b148e3479fe94f8f57a9"
+  },
+  "data": {
+    "description": "96-source Train-only derived join; source-bearing CSV stays local and ignored",
+    "sha256": "02b4b7273d2e9a82e2e1daaaf70040c680cad496eeb6c81daa6cd1e63fbd8ae2"
+  },
+  "data_manifest_sha256": "b85c6edf173df3730ddacdcf9e6208c05768e3c944b950986201a42c834c319b",
+  "result": {
+    "path": "results/algorithm_selection/combined_method_nested_pooled_preliminary.json",
+    "sha256": "a8c4288362386712e3decdb5412030680228548023fd680354ae872ef97c71fb"
+  },
+  "protocol": "24 outer LPAO folds on Train; nested inner LPAO selects combined strength, noise quantile and mask weight; no Dev/Test",
+  "estimand": "Per-source probabilities averaged across overlapping outer folds; AUC is pooled averaged OOF AUC, not mean fold AUC",
+  "limits": [
+    "This preliminary result does not include fold-wise AUC",
+    "AUC is not directly comparable to Model 1 mean-fold AUC until recalculated",
+    "No Test records used"
+  ]
+}

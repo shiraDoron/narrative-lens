@@ -1,0 +1,167 @@
+{
+  "train": {
+    "split": "train",
+    "n_rows": 96,
+    "n_authors": 9,
+    "label_counts": {
+      "Left-wing": 50,
+      "Right-wing": 46
+    },
+    "chi2": 86.38330434782608,
+    "chi2_p": 2.515648457231068e-15,
+    "cramers_v": 0.948591633400022,
+    "permutation_p_cramers_v": 0.0001999600079984003,
+    "mutual_information_bits": 0.897606611013807,
+    "author_only_loao": {
+      "pooled_auc": 0.27886394473911436,
+      "pooled_accuracy_at_0.5": 0.34509803921568627,
+      "n_folds": 24,
+      "folds_with_single_label_training_data": 0,
+      "folds": [
+        {
+          "train_right_rate": 0.42105263157894735,
+          "n_test": 20
+        },
+        {
+          "train_right_rate": 0.3888888888888889,
+          "n_test": 24
+        },
+        {
+          "train_right_rate": 0.49230769230769234,
+          "n_test": 31
+        },
+        {
+          "train_right_rate": 0.48484848484848486,
+          "n_test": 30
+        },
+        {
+          "train_right_rate": 0.4155844155844156,
+          "n_test": 19
+        },
+        {
+          "train_right_rate": 0.42857142857142855,
+          "n_test": 19
+        },
+        {
+          "train_right_rate": 0.525,
+          "n_test": 16
+        },
+        {
+          "train_right_rate": 0.4567901234567901,
+          "n_test": 15
+        },
+        {
+          "train_right_rate": 0.47619047619047616,
+          "n_test": 12
+        },
+        {
+          "train_right_rate": 0.3972602739726027,
+          "n_test": 23
+        },
+        {
+          "train_right_rate": 0.5,
+          "n_test": 30
+        },
+        {
+          "train_right_rate": 0.4925373134328358,
+          "n_test": 29
+        },
+        {
+          "train_right_rate": 0.4230769230769231,
+          "n_test": 18
+        },
+        {
+          "train_right_rate": 0.6086956521739131,
+          "n_test": 27
+        },
+        {
+          "train_right_rate": 0.6,
+          "n_test": 26
+        },
+        {
+          "train_right_rate": 0.42857142857142855,
+          "n_test": 19
+        },
+        {
+          "train_right_rate": 0.5185185185185185,
+          "n_test": 15
+        },
+        {
+          "train_right_rate": 0.45,
+          "n_test": 16
+        },
+        {
+          "train_right_rate": 0.5285714285714286,
+          "n_test": 26
+        },
+        {
+          "train_right_rate": 0.547945205479452,
+          "n_test": 23
+        },
+        {
+          "train_right_rate": 0.5211267605633803,
+          "n_test": 25
+        },
+        {
+          "train_right_rate": 0.5405405405405406,
+          "n_test": 22
+        },
+        {
+          "train_right_rate": 0.45121951219512196,
+          "n_test": 14
+        },
+        {
+          "train_right_rate": 0.47058823529411764,
+          "n_test": 11
+        }
+      ]
+    }
+  },
+  "dev": {
+    "split": "dev",
+    "n_rows": 43,
+    "n_authors": 4,
+    "label_counts": {
+      "Left-wing": 22,
+      "Right-wing": 21
+    },
+    "chi2": 24.26045327221798,
+    "chi2_p": 2.2039693391854188e-05,
+    "cramers_v": 0.7511302069055668,
+    "permutation_p_cramers_v": 0.0001999600079984003,
+    "mutual_information_bits": 0.5453543487781473,
+    "author_only_loao": {
+      "pooled_auc": 0.2587782587782588,
+      "pooled_accuracy_at_0.5": 0.32558139534883723,
+      "n_folds": 6,
+      "folds_with_single_label_training_data": 0,
+      "folds": [
+        {
+          "train_right_rate": 0.26666666666666666,
+          "n_test": 28
+        },
+        {
+          "train_right_rate": 0.2222222222222222,
+          "n_test": 16
+        },
+        {
+          "train_right_rate": 0.45454545454545453,
+          "n_test": 21
+        },
+        {
+          "train_right_rate": 0.5238095238095238,
+          "n_test": 22
+        },
+        {
+          "train_right_rate": 0.9375,
+          "n_test": 27
+        },
+        {
+          "train_right_rate": 0.6071428571428571,
+          "n_test": 15
+        }
+      ]
+    }
+  },
+  "note": "Author-only predictor uses training-fold Right-rates only. Dev is reported separately and never used to choose anything."
+}

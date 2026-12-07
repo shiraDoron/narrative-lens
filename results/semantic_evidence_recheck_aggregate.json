@@ -1,0 +1,50 @@
+{
+  "experiment_id": "EXP-SEM-002-RECHECK",
+  "annotation": "GPT-6.2 AI span marking; not human validation",
+  "n_marked_spans": 94,
+  "n_roles": {
+    "Narrative evidence": 66,
+    "Stylistic": 16,
+    "Topical": 8,
+    "Ambiguous": 4
+  },
+  "n_texts_evaluated": 30,
+  "offset_or_text_errors": 0,
+  "unresolved_or_missing_cues": 0,
+  "protector_vs_narrative_evidence": {
+    "precision": 0.44529540481400437,
+    "recall": 0.5383597883597884,
+    "f1": 0.4874251497005988,
+    "tp": 407,
+    "fp": 507,
+    "fn": 349
+  },
+  "token_coverage_protected": 0.5103294249022893,
+  "narrative_token_protection_rate": 0.5383597883597884,
+  "narrative_span_hit_rate": 0.5454545454545454,
+  "style_token_protection_rate": 0.5494505494505495,
+  "random_coverage_matched": {
+    "precision": {
+      "mean": 0.41683807439824944,
+      "p05": 0.40366520787746174,
+      "p95": 0.4299781181619256
+    },
+    "recall": {
+      "mean": 0.5039550264550264,
+      "p05": 0.48802910052910053,
+      "p95": 0.5198412698412699
+    },
+    "f1": {
+      "mean": 0.45627544910179635,
+      "p05": 0.4418562874251497,
+      "p95": 0.47065868263473054
+    },
+    "style_protection_rate": {
+      "mean": 0.4371428571428572,
+      "p05": 0.38461538461538464,
+      "p95": 0.4835164835164835
+    }
+  },
+  "reps": 200,
+  "seed": 20260101
+}
