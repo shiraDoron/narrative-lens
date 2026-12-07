@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-FIXED-CODEX-TRAIN-004",
+  "status": "partial exploratory qualitative AI review",
+  "reviewer": "AI assistant; not human validation",
+  "split": "train",
+  "input_export_sha256": "47d7caeee7ee55996140e9fb3c7a85fadb2ce3cc7bdfd076f9ccc01914fbc314",
+  "selection": "Ranks 5-7 of the EXP-FIXED-PAIR-002 Train SHA-256 source ordering",
+  "sources": 3,
+  "renderings": 6,
+  "field_cells": 39,
+  "field_support_counts": {
+    "direct": 12,
+    "unclear": 1,
+    "partly_direct": 7,
+    "partly_inferred": 1,
+    "reasonable_inference": 5,
+    "empty": 8,
+    "unsupported": 5
+  },
+  "limits": [
+    "One AI reviewer; no independent human adjudication.",
+    "Previously familiar research context limits blinding.",
+    "Small deterministic sample; counts are not a population estimate.",
+    "All decisions and exact quotations remain local; no per-source text is published.",
+    "Classifiers and their predictions were not displayed before the review."
+  ]
+}

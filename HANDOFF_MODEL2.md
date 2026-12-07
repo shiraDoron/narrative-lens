@@ -2,6 +2,26 @@
 
 Snapshot dated 2026-12-07. Model 1 owns integration. The three research branches remain available independently.
 
+## Train follow-up for Model 1
+
+`EXP-SEM-V2-TRAIN-GATE-005` found zero V2 wrapper candidates in 96 verified
+Train originals, with all 5,893 word tokens protected and 96 abstentions.
+This identifies a candidate-generation limitation; it does not demonstrate
+that real safe noise does not exist. `EXP-FIXED-CODEX-TRAIN-004` adds direct AI
+review of six renderings and 39 field cells for three previously unreviewed Train
+sources, without showing classifier predictions. Quotes, offsets, decisions and
+the updated workbook copy remain local. See
+`artifacts/experiments/narrative_semantic_decomposition/advanced/TRAIN_RESEARCH_FOLLOWUP.md`.
+No new human validation, held-out evaluation or complete LLM replay is claimed.
+The historical representation cache remains unverified for split provenance.
+The revised replay used separate Train and Dev files made from the
+fingerprinted prefiltered handoff and recomputed selected representations
+without opening the cache. All five arms completed and matched archived
+aggregate Macro-F1 and accuracy on eight Dev sources; `changed_inputs=0`.
+Fresh representation equality to the historical cache and per-source prediction
+equality are unverified. Report aggregate agreement, not full exact replay.
+See `artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md`.
+
 | Branch | Research tip for intake | What it supplies |
 | --- | --- | --- |
 | `research/semantic-narrative` | `1c307c6` | Semantic decomposition, mechanisms, external probes, protection adapter and the historical catalog. |
@@ -27,7 +47,7 @@ Snapshot dated 2026-12-07. Model 1 owns integration. The three research branches
 | `EXP-LBL-WORKBOOK-003` | Use `MODEL2_WORKBOOK_RECONCILIATION.md`, `experiments/neutralization/reconcile_labeling_workbook.py` and `results/workbook_reconciliation.manifest.json` on the oracle branch. Provides key verification, narrative and preservation agreement, span adoption and incomplete-annotation coverage. |
 | `EXP-SEM-V2-003`, `EXP-LLM-PILOT-002`, `EXP-SEM-V2-DEV-004` | See [Protector V2](artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md). Exact six-case synthetic replay. Zero edits across 43 Original and 43 Few-Shot Dev texts. |
 | `EXP-FIXED-EVIDENCE-002`, `EXP-FIXED-PAIR-002`, `EXP-FIXED-CODEX-003` | See [Fixed Template](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md). 139 sources have field/cue checks, of which eight received qualitative AI review of both renderings and the recovered fields. |
-| `EXP-LLM-HISTORICAL-DEV-001` | See [historical local probe](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_HISTORICAL_DEV.md). The partial safe replay reproduced Zero-shot and Few-shot exactly. The other three arms retain the archived metrics. |
+| `EXP-LLM-HISTORICAL-DEV-001`, `EXP-LLM-HISTORICAL-DEV-REPLAY-002` | See [historical probe](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_HISTORICAL_DEV.md) and [fresh replay](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md). All five aggregate results match; historical representation and per-source prediction identity remain unverified. |
 
 ## Local material
 
@@ -37,10 +57,11 @@ Paths are relative to the sibling worktree root above these checkouts.
 - `oracle_wt/local/semantic_audit/` contains the independent AI annotations, local texts and mask key. `integration_wt/local/neutralization/` contains the sanitized Train/Dev cohort and corpus.
 - `evaluation-repro-wt/local/structural_shortcut/` contains the two Model 1 CSV exports. `final_project/artifacts/experiments/narrative_semantic_decomposition/local/` and `advanced/local/` contain historical private representations, evidence packets, review notes, masks and prediction traces that support replay. Retain explicit path arguments and the appropriate access restrictions.
 - The shared dirty checkout contains duplicate Model 2 notes and tracked semantic versions, plus local labels and results from multiple workstreams. The additional untracked historical `advanced/llm.py` and `llm_results.json` were recognized and represented in the safe versioned replay and archived aggregate. The original shared worktree remains available for Model 1.
+- New private review workbook: `oracle_wt/local/human_labeling/outputs/model2_handoff/human_labeling_AI_review_fixed_template_train004_extended.xlsx`; its source quotes, decision files and split replay inputs are Git-ignored. This is AI review, not human validation.
 
 ## Open work and integration order
 
 1. The local Model 1 branch `research/full-thesis-integration` at `18e034d` already contains the semantic archive, oracle and semantic follow-up research tips in the table. Bring in the subsequent handoff commit and any later explicitly listed results. Preserve the branch/tag checkpoints. Use `git merge-base` to find commits already present on the integration branch. The follow-up contains historical semantic research through `ce50eeb`. Bring in the semantic archive-only catalog commit `1c307c6` separately if that catalog is missing after taking the follow-up. The oracle branch contains the prior `d03914b` integration work, so it also needs a merge-base check.
 2. Model 1 should integrate the code and aggregate results before resolving overlapping `NEXT_STEPS_MODEL2.md` and `WORK_LOG_MODEL2.md` notes. Preserve Model 1’s current version and incorporate any distinct Model 2 findings. Keep Model 1's experiment registry as the central inventory and append the IDs here.
-3. Finish qualitative field entailment and preservation for the remaining 131 Fixed Template sources, then seek independent human judgments. Human review also remains pending on the 106 labels, 40 pairs and 94 spans. Unmarked spans remain unknown. The original fixed field check initially read a mixed archive before filtering, and the corrected complete run used prefiltered Train/Dev files exclusively. Preserve this provenance when reporting the work.
+3. Finish qualitative field entailment and preservation for the remaining 128 Fixed Template sources, then seek independent human judgments. Human review also remains pending on the 106 labels, 40 pairs and 94 spans. Unmarked spans remain unknown. The original fixed field check initially read a mixed archive before filtering, and the corrected complete run used prefiltered Train/Dev files exclusively. Preserve this provenance when reporting the work.
 4. Evaluate V2 on a frozen set with real eligible interventions and meaningful controls before comparing selective protection or classification. Current evidence supports software behavior, abstention and review feasibility.

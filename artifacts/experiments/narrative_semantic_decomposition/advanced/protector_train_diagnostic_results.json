@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-SEM-V2-TRAIN-GATE-005",
+  "data": {
+    "split": "train",
+    "export_sha256": "47d7caeee7ee55996140e9fb3c7a85fadb2ce3cc7bdfd076f9ccc01914fbc314"
+  },
+  "config": {
+    "variant": "Original",
+    "threshold": 0.85,
+    "candidate_generator": "V2 wrapper only"
+  },
+  "metrics": {
+    "texts": 96,
+    "candidate_spans": 0,
+    "texts_with_candidates": 0,
+    "allowed": 0,
+    "abstentions": 96,
+    "edits": 0,
+    "blocked_protected_evidence_or_uncertain_context": 0,
+    "blocked_outside_supported_wrapper": 0,
+    "blocked_below_threshold": 0,
+    "tokens": 5893,
+    "protected_tokens": 5893,
+    "whole_source_blocked": 96
+  },
+  "limitations": [
+    "Candidates are the V2 wrapper candidates, not an independent noise detector.",
+    "Protected tokens reflect the V2 heuristic, not verified narrative evidence.",
+    "No classifier, random intervention or human preservation judgment was evaluated."
+  ]
+}
