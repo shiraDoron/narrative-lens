@@ -30,7 +30,9 @@ reports/_tmp_report.html
 # New local research runtime artifacts
 *.gguf
 *.safetensors
+*.pth
 *.joblib
+/models/experiments/lda_baseline/lda_k50_seed42.expElogbeta.npy
 
 # Local-only derived research data (Train/Dev prep output, never committed)
 local/

@@ -36,6 +36,12 @@ filtered to remove per-author tables, per-source logits and identifiable
 review examples. Their originals and the corresponding report versions were
 checksum-verified in restricted local backups; the producers retain detailed
 results only locally. Historical public commits still contain the originals.
+An additional 190 tracked model checkpoints and parameter files were removed
+from the current index after verified local backup; they remain in Git history.
+Metadata-only filename review found additional candidate rewrites, individual
+predictions, review packets and a feature cache in the current tree. Those
+paths have not all been reviewed, and may include mixed-split material; no
+such data or archives were opened. Their presence blocks public-tree clearance.
 
 ## Local material and publication decisions
 
@@ -81,6 +87,6 @@ is needed, agree on its scope and consequences before changing visibility,
 deleting anything, rotating credentials, rewriting history, or asking users to
 replace clones. No such change is authorized or performed by this report.
 The local pre-clean archive tag remains unpushed pending that review.
-See the [concrete main publication path](main_publication_path.md) for a
-clean-current-tree workflow and a fresh private repository alternative if
-existing public history cannot safely be retained.
+See the [concrete main publication path](main_publication_path.md) for the
+current-tree workflow. The owner requires the existing repository to remain
+public and has not authorized a second repository or a history rewrite.

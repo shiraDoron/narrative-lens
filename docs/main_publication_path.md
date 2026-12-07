@@ -58,3 +58,13 @@ resolve historical exposure or prove the rest of the tree is cleared.
 No new repository, visibility change, history rewrite or merge was performed.
 The owner's explicit preference is to keep this repository public and not
 create a second one. Rights and remaining tree review remain open.
+
+An additional metadata-only check found 190 tracked model-weight and parameter files, now
+untracked and backed up with verified checksums; see the
+[local model manifest](local_model_weights_manifest.csv). It also found
+filenames indicative of rewrites, individual predictions and review packets,
+as well as a feature cache. These findings do not establish the contents or
+split of each file, but prevent clearing the candidate tree. Review and retain
+restricted files locally without opening Test or mixed archives; clean the
+current tree before considering the squash merge. Existing public history
+requires a separate owner decision and cannot be cleaned merely by squashing.

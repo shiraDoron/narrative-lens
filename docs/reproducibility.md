@@ -1,5 +1,21 @@
 # Reproducing the evaluation
 
+## Local model artifacts
+
+The [model manifest](local_model_weights_manifest.csv) lists 190 historical
+model checkpoints and parameter files removed from the tracked publication
+tree. Originals remain at their relative paths in the integration worktree and in a restricted
+checksum-verified backup. Restore an authorized file from that backup to the
+same relative path after verifying its SHA-256 against the private backup
+manifest. These model artifacts remain in public history; removing them from
+the current tree does not revoke historical access.
+Historical topic-model comparison and matched-event scripts, including
+`experiments/topic_modeling/experiment_a_min_topic_size.py` and
+`artifacts/experiments/matched_event_eval/build_suites.py`, reference these
+model directories. Their runs require the corresponding authorized local
+artifacts and other historical inputs; availability is not a license to run
+them against Test or mixed-split data.
+
 ## Audit metadata and aggregate outputs
 
 The semantic audit and evidence recheck scripts write per-text metadata under
