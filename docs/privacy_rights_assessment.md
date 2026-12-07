@@ -18,6 +18,13 @@ reopened for this assessment. Other sensitive paths may exist.
 
 ## Local material and publication decisions
 
+- All 23 inventoried paths have been removed from the current integration
+  index and ignored, with local originals and verified separate backups. The
+  four mixed-split source files and 17 keys were copied opaquely with owner
+  approval, without displaying or analyzing their content. The
+  [dependency manifest](privacy_path_dependencies.csv) records their
+  per-path disposition and candidate script references. This does not clear
+  other artifacts or remove these files from public history.
 - The [307-path triage](local_artifact_triage.csv) lists every current
   non-ignored change in `final_project`, with conservative category, source
   snapshot, safe code/document hash where applicable, and comparison to the

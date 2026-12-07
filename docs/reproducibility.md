@@ -20,6 +20,25 @@ their repository-relative paths. The original hashes are
 and `125F2F0250271F763877C4EC1D51B615DAB09EA7A82D7F4E5EB3E89C2B184F55`,
 respectively. This local backup is not a public release.
 
+## Restricted historical inputs
+
+The four mixed-split raw CSVs and 17 review keys are local-only. The originals
+remain in their historical paths in the integration worktree and are ignored;
+their individually verified opaque backups are in the sibling directory
+`thesis-private-backups-20261207-21/`, preserving the same relative paths.
+`backup_manifest.csv` in that restricted directory records the source commit,
+Git blob ID and SHA-256 for each backup. Access is limited to the current
+Windows account and SYSTEM. The [path and dependency manifest](privacy_path_dependencies.csv)
+lists candidate Python references; basename matches are not proof that each
+script reads a particular key, and dynamic dependencies may be missing.
+
+For an authorized fresh checkout, obtain the local-only inputs from the owner
+and preserve their original relative paths. Do not publish them. In particular,
+the original raw files contain mixed Train/Dev/Test data; their presence does
+not authorize opening them or running historical loaders. Closed-Test research
+requires physically separated Train/Dev data and audited loaders. Scraped
+sources and prior annotation keys are not reproducible from code alone.
+
 **Closed-Test warning:** some historical preparation scripts and the archived
 template paths below read combined files before filtering. The commands below
 are historical reproduction instructions, not verified safe commands for a

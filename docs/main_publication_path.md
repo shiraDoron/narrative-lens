@@ -9,16 +9,17 @@ The first 21 are already on public `main`. These are path-based findings, not
 an exhaustive content or rights audit. Removing a path from the latest commit
 does not remove access to older public commits, tags, clones or downloads.
 
-1. The owner and data steward should review the 23 identified paths and all
-   remaining candidate source texts, rewrites, quotations, review data and
+1. The owner classified the 23 identified paths as local-only. The owner and
+   data steward should review all remaining candidate source texts, rewrites, quotations, review data and
    per-item outputs using an explicitly authorized process that does not
    reopen Test. Produce a file-by-file allowlist of publishable code,
    documentation, prompts, configurations and aggregate results.
-2. Keep the restricted originals and keys in an access-controlled local store
-   with manifests. For a cleaned *current tree*, remove restricted paths from
-   Git's index while retaining verified local copies and add narrowly scoped
-   ignore rules. Update loaders, tests and reproducibility instructions to
-   request authorized local inputs. Do not equate this with historical cleanup.
+2. The 23 identified paths are removed from the current Git index and covered
+   by targeted ignore rules; originals and verified copies remain local.
+   The [per-path manifest](privacy_path_dependencies.csv) lists candidate
+   Python dependencies; dynamic and indirect references are not exhausted.
+   Historical loaders still require authorized local inputs and must not be
+   run on mixed-split data while Test is closed. This is not historical cleanup.
 3. If the owner accepts the remaining public-history exposure after review,
    merge only the verified clean tree. If that exposure cannot be accepted
    without rewriting history or changing visibility, neither action is
@@ -41,10 +42,13 @@ SHA-256 hashes verified against their original worktree files. Their original
 paths remain local and ignored, while aggregate-only replacements retain the
 same summary values; their per-text metadata is excluded. See
 [reproduction instructions](reproducibility.md#audit-metadata-and-aggregate-outputs).
-The other 21 identified paths have not yet been removed or backed up in this
-checkpoint. The raw datasets are mixed-split, so no content was read or copied
-while preparing this checkpoint. The repository and historical commits remain
-public; this cleanup does not resolve historical exposure.
+The other 21 paths were subsequently copied opaquely with owner approval to a
+separate access-controlled local directory; each copy matched the source's
+SHA-256 before and after copying. Checksums and Git blob IDs are in the private
+backup manifest. The files remain present locally, but are removed from the
+index and ignored. Their content was not displayed, decoded or analyzed.
+The repository and historical commits remain public; this cleanup does not
+resolve historical exposure or prove the rest of the tree is cleared.
 
 No new repository, visibility change, history rewrite or merge was performed.
 Those actions remain subject to the owner's decision and data-steward clearance.

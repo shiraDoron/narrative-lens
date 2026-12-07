@@ -1,3 +1,4 @@
+import csv
 import importlib.util
 import subprocess
 from pathlib import Path
@@ -54,3 +55,22 @@ def test_comparison_handles_line_endings_without_reading_data(tmp_path, monkeypa
     assert rows["changed.py"]["integration_comparison"] == "different_content"
     assert rows["missing.py"]["integration_comparison"] == "absent_at_integration_path"
     assert rows["records.jsonl"]["integration_comparison"] == "not_compared_sensitive_or_test"
+
+
+def test_restricted_inventory_paths_are_ignored_without_broad_data_exclusion(tmp_path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".gitignore").write_text((ROOT / ".gitignore").read_text(encoding="utf-8"), encoding="utf-8")
+    with (ROOT / "docs" / "privacy_path_inventory.csv").open(encoding="utf-8-sig", newline="") as handle:
+        paths = [row["path"] for row in csv.DictReader(handle)]
+    assert len(paths) == 23
+
+    check = subprocess.run(
+        ["git", "-C", str(tmp_path), "check-ignore", "--no-index", "--stdin"],
+        input=("\n".join(paths) + "\n").encode("utf-8"), capture_output=True, check=True,
+    )
+    assert set(check.stdout.decode("utf-8").splitlines()) == set(paths)
+    assert subprocess.run(
+        ["git", "-C", str(tmp_path), "check-ignore", "--no-index", "--",
+         "data/raw/synthetic_fixture.csv", "artifacts/experiments/example/public_report.csv"],
+        capture_output=True,
+    ).returncode == 1

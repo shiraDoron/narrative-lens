@@ -11,6 +11,19 @@ except for the omitted `per_text` field. The metric and experiment registry
 source pointers were updated without changing numeric values. No experiment,
 Test dataset or mixed archive was opened in this checkpoint.
 
+## Restricted-source cleanup
+
+The 21 owner-approved restricted inputs were copied as opaque bytes and their
+SHA-256 hashes checked against the sources; no content was displayed, decoded,
+analyzed or used in research. A separate local manifest records the hashes.
+All 21 index removals match the per-path dependency manifest; the originals
+remain in place and all 23 inventoried restricted paths match targeted ignore
+rules. The 270-row experiment registry and 3,217-row metric registry remain
+present, and none of their source fields points to the 21 removed files.
+The offline integration suite passed **129 tests, 4 subtests** after correcting
+a Windows newline issue in the new synthetic ignore-rule test. Ruff passed for
+the inventory and registry code.
+
 These are checks of the integrated working tree, not certification of every
 historical experiment or its data permissions. The integration checks did not
 open a final Test dataset. Synthetic tests include mock records named Test,

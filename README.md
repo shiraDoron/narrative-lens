@@ -9,9 +9,12 @@ The [current local manifest](docs/local_artifact_current.md) reconciles the
 [concrete publication path](docs/main_publication_path.md) addresses both the
 current tree and already-public history.
 
-The two Train semantic-audit outputs now have aggregate-only published
-replacements; per-text metadata stays in ignored local files and a verified
-separate local backup. Remaining publication and history blockers still apply.
+The 23 inventoried source, key and per-text-audit paths are local-only, ignored
+and separately backed up; the two Train audits have aggregate-only published
+replacements. The [per-path dependencies](docs/privacy_path_dependencies.csv)
+and [recovery guide](docs/reproducibility.md#restricted-historical-inputs)
+describe remaining local requirements. Other publication questions and public
+history remain unresolved.
 
 ## Research integration snapshot — 2026-12-07
 

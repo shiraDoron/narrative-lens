@@ -35,3 +35,26 @@ local/
 # Per-text audit metadata remains local; only aggregate summaries are published.
 /results/semantic_audit/semantic_audit_metrics.json
 /results/semantic_evidence_recheck.json
+
+# Local-only historical source corpora and review keys; Git history is unchanged.
+/data/raw/gemini_natural_dataset.csv
+/data/raw/gpt_natural_dataset.csv
+/data/raw/telegram_natural_dataset.csv
+/data/raw/twitter_natural_dataset.csv
+/artifacts/experiments/author_style_controlled_20261026/human_review_key.csv
+/artifacts/experiments/chatgpt_style_rewrite_30_20261102/rewrite_human_review_key.csv
+/artifacts/experiments/data_completion_20261109/PRIVATE_SPLIT_AND_LABEL_KEY_75.csv
+/artifacts/experiments/data_expansion_plan_20261117/LABEL_STARTER_PRIVATE_KEY_119.csv
+/artifacts/experiments/human_validation_final_20261117/COORDINATOR_PRIVATE_KEY.csv
+/artifacts/experiments/minimal_followup_20261117/LABEL_97_PRIVATE_KEY.csv
+/artifacts/experiments/minimal_followup_20261117/rewrite_human_review_key.csv
+/artifacts/experiments/minimal_meaning_v1_20261117/HUMAN_REVIEW_KEY.csv
+/artifacts/experiments/minimal_meaning_v1_20261117/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/human_labels_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/normalized_screen/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/semantic_repair_debug_subset_20261102/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_v3_30_20261102/rewrite_human_review_key.csv
+/artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/rewrite_human_review_key.csv
+/artifacts/experiments/train_collection_v2_20261117/PRIVATE_REVIEW_KEY.csv
+/artifacts/experiments/verified_human_style_followup_20261026/rewrite_human_review_key.csv
