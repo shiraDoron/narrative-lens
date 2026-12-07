@@ -1,5 +1,7 @@
 # Practical path to a rights-cleared central repository
 
+> Historical checklist: current-tree cleanup and the approved squash merge have since been completed; the unresolved historical-rights decision is recorded in the final checkpoint below.
+
 The integration branch has the research histories, including all commits from
 `origin/thesis-hardening`, and the reviewed Model 2 follow-up. It is not a
 publication-cleared tree. The [path inventory](privacy_path_inventory.csv)
@@ -68,3 +70,10 @@ split of each file, but prevent clearing the candidate tree. Review and retain
 restricted files locally without opening Test or mixed archives; clean the
 current tree before considering the squash merge. Existing public history
 requires a separate owner decision and cannot be cleaned merely by squashing.
+
+
+## Post-merge status - 2026-12-07
+
+PR #2 was squash-merged into public `main` at `0020f67047d6ea712ec3e964ac2f2884634abfd6`. The candidate current tree excluded the 23 inventoried paths and the additional backed-up unreviewed/sensitive artifacts described in `privacy_rights_assessment.md`. Candidate CI passed at `60ec893`; the local suite passed 135 tests. The merge did not rewrite history.
+
+A separate owner/data-steward decision remains for the identified material already reachable from public history: confirm that public redistribution may continue, or explicitly authorize a scoped history rewrite/removal plan. Without that decision, the repository's current snapshot is cleaner, but historical rights clearance cannot be claimed. A history rewrite would not recall clones, downloads, or caches and would require a separate operation after explicit approval.

@@ -123,3 +123,11 @@ preserve it under the existing access controls pending review.
 - This checkpoint is preservation and tree hygiene, not a research rerun or
   semantic audit. Previously reported historical test results remain historical
   and are not represented as new results.
+
+
+## Final consolidation checkpoint - 2026-12-07
+
+- PR #2 was marked ready and squash-merged to `main` at `0020f67047d6ea712ec3e964ac2f2884634abfd6`. The source branch was not used as a merge parent.
+- Candidate CI passed at `60ec893` (GitHub Actions run `47908086132`); local tests passed 135/135. The candidate cleanup checkpoint and backup hashes are in `privacy_rights_assessment.md` and `integration_tests.md`.
+- The merge removes the inventoried and filtered artifacts from the current `main` tree. It does not rewrite `main`'s older history. The 21 identified paths already in public `main` history and previously documented Test-related exposure remain historical rights questions.
+- The repository workflow policy is present in both `README.md` and `AGENTS.md`. Branch retirement is pending after verification of the local ref bundle and worktree backups.

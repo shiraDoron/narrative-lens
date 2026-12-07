@@ -2,16 +2,20 @@
 
 Current preservation/release status is documented in
 [the integration closure remainder](docs/closure_remainder_20261207.md).
-The integration PR remains unmerged pending privacy, rights and unresolved
-artifact review.
+PR #2 was squash-merged to `main` on 2026-12-07 as `0020f67047d6ea712ec3e964ac2f2884634abfd6`.
+The merged snapshot passed GitHub CI on candidate `60ec893` and the local suite
+passed 135 tests. The candidate was filtered after checksum-verified local
+backup; the separate historical-rights issue below remains unresolved.
 The [current local manifest](docs/local_artifact_current.md) reconciles the
 307-path source snapshot and records the scope of subsequent reviews. A
 [concrete publication path](docs/main_publication_path.md) addresses both the
 current tree and already-public history.
 
-The 23 inventoried source, key and per-text-audit paths are local-only, ignored
-and separately backed up; the two Train audits have aggregate-only published
-replacements. The [per-path dependencies](docs/privacy_path_dependencies.csv)
+The 23 inventoried source, key and per-text-audit paths are absent from the
+current `main` snapshot and retained in local-only backups; the two Train audits
+have aggregate-only published replacements. Twenty-one of those paths were
+already reachable in older public `main` history, which this squash did not
+rewrite. The [per-path dependencies](docs/privacy_path_dependencies.csv)
 and [recovery guide](docs/reproducibility.md#restricted-historical-inputs)
 describe remaining local requirements. Other publication questions and public
 history remain unresolved.
