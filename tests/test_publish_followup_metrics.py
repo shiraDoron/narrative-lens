@@ -17,13 +17,20 @@ def test_fresh_replay_metrics_are_distinct_from_historical(tmp_path, monkeypatch
     root = tmp_path / "artifacts" / "experiments" / "narrative_semantic_decomposition" / "advanced"
     root.mkdir(parents=True)
     path = root / "llm_historical_fresh_replay_results.json"
-    path.write_text(json.dumps({"status": "complete", "results": {
-        "semantic_only": {"macro_f1": 0.5, "accuracy": 0.625},
-    }}), encoding="utf-8")
+    arms = ("zero_shot", "few_shot", "original_and_semantic", "semantic_only", "neutralized")
+    data = {"status": "complete", "results": {
+        arm: {"macro_f1": 0.5, "accuracy": 0.625, "n": 8} for arm in arms
+    }}
+    path.write_text(json.dumps(data), encoding="utf-8")
     rows = list(module.model2_train_followup_metrics())
-    assert len(rows) == 2
+    assert len(rows) == 10
     assert {row[0] for row in rows} == {"EXP-LLM-HISTORICAL-DEV-REPLAY-002"}
     assert {row[4] for row in rows} == {"sample"}
-    path.write_text(json.dumps({"status": "partial", "results": {}}), encoding="utf-8")
+    del data["results"]["semantic_only"]
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="not complete"):
+        list(module.model2_train_followup_metrics())
+    data["status"] = "partial"
+    path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="not complete"):
         list(module.model2_train_followup_metrics())

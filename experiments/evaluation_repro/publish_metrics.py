@@ -196,7 +196,9 @@ def model2_train_followup_metrics():
     path = root / "llm_historical_fresh_replay_results.json"
     if path.exists():
         data = json.loads(path.read_text(encoding="utf-8-sig"))
-        if data["status"] != "complete":
+        arms = {"zero_shot", "few_shot", "original_and_semantic", "semantic_only", "neutralized"}
+        if (data["status"] != "complete" or set(data["results"]) != arms
+                or any(result["n"] != 8 for result in data["results"].values())):
             raise ValueError("Fresh replay is not complete")
         for arm, values in data["results"].items():
             for metric in ("macro_f1", "accuracy"):
