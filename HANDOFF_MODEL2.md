@@ -22,11 +22,41 @@ Fresh representation equality to the historical cache and per-source prediction
 equality are unverified. Report aggregate agreement, not full exact replay.
 See `artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md`.
 
+## Final algorithm-selection handoff (2026-12-07)
+
+The final research checkpoint is the annotated tag
+`thesis/combined-method-selection-v1` on `research/semantic-evidence-followup`.
+The branch tip is the commit resolved by this tag. The branch was pushed and
+the tag's remote object and peeled commit were verified. Model 1 can integrate
+that checkpoint without opening another research branch; do not merge to main
+until the central integration's privacy and rights gates are clear.
+
+- [Final method-selection report](results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md)
+- Nested comparison: `EXP-ALG-COMBINED-001` — result and [manifest](results/algorithm_selection/EXP-ALG-COMBINED-001.manifest.json)
+- Author/mask recovery: `EXP-ALG-AUTHOR-PROBE-001` — result and [manifest](results/algorithm_selection/EXP-ALG-AUTHOR-PROBE-001.manifest.json)
+- Local Qwen portability: `EXP-LLM-COMBINED-001` — result and [manifest](results/algorithm_selection/EXP-LLM-COMBINED-001.manifest.json)
+- Additional prediction-blind Fixed Template review: `EXP-FIXED-CODEX-TRAIN-004B` — [aggregate](results/algorithm_selection/fixed_codex_train_review_8_10.json); source-level decisions remain local
+- [Reproduction instructions](docs/algorithm_selection.md); [registry](experiments/registry.csv); [metric registry](results/metrics_registry.csv)
+
+The Combined method raises nested Macro-F1 to 0.593 but mean-fold AUC is 0.683,
+below Fixed Template Soft (0.711) and nested Content and Mask (0.718). Its
+content-only mask recoverability is 0.387 compared with 0.729 for Soft, but
+the complete representation explicitly supplies the mask, which is selected
+with positive weight in 22/24 folds. This is channel separation, not removal
+of structural reliance. The local 0.5B Qwen pilot found no Combined gain on
+eight sources and is not conclusive. Recommendation and preservation caveats
+are in the report; no Test was opened and no merge to main was performed.
+
+Private source data, local prompts, predictions and detailed AI-review decisions
+remain only in the ignored `local/` trees. The three-source qualitative review
+is AI-only, not human validation. The local model and llama.cpp binary are not
+part of the Git handoff; their hashes and versions are in the LLM manifest.
+
 | Branch | Research tip for intake | What it supplies |
 | --- | --- | --- |
 | `research/semantic-narrative` | `1c307c6` | Semantic decomposition, mechanisms, external probes, protection adapter and the historical catalog. |
 | `research/oracle-and-semantic-noise` | `0d5c12e` | Oracle diagnostics, selective mask audit, annotation workbook generator, strict GPT-6.2 reconciliation. |
-| `research/semantic-evidence-followup` | `5a5f735` | Synthetic replay, Development coverage, Fixed Template audit and safe historical local LLM replay. The handoff commit itself is at tag `thesis/model2-integration-handoff-v1`. |
+| `research/semantic-evidence-followup` | Final checkpoint: annotated tag `thesis/combined-method-selection-v1` (points to the completed algorithm-selection handoff commit) | Synthetic replay, Fixed Template review, nested combined-method analysis, author/mask probe and local Qwen pilot. No Test opened. |
 | `research/integrated-narrative-neutralization` | `d03914b` | Existing model integration base used by the oracle branch. |
 | `research/feature-noise-v2` | `e582453` | Existing feature-noise and blind audit checkpoint in the shared checkout. |
 | `research/evaluation-and-reproducibility` | `46f2b97` | Model 1 dependency for verified Fixed Template exports and structural experiments. |
@@ -37,6 +67,7 @@ See `artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_R
 - Oracle and annotation: `thesis/oracle-diagnostic-v1` (`c93e8cf`), `thesis/ai-review-v1` (`efffe90`), `thesis/model2-workbook-reconciliation-v1` (`2f1f7c0`), `thesis/model2-noise-component-archive-v1` (`0d5c12e`).
 - Related inherited research: `thesis/dataset-baseline-v1`, `thesis/style-intervention-v1`, `thesis/few-shot-gain-audit-v1`, `thesis/feature-noise-v1`, `thesis/feature-noise-v2`, `thesis/feature-noise-v3`, `thesis/blind-audit-v1`, `thesis/integration-v1`.
 - Model 1 evaluation dependencies: `thesis/evaluation-protocol-v2`, `thesis/fixed-template-structure-v1`, `thesis/structural-mask-audit-v1`, `thesis/structural-neutralization-v1`, `thesis/structural-extractor-stability-v1`.
+- Algorithm selection: `thesis/fixed-template-review-train-004b` (`01b7444`), `thesis/algorithm-selection-code-v1` (`a56c740`), `thesis/combined-method-selection-v1` and `thesis/llm-combined-pilot-v1` (both resolve to the final handoff commit).
 
 ## Experiment intake and reproduction
 

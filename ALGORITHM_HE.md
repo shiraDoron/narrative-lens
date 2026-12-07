@@ -1,5 +1,7 @@
 # הפחתת תלות במסכת מילוי
 
+הכרעת הבחירה הניסויית העדכנית נמצאת ב־[FINAL_METHOD_SELECTION_HE.md](results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md). התוצאה: Combined אינו מציג יתרון עקבי על Fixed Template Soft; הוא משפר Macro-F1 אך מפחית mean-fold AUC, ומעביר את המסכה כערוץ מפורש. אין להתייחס לכך כהפחתת קיצור מבני כוללת.
+
 ## מפת מימושים
 
 V1 ו־V2 שמורים בתיקיית הניסוי ההיסטורית, ו־V3 נמצא תחת

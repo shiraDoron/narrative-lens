@@ -1,0 +1,238 @@
+{
+  "experiment_id": "EXP-ALG-AUTHOR-PROBE-001",
+  "scope": "96 Train sources; 5-fold stratified closed-set author classification; authors occur in fit and held folds",
+  "seed": 7,
+  "combined_config": {
+    "C": 1.0,
+    "strength": 1.0,
+    "noise_quantile": 0.75,
+    "mask_weight": 1.0
+  },
+  "combined_config_selection": "modal full Combined Method configuration among the 24 nested LPAO outer folds; content-only view sets its explicit mask weight to zero for channel ablation",
+  "author_reference": {
+    "classes": 9,
+    "majority_class_accuracy": 0.17708333333333334
+  },
+  "author_recovery": {
+    "Original": {
+      "accuracy": 0.4791666666666667,
+      "macro_f1": 0.38769459521390054,
+      "n": 96
+    },
+    "Few-Shot": {
+      "accuracy": 0.5208333333333334,
+      "macro_f1": 0.4313866181319297,
+      "n": 96
+    },
+    "Fixed Template Soft": {
+      "accuracy": 0.2604166666666667,
+      "macro_f1": 0.1946288024719397,
+      "n": 96
+    },
+    "Evidence Only": {
+      "accuracy": 0.28125,
+      "macro_f1": 0.24882962171414716,
+      "n": 96
+    },
+    "Field Values Only": {
+      "accuracy": 0.2916666666666667,
+      "macro_f1": 0.2157102157102157,
+      "n": 96
+    },
+    "Combined content": {
+      "accuracy": 0.4791666666666667,
+      "macro_f1": 0.40332019633094895,
+      "n": 96
+    },
+    "Combined content and mask": {
+      "accuracy": 0.20833333333333334,
+      "macro_f1": 0.18653494372659457,
+      "n": 96
+    },
+    "Mask only": {
+      "accuracy": 0.09375,
+      "macro_f1": 0.08790354525648643,
+      "n": 96
+    }
+  },
+  "explicit_mask_channel_recovery": {
+    "accuracy": 1.0,
+    "macro_field_auc": 1.0,
+    "interpretation": "Presence vector is directly supplied; tautological, not evidence of debiasing."
+  },
+  "mask_from_content_channel": {
+    "Original": {
+      "macro_field_auc": 0.3973867950759376,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.8494623655913978,
+        "position": 0.5478723404255319,
+        "support": 0.08421052631578947,
+        "values": 0.48558758314855877,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.37849650349650354,
+        "cause": 0.4433802816901409,
+        "framing": 0.2806712962962963,
+        "legitimacy": 0.4022988505747126,
+        "qualifications": 0.43750000000000006,
+        "conclusion": 0.6907407407407408,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Few-Shot": {
+      "macro_field_auc": 0.38623983085588587,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.5448028673835126,
+        "position": 0.4946808510638298,
+        "support": 0.08421052631578947,
+        "values": 0.5343680709534369,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.3955419580419581,
+        "cause": 0.5284507042253521,
+        "framing": 0.38483796296296297,
+        "legitimacy": 0.388250319284802,
+        "qualifications": 0.40390625,
+        "conclusion": 0.7074074074074075,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Fixed Template Soft": {
+      "macro_field_auc": 0.7290195962304619,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.6487455197132616,
+        "position": 1.0,
+        "support": 0.08421052631578947,
+        "values": 0.9569844789356984,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.9943181818181819,
+        "cause": 0.9898591549295774,
+        "framing": 0.9525462962962963,
+        "legitimacy": 0.9987228607918264,
+        "qualifications": 0.9710937500000001,
+        "conclusion": 0.9833333333333334,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Evidence Only": {
+      "macro_field_auc": 0.34204155886156845,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.5591397849462365,
+        "position": 0.09574468085106383,
+        "support": 0.08421052631578947,
+        "values": 0.5388026607538803,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.385270979020979,
+        "cause": 0.3845070422535211,
+        "framing": 0.26822916666666663,
+        "legitimacy": 0.5478927203065134,
+        "qualifications": 0.5796875,
+        "conclusion": 0.4925925925925926,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Field Values Only": {
+      "macro_field_auc": 0.3918657849191636,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.15770609318996417,
+        "position": 0.1702127659574468,
+        "support": 0.08421052631578947,
+        "values": 0.5831485587583148,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.5895979020979021,
+        "cause": 0.611830985915493,
+        "framing": 0.4050925925925926,
+        "legitimacy": 0.6922094508301404,
+        "qualifications": 0.69921875,
+        "conclusion": 0.5407407407407407,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Content and Mask": {
+      "macro_field_auc": 0.3918657849191636,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.15770609318996417,
+        "position": 0.1702127659574468,
+        "support": 0.08421052631578947,
+        "values": 0.5831485587583148,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.5895979020979021,
+        "cause": 0.611830985915493,
+        "framing": 0.4050925925925926,
+        "legitimacy": 0.6922094508301404,
+        "qualifications": 0.69921875,
+        "conclusion": 0.5407407407407407,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    },
+    "Combined Method": {
+      "macro_field_auc": 0.38740216930485755,
+      "fields_with_auc": 12,
+      "field_auc": {
+        "topic": null,
+        "claim": 0.8279569892473119,
+        "position": 0.4734042553191489,
+        "support": 0.08421052631578947,
+        "values": 0.47671840354767187,
+        "actors": 0.08421052631578947,
+        "responsibility": 0.37281468531468537,
+        "cause": 0.44788732394366193,
+        "framing": 0.28530092592592593,
+        "legitimacy": 0.40357598978288634,
+        "qualifications": 0.42890625000000004,
+        "conclusion": 0.6796296296296296,
+        "priority": 0.08421052631578947
+      },
+      "interpretation": "OOF field-presence recovery from the content channel; not causal evidence"
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit_sources": 76,
+      "held_sources": 20
+    },
+    {
+      "fold": 1,
+      "fit_sources": 77,
+      "held_sources": 19
+    },
+    {
+      "fold": 2,
+      "fit_sources": 77,
+      "held_sources": 19
+    },
+    {
+      "fold": 3,
+      "fit_sources": 77,
+      "held_sources": 19
+    },
+    {
+      "fold": 4,
+      "fit_sources": 77,
+      "held_sources": 19
+    }
+  ],
+  "limitations": [
+    "Closed-set diagnostic: author identities are shared between fit and held folds; it is not unseen-author performance.",
+    "The mask is directly available in the full representation; perfect mask recovery from that channel is tautological.",
+    "Association does not show that author identity causes narrative predictions.",
+    "Train labels remain provisional and the cohort is small."
+  ]
+}

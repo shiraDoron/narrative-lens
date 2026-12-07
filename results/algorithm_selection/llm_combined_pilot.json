@@ -1,0 +1,158 @@
+{
+  "experiment_id": "EXP-LLM-COMBINED-001",
+  "scope": "one deterministic outer fold from existing Train only; eight hash-selected sources; no Dev/Test",
+  "model": {
+    "family": "Qwen 2.5 0.5B Instruct Q8_0 (local GGUF)",
+    "model_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+    "server_sha256": "cc3a6ec4d181bd35c7edbabfdb76d8a17f555e3ef648d3196688b4d6f2ab47b0"
+  },
+  "prompt_sha256": "8a897d0e34b1d2252e694f2b20edcaa2b48e6978e2886a4642555fff128eef80",
+  "runtime": {
+    "server": "llama.cpp llama-server 0.7.0-dev build 11887 commit 6050b467c",
+    "threads": 4,
+    "context": 8192,
+    "temperature": 0,
+    "seed": 20261207,
+    "constrained_labels": true
+  },
+  "fold": 0,
+  "fit_demos": 2,
+  "combined_nested_selection": "Combined Method|C=1|lambda=0|q=0.75|mask=1",
+  "arms": {
+    "Original": {
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.36507936507936506
+    },
+    "Few-Shot": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Fixed Template Soft": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Evidence Only": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Field Values Only": {
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.36507936507936506
+    },
+    "Content and Mask": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    },
+    "Combined Method": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.2
+    }
+  },
+  "distinct_query_hash_counts": {
+    "Original": 8,
+    "Few-Shot": 8,
+    "Fixed Template Soft": 8,
+    "Evidence Only": 8,
+    "Field Values Only": 8,
+    "Content and Mask": 8,
+    "Combined Method": 8
+  },
+  "distinct_representation_hash_counts": {
+    "Original": 8,
+    "Few-Shot": 8,
+    "Fixed Template Soft": 8,
+    "Evidence Only": 8,
+    "Field Values Only": 8,
+    "Content and Mask": 8,
+    "Combined Method": 8
+  },
+  "mean_distinct_representations_per_source": 7.0,
+  "unique_prompt_hashes_across_arms_per_source": 7.0,
+  "input_hashes": {
+    "Original": [
+      "01e81e262260d9578577bf750b45a78b931b79a01aeeb2b97faa86268db27414",
+      "07c9dec34d61163c165e72f211a17ba20a52c68f5b0da32374cf2d61688564d0",
+      "093248c53bbfd2554f2bc1b6717190130e9c52b8067912c0d0d363afe29fc2ec",
+      "7beb31a6d01a5db4cd9b76910a662750f7793f943980a17a666044c4c0e6f8b8",
+      "7f20ae9b762a51b1770ac6ef05a61efb1c375483ca90a6a8a6a58d358a767220",
+      "90054ebd5e822b470606bb2329e565b256f027872e943084e24582d340234f15",
+      "c6d71d8270abb54f84d2d679f94256fad34cd84a520fb4f6bfe194071a365dae",
+      "e0ebef2699a276710a7e75e020abedba4acf6f28118dec62bed4742ef24b5ae5"
+    ],
+    "Few-Shot": [
+      "2309f33b9cfd3bc5f88a90bfa49441ee6e77269f0c27b9fb4758d2cf5a367b90",
+      "3f91e218e7d8d154b07c5be74844e7f753686f10009eac5c8beefcdecd437196",
+      "489d47c4f458f39975cae8634aef20fcb18924e972b1c319199aca9c7d0bfb5a",
+      "758998c8e5e5d0f54d9d6f0dd3958e8830ac6ef5e1f04f703a118c6338556a7a",
+      "7cbabf463cbd15848d545f762f02f056c2be70be84b5e2ce7e4cfaf228deaa3e",
+      "99fa42aa95d1805e90b04efa6fe2c725cd11371d6336b998ad3aeaef686b94ac",
+      "c169bf6f43325e720303392cffbb4f21bd9b4a0b9eee16b13fae4a1f94a55062",
+      "fc05d0d360863227c0c3302617be7cf00ff233905ada5ec80c94ba9f994409c0"
+    ],
+    "Fixed Template Soft": [
+      "2f6e7a264cb8f0054b4d6e45c79721a7cc5b05c9ac0297e72dcf0021c3f3f12d",
+      "552929a7be439ce917ec28ce07dbe5407d1386ec116c0ff12627da7a3c82c1e1",
+      "63a5e0953d5b6abe065d2d859d3a593e215aa2719545e30ff2395f0a3a74e4c4",
+      "6e601d4ebb4781b4aa0cef9ef7bbd0341481ef9426612b854e8dc643387eb93e",
+      "7fc6005308bf369a5e25ead8470d9a8e9ed153a570f068a829a9a7de1cfe78b9",
+      "9726b4332f7edfcfbf01b0d7329c92bce19c8107eff6343f708bd76a830e7d91",
+      "c5ab0ea88b8fb40c149118caa6237259a5511afd0b788f721fa15dd3ef80c4b8",
+      "e664ccb17f87c6ca68fa792025e89b6519fa651475a4933ff825fb7876d63af6"
+    ],
+    "Evidence Only": [
+      "2e42fccefa166ff6de8d5667fd1e748b0a9fde8be6675c6a382dba35f4ef9346",
+      "30a9af7ead0e5d21473d5ed35bea416808d31117e7cc3ee9afd9f3754dabe188",
+      "3267ddba7d79876251044c063807f919f0483428c201075c296139967c8982cc",
+      "6e53e5fd44752e3dc27d626cf74af9bf85f2764d1bc0fabeaaefa56de21ad9ba",
+      "9bc1b6b0ec13b5f313620e898cab45d5a2ab4d27f77a9b524b7e6e573e56e2fe",
+      "af5738fc6231f774bd91b7c72d4d66a81c54c3f47d1dfc73689c77e2cb4243c4",
+      "ce66a9fbd865f99718808ef58db8c23a446c1a7020f9b0175b5795e990f75c6d",
+      "e6bc349476549e264478d97466a573789cdca295c718d71262cf589eb38691ec"
+    ],
+    "Field Values Only": [
+      "11b596d7f397fe13ccceaf5f6a75250e4e4d84a8843189f8574fa9a7002def9f",
+      "303782e08cff9ca378a296eb21577956b61b2d994ca917474193c9889d519c06",
+      "4595ac72dd1e35ea5b7103d1f7ed7589987833209fe9cfbf2f7f59c9ef49b5c9",
+      "4ca7b619ef27aa023e86e401e48c5b29ac126b633d0944de539514d7987369be",
+      "6505374efdc0583c537d9c839befd1433f5446105574cb4baf371ad4a1df460e",
+      "7b15fddd007b5e91308f64bfbe1b56888d3cdf70c5ca0e2bf03fc9790867811d",
+      "c67ca5824a69c0a170f614a3b14418f9cbef6140f9c51010df9fa2f715fe8121",
+      "e59009a7f8dfcebcf94c28c68b525a44ba7af6cf49d1a355d7f3c2816e7a04b9"
+    ],
+    "Content and Mask": [
+      "118a4e6914482e27ae54804ceaa090a533e49d90ccd2207a980e51c0a21bf6e6",
+      "32704491896549c8f63a26718b2ba47da1b3ffef652693b3e568d2acd64cfea6",
+      "7507c53a95a6f9c511a371087e1439571b58a879554c23d51bc9ff9f0a14070c",
+      "a451a68123fe18abc38183bd43930933364a637c5ca0f966a6bdb8d8c4c2c343",
+      "b3458372b6d0869a172d3498bbcdf6a49e4d78529b9b6090129885e076ca623f",
+      "bcae5e25852411894036e69f2ed2c3a45f7305a0bee13ab3527cea03d6d9af54",
+      "bd2121b2a15d344373d65efcc612fe2fc8728bac3762542487c4d5a321aa42d7",
+      "ddfe22bf8141ddf4a97ca97665812992fdf627ecab6b4da62910c2056a01d366"
+    ],
+    "Combined Method": [
+      "19d52599a9cfaf8c33b6eb72555cc11c78620b66f6a2943962801916b1111224",
+      "3aeca13e859b5f8b411a431cfc566453ada5a71b38e3598a6a19dfb795647149",
+      "6b6d019321e9f79e9e7a8f461d7f49bfaa914fdf4716171fa242bafb33b7a84f",
+      "83fd4714ea6997a3bd3af99ba5c1e3444ef6c45514ad2ae588052ef9df4c986b",
+      "a367ceaff7164892704ddb05b575c99e606274ba69c46fd1b08c231f0556ea69",
+      "b377d69d0160fcbd3e84ffdd9b4d727b242ff8f8b15fb7187c74a697ec1fc6d7",
+      "e12d37146246ee301b904b241341176773f64ab4551afd56dd0ce66255ee7242",
+      "f0cad41e091267d82f2bccb274de06c46de0d1a157883431990e144504440e4f"
+    ]
+  },
+  "local_prompts": "local/algorithm_selection/llm_combined_pilot/prompts.jsonl (private, ignored)",
+  "local_predictions": "local/algorithm_selection/llm_combined_pilot/predictions.jsonl (private, ignored)",
+  "interpretation_limits": [
+    "Prompt-level portability pilot, not the same feature-weighting operation used by the linear classifier.",
+    "Eight sources from one author-held-out fold cannot establish a stable ranking.",
+    "The 0.5B quantized local model is a low-capacity proxy; no paid service or external API was used.",
+    "Anchored excerpts are lexical source spans, not validated semantic claims."
+  ]
+}

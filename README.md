@@ -31,6 +31,8 @@ current next step. AI review is not human validation; the final Test remains clo
 | Semantic Protector V2 coverage | 43 Development sources and their 43 Few-Shot rewrites | 0 edits; all 30 AI-panel evidence texts broadly protected | No demonstrated selectivity, classification gain, or human verification |
 | Fixed Template qualitative AI review | 8 sources, 16 Soft/Ultra pairs | 72/144 axis judgments agreed between two AI reviews | Partial prior exposure; small sample, no human gold |
 | Additional prediction-blind Fixed Template review | 3 Train sources, 6 renderings, 39 field cells | 11 direct and 11 partial field supports; 12 empty; 4 reasonable inferences; 1 unsupported/wrong role | AI review only; not human validation; see [aggregate and manifest](results/algorithm_selection/fixed_codex_train_review_8_10.json) |
+| Nested combined method | 96 Train sources, 24 outer LPAO folds | Macro-F1 .593; mean-fold AUC .683 vs .711 Fixed Template Soft and .718 nested Content and Mask | No consistent gain; mask input remains explicit. [Full report](results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md) |
+| Local Qwen combined pilot | 8 held-out Train sources, one outer fold | Combined accuracy .250 / Macro-F1 .200; Original and Field Values Only .375 / .365 | Too small and low-capacity for stable ranking; all seven query representations were distinct. |
 
 Use the [metrics registry](results/metrics_registry.csv) for the corresponding
 estimands; pooled AUC, mean within-fold AUC and LOAO results are not interchangeable.

@@ -88,10 +88,21 @@ See the [reproduction instructions](docs/structural_shortcut.md).
 
 ## Algorithm selection follow-up
 
-`EXP-FIXED-CODEX-TRAIN-004B` adds a blinded-to-classifier-output AI review of
-three additional Train sources (six Soft/Ultra renderings and 39 field cells).
-The local decisions and source text remain ignored; the [aggregate](results/algorithm_selection/fixed_codex_train_review_8_10.json)
-and [manifest](results/algorithm_selection/EXP-FIXED-CODEX-TRAIN-004B.manifest.json)
-are versioned. This is exploratory AI review, not human validation. Nested
-Train-only algorithm comparison and local LLM portability pilot are in progress;
-their reports will be linked here when complete.
+The [final method-selection report](results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md)
+compares seven representation arms on the same 96 Train sources and 24 outer
+LPAO folds. It reports pooled OOF AUC separately from mean-fold AUC. The
+combined method improves Macro-F1 over Fixed Template Soft but trails it on
+mean-fold AUC; content-channel mask recovery is lower, while the explicit mask
+channel remains available to the classifier. No consistent overall gain is
+established.
+
+| Experiment | Result | Manifest |
+| --- | --- | --- |
+| `EXP-ALG-COMBINED-001` | [Nested comparison](results/algorithm_selection/combined_method_nested_fold_auc.json) | [Manifest](results/algorithm_selection/EXP-ALG-COMBINED-001.manifest.json) |
+| `EXP-ALG-AUTHOR-PROBE-001` | [Author and mask recovery](results/algorithm_selection/combined_method_author_probe.json) | [Manifest](results/algorithm_selection/EXP-ALG-AUTHOR-PROBE-001.manifest.json) |
+| `EXP-LLM-COMBINED-001` | [Local Qwen pilot](results/algorithm_selection/llm_combined_pilot.json) | [Manifest](results/algorithm_selection/EXP-LLM-COMBINED-001.manifest.json) |
+| `EXP-FIXED-CODEX-TRAIN-004B` | [Three-source AI review](results/algorithm_selection/fixed_codex_train_review_8_10.json) | [Manifest](results/algorithm_selection/EXP-FIXED-CODEX-TRAIN-004B.manifest.json) |
+
+Source-bearing inputs, local prompts, predictions and detailed qualitative
+decisions remain ignored under `local/algorithm_selection/`. AI review is not
+human validation. See the [reproduction guide](docs/algorithm_selection.md).
