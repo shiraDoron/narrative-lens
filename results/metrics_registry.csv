@@ -2974,3 +2974,7 @@ fixed-template-structure-v1,Ultra,matched_train_96,frozen_predictions_preservati
 fixed-template-structure-v1,Ultra,matched_train_96,frozen_predictions_preservation_panel,unreviewed,scorable_folds,24,results/template_structure/aggregate.json
 fixed-template-structure-v1,Ultra,matched_train_96,frozen_predictions_preservation_panel,unreviewed,mean_auc,0.7201857220160791,results/template_structure/aggregate.json
 fixed-template-structure-v1,Ultra,matched_train_96,frozen_predictions_preservation_panel,unreviewed,original_mean_auc,0.7021829032206539,results/template_structure/aggregate.json
+structural-mask-audit-v1,mask,matched_train_96,known_author_document_split,pooled_documents,accuracy,0.14583333333333334,results/structural_shortcut/audit.json
+structural-mask-audit-v1,mask,matched_train_96,known_author_document_split,pooled_documents,macro_f1,0.07563118674229785,results/structural_shortcut/audit.json
+structural-mask-audit-v1,majority,matched_train_96,known_author_document_split,pooled_documents,accuracy,0.15625,results/structural_shortcut/audit.json
+structural-mask-audit-v1,majority,matched_train_96,known_author_document_split,pooled_documents,macro_f1,0.05135802469135802,results/structural_shortcut/audit.json

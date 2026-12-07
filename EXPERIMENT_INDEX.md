@@ -32,3 +32,12 @@ The experiment fixed-template-structure-v1 has a separate [report](results/templ
 [aggregate metrics](results/template_structure/aggregate.json) and [manifest](results/template_structure/manifest_and_audit.json).
 Only the 96 matched Train sources and the 24 existing author-pair folds are used.
 The configuration and checksums are available for [reproduction](docs/template_structure.md).
+
+## Structural Shortcut Bias follow-up
+
+| Experiment ID | Result | Manifest |
+| --- | --- | --- |
+| structural-mask-audit-v1 | [Field and author audit](results/structural_shortcut/FIELDS_HE.md) | [Manifest](results/structural_shortcut/structural-mask-audit-v1.manifest.json) |
+| structural-preservation-v1 | [Preservation and annotation export](results/structural_shortcut/PRESERVATION_HE.md) | [Manifest](results/structural_shortcut/structural-preservation-v1.manifest.json) |
+
+See the [reproduction instructions](docs/structural_shortcut.md).

@@ -92,6 +92,29 @@ def template_metrics():
                        status, key, value, published)
 
 
+def structural_metrics():
+    path = ROOT / "results/structural_shortcut"
+    audit = path / "audit.json"
+    if audit.exists():
+        for arm, panel in json.loads(audit.read_text(encoding="utf-8"))["author_probe"].items():
+            for metric, value in panel.items():
+                yield ("structural-mask-audit-v1", arm, "matched_train_96", "known_author_document_split",
+                       "pooled_documents", metric, value, audit.relative_to(ROOT).as_posix())
+    neutral = path / "neutralization.json"
+    if neutral.exists() and (path / "structural-neutralization-v1.manifest.json").exists():
+        data = json.loads(neutral.read_text(encoding="utf-8"))
+        for arm, panel in data["classification"].items():
+            for metric, value in panel["pooled"].items():
+                yield ("structural-neutralization-v1", arm, "matched_train_96", "fixed_or_frozen_lpao",
+                       "mean_probability_per_source", metric, value, neutral.relative_to(ROOT).as_posix())
+            yield ("structural-neutralization-v1", arm, "matched_train_96", "fixed_or_frozen_lpao",
+                   "mean_within_fold", "auc", panel["mean_fold_auc"], neutral.relative_to(ROOT).as_posix())
+        for arm, panel in data["mask_recovery"].items():
+            for metric, value in panel["mean"].items():
+                yield ("structural-neutralization-v1", arm, "matched_train_96", "mask_probe_lpao",
+                       "mean_across_fields_and_folds", metric, value, neutral.relative_to(ROOT).as_posix())
+
+
 if __name__ == "__main__":
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     write_comparison(source)
@@ -101,3 +124,4 @@ if __name__ == "__main__":
         rows.writerows(matched_metrics(source))
         rows.writerows(historical_metrics())
         rows.writerows(template_metrics())
+        rows.writerows(structural_metrics())

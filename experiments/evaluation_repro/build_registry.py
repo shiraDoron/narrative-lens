@@ -1,5 +1,6 @@
 """Inventory historical provenance without reading or copying corpus contents."""
 import csv
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -114,6 +115,15 @@ def inventory() -> list[dict[str, str]]:
                         reproduction="docs/template_structure.md",
                         label_verification="Historical provisional labels; 18 AI-audited sources per arm",
                         limits="No full preservation passes; no human preservation certification."))
+    structural = Path("results/structural_shortcut")
+    for manifest in sorted(structural.glob("*.manifest.json")):
+        m = json.loads(manifest.read_text(encoding="utf-8"))
+        rows.append(row(id=m["experiment_id"], name=m["experiment_id"], date=m["date"],
+                        git_commit=m["base_commit"] + " + code SHA-256 in manifest",
+                        dataset=m["dataset"], params=m["configuration"], code=m["code"],
+                        results="; ".join((structural / n).as_posix() for n in m["metrics"]),
+                        metrics=manifest.as_posix(), status="completed", limits=m["limits"],
+                        reproduction="docs/structural_shortcut.md", label_verification="Provisional labels"))
     if len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Duplicate experiment identifiers")
     return rows

@@ -1,0 +1,32 @@
+{
+  "experiment_id": "structural-mask-audit-v1",
+  "date": "2026-12-07",
+  "base_commit": "7c496e1f6d5d4da9f858c68ded71b9a7bf113930",
+  "code": "experiments/structural_shortcut/audit.py",
+  "code_sha256": {
+    "experiments/structural_shortcut/audit.py": "8506562421b26ad183564ae668e77370721ff6ccb3b792f02f8182d972ef4bce",
+    "experiments/structural_shortcut/common.py": "aa60705d180596b672b73c1841f43be3878518bf85c54b3b5f8b874ddaf552ed",
+    "experiments/structural_shortcut/manifest.py": "a47307fa7ede806f9a5654970bdaed58d2c1b2b6a0d7a6dbad1092923f10af7c",
+    "src/neutralization/structural_shortcut.py": "3940355cbbf65cd09195269b5f53ab13388da3954e21ae3c449f8e7e7a4d0d69",
+    "src/neutralization/template_structure.py": "7cd3c79c07e923a56c20b9e703d9db792ae27fa77d9162d3a9a79ee6903c7a3d"
+  },
+  "dataset": "historical sanitized matched Train/Dev handoff; analysis Train only",
+  "data_sha256": {
+    "corpus.jsonl": "98ada86afb2eddcfe37fcb8986d8a2e2eacd7c4b8cf36b5174bef01ba77d9562",
+    "corpus.manifest.json": "c0e1295ff3162f98c97fc8df807cfefa28e2d34ded6ecc0595ca85c05be8fb60",
+    "cohort_train_dev.csv": "378e8c142d5d4b969b133c5ddd270cff54efb01f832c5f91b8e9a189ef21617e",
+    "corpus_train_dev.jsonl": "c6b904979d4bb40effb6e19ec20033bd803f0e42bb6969e901b836f8e36b5848",
+    "predictions.json": "a7ba4ad241054c68e7df47416ff82d57b108abdcc2dacad72c3c1fbdaa30e472"
+  },
+  "configuration": "96 Train; 9 authors; 24 LPAO; closed-set author probe with stratified 5-fold; C=1; threshold=.5; seed=7",
+  "limits": "Provisional labels; author/label/topic confounding; overlapping folds; lexical overlapping topic buckets",
+  "metrics": {
+    "audit.json": "8ed5e661218248c918b2cc6c9ebb27cd099c2be9acac3cfae49249cc8f9d794c"
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0"
+  }
+}
