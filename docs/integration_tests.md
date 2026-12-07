@@ -86,3 +86,29 @@ Validation/Test historical AI-audit report. Their individual split is unknown,
 so exposure to Test text in this review cannot be excluded. No Test corpus or
 split key was opened for this review. The report also describes historical AI
 preservation assessment of 70 Test pairs; see the exposure assessment.
+
+## Model 2 intake and metadata reconciliation
+
+- Offline `tests/` plus Model 2 evidence, Fixed Template, Train diagnostic and
+  separated-replay tests: **125 passed, 4 subtests**. No historical loader or
+  final Test was run.
+- Ruff passed for the changed registry, metric-publisher and local-inventory
+  scripts and their tests. The inventory reads metadata and the prior manifest,
+  not local artifact contents.
+- The experiment registry has 270 unique IDs and no missing known tracked
+  code paths. The metric registry has 3,217 rows, including 29 new aggregate
+  rows for the three Model 2 follow-ups.
+- All 30 local research tag objects match origin. Both Model 2's `f007d98`
+  and `origin/thesis-hardening` are ancestors of the integration merge.
+- The rebuilt local manifest has 307 snapshot paths, all currently present
+  and in source-worktree Git status. This is path existence, not a byte,
+  sensitivity, rights or ignored-store audit.
+
+```powershell
+$env:PYTHONPATH = (Join-Path (Get-Location) 'src')
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+$p = 'artifacts\experiments\narrative_semantic_decomposition\advanced'
+python -m pytest -q tests "$p\test_evidence.py" "$p\test_fixed_template_review.py" "$p\test_protector_train_diagnostic.py" "$p\test_replay_split.py"
+python -m ruff check experiments\evaluation_repro\build_registry.py experiments\evaluation_repro\publish_metrics.py experiments\evaluation_repro\reconcile_local_inventory.py tests\test_build_registry.py tests\test_publish_followup_metrics.py tests\test_reconcile_local_inventory.py
+```

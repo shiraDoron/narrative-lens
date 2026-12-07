@@ -179,6 +179,32 @@ def later_followup_metrics():
                    "axis_judgments", metric, value, path.relative_to(ROOT).as_posix())
 
 
+def model2_train_followup_metrics():
+    root = ROOT / "artifacts/experiments/narrative_semantic_decomposition/advanced"
+    path = root / "protector_train_diagnostic_results.json"
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        for metric, value in data["metrics"].items():
+            yield (data["experiment_id"], "V2_original", "train_96", "wrapper_gate_diagnostic",
+                   "aggregate_count", metric, value, path.relative_to(ROOT).as_posix())
+    path = root / "fixed_codex_train_review_results.json"
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        for metric, value in data["field_support_counts"].items():
+            yield (data["experiment_id"], "AI_review", "train_3", "qualitative_AI_field_review",
+                   "field_cells", metric, value, path.relative_to(ROOT).as_posix())
+    path = root / "llm_historical_fresh_replay_results.json"
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        if data["status"] != "complete":
+            raise ValueError("Fresh replay is not complete")
+        for arm, values in data["results"].items():
+            for metric in ("macro_f1", "accuracy"):
+                yield ("EXP-LLM-HISTORICAL-DEV-REPLAY-002", arm, "development_8",
+                       "fresh_representation_LLM_replay", "sample", metric, values[metric],
+                       path.relative_to(ROOT).as_posix())
+
+
 if __name__ == "__main__":
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     write_comparison(source)
@@ -191,3 +217,4 @@ if __name__ == "__main__":
         rows.writerows(structural_metrics())
         rows.writerows(followup_metrics())
         rows.writerows(later_followup_metrics())
+        rows.writerows(model2_train_followup_metrics())

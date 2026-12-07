@@ -28,6 +28,9 @@ def test_model2_catalog_is_included_without_guessing_metadata(tmp_path, monkeypa
     assert rows["EXP-ARCHIVE"]["date"] == "unknown"
     assert "EXP-LBL-WORKBOOK-003" in rows
     assert "EXP-SEM-V2-DEV-004" in rows
+    assert rows["EXP-LLM-HISTORICAL-DEV-REPLAY-002"]["n"] == "8"
+    assert rows["EXP-FIXED-CODEX-TRAIN-004"]["label_verification"] == "AI review; no human validation"
+    assert "unverified" in rows["EXP-LLM-HISTORICAL-DEV-REPLAY-002"]["limits"]
 
 
 def test_registry_rejects_duplicate_archive_ids(tmp_path, monkeypatch):

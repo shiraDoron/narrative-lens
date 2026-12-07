@@ -12,7 +12,7 @@ review of six renderings and 39 field cells for three previously unreviewed Trai
 sources, without showing classifier predictions. Quotes, offsets, decisions and
 the updated workbook copy remain local. See
 `artifacts/experiments/narrative_semantic_decomposition/advanced/TRAIN_RESEARCH_FOLLOWUP.md`.
-No new human validation, held-out evaluation or complete LLM replay is claimed.
+No new human validation or exact historical-input LLM replay is claimed.
 The historical representation cache remains unverified for split provenance.
 The revised replay used separate Train and Dev files made from the
 fingerprinted prefiltered handoff and recomputed selected representations

@@ -1,0 +1,10 @@
+source_worktree,relative_path,role,version,checksum,publication,reproduction
+oracle_wt,local/human_labeling/fixed_codex_train_rank5_decision.json,AI review decisions,EXP-FIXED-CODEX-TRAIN-004,unknown,local only,TRAIN_RESEARCH_FOLLOWUP.md
+oracle_wt,local/human_labeling/fixed_codex_train_rank5_evidence.json,AI decisions with exact source excerpts and offsets,EXP-FIXED-CODEX-TRAIN-004,unknown,local only,TRAIN_RESEARCH_FOLLOWUP.md
+oracle_wt,local/human_labeling/fixed_codex_train_rank6_7_decisions.json,AI review decisions,EXP-FIXED-CODEX-TRAIN-004,unknown,local only,TRAIN_RESEARCH_FOLLOWUP.md
+oracle_wt,local/human_labeling/fixed_codex_train_rank6_7_evidence.json,AI decisions with exact source excerpts and offsets,EXP-FIXED-CODEX-TRAIN-004,unknown,local only,TRAIN_RESEARCH_FOLLOWUP.md
+oracle_wt,local/human_labeling/outputs/model2_handoff/human_labeling_AI_review_fixed_template_train004_extended.xlsx,local workbook with AI review and source evidence,EXP-FIXED-CODEX-TRAIN-004,unknown,local only,TRAIN_RESEARCH_FOLLOWUP.md
+oracle_wt,local/human_labeling/replay_split_20261207/train.jsonl,physically separate Train replay inputs,EXP-LLM-HISTORICAL-DEV-REPLAY-002,35b43e6fe506473b53902bcbd1c7a112c3323724e9b8e060dde95ec4cb56e350,local only,LLM_HISTORICAL_DEV.md
+oracle_wt,local/human_labeling/replay_split_20261207/val.jsonl,physically separate Development replay inputs,EXP-LLM-HISTORICAL-DEV-REPLAY-002,5cf8f8b5e073c990c2faafcdfd13f326f84fab1ad474be0ce54dde73314bec69,local only,LLM_HISTORICAL_DEV.md
+oracle_wt,local/human_labeling/replay_split_20261207/manifest.json,split input provenance manifest,EXP-LLM-HISTORICAL-DEV-REPLAY-002,unknown,local only,LLM_HISTORICAL_DEV.md
+oracle_wt,local/human_labeling/replay_split_20261207/replay_fresh_results.json,aggregate local replay result,EXP-LLM-HISTORICAL-DEV-REPLAY-002,unknown,aggregate published,LLM_HISTORICAL_DEV.md

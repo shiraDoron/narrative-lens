@@ -1,5 +1,11 @@
 # Integration closure remainder — 2026-12-07
 
+**Later reconciliation:** The snapshot and individual review ledger can be
+joined by path, yielding a reproducible 189-path category-based candidate set
+with 169 unreviewed entries. The old selection expression was not preserved,
+so identity to the earlier exact set remains unverified. See
+[current local manifest](local_artifact_current.md).
+
 ## Scope and result
 
 This is a preservation and release-readiness pass from integration commit
@@ -60,7 +66,7 @@ refs were:
 | `research/semantic-narrative` | `1c307c6` | yes | Preserved history. |
 | `research/semantic-evidence-followup` / origin | `f39238e` | no | Active Model 2 update; newer than integrated `a08104e`, leave untouched. |
 | `research/full-thesis-integration` / origin | `e6699d4` | yes | Current PR head. |
-| `origin/thesis-hardening` | `5ed9ef5` | no | Separate remote history; not merged. |
+| `origin/thesis-hardening` | `5ed9ef5` | yes | This tip is an ancestor of integration; no unique commits remain. |
 | `backup-original-history` | `255cac6` | no | Legacy data-bearing history; rights review required. |
 | `clean-main` | `5c9562a` | no | Historical baseline; review unique history before retirement. |
 | `rewrite-tmp` | `6f8debf` | no | Rewrite/reorganization history; preserve pending review. |

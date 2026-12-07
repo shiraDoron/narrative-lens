@@ -12,10 +12,10 @@
 
 No Original text was changed by the protector in this probe. The practical meaning of the comparison is limited by the eight sampled examples and provisional labels. Historical source code filtered a combined archive after loading it. The revised replay uses physically separate Train and Dev inputs, local model weights and the same hash-based two-per-author selection. No fitting or arm selection on Development is part of this reproduction.
 
-**Closed-Test warning:** the replay also reads the entire representations file.
-Its fingerprint does not establish that it contains only Train/Dev records.
-Do not run the command below until that separate input is independently
-attested as physically prefiltered. See the [exposure assessment](../../../../docs/test_exposure_assessment.md).
+**Closed-Test warning:** the earlier replay read an entire representations
+cache whose split provenance is not established. Do not open that cache. The
+revised runner below recomputes selected representations from verified split
+inputs instead. See the [exposure assessment](../../../../docs/test_exposure_assessment.md).
 
 ```powershell
 $p = 'artifacts/experiments/narrative_semantic_decomposition/advanced'
@@ -30,8 +30,7 @@ python "$p/llm_historical_replay.py" --train "$private/train.jsonl" --dev "$priv
 [Archived aggregate](llm_historical_archive.json)
 
 The earlier CPU replay reproduced Zero-shot and Few-shot exactly but read a
-representation cache whose split provenance is not established. The other
-three arms retain archived metrics only. The revised runner never opens that
+representation cache whose split provenance is not established. At that checkpoint the other three arms retained archived metrics only. The revised runner never opens that
 cache: it reconstructs representations solely from selected Dev originals using
 the recorded parser version 3.8.0. Equality to historical cached
 representations cannot be established without a separately authorized,

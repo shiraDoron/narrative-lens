@@ -38,6 +38,11 @@ reopened for this assessment. Other sensitive paths may exist.
   partially or metadata-only reviewed artifacts remain local. The 169 other
   paths not yet individually reviewed are not cleared for publication.
   A `.py`, `.md` or `.json` extension alone is not permission to publish.
+- The [current snapshot reconciliation](local_artifact_current.md) identifies
+  208 snapshot paths without individual review records, including a
+  category-derived set of 169 remaining data and related paths. This does not
+  exhaust ignored stores. Nine known later Model 2 files are listed in
+  [its local manifest](local_model2_20261207.csv).
 
 ## Recommended handling
 
@@ -49,3 +54,6 @@ is needed, agree on its scope and consequences before changing visibility,
 deleting anything, rotating credentials, rewriting history, or asking users to
 replace clones. No such change is authorized or performed by this report.
 The local pre-clean archive tag remains unpushed pending that review.
+See the [concrete main publication path](main_publication_path.md) for a
+clean-current-tree workflow and a fresh private repository alternative if
+existing public history cannot safely be retained.

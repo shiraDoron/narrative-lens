@@ -19,11 +19,11 @@
 | Structural Shortcut | דפוס מלא/חסר בלבד הגיע ל־AUC ממוצע בתוך קפל 0.689 בבחירה מקוננת על 96 מקורות Train, תשעה מחברים ו־24 קפלי LPAO. | אות מנבא אינו מוכיח הטיה של המחלץ, סיבתיות או שימור נרטיב. [דוח](results/template_structure/REPORT_HE.md) |
 | Extractor Sensitivity | שינויי פרומפט, מודל וקלט שינו מסכות בפיילוט של 2–6 מקורות; גם הרצה חוזרת באותו פרומפט לא הייתה תמיד זהה. | מדגם קטן; מודל וקוונטיזציה השתנו יחד, והפער אינו ניתן לייחוס סיבתי פשוט. [דוח](results/structural_shortcut/EXTRACTOR_HE.md) |
 | Structural Neutralization | ערכים בלבד הורידו AUC שחזור מסכה ליניארי מ־0.835 ב־Soft ל־0.551; דיכוי מלא נתן 0.488 לצד ירידה ב־AUC הנרטיב לעומת ערכים בלבד. | AUC הסיווג הוא ממוצע בתוך קפל ו־Macro-F1 מחושב לאחר מיצוע למקור. הבדיקה אינה הוכחת שימור או הכללה. [דוח](results/structural_shortcut/NEUTRALIZATION_HE.md) |
-| Semantic Protector V2 | ב־43 מקורות Development וב־43 שכתוביהם לא בוצעה עריכה; ב־30 טקסטים עם סימוני AI הוגנו גם ראיות נרטיביות וגם סגנוניות. | הימנעות והגנה רחבה אינן הדגמה של סלקטיביות, יעילות סיווג או אימות אנושי. [דוח](artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md) |
+| Semantic Protector V2 | ב־43 מקורות Development וב־43 שכתוביהם לא בוצעה עריכה. בבדיקת 96 מקורות Train לא זוהה אף מועמד wrapper וכל 5,893 הטוקנים הוגנו. | לא נבדקו כל מועמדי הרעש האפשריים; אין הדגמת סלקטיביות או אימות אנושי. [דוח Train](artifacts/experiments/narrative_semantic_decomposition/advanced/TRAIN_RESEARCH_FOLLOWUP.md) |
 | חוברת Excel | הושוו 106 תוויות AI: הסכמה 40/106 ו־κ≈0.110; נבדקו 94 טווחים ו־40 זוגות Original/Few-Shot, מהם 36 סומנו נשמרים וארבעה חלקיים. | אלה השוואות AI, עם חשיפה קודמת חלקית, לא תוויות זהב אנושיות. [דוח](MODEL2_WORKBOOK_RECONCILIATION.md) |
-| Fixed Template | נוספו מקומית 278 שורות Soft/Ultra על 139 מקורות. שמונה מקורות ו־16 זוגות קיבלו ביקורת AI איכותנית; שתי ביקורות AI הסכימו ב־72/144 שיפוטי צירים. | יתר 262 השורות ללא ביקורת איכותנית. סימון מילולי אינו מוכיח תמיכת מקור; הביקורת אינה אנושית או עיוורת לחלוטין. [דוח](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md) |
+| Fixed Template | נוספו מקומית 278 שורות Soft/Ultra על 139 מקורות. שמונה מקורות קיבלו ביקורת AI קודמת ושלושה מקורות Train נוספים נבדקו ישירות, ללא תחזיות מסווג. | 128 מקורות טרם קיבלו ביקורת איכותנית; הביקורת אינה אנושית או עיוורת לחלוטין. [דוח נוסף](artifacts/experiments/narrative_semantic_decomposition/advanced/TRAIN_RESEARCH_FOLLOWUP.md) |
 | פיילוט LLM סינתטי | שש בקרות שימור סינתטיות תועדו כ־6/6 בשתי הרצות זהות. | בדיקת עשן בלבד; לא מדד דיוק לטקסטים אמיתיים. [דוח](artifacts/experiments/narrative_semantic_decomposition/advanced/SEMANTIC_PROTECTOR_V2.md) |
-| פיילוט LLM היסטורי | בשמונה מקורות Dev נשמרו חמש תוצאות היסטוריות. שחזור מתועד חלקי תאם לשתי זרועות בלבד: Zero-shot ו־Few-shot. | שלוש זרועות לא הושלמו בשחזור; מקור קובץ הייצוגים המלא טרם אומת כ־Train/Dev בלבד. [נקודת שחזור](artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_replay_checkpoint.json) |
+| פיילוט LLM היסטורי | חמש הזרועות על שמונה מקורות Dev הושלמו מחדש עם קלטים מופרדים; המדדים המאוגדים תואמים לארכיון. | הייצוגים חושבו מחדש; זהותם למטמון ההיסטורי וזהות תחזיות פרטניות לא אומתו. [דוח](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md) |
 | תוצאות שליליות | Feature Noise V3 לא הציג שיפור עקבי; מעריך תוויות עצמאי נכשל בבקרות; Controlled Few-Shot לא הורחב בעקבות תוצאות הפיילוט. | מסקנות לכל שיטה תלויות בפרוטוקול ובמדגם. [דוח תוצאות](RESULTS_SUMMARY_HE.md) |
 
 אין להשוות ישירות בין LOAO ל־LPAO, בין Train ל־Development או בין AUC מאוגם
@@ -54,21 +54,25 @@
   הנתונים והחומרים האחרים נבדקו במידה כלשהי 20: 16 נשמרו, ארבעה נשארו
   מקומיים, ו־169 טרם נבדקו פרטנית. שתי בדיקות היו מטא־דאטה בלבד ואחת
   חלקית. [פירוט](docs/artifact_review_20261207.csv).
-- האינדקס כולל 267 רשומות, מהן 24 חדשות מאז `6f3683e`. ל־20 מהחדשות נתיב
+- לפני קליטת מודל 2 האינדקס כלל 267 רשומות, מהן 24 חדשות מאז `6f3683e`. ל־20 מהחדשות נתיב
   קוד ידוע ול־21 תוצאה ידועה או הפניה מקומית; רשומה קיימת אחת קיבלה נתיב
   תוצאה ואף רשומה קיימת לא קיבלה נתיב קוד חדש. כעת 149 רשומות ללא נתיב
-  קוד ידוע ו־62 ללא תוצאה ידועה. 210 מהרשומות המקוריות לא אומתו ברמת
-  הרצה; אין בסיס לטעון שכל ניסוי שוחזר.
+  קוד ידוע ו־62 ללא תוצאה ידועה. האינדקס העדכני כולל 270 רשומות, בהן
+  150 ללא קוד ידוע ו־62 ללא תוצאה ידועה. 210 מהרשומות המקוריות לא אומתו
+  ברמת הרצה; אין בסיס לטעון שכל ניסוי שוחזר.
 - נדרש אישור פרטיות וזכויות על חומרים שכבר בהיסטוריה הציבורית ועל חומר
   מקומי לפני פרסום נוסף או מיזוג ל־main. [דוח](docs/privacy_rights_assessment.md).
 - נדרשים אימות אנושי והכרעת מחלוקות, הרחבת ביקורת שימור לשאר המקורות,
   אימות קלטי Train/Dev פיזית לשחזור, ותכנון הערכה בלתי תלויה לאחר הקפאה.
-  שלוש זרועות השחזור של פיילוט ה־LLM נשארות פתוחות. נקודת השחזור שומרת
-  מדדים לשתי זרועות, לא מצב תהליך שניתן להמשיכו; הסקריפט כותב תוצאות רק
-  לאחר כל חמש הזרועות. המשך עתידי ידרוש הרצה מלאה או מנגנון שחזור נפרד
-  לאחר אימות קובץ הייצוגים, ללא גישה ל־Test.
+  אין הוכחה לזהות הייצוגים או התחזיות הפרטניות בשחזור ה־LLM החדש; אין
+  לפתוח לצורך כך את המטמון הישן שמקור חלוקתו לא אומת.
 
 
 ## Integration closure update ? 2026-12-07
 
-The follow-up from `238cf8a` ran no experiments and opened no Test or mixed archives. The 169 residual items from the earlier 189-item group cannot be uniquely mapped from current manifests and are not cleared for publication. PR #2 remains open and unmerged because distribution rights and historical public exposure are unresolved. See [closure remainder](docs/closure_remainder_20261207.md).
+The follow-up from `238cf8a` ran no experiments and opened no Test or mixed
+archives. A later metadata-only reconciliation reconstructs a candidate
+189-path set with 169 unreviewed paths; exact identity to the old denominator
+is not independently established. See [current manifest](docs/local_artifact_current.md).
+PR #2 remains unmerged pending rights and privacy clearance; see the
+[practical publication path](docs/main_publication_path.md).

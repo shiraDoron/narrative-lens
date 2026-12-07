@@ -4,6 +4,10 @@ Current preservation/release status is documented in
 [the integration closure remainder](docs/closure_remainder_20261207.md).
 The integration PR remains unmerged pending privacy, rights and unresolved
 artifact review.
+The [current local manifest](docs/local_artifact_current.md) reconciles the
+307-path source snapshot without opening artifacts. A
+[concrete publication path](docs/main_publication_path.md) addresses both the
+current tree and already-public history.
 
 ## Research integration snapshot — 2026-12-07
 
@@ -30,6 +34,9 @@ current next step. AI review is not human validation; the final Test remains clo
 | AI workbook reconciliation | 106 labels; 40 Original/Few-Shot pairs | 40/106 label agreement; 36/40 pairs marked preserved | AI-vs-AI, partial prior exposure; not human validation or Fixed Template review |
 | Semantic Protector V2 coverage | 43 Development sources and their 43 Few-Shot rewrites | 0 edits; all 30 AI-panel evidence texts broadly protected | No demonstrated selectivity, classification gain, or human verification |
 | Fixed Template qualitative AI review | 8 sources, 16 Soft/Ultra pairs | 72/144 axis judgments agreed between two AI reviews | Partial prior exposure; small sample, no human gold |
+| Additional Train AI review | 3 more sources, 6 renderings, 39 field cells | Direct, inferred and unsupported field support distinguished | AI only, small sample; source evidence stays local |
+| V2 Train gate | 96 Train originals | 0 candidates; 96 abstentions; all 5,893 tokens protected | Wrapper-only candidate generator; no matched intervention |
+| Historical LLM aggregate replay | 8 Development sources, five arms | All archived aggregate F1 and accuracy values matched | Fresh representations; historical per-source and input equality unverified |
 
 Use the [metrics registry](results/metrics_registry.csv) for the corresponding
 estimands; pooled AUC, mean within-fold AUC and LOAO results are not interchangeable.

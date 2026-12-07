@@ -42,6 +42,7 @@ not pushed because the pre-clean history has not passed privacy and rights revie
 | thesis/full-integration-review-v1 | 6248e12 | Earlier review snapshot; predates the three Model 2 updates above |
 | thesis/full-integration-review-v2 | e513458 | Review snapshot following the first six Model 2 updates; before the handoff and checkpoint |
 | thesis/reviewed-local-code-v1 | b91b92b | All 79 absent code/document paths reviewed; 58 archived and 21 kept local; other artifact review incomplete |
+| thesis/model2-train-followup-replay-v1 | f007d98 | Train V2 gate diagnostic, direct AI review and five-arm aggregate replay; exact historical inputs unverified |
 
 For safe reproduction, inspect the tag in a separate worktree and follow the
 specific report and [reproduction guide](reproducibility.md). Several historical

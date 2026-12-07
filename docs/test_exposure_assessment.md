@@ -39,20 +39,19 @@ historical-report review revealed the additional exposure below.
   distribution rights are unverified.
 - The historical [semantic generator](../artifacts/experiments/narrative_semantic_decomposition/semantic.py)
   reads its full corpus before discarding Test and can reuse an existing
-  representations cache. The [LLM replay](../artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_replay.py)
-  reads the entire representations file. A prefiltered cohort and corpus do
-  **not** by themselves establish that the representations file is Test-free.
-  The partial replay checkpoint records its fingerprint, not per-split
-  provenance. Do not rerun it under the closed-Test rule until the complete
-  representations input is independently attested to be Train/Dev-only.
+  representations cache. The earlier LLM replay at `5a5f735` also read the
+  entire representations file. A prefiltered cohort and corpus do **not** by
+  themselves establish that this old cache is Test-free. The partial
+  checkpoint records a fingerprint, not per-split provenance. Do not open the
+  old cache under the closed-Test rule.
 
 The [partial checkpoint](../artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_replay_checkpoint.json)
-preserves two observed aggregate results, not a resumable inference state.
-The runner computes all five arms and writes its results only after the loop;
-its in-memory cache does not survive interruption. The other three arms remain
-unreproduced. A future authorized continuation needs a verified physically
-separate representation input and either a complete rerun or a separately
-reviewed resumable runner; neither was executed in this closure round.
+preserves two observed aggregate results, not a resumable inference state. The
+old runner wrote results only after all five arms. The revised runner uses
+separate Train and Development inputs and computes fresh representations,
+without opening the old cache. All five aggregate metrics matched the
+historical archive on eight Dev sources; exact representation and per-source
+prediction equality remain unverified. See the [fresh replay report](../artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md).
 
 ## Proposed independent final holdout — not executed
 

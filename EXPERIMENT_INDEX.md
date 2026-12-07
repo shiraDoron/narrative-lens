@@ -3,15 +3,16 @@
 ## Closure review remainder — 2026-12-07
 
 The review from integration commit `238cf8a` is recorded in
-[the closure remainder](docs/closure_remainder_20261207.md). The 169 artifacts
-remaining from the earlier 189-item group are not uniquely identifiable from
-the current manifests; they remain uncleared. This pass ran no experiments and
-adds no metrics. Do not infer reproducibility from a code or aggregate pointer:
-see the explicit evidence levels and blockers in the closure note.
+[the closure remainder](docs/closure_remainder_20261207.md). A later
+[metadata-only reconciliation](docs/local_artifact_current.md) reconstructs
+a 189-path category-based candidate group with 169 unreviewed entries; exact
+identity with the earlier denominator is unverified. These remain uncleared.
+The Model 2 follow-up adds aggregate metrics; do not infer exact reproducibility
+from a code or aggregate pointer.
 
 ## Integration update — 2026-12-07
 
-The registry now has 267 unique entries, including the later workbook and V2
+The registry now has 270 unique entries, including the later workbook and V2
 diagnostics and the 12 entries in the [Model 2 archive catalog](MODEL2_SEMANTIC_CATALOG.md).
 These catalog IDs may overlap conceptually with earlier registry entries;
 they are preserved separately pending run-level reconciliation. Most entries remain
@@ -34,13 +35,16 @@ and field-level adjudication remain pending.
 
 The machine-readable inventory is [experiments/registry.csv](experiments/registry.csv).
 The [final status](FINAL_RESEARCH_STATUS_HE.md) records remaining unknown fields
-and the partial LLM replay. In the current registry, 149 rows have unknown code
+and the LLM aggregate replay. In the current registry, 150 rows have unknown code
 and 62 have unknown results. The original 243-entry snapshot had 210 entries
 unverified at run level; adding archive records does not verify those runs.
 Since `6f3683e`, 24 separately identified archive records were added: 20 have
 a known code path and 21 have a known result or local-only result pointer. One
 existing record gained a result pointer and no existing record gained a code
 path. Pointers to local material do not imply publication or reproducibility.
+The three latest Model 2 records cover the Train V2 gate, additional AI
+preservation review and five-arm aggregate LLM replay; the latter does not
+establish equality of historical representations or per-source predictions.
 It combines numbered lab-notebook sections, tracked experiment directories, and identifiable aggregate artifacts from
 integration d03914b and the model branches at ce50eeb and e582453. A directory
 entry identifies an archive, which may contain multiple runs. Only explicitly
