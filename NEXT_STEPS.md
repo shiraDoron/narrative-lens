@@ -27,7 +27,7 @@ Last verified commit on the remote: `4bbce0b` (Test-free loader and author-pair 
 - `src/neutralization/data/loader.py`: Train/Dev-only loader. It returns 139 pairs (96 Train, 43 Dev).
   - The 43 Dev IDs match the historical Dev predictions (`fs209_results/predictions.json.gz`, `/val/text`) exactly.
   - 9 cohort Train rows are excluded because the corpus has no rewrite for them (`no_rewrite_in_corpus`).
-  - One Train author (`froma-harrop`) carries both labels, so folds are defined by label mix, not author label.
+  - One Train author carries both labels, so folds are defined by label mix, not author label.
   - Leave-Pair-of-Authors-Out: 24 folds on the 96 Train pairs.
 - Tests: `tests/test_neutralization_loader.py` (4 tests, synthetic data, passing).
 

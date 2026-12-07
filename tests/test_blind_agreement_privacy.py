@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 
@@ -28,3 +29,15 @@ def test_summary_omits_duplicate_group_identifiers(tmp_path, monkeypatch):
     assert "text_duplicate_groups" not in summary
     queue = (tmp_path / "human_review_queue.jsonl").read_text(encoding="utf-8")
     assert "private-two" in queue
+
+
+def test_public_review_reports_omit_individual_identifiers():
+    paths = [
+        "WORK_LOG_MODEL1.md",
+        "NEXT_STEPS_MODEL1.md",
+        "RESEARCH_PROGRESS_MODEL1_HE.md",
+        "artifacts/experiments/fixed_template_repair_20261130/FS_DEV_PROTOCOL.md",
+    ]
+    for path in paths:
+        text = (ROOT / path).read_text(encoding="utf-8-sig")
+        assert not re.search(r"(?<![A-Za-z0-9_-])[DEPX]\d{2,3}(?![A-Za-z0-9_-])", text), path

@@ -9,7 +9,7 @@
 
 ## צעדים הבאים לפי עדיפות
 1. ביקורת אנושית על 87 אי-ההסכמות (`human_review_queue.jsonl`, לא בגיט). לאחר מכן לחשב מחדש את מספר התוויות הבינאריות המוסכמות.
-2. הסרת כפילויות: D026=E05, D045=E04, D055=E01, D066=E03. לתקן את תכנון הבקרה המוצלבת (X002/X003/X008 ו-X001/X005).
+2. הסרת ארבע קבוצות של כפילויות ותיקון תכנון הבקרה המוצלבת; מזהי הפריטים וההתאמות נשארים מקומיים בלבד.
 3. Feature Noise V3 עם Nested Leave-One-Author-Out ב-Train בלבד. להשוות: Hard Removal, Soft Weighting, Adaptive Regularization, Pair Stability, Counterfactual Consistency. להוסיף בדיקות.
 4. Author-invariant prototype (Conditional author regularization או Pair-based invariance), עם Author probe לפני ואחרי.
 5. תיקון `noise.load()` כך שלא יטען את Test לזיכרון.

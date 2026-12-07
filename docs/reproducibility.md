@@ -21,6 +21,17 @@ and `125F2F0250271F763877C4EC1D51B615DAB09EA7A82D7F4E5EB3E89C2B184F55`,
 respectively. This local backup is not a public release; its directory and
 files now permit only the current Windows account and SYSTEM.
 
+The historical Train/Dev author diagnostics, structural audit and V3 report
+now publish aggregate fields without per-author or per-source records. The
+corresponding producers retain detailed outputs under ignored `local/` paths;
+they refuse to overwrite the newly introduced private summaries. To repeat a
+run, preserve or rename the previous private summary first. The original
+outputs and review documents are retained outside Git with checksum manifests
+under `thesis-private-backups-20261207/train-semantic-audits/model2-blind-agreement/`.
+The historical archive and structural manifests retain original execution
+hashes separately from current publication-replacement hashes. No historical
+experiment needs to be rerun to reproduce the filtered aggregate.
+
 ## Historical paired Train sensitivity aggregate
 
 `train-paired75-local` has an aggregate-only result under

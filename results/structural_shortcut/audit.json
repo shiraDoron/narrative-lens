@@ -11,44 +11,6 @@
       "macro_f1": 0.05135802469135802
     }
   },
-  "author_label_counts": {
-    "A01": {
-      "left": 0,
-      "right": 14
-    },
-    "A02": {
-      "left": 6,
-      "right": 0
-    },
-    "A03": {
-      "left": 0,
-      "right": 13
-    },
-    "A04": {
-      "left": 6,
-      "right": 4
-    },
-    "A05": {
-      "left": 17,
-      "right": 0
-    },
-    "A06": {
-      "left": 16,
-      "right": 0
-    },
-    "A07": {
-      "left": 0,
-      "right": 9
-    },
-    "A08": {
-      "left": 5,
-      "right": 0
-    },
-    "A09": {
-      "left": 0,
-      "right": 6
-    }
-  },
   "fields": {
     "topic": {
       "by_narrative": {
@@ -61,62 +23,6 @@
           "n": 46,
           "filled": 46,
           "rate": 1.0
-        }
-      },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 14,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A02": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A03": {
-          "n": 13,
-          "filled": 13,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A04": {
-          "n": 10,
-          "filled": 10,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 17,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A06": {
-          "n": 16,
-          "filled": 16,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A07": {
-          "n": 9,
-          "filled": 9,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A08": {
-          "n": 5,
-          "filled": 5,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A09": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
         }
       },
       "by_topic": {
@@ -150,20 +56,6 @@
       "soft_score_gap_by_label": {
         "0": null,
         "1": null
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 6,
-            "rate": 1.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 4,
-            "rate": 1.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -491,62 +383,6 @@
           "rate": 0.9782608695652174
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 14,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A02": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A03": {
-          "n": 13,
-          "filled": 12,
-          "rate": 0.9230769230769231,
-          "soft_score_gap": -0.0332269977767623
-        },
-        "A04": {
-          "n": 10,
-          "filled": 10,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 16,
-          "rate": 0.9411764705882353,
-          "soft_score_gap": -0.11292553702321062
-        },
-        "A06": {
-          "n": 16,
-          "filled": 16,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A07": {
-          "n": 9,
-          "filled": 9,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A08": {
-          "n": 5,
-          "filled": 4,
-          "rate": 0.8,
-          "soft_score_gap": 0.017201757193750333
-        },
-        "A09": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -578,20 +414,6 @@
       "soft_score_gap_by_label": {
         "0": -0.03797369774339138,
         "1": -0.03450964240767884
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 6,
-            "rate": 1.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 4,
-            "rate": 1.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -919,62 +741,6 @@
           "rate": 1.0
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 14,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A02": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A03": {
-          "n": 13,
-          "filled": 13,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A04": {
-          "n": 10,
-          "filled": 10,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 16,
-          "rate": 0.9411764705882353,
-          "soft_score_gap": -0.11292553702321062
-        },
-        "A06": {
-          "n": 16,
-          "filled": 16,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A07": {
-          "n": 9,
-          "filled": 9,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A08": {
-          "n": 5,
-          "filled": 4,
-          "rate": 0.8,
-          "soft_score_gap": 0.017201757193750333
-        },
-        "A09": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -1006,20 +772,6 @@
       "soft_score_gap_by_label": {
         "0": -0.03797369774339138,
         "1": null
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 6,
-            "rate": 1.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 4,
-            "rate": 1.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -1347,62 +1099,6 @@
           "rate": 1.0
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 14,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A02": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A03": {
-          "n": 13,
-          "filled": 13,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A04": {
-          "n": 10,
-          "filled": 10,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 16,
-          "rate": 0.9411764705882353,
-          "soft_score_gap": -0.11292553702321062
-        },
-        "A06": {
-          "n": 16,
-          "filled": 16,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A07": {
-          "n": 9,
-          "filled": 9,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A08": {
-          "n": 5,
-          "filled": 5,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A09": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -1434,20 +1130,6 @@
       "soft_score_gap_by_label": {
         "0": -0.10961566463667977,
         "1": null
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 6,
-            "rate": 1.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 4,
-            "rate": 1.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -1775,62 +1457,6 @@
           "rate": 0.2826086956521739
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 6,
-          "rate": 0.42857142857142855,
-          "soft_score_gap": -0.048301636255106695
-        },
-        "A02": {
-          "n": 6,
-          "filled": 4,
-          "rate": 0.6666666666666666,
-          "soft_score_gap": -0.05914275122111673
-        },
-        "A03": {
-          "n": 13,
-          "filled": 4,
-          "rate": 0.3076923076923077,
-          "soft_score_gap": 0.006218337669457119
-        },
-        "A04": {
-          "n": 10,
-          "filled": 3,
-          "rate": 0.3,
-          "soft_score_gap": -0.04872131835747162
-        },
-        "A05": {
-          "n": 17,
-          "filled": 8,
-          "rate": 0.47058823529411764,
-          "soft_score_gap": -0.08682594243393749
-        },
-        "A06": {
-          "n": 16,
-          "filled": 11,
-          "rate": 0.6875,
-          "soft_score_gap": -0.041295140494081894
-        },
-        "A07": {
-          "n": 9,
-          "filled": 1,
-          "rate": 0.1111111111111111,
-          "soft_score_gap": -0.13164029768056068
-        },
-        "A08": {
-          "n": 5,
-          "filled": 2,
-          "rate": 0.4,
-          "soft_score_gap": -0.07398581331155274
-        },
-        "A09": {
-          "n": 6,
-          "filled": 2,
-          "rate": 0.3333333333333333,
-          "soft_score_gap": 0.014028883544914827
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -1862,20 +1488,6 @@
       "soft_score_gap_by_label": {
         "0": -0.04877785044296673,
         "1": -0.032802588310817005
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 3,
-            "rate": 0.5
-          },
-          "1": {
-            "n": 4,
-            "filled": 0,
-            "rate": 0.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -2203,62 +1815,6 @@
           "rate": 1.0
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 14,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A02": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A03": {
-          "n": 13,
-          "filled": 13,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A04": {
-          "n": 10,
-          "filled": 10,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 16,
-          "rate": 0.9411764705882353,
-          "soft_score_gap": -0.11292553702321062
-        },
-        "A06": {
-          "n": 16,
-          "filled": 16,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A07": {
-          "n": 9,
-          "filled": 9,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A08": {
-          "n": 5,
-          "filled": 5,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A09": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -2290,20 +1846,6 @@
       "soft_score_gap_by_label": {
         "0": -0.10961566463667977,
         "1": null
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 6,
-            "rate": 1.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 4,
-            "rate": 1.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -2631,62 +2173,6 @@
           "rate": 0.34782608695652173
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 6,
-          "rate": 0.42857142857142855,
-          "soft_score_gap": -0.053333938474751263
-        },
-        "A02": {
-          "n": 6,
-          "filled": 5,
-          "rate": 0.8333333333333334,
-          "soft_score_gap": 0.019878799021377458
-        },
-        "A03": {
-          "n": 13,
-          "filled": 5,
-          "rate": 0.38461538461538464,
-          "soft_score_gap": -0.034841485132694416
-        },
-        "A04": {
-          "n": 10,
-          "filled": 3,
-          "rate": 0.3,
-          "soft_score_gap": -0.060186938835334325
-        },
-        "A05": {
-          "n": 17,
-          "filled": 9,
-          "rate": 0.5294117647058824,
-          "soft_score_gap": -0.06659708158168653
-        },
-        "A06": {
-          "n": 16,
-          "filled": 9,
-          "rate": 0.5625,
-          "soft_score_gap": -0.038527332650343915
-        },
-        "A07": {
-          "n": 9,
-          "filled": 2,
-          "rate": 0.2222222222222222,
-          "soft_score_gap": -0.0700977176641
-        },
-        "A08": {
-          "n": 5,
-          "filled": 2,
-          "rate": 0.4,
-          "soft_score_gap": -0.07398581331155274
-        },
-        "A09": {
-          "n": 6,
-          "filled": 3,
-          "rate": 0.5,
-          "soft_score_gap": -0.0036753198200898396
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -2718,20 +2204,6 @@
       "soft_score_gap_by_label": {
         "0": -0.042697181950260454,
         "1": -0.04127184831117858
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 3,
-            "rate": 0.5
-          },
-          "1": {
-            "n": 4,
-            "filled": 0,
-            "rate": 0.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -3059,62 +2531,6 @@
           "rate": 0.21739130434782608
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 5,
-          "rate": 0.35714285714285715,
-          "soft_score_gap": -0.08060217295372596
-        },
-        "A02": {
-          "n": 6,
-          "filled": 1,
-          "rate": 0.16666666666666666,
-          "soft_score_gap": -0.05672057675254111
-        },
-        "A03": {
-          "n": 13,
-          "filled": 2,
-          "rate": 0.15384615384615385,
-          "soft_score_gap": 0.015325407496548205
-        },
-        "A04": {
-          "n": 10,
-          "filled": 0,
-          "rate": 0.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 6,
-          "rate": 0.35294117647058826,
-          "soft_score_gap": -0.11041785720576436
-        },
-        "A06": {
-          "n": 16,
-          "filled": 7,
-          "rate": 0.4375,
-          "soft_score_gap": -0.01332877080286543
-        },
-        "A07": {
-          "n": 9,
-          "filled": 1,
-          "rate": 0.1111111111111111,
-          "soft_score_gap": -0.13164029768056068
-        },
-        "A08": {
-          "n": 5,
-          "filled": 1,
-          "rate": 0.2,
-          "soft_score_gap": -0.07306025960786983
-        },
-        "A09": {
-          "n": 6,
-          "filled": 2,
-          "rate": 0.3333333333333333,
-          "soft_score_gap": 0.014028883544914827
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -3146,20 +2562,6 @@
       "soft_score_gap_by_label": {
         "0": -0.040196851352856444,
         "1": -0.04783622045582786
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 0,
-            "rate": 0.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 0,
-            "rate": 0.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -3487,62 +2889,6 @@
           "rate": 0.6521739130434783
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 11,
-          "rate": 0.7857142857142857,
-          "soft_score_gap": -0.07880869741772872
-        },
-        "A02": {
-          "n": 6,
-          "filled": 5,
-          "rate": 0.8333333333333334,
-          "soft_score_gap": -0.05259061070294507
-        },
-        "A03": {
-          "n": 13,
-          "filled": 8,
-          "rate": 0.6153846153846154,
-          "soft_score_gap": -0.032210486341251676
-        },
-        "A04": {
-          "n": 10,
-          "filled": 8,
-          "rate": 0.8,
-          "soft_score_gap": -0.060374490946008774
-        },
-        "A05": {
-          "n": 17,
-          "filled": 14,
-          "rate": 0.8235294117647058,
-          "soft_score_gap": -0.03919342011016863
-        },
-        "A06": {
-          "n": 16,
-          "filled": 14,
-          "rate": 0.875,
-          "soft_score_gap": -0.003033438256088372
-        },
-        "A07": {
-          "n": 9,
-          "filled": 5,
-          "rate": 0.5555555555555556,
-          "soft_score_gap": -0.05887455106679629
-        },
-        "A08": {
-          "n": 5,
-          "filled": 3,
-          "rate": 0.6,
-          "soft_score_gap": -0.04140793406703791
-        },
-        "A09": {
-          "n": 6,
-          "filled": 4,
-          "rate": 0.6666666666666666,
-          "soft_score_gap": 0.022502026951684906
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -3574,20 +2920,6 @@
       "soft_score_gap_by_label": {
         "0": -0.029192058592871106,
         "1": -0.04156051031471081
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 6,
-            "rate": 1.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 2,
-            "rate": 0.5
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -3915,62 +3247,6 @@
           "rate": 0.08695652173913043
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 1,
-          "rate": 0.07142857142857142,
-          "soft_score_gap": -0.06530121576396081
-        },
-        "A02": {
-          "n": 6,
-          "filled": 1,
-          "rate": 0.16666666666666666,
-          "soft_score_gap": -0.05672057675254111
-        },
-        "A03": {
-          "n": 13,
-          "filled": 2,
-          "rate": 0.15384615384615385,
-          "soft_score_gap": 0.015325407496548205
-        },
-        "A04": {
-          "n": 10,
-          "filled": 0,
-          "rate": 0.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 1,
-          "rate": 0.058823529411764705,
-          "soft_score_gap": -0.07525873358729057
-        },
-        "A06": {
-          "n": 16,
-          "filled": 2,
-          "rate": 0.125,
-          "soft_score_gap": -0.09609382275074985
-        },
-        "A07": {
-          "n": 9,
-          "filled": 1,
-          "rate": 0.1111111111111111,
-          "soft_score_gap": -0.13164029768056068
-        },
-        "A08": {
-          "n": 5,
-          "filled": 1,
-          "rate": 0.2,
-          "soft_score_gap": -0.07306025960786983
-        },
-        "A09": {
-          "n": 6,
-          "filled": 0,
-          "rate": 0.0,
-          "soft_score_gap": null
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -4002,20 +3278,6 @@
       "soft_score_gap_by_label": {
         "0": -0.07238301104398981,
         "1": -0.04686517357593467
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 0,
-            "rate": 0.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 0,
-            "rate": 0.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -4343,62 +3605,6 @@
           "rate": 0.13043478260869565
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 1,
-          "rate": 0.07142857142857142,
-          "soft_score_gap": -0.06530121576396081
-        },
-        "A02": {
-          "n": 6,
-          "filled": 1,
-          "rate": 0.16666666666666666,
-          "soft_score_gap": -0.05672057675254111
-        },
-        "A03": {
-          "n": 13,
-          "filled": 3,
-          "rate": 0.23076923076923078,
-          "soft_score_gap": -0.008078513446285795
-        },
-        "A04": {
-          "n": 10,
-          "filled": 1,
-          "rate": 0.1,
-          "soft_score_gap": 0.008565205195423475
-        },
-        "A05": {
-          "n": 17,
-          "filled": 1,
-          "rate": 0.058823529411764705,
-          "soft_score_gap": -0.07525873358729057
-        },
-        "A06": {
-          "n": 16,
-          "filled": 5,
-          "rate": 0.3125,
-          "soft_score_gap": -0.03748925933443792
-        },
-        "A07": {
-          "n": 9,
-          "filled": 1,
-          "rate": 0.1111111111111111,
-          "soft_score_gap": -0.13164029768056068
-        },
-        "A08": {
-          "n": 5,
-          "filled": 2,
-          "rate": 0.4,
-          "soft_score_gap": -0.07398581331155274
-        },
-        "A09": {
-          "n": 6,
-          "filled": 1,
-          "rate": 0.16666666666666666,
-          "soft_score_gap": 0.016990252667578254
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -4430,20 +3636,6 @@
       "soft_score_gap_by_label": {
         "0": -0.03185820073887119,
         "1": -0.031674992691108794
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 1,
-            "rate": 0.16666666666666666
-          },
-          "1": {
-            "n": 4,
-            "filled": 0,
-            "rate": 0.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -4771,62 +3963,6 @@
           "rate": 0.9347826086956522
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 13,
-          "rate": 0.9285714285714286,
-          "soft_score_gap": -0.06027755767860482
-        },
-        "A02": {
-          "n": 6,
-          "filled": 5,
-          "rate": 0.8333333333333334,
-          "soft_score_gap": -0.04203779125084173
-        },
-        "A03": {
-          "n": 13,
-          "filled": 13,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A04": {
-          "n": 10,
-          "filled": 10,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 16,
-          "rate": 0.9411764705882353,
-          "soft_score_gap": -0.11292553702321062
-        },
-        "A06": {
-          "n": 16,
-          "filled": 16,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A07": {
-          "n": 9,
-          "filled": 8,
-          "rate": 0.8888888888888888,
-          "soft_score_gap": -0.09881587549987736
-        },
-        "A08": {
-          "n": 5,
-          "filled": 4,
-          "rate": 0.8,
-          "soft_score_gap": 0.017201757193750333
-        },
-        "A09": {
-          "n": 6,
-          "filled": 5,
-          "rate": 0.8333333333333334,
-          "soft_score_gap": 0.009776070600070796
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -4858,20 +3994,6 @@
       "soft_score_gap_by_label": {
         "0": -0.03208941700939777,
         "1": -0.05108864891695014
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 6,
-            "rate": 1.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 4,
-            "rate": 1.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -5199,62 +4321,6 @@
           "rate": 1.0
         }
       },
-      "by_author": {
-        "A01": {
-          "n": 14,
-          "filled": 14,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A02": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A03": {
-          "n": 13,
-          "filled": 13,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A04": {
-          "n": 10,
-          "filled": 10,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A05": {
-          "n": 17,
-          "filled": 16,
-          "rate": 0.9411764705882353,
-          "soft_score_gap": -0.11292553702321062
-        },
-        "A06": {
-          "n": 16,
-          "filled": 16,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A07": {
-          "n": 9,
-          "filled": 9,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A08": {
-          "n": 5,
-          "filled": 5,
-          "rate": 1.0,
-          "soft_score_gap": null
-        },
-        "A09": {
-          "n": 6,
-          "filled": 6,
-          "rate": 1.0,
-          "soft_score_gap": null
-        }
-      },
       "by_topic": {
         "economy_services": {
           "n": 11,
@@ -5286,20 +4352,6 @@
       "soft_score_gap_by_label": {
         "0": -0.10961566463667977,
         "1": null
-      },
-      "mixed_by_label": {
-        "A04": {
-          "0": {
-            "n": 6,
-            "filled": 6,
-            "rate": 1.0
-          },
-          "1": {
-            "n": 4,
-            "filled": 4,
-            "rate": 1.0
-          }
-        }
       },
       "soft_transition": {
         "both_correct": {
@@ -5613,18 +4665,6 @@
           "mask_decisions_harmed": 0
         }
       ]
-    }
-  },
-  "mixed_author": {
-    "A04": {
-      "soft_auc": 0.9583333333333334,
-      "original_auc": 0.7916666666666667,
-      "mask_auc": 0.9583333333333334,
-      "transitions": {
-        "both_correct": 7,
-        "corrected": 2,
-        "both_wrong": 1
-      }
     }
   },
   "preservation_cues": {

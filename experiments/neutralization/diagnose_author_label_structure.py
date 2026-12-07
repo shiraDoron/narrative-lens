@@ -111,6 +111,19 @@ def analyse(name: str, pairs: list[Pair], rng: np.random.Generator) -> dict[str,
     }
 
 
+def public_summary(result: dict[str, Any]) -> dict[str, Any]:
+    output = dict(result)
+    for split in ("train", "dev"):
+        panel = {k: v for k, v in result[split].items()
+                 if k not in ("author_label_table", "author_single_label")}
+        loao = dict(panel["author_only_loao"])
+        loao["folds"] = [{k: v for k, v in fold.items() if k != "held_out_authors"}
+                         for fold in loao["folds"]]
+        panel["author_only_loao"] = loao
+        output[split] = panel
+    return output
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--derived", type=Path, default=ROOT / "local" / "neutralization")
@@ -126,8 +139,12 @@ def main() -> None:
         "dev": analyse("dev", dev, rng),
         "note": "Author-only predictor uses training-fold Right-rates only. Dev is reported separately and never used to choose anything.",
     }
+    private = ROOT / "local" / "neutralization" / "results" / "author_label_structure_private.json"
+    private.parent.mkdir(parents=True, exist_ok=True)
+    with private.open("x", encoding="utf-8") as handle:
+        json.dump(result, handle, ensure_ascii=False, indent=2)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    args.out.write_text(json.dumps(public_summary(result), ensure_ascii=False, indent=2), encoding="utf-8")
     for key in ("train", "dev"):
         r = result[key]
         print(f"{key}: n={r['n_rows']} authors={r['n_authors']} V={r['cramers_v']:.3f} "

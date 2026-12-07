@@ -103,8 +103,7 @@ def run():
             aggregate[name][tag]=dict(n=len(probes),flips=sum(p['flipped'] for p in probes),
                 mean_abs_logit_delta=float(np.mean([abs(p['delta']) for p in probes])) if probes else None)
     (HERE/'local'/'mechanisms.json').write_text(json.dumps(ledger,ensure_ascii=False,indent=2),encoding='utf-8')
-    (HERE/'mechanism_results.json').write_text(json.dumps(dict(occlusion=aggregate,corrected=[dict(
-       **{k:r[k] for k in ('id','label','original_logit','fewshot_training_logit','partition')}) for r in fixed],
+    (HERE/'mechanism_results.json').write_text(json.dumps(dict(occlusion=aggregate,corrected_count=len(fixed),
        harmed=sum(r['label']==r['predicted'] and r['label']!=r['after'] for r in ledger)),indent=2),encoding='utf-8')
 
 

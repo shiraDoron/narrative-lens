@@ -28,5 +28,12 @@
     "numpy": "2.2.5",
     "scipy": "1.17.1",
     "scikit_learn": "1.9.0"
+  },
+  "publication_replacements": {
+    "scope": "Current code and result omit per-author details; original hashes describe the historical run.",
+    "sha256_utf8_lf": {
+      "experiments/structural_shortcut/audit.py": "b4693c04a6570ca31aa54d30474fd4b3a085d830e58dd30f16f99f02617f60a6",
+      "results/structural_shortcut/audit.json": "7a884932bf72c5dd74973f374209d5ad01402565dd816049e15b0d7bb374e44b"
+    }
   }
 }

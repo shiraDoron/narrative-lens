@@ -154,6 +154,15 @@ def export(pairs, rows):
     return dict(Counter(p.split for p in pairs))
 
 
+def public_summary(report):
+    result = {k: v for k, v in report.items() if k not in ("author_label_counts", "mixed_author")}
+    result["fields"] = {
+        field: {k: v for k, v in values.items() if k not in ("by_author", "mixed_by_label")}
+        for field, values in report["fields"].items()
+    }
+    return result
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--derived", type=Path, required=True)
@@ -167,7 +176,9 @@ def main():
     report, cases = audit(train, rows, records)
     report["export_counts"] = export(pairs, rows)
     (PRIVATE / "preservation_cases.json").write_text(json.dumps(cases, ensure_ascii=False, indent=2), encoding="utf-8")
-    (PUBLIC / "audit.json").write_text(json.dumps(report, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+    with (PRIVATE / "audit_by_author.json").open("x", encoding="utf-8") as handle:
+        json.dump(report, handle, allow_nan=False, indent=2)
+    (PUBLIC / "audit.json").write_text(json.dumps(public_summary(report), allow_nan=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

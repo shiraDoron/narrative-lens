@@ -17,7 +17,7 @@ The 24 pairs overlap in both training and held-out observations. Their ranks,
 deltas and distribution are descriptive. An ordinary independent-fold test would
 understate uncertainty. Most authors contribute one label, so discrimination
 between paired authors can raise within-fold AUC without reliable narrative
-identification within a writer. Froma Harrop provides the only mixed-author panel.
+identification within a writer. Only one writer provides a mixed-author panel; individual details remain local.
 Its pooled AUC remains exploratory because the sample is small.
 
 The conditional penalty adds (lambda / 2) times the sum of squared logits of

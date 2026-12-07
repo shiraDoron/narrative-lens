@@ -338,9 +338,7 @@ def main() -> None:
                    for name, panel in pooled.items()}
     (private / "pooled_sources.json").write_text(json.dumps(pooled_rows), encoding="utf-8")
     (private / "predictions.json").write_text(json.dumps([asdict(r) for r in records]), encoding="utf-8")
-    harrop = {name: values["froma-harrop"] for name, values in per_author.items()
-              if "froma-harrop" in values and ("|" not in name or name.startswith("nested|"))}
-    out = {"mixed_author_panel": harrop, "train_rows": len(train), "authors": len({p.author for p in train}), "folds": len(folds),
+    out = {"train_rows": len(train), "authors": len({p.author for p in train}), "folds": len(folds),
            "input_sha256": manifest,
            "v3_checkpoint_mode": mode,
            "v3_train_fingerprint": fingerprint, "prediction_rows": len(records), "fold_rows_per_method": len(expected), "syntax_parser": {k: v for k, v in syntax.items() if k != "features"},

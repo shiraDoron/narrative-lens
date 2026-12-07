@@ -20,15 +20,17 @@ does not remove access to older public commits, tags, clones or downloads.
    Python dependencies; dynamic and indirect references are not exhausted.
    Historical loaders still require authorized local inputs and must not be
    run on mixed-split data while Test is closed. This is not historical cleanup.
-3. If the owner accepts the remaining public-history exposure after review,
-   merge only the verified clean tree. If that exposure cannot be accepted
-   without rewriting history or changing visibility, neither action is
-   authorized here. A practical alternative is an owner-approved **new private
-   repository with a fresh history**, populated only from the reviewed
-   allowlist; make its `main` the canonical research source. Keep the present
-   repository as a restricted historical reference after a separately
-   authorized visibility decision. This avoids publishing old history into
-   the new repository and does not rewrite it.
+3. The owner requires this repository to remain public and has not authorized
+   a new repository or history rewrite. A standard merge would make the
+   integration history, including previously removed per-item outputs, reachable
+   from `main`. A squash merge could publish the reviewed current tree without
+   adding those integration commits as `main` ancestors; it does not rewrite
+   existing `main` history. It also does not remove existing exposure through
+   old commits or public tags and is not, by itself, a rights clearance. Before
+   using it, review the entire candidate tree and establish how every unique
+   historical commit will remain recoverable without publishing restricted tags.
+   An owner-approved, narrowly scoped history cleanup may still be necessary
+   for already-public data; no history rewrite is authorized by this document.
 4. Verify current-tree content, permissions, safe offline tests, manifests
    and branch/tag ancestry before merge or release. Only after a safe merge
    create `thesis/consolidated-research-v1`. Do not delete worktrees or
@@ -54,4 +56,5 @@ The repository and historical commits remain public; this cleanup does not
 resolve historical exposure or prove the rest of the tree is cleared.
 
 No new repository, visibility change, history rewrite or merge was performed.
-Those actions remain subject to the owner's decision and data-steward clearance.
+The owner's explicit preference is to keep this repository public and not
+create a second one. Rights and remaining tree review remain open.

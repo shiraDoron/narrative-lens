@@ -26,6 +26,16 @@ prompt hashes. The integration intake omits those hashes from the current
 aggregate and changes the publisher to emit counts only. The original remains
 in the Model 2 branch and its public Git history; its history was not merged
 as a new parent during this intake.
+Four research summaries additionally contained individual review identifiers,
+duplicate mappings or per-item decisions. Their originals were backed up under
+the restricted local audit backup with verified checksums; the current tracked
+copies retain aggregate findings without those details. Previous public
+commits still contain the original documents.
+The current Train/Dev diagnostic, structural and V3 summaries were also
+filtered to remove per-author tables, per-source logits and identifiable
+review examples. Their originals and the corresponding report versions were
+checksum-verified in restricted local backups; the producers retain detailed
+results only locally. Historical public commits still contain the originals.
 
 ## Local material and publication decisions
 

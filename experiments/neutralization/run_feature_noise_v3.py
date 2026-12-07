@@ -59,6 +59,14 @@ def _to_jsonable(value: Any) -> Any:
     return value
 
 
+def public_summary(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {key: public_summary(item) for key, item in value.items() if key != "per_author_accuracy"}
+    if isinstance(value, list):
+        return [public_summary(item) for item in value]
+    return value
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--grid", type=Path, default=ROOT / "configs" / "feature_noise_v3.json")
@@ -135,8 +143,12 @@ def main() -> None:
         "dev_chosen": dev_chosen,
         "dev_all_candidates": dev_all,
     }
+    private_summary = ROOT / "local" / "neutralization" / "results" / "feature_noise_v3_by_author.json"
+    private_summary.parent.mkdir(parents=True, exist_ok=True)
+    with private_summary.open("x", encoding="utf-8") as handle:
+        json.dump(aggregate, handle, default=_to_jsonable, ensure_ascii=False, indent=2)
     (args.out / "aggregate.json").write_text(
-        json.dumps(aggregate, default=_to_jsonable, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(public_summary(aggregate), default=_to_jsonable, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"Wrote {args.out / 'aggregate.json'}")
     for name, s in train_nested.items():

@@ -171,6 +171,17 @@ def author_label_summary(pairs: list[Pair]) -> dict[str, Any]:
     }
 
 
+def public_summary(result: dict[str, Any]) -> dict[str, Any]:
+    output = dict(result)
+    for key in ("train_author_label", "dev_author_label"):
+        output[key] = {k: v for k, v in result[key].items() if k != "author_label_table"}
+    train = dict(result["train_lpao"])
+    train["folds"] = [{k: v for k, v in fold.items() if k not in ("held_out_authors", "train_authors")}
+                      for fold in train["folds"]]
+    output["train_lpao"] = train
+    return output
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--derived", type=Path, default=ROOT / "local" / "neutralization")
@@ -204,9 +215,14 @@ def main() -> None:
         "dev_single_fit_informational": dev_check,
         "note": "Dev results are informational only; no choice was made on them.",
     }
+    private = ROOT / "local" / "neutralization" / "results" / "oof_diagnosis_private.json"
+    private.parent.mkdir(parents=True, exist_ok=True)
+    with private.open("x", encoding="utf-8") as handle:
+        json.dump(result, handle, ensure_ascii=False, indent=2)
+    published = public_summary(result)
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    (args.out_dir / "oof_diagnosis.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_fold_table(args.out_dir / "fold_table.md", train_result["folds"])
+    (args.out_dir / "oof_diagnosis.json").write_text(json.dumps(published, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_fold_table(args.out_dir / "fold_table.md", published["train_lpao"]["folds"])
     print(json.dumps({"pooled": {v: train_result["pooled"][v]["auc"] for v in VARIANTS},
                       "fold_percentile_auc": train_result["pooled_auc_fold_percentile"],
                       "mean_within_fold_auc": train_result["mean_within_fold_auc"],
@@ -217,14 +233,14 @@ def main() -> None:
 
 def write_fold_table(path: Path, rows: list[dict[str, Any]]) -> None:
     lines = [
-        "| fold | held-out authors | n test | train Right rate | test Right rate | AUC within fold | acc@0.5 | majority acc | prior acc | p 5/50/95 pct |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| fold | n test | train Right rate | test Right rate | AUC within fold | acc@0.5 | majority acc | prior acc | p 5/50/95 pct |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
         auc = "n/a (one label)" if r["auc_within_fold"] is None else f"{r['auc_within_fold']:.3f}"
         q = r["p_quantiles_5_50_95"]
         lines.append(
-            f"| {r['fold']} | {', '.join(r['held_out_authors'])} | {r['n_test']} | {r['train_right_rate']:.2f} | "
+            f"| {r['fold']} | {r['n_test']} | {r['train_right_rate']:.2f} | "
             f"{r['test_right_rate']:.2f} | {auc} | {r['accuracy_at_0.5']:.2f} | {r['majority_baseline_accuracy']:.2f} | "
             f"{r['prior_baseline_accuracy']:.2f} | {q[0]:.2f} / {q[1]:.2f} / {q[2]:.2f} |"
         )

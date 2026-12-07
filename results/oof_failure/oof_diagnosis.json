@@ -12,19 +12,6 @@
     "folds": [
       {
         "fold": 0,
-        "held_out_authors": [
-          "chuck-norris",
-          "connie-schultz"
-        ],
-        "train_authors": [
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 76,
         "n_test": 20,
         "train_right_rate": 0.42105263157894735,
@@ -43,19 +30,6 @@
       },
       {
         "fold": 1,
-        "held_out_authors": [
-          "chuck-norris",
-          "froma-harrop"
-        ],
-        "train_authors": [
-          "connie-schultz",
-          "david-harsanyi",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 72,
         "n_test": 24,
         "train_right_rate": 0.3888888888888889,
@@ -74,19 +48,6 @@
       },
       {
         "fold": 2,
-        "held_out_authors": [
-          "chuck-norris",
-          "jamie-stiehm"
-        ],
-        "train_authors": [
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 65,
         "n_test": 31,
         "train_right_rate": 0.49230769230769234,
@@ -105,19 +66,6 @@
       },
       {
         "fold": 3,
-        "held_out_authors": [
-          "chuck-norris",
-          "jim-hightower"
-        ],
-        "train_authors": [
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 66,
         "n_test": 30,
         "train_right_rate": 0.48484848484848486,
@@ -136,19 +84,6 @@
       },
       {
         "fold": 4,
-        "held_out_authors": [
-          "chuck-norris",
-          "marc-dion"
-        ],
-        "train_authors": [
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "veronique-de-rugy"
-        ],
         "n_train": 77,
         "n_test": 19,
         "train_right_rate": 0.4155844155844156,
@@ -167,19 +102,6 @@
       },
       {
         "fold": 5,
-        "held_out_authors": [
-          "connie-schultz",
-          "david-harsanyi"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "froma-harrop",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 77,
         "n_test": 19,
         "train_right_rate": 0.42857142857142855,
@@ -198,19 +120,6 @@
       },
       {
         "fold": 6,
-        "held_out_authors": [
-          "connie-schultz",
-          "froma-harrop"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "david-harsanyi",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 80,
         "n_test": 16,
         "train_right_rate": 0.525,
@@ -229,19 +138,6 @@
       },
       {
         "fold": 7,
-        "held_out_authors": [
-          "connie-schultz",
-          "lawrence-kudlow"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "jim-hightower",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 81,
         "n_test": 15,
         "train_right_rate": 0.4567901234567901,
@@ -260,19 +156,6 @@
       },
       {
         "fold": 8,
-        "held_out_authors": [
-          "connie-schultz",
-          "veronique-de-rugy"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion"
-        ],
         "n_train": 84,
         "n_test": 12,
         "train_right_rate": 0.47619047619047616,
@@ -291,19 +174,6 @@
       },
       {
         "fold": 9,
-        "held_out_authors": [
-          "david-harsanyi",
-          "froma-harrop"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 73,
         "n_test": 23,
         "train_right_rate": 0.3972602739726027,
@@ -322,19 +192,6 @@
       },
       {
         "fold": 10,
-        "held_out_authors": [
-          "david-harsanyi",
-          "jamie-stiehm"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "froma-harrop",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 66,
         "n_test": 30,
         "train_right_rate": 0.5,
@@ -353,19 +210,6 @@
       },
       {
         "fold": 11,
-        "held_out_authors": [
-          "david-harsanyi",
-          "jim-hightower"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "froma-harrop",
-          "jamie-stiehm",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 67,
         "n_test": 29,
         "train_right_rate": 0.4925373134328358,
@@ -384,19 +228,6 @@
       },
       {
         "fold": 12,
-        "held_out_authors": [
-          "david-harsanyi",
-          "marc-dion"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "froma-harrop",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "veronique-de-rugy"
-        ],
         "n_train": 78,
         "n_test": 18,
         "train_right_rate": 0.4230769230769231,
@@ -415,19 +246,6 @@
       },
       {
         "fold": 13,
-        "held_out_authors": [
-          "froma-harrop",
-          "jamie-stiehm"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 69,
         "n_test": 27,
         "train_right_rate": 0.6086956521739131,
@@ -446,19 +264,6 @@
       },
       {
         "fold": 14,
-        "held_out_authors": [
-          "froma-harrop",
-          "jim-hightower"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "jamie-stiehm",
-          "lawrence-kudlow",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 70,
         "n_test": 26,
         "train_right_rate": 0.6,
@@ -477,19 +282,6 @@
       },
       {
         "fold": 15,
-        "held_out_authors": [
-          "froma-harrop",
-          "lawrence-kudlow"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "jamie-stiehm",
-          "jim-hightower",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 77,
         "n_test": 19,
         "train_right_rate": 0.42857142857142855,
@@ -508,19 +300,6 @@
       },
       {
         "fold": 16,
-        "held_out_authors": [
-          "froma-harrop",
-          "marc-dion"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "veronique-de-rugy"
-        ],
         "n_train": 81,
         "n_test": 15,
         "train_right_rate": 0.5185185185185185,
@@ -539,19 +318,6 @@
       },
       {
         "fold": 17,
-        "held_out_authors": [
-          "froma-harrop",
-          "veronique-de-rugy"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion"
-        ],
         "n_train": 80,
         "n_test": 16,
         "train_right_rate": 0.45,
@@ -570,19 +336,6 @@
       },
       {
         "fold": 18,
-        "held_out_authors": [
-          "jamie-stiehm",
-          "lawrence-kudlow"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jim-hightower",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 70,
         "n_test": 26,
         "train_right_rate": 0.5285714285714286,
@@ -601,19 +354,6 @@
       },
       {
         "fold": 19,
-        "held_out_authors": [
-          "jamie-stiehm",
-          "veronique-de-rugy"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jim-hightower",
-          "lawrence-kudlow",
-          "marc-dion"
-        ],
         "n_train": 73,
         "n_test": 23,
         "train_right_rate": 0.547945205479452,
@@ -632,19 +372,6 @@
       },
       {
         "fold": 20,
-        "held_out_authors": [
-          "jim-hightower",
-          "lawrence-kudlow"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
         "n_train": 71,
         "n_test": 25,
         "train_right_rate": 0.5211267605633803,
@@ -663,19 +390,6 @@
       },
       {
         "fold": 21,
-        "held_out_authors": [
-          "jim-hightower",
-          "veronique-de-rugy"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "lawrence-kudlow",
-          "marc-dion"
-        ],
         "n_train": 74,
         "n_test": 22,
         "train_right_rate": 0.5405405405405406,
@@ -694,19 +408,6 @@
       },
       {
         "fold": 22,
-        "held_out_authors": [
-          "lawrence-kudlow",
-          "marc-dion"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "jim-hightower",
-          "veronique-de-rugy"
-        ],
         "n_train": 82,
         "n_test": 14,
         "train_right_rate": 0.45121951219512196,
@@ -725,19 +426,6 @@
       },
       {
         "fold": 23,
-        "held_out_authors": [
-          "marc-dion",
-          "veronique-de-rugy"
-        ],
-        "train_authors": [
-          "chuck-norris",
-          "connie-schultz",
-          "david-harsanyi",
-          "froma-harrop",
-          "jamie-stiehm",
-          "jim-hightower",
-          "lawrence-kudlow"
-        ],
         "n_train": 85,
         "n_test": 11,
         "train_right_rate": 0.47058823529411764,
@@ -805,66 +493,10 @@
   },
   "train_author_label": {
     "n_authors": 9,
-    "author_label_table": {
-      "chuck-norris": {
-        "Left-wing": 0,
-        "Right-wing": 14
-      },
-      "connie-schultz": {
-        "Left-wing": 6,
-        "Right-wing": 0
-      },
-      "david-harsanyi": {
-        "Left-wing": 0,
-        "Right-wing": 13
-      },
-      "froma-harrop": {
-        "Left-wing": 6,
-        "Right-wing": 4
-      },
-      "jamie-stiehm": {
-        "Left-wing": 17,
-        "Right-wing": 0
-      },
-      "jim-hightower": {
-        "Left-wing": 16,
-        "Right-wing": 0
-      },
-      "lawrence-kudlow": {
-        "Left-wing": 0,
-        "Right-wing": 9
-      },
-      "marc-dion": {
-        "Left-wing": 5,
-        "Right-wing": 0
-      },
-      "veronique-de-rugy": {
-        "Left-wing": 0,
-        "Right-wing": 6
-      }
-    },
     "cramers_v": 0.948591633400022
   },
   "dev_author_label": {
     "n_authors": 4,
-    "author_label_table": {
-      "debra-saunders": {
-        "Left-wing": 0,
-        "Right-wing": 11
-      },
-      "mona-charen": {
-        "Left-wing": 11,
-        "Right-wing": 6
-      },
-      "star-parker": {
-        "Left-wing": 1,
-        "Right-wing": 4
-      },
-      "susan-estrich": {
-        "Left-wing": 10,
-        "Right-wing": 0
-      }
-    },
     "cramers_v": 0.7511302069055668
   },
   "dev_single_fit_informational": {

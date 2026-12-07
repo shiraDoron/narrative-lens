@@ -138,12 +138,14 @@
     }
   },
   "publication_replacements": {
-    "scope": "Current code and aggregate outputs omit author-level details; original hashes above remain archival ce50eeb provenance. Original aggregate files are retained in a private local backup.",
+    "scope": "Current code and aggregate outputs omit author-level and per-source details; original hashes above remain archival ce50eeb provenance. Original outputs remain in private local backups.",
     "sha256_utf8_lf": {
       "score100.py": "c50b317c4450d8a7c2abd421e9eeeaa5212aa10d5f03a27e679a157cbdf9c38f",
       "evidence_windows.py": "f890107d3a3af41a4333a15b9397ac3be1a0b66b5e9b1e56cdb05c0b6567f5c4",
       "external100_results.json": "73290646d215ae76bd7a2315055f79d028d50234992823c240d4839f5dfe3930",
-      "supplementary_selection.json": "73f06e42643ad2a9503f26425565c8f304f76a6da3c2ed1975ccd5ed734a024d"
+      "supplementary_selection.json": "73f06e42643ad2a9503f26425565c8f304f76a6da3c2ed1975ccd5ed734a024d",
+      "mechanisms.py": "17aa0dd79a7e73edd8b30826bc4b0f937e446bd476c5cf59c89869b03cba21c0",
+      "mechanism_results.json": "eadcf57288c0b1c36515908f56f3f7d5d528ad7aa1e61911f52b4b585a42cd91"
     }
   }
 }

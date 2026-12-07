@@ -1,5 +1,23 @@
 # Integration checks — 2026-12-07
 
+## Public-tree privacy and CI preparation
+
+The closed-Test offline suite passed **148 tests and 4 subtests** after
+filtering additional Train/Dev per-author and per-source results and review
+identifiers. The selected changed Python files passed Ruff; the historical
+mechanisms script retains pre-existing Ruff findings. Synthetic tests verify
+that the publishers omit individual fields and keep aggregate metrics.
+All **3,350** metric rows matched the previous registry exactly after CSV
+serialization. Historical execution hashes were retained, with separate
+current publication-replacement hashes. Private originals were copied and
+SHA-256 verified before filtering; private checksum manifests record the copies.
+No research experiment, Test data or mixed archive was opened or run.
+
+GitHub CI at `165e08e` failed during collection because the workbook dependency
+`openpyxl` was not declared in the dev extra. The dependency was added to the
+project configuration and pinned requirements; four targeted workbook tests
+passed locally. This is not a claim that the hosted CI rerun passed.
+
 ## Final Model 2 intake
 
 The full closed-Test offline selection passed **145 tests and 4 subtests**;
