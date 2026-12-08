@@ -13,6 +13,16 @@ author-related signals can be predictive, but no evaluated intervention has
 established both narrative preservation and improved unseen-author
 generalization.
 
+The current bylined-opinion work has two connected research directions:
+
+| Direction | Main question | Current evidence |
+| --- | --- | --- |
+| Structural Shortcut Bias | Does extraction-field presence predict the narrative label through narrative content, author patterns, or extractor behavior? | Mask-only AUC .689; Fixed Template Soft exposes mask patterns strongly; the causes remain unresolved. |
+| Unseen-author generalization | Can a classifier decide from inference-time evidence when style neutralization is likely to help? | Nested adaptive gating did not reliably predict gains; narrative role annotations are still too inconsistent for Signal/Carrier experiments. |
+
+The algorithm history and its mathematical limits are documented in the
+[theoretical foundations](docs/theoretical_foundations_he.md).
+
 `main` is the current public research snapshot, not a fully reproducible
 release: some inputs are local-only and historical rights limitations remain.
 The [research status](FINAL_RESEARCH_STATUS_HE.md) summarizes current evidence;
@@ -31,6 +41,8 @@ assuming either summary overrides its evidence.
 | Semantic mask | 30 Train texts with AI-marked spans | Token F1 .523 vs. .509 for a matched random mask; the AI reference is incomplete and is not human gold. |
 | Semantic Protector V2 | 96 Train originals | Zero candidates and edits; all 5,893 tokens were protected. This is abstention, not successful neutralization. |
 | Combined representation | 96 Train sources, nested author-pair folds | Mean-fold AUC .683 vs. .711 for Soft; no consistent improvement and mask reliance remains. |
+| Adaptive unseen-author gate | 96 Train sources, 24 nested author-pair folds | Macro-F1 .492 vs. .480 Original, but pooled AUC and calibration worsened; predicted gains were negatively correlated with realized gains. |
+| Blind Noise/Signal/Carrier pilot | 20 canonical Train sources, two AI reviews | Signal/Carrier status agreed 20/20, but span Jaccard was .118/.154 and Unknown coverage differed; no expansion to 96. |
 | Narrative preservation | Small Fixed Template and Few-Shot reviews | AI reviews found omissions and changes in attribution, intensity and other dimensions; they are not human validation. |
 | Selective neutralization | Synthetic controls only | Software gates were tested; real-text efficacy and preservation remain unverified. |
 

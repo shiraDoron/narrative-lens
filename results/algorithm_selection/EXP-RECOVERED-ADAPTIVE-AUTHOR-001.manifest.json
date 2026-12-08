@@ -1,0 +1,49 @@
+{
+  "experiment_id": "EXP-RECOVERED-ADAPTIVE-AUTHOR-001",
+  "date": "2026-12-08",
+  "status": "completed_exploratory",
+  "scope": "frozen 96-source Train only; no Development selection and no Test access",
+  "data": {
+    "split": "train",
+    "sources": 96,
+    "authors": 9,
+    "sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712"
+  },
+  "protocol": {
+    "outer": "24 Leave-Pair-of-Authors-Out folds",
+    "inner": "LPAO OOF base probabilities inside each outer fit",
+    "candidate": "Original vs fixed V3 soft-weight strength 0.5",
+    "gate": "StandardScaler plus Ridge(alpha=1.0), fit to inner OOF squared-error gain",
+    "features": [
+      "p_original",
+      "p_v3",
+      "abs(p_original-0.5)",
+      "abs(p_v3-0.5)",
+      "abs(p_v3-p_original)",
+      "p_v3-p_original"
+    ],
+    "selection_threshold": "predicted Brier improvement > 0",
+    "control": "random V3 choice matching gate selection count within each held fold",
+    "seed": 20261208
+  },
+  "code": {
+    "reproduction_path": "experiments/algorithm_selection/run_adaptive_policy.py",
+    "sha256": "44d87b6d8def6d617ca2bc89d7a8589919089612e5fc90faec241900bea30ce3",
+    "execution_path_local_only": "local/recovered/20261208/converted/run_adaptive_policy.py",
+    "execution_sha256": "b786de7ab01044539a370b6ef66b751d24f334302ce20128bfe34131efe5cbf4",
+    "baseline_runner": "experiments/algorithm_selection/run_recovered_baselines.py",
+    "baseline_sha256": "a395caae1d074ccbffa1686ad9484a128fcea16e94dbc6b6f162ed9b561dc9c6"
+  },
+  "outputs": {
+    "aggregate": "results/algorithm_selection/EXP-RECOVERED-ADAPTIVE-AUTHOR-001.json",
+    "aggregate_sha256": "9b20b82923e374cc7cd7314d940568ed5684b4ec514ad2c967c1930f5b923de6",
+    "private_oof_path": "local/recovered/20261208/converted/adaptive_policy_oof_private.jsonl",
+    "private_oof_sha256": "32938fb134a2c2aff3199ef86a08ca0209de1513f7c9687ca133c9299d7ac0fe"
+  },
+  "limits": [
+    "9 author groups; only one mixed-label author; overlapping LPAO folds are dependent.",
+    "Meta gate selected V3 in about half of held rows but predicted gain was negatively correlated with realized gain.",
+    "Classification results were mixed and do not validate narrative preservation.",
+    "AI-only role annotations were not used by this experiment."
+  ]
+}

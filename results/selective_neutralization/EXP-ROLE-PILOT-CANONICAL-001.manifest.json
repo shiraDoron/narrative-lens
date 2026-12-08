@@ -1,0 +1,46 @@
+{
+  "experiment_id": "EXP-ROLE-PILOT-CANONICAL-001",
+  "date": "2026-12-08",
+  "status": "completed_ai_annotation_pilot; expansion_deferred",
+  "data": {
+    "scope": "Train-only canonical 20-source sample",
+    "sources": 20,
+    "author_groups": 9,
+    "train_sha256": "e3102b9c73d9af25b974f45f15ae8132cdc822f2ca03cd7530d45710230cad4b"
+  },
+  "protocol": {
+    "selection": "existing deterministic author-balanced source-ID protocol in experiments/selective_neutralization/sampling.py",
+    "annotation_view": "Original text only; labels, authors, predictions, rewrites and masks hidden",
+    "roles": [
+      "Noise",
+      "Signal",
+      "Carrier",
+      "Unknown"
+    ],
+    "overlap": "allowed",
+    "unmarked": "not negative"
+  },
+  "reviewers": {
+    "first": "GPT-6.2 AI annotation",
+    "second": "Model 2 independent AI review",
+    "human_review": false,
+    "independence": "declared; not independently verified"
+  },
+  "code": {
+    "comparison": "experiments/algorithm_selection/compare_blind_roles.py",
+    "sha256": "f2a3632fc447b32b0c05c677501546530f46ccbae290d31244095b7da7cf1a60",
+    "commit": "4d04f4510f2ee82ec0386b91e2d3b803ac76af29"
+  },
+  "aggregate": {
+    "path": "results/selective_neutralization/EXP-ROLE-PILOT-CANONICAL-001.json",
+    "sha256": "71891de5c4c69e6b1d6de78972c570ad3fe102c7295615d20de7b51044157c0c"
+  },
+  "private_annotations": "local/recovered/20261208/frozen_inputs/train_blind_roles/; no row-level annotations or source text are committed",
+  "test_access": false,
+  "limitations": [
+    "Low positive-span overlap for Signal and Carrier.",
+    "Unknown span presence differs between reviewers.",
+    "No complete 12-facet narrative evidence, so run_signal full experiment remains blocked.",
+    "AI agreement is not correctness or human validation."
+  ]
+}

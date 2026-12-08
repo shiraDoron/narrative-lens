@@ -3,12 +3,14 @@
 ## Status and scope
 
 `EXP-SEL-SYNTH-001` is a synthetic software-control experiment, not evidence of
-preservation or useful neutralization on real text. `EXP-SEL-TRAIN-020` is
-preregistered but **blocked and not run**. A physically separated 96-source
-Train recovery is now available locally and has been converted and checked
+preservation or useful neutralization on real text. The 20-source AI role
+annotation pilot for `EXP-SEL-TRAIN-020` is complete, with a separate AI
+review, but low span overlap means it is not ready for expansion or model
+selection. The frozen text-edit and Signal/Carrier classification experiments
+remain **not run**; complete 12-facet evidence is missing. A physically
+separated 96-source Train recovery is available locally and was checked
 against its recovery manifest. It is not byte-identical to the historical
-join. A local independent reviewer and complete paired evidence are still
-needed for the pilot. The historical mixed archives and Test were not opened.
+join. The historical mixed archives and Test were not opened.
 
 The code proposes two *candidate* types: initial conversational markers and
 repeated question/exclamation marks. Neither is assumed to be stylistic noise.
@@ -288,15 +290,43 @@ No signal/carrier or Contextual classification experiment has been run.
 Author-disjoint classification on this 20-source cohort must not be reported
 as a 96-source result or represented as passing the unrelated text-edit gate.
 
-The comparison command requires the private blind packet, the first frozen AI
-review, the second completed blind-review CSV, and its metadata. The metadata
-must declare `review_type`, a distinct `reviewer`, blinding and independence
-booleans, and `review_sha256` for the CSV; these declarations are not proof.
-The output is aggregate-only and must be a new path under ignored `local`.
+The comparison command and its required metadata are listed for the canonical
+source-ID cohort below. Review metadata declares independence and blinding;
+the program can verify hashes and spans, but cannot prove those declarations.
+
+### Canonical blind role pilot: EXP-ROLE-PILOT-CANONICAL-001
+
+The 20-source sample selected by the frozen source-ID protocol was annotated
+by two declared independent AI reviewers, each shown only blind IDs and
+Original text. The complete local pilot includes exact spans, rationales and
+confidence; the runner-shaped role JSON has 20 rows, while the full Train
+runner still requires all 96 rows plus the separate 12-facet narrative
+evidence. All spans passed exact Unicode offset checks against the frozen
+Train text. Neither reviewer saw labels, author identities, rewrites, masks or
+classifier predictions.
+
+| Role | Status agreement | Positive-span micro Jaccard | Observation |
+| --- | ---: | ---: | --- |
+| Signal | 20/20 present | 0.118 | Both found narrative-bearing content, but span boundaries differ substantially. |
+| Carrier | 20/20 present | 0.154 | Relation and context spans overlap only partly. |
+| Noise | 20/20 absent | unavailable | Neither reviewer found a confidently removable span in this sample. |
+| Unknown | 13/20 sources had a span vs. 20/20 | 0.206 | The first-pass review marked uncertainty more broadly. |
+
+Status agreement does not establish semantic correctness. The low Signal and
+Carrier span overlap and different Unknown coverage mean this pilot is not
+stable enough to expand to 96 or to drive a classification experiment. No
+unmarked text is treated as negative. The aggregate is
+[recorded here](../results/selective_neutralization/EXP-ROLE-PILOT-CANONICAL-001.json);
+private annotations remain under `local/recovered/20261208/frozen_inputs/`.
+This canonical-ID cohort is separate from the previously recorded blind-ID
+cohort `EXP-BLIND-ROLES-020`.
+
+Recompute the aggregate comparison from the local blind packet and reviews
+using a fresh output path:
 
 ```powershell
-$env:PYTHONPATH = "src"
-python -m experiments.algorithm_selection.compare_blind_roles --packet local\recovered\20261208\frozen_inputs\train_blind_roles\model2_peer_blind.json --first local\recovered\20261208\frozen_inputs\train_blind_roles\model2_peer_anchored.json --second local\recovered\20261208\frozen_inputs\train_blind_roles\train_blind_role_review.csv --second-metadata local\recovered\20261208\frozen_inputs\train_blind_roles\annotation_pilot_manifest.json --out local\recovered\20261208\frozen_inputs\train_blind_roles\new_agreement.json
+$env:PYTHONPATH = ".;src"
+python -m experiments.algorithm_selection.compare_blind_roles --packet local\recovered\20261208\frozen_inputs\train_blind_roles\model1_pilot_blind.json --first local\recovered\20261208\frozen_inputs\train_blind_roles\model2_independent_review_comparable.json --second local\recovered\20261208\frozen_inputs\train_blind_roles\train_blind_role_review.csv --second-metadata local\recovered\20261208\frozen_inputs\train_blind_roles\annotation_pilot_manifest.json --out local\recovered\20261208\frozen_inputs\train_blind_roles\comparison_reproduction_001.json
 ```
 
 ### Recovered Train baselines: EXP-RECOVERED-BASELINES-001
@@ -415,6 +445,44 @@ contains unrounded metrics and no per-source outputs.
 The output must not already exist. Preserve the code revision, software
 versions, input provenance, configuration and audit conditions alongside the
 local result. Review aggregate disclosure and rights before publication.
+
+### Adaptive choice for an unseen author: EXP-RECOVERED-ADAPTIVE-AUTHOR-001
+
+This nested Train-only pilot asks whether inference-time classifier outputs
+can predict when fixed V3 neutralization improves a source's prediction. Its
+Ridge gate sees only Original/V3 probabilities, confidence margins and their
+signed/absolute disagreement. It does not receive author identity, source
+label, field mask or role annotation. Inner author-held-out probabilities
+train the gate; 24 outer held-author-pair folds evaluate it. V3 strength is
+fixed at 0.5, so this is a policy pilot, not a strength search.
+
+| Arm | Macro-F1 | Source-pooled AUC | Mean within-fold AUC | Brier | Log loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 0.480 | 0.499 | 0.652 | 0.2533 | 0.6999 |
+| Fixed V3 (0.5) | 0.489 | 0.499 | 0.655 | 0.2529 | 0.6990 |
+| Inner global choice | 0.480 | 0.495 | 0.652 | 0.2533 | 0.6999 |
+| Adaptive Ridge gate | 0.492 | 0.495 | 0.657 | 0.2539 | 0.7010 |
+| Random rate-matched gate | 0.480 | 0.493 | 0.651 | 0.2534 | 0.7001 |
+
+The gate's unweighted mean fold selection rate was 51% (48.2% over 510
+overlapping held-fold records), but its predicted Brier gain had negative rank
+correlation with realized gain across those records (Spearman ρ = −0.295).
+It had
+slightly higher Macro-F1 and mean-fold AUC than Original, while source-pooled
+AUC, Brier, log loss and calibration were worse; it did not consistently beat
+fixed V3. Across the nine held-author groups, accuracy improved in one and
+tied in eight; mean author-group Brier worsened by 0.0008. These dependent
+folds and the small author count do not support a reliable rule for deciding
+when neutralization helps. The [aggregate](../results/algorithm_selection/EXP-RECOVERED-ADAPTIVE-AUTHOR-001.json)
+contains no row-level predictions; those remain local.
+
+Reproduce using a fresh local run ID, after verifying the frozen Train-only
+manifest. The command does not use Development or Test:
+
+```powershell
+$env:PYTHONPATH = ".;src"
+python -m experiments.algorithm_selection.run_adaptive_policy --run-id replay_001
+```
 
 ### Measuring protection reliability
 

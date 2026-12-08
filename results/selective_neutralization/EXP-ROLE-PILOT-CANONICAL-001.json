@@ -1,0 +1,107 @@
+{
+  "experiment_id": "EXP-ROLE-PILOT-CANONICAL-001",
+  "scope": "20-source author-balanced canonical-ID Train-only AI role annotation pilot",
+  "review_type": "two declared independent AI annotations; not human validation",
+  "sampling_protocol": "experiments/selective_neutralization/sampling.py; source IDs selected by the frozen author-balanced round-robin hash protocol; blind IDs only shown to annotators",
+  "train_sha256": "e3102b9c73d9af25b974f45f15ae8132cdc822f2ca03cd7530d45710230cad4b",
+  "source_count": 20,
+  "author_groups": 9,
+  "outer_review_blindness": {
+    "labels": true,
+    "authors": true,
+    "classifier_predictions": true,
+    "rewrites": true,
+    "field_masks": true
+  },
+  "role_agreement": {
+    "signal": {
+      "status_pairs": {
+        "present|present": 20,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 0,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 0,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": 1.0,
+      "known_status_denominator": 20,
+      "positive_span_intersection_characters": 349,
+      "positive_span_union_characters": 2950,
+      "first_positive_characters": 349,
+      "second_positive_characters": 2950,
+      "intersection_fraction_first": 1.0,
+      "intersection_fraction_second": 0.1183050847457627,
+      "positive_span_micro_jaccard": 0.1183050847457627,
+      "positive_span_sources": 20
+    },
+    "carrier": {
+      "status_pairs": {
+        "present|present": 20,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 0,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 0,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": 1.0,
+      "known_status_denominator": 20,
+      "positive_span_intersection_characters": 315,
+      "positive_span_union_characters": 2046,
+      "first_positive_characters": 480,
+      "second_positive_characters": 1881,
+      "intersection_fraction_first": 0.65625,
+      "intersection_fraction_second": 0.1674641148325359,
+      "positive_span_micro_jaccard": 0.15395894428152493,
+      "positive_span_sources": 20
+    },
+    "noise": {
+      "status_pairs": {
+        "present|present": 0,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 20,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 0,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": 1.0,
+      "known_status_denominator": 20,
+      "positive_span_intersection_characters": 0,
+      "positive_span_union_characters": 0,
+      "first_positive_characters": 0,
+      "second_positive_characters": 0,
+      "intersection_fraction_first": null,
+      "intersection_fraction_second": null,
+      "positive_span_micro_jaccard": null,
+      "positive_span_sources": 0
+    }
+  },
+  "unknown_role_agreement": {
+    "status_pairs": {
+      "present|present": 13,
+      "absent|present": 7
+    },
+    "known_status_agreement": 0.65,
+    "source_count": 20,
+    "model2_unknown_present_sources": 13,
+    "model1_unknown_present_sources": 20,
+    "both_present_sources": 13,
+    "positive_span_micro_jaccard": 0.20569620253164558
+  },
+  "limitations": [
+    "AI-only annotation; there is no human adjudication or gold reference.",
+    "Signal and Carrier span Jaccard is low; status agreement only says both reviewers found the roles present.",
+    "The annotators differ on Unknown span coverage; unmarked text is not negative evidence.",
+    "No source had a confidently removable Noise span in either review; this does not prove noise is absent elsewhere.",
+    "No full 12-facet evidence bundle exists, so run_signal cannot accept the pilot as a complete experiment input.",
+    "Only 20 sources and one small author-balanced pilot; agreement is not semantic validity."
+  ]
+}
