@@ -75,6 +75,189 @@ future choice must be selected inside author-disjoint Train folds, with all
 component estimates fitted within each fit partition, and evaluated on
 separately held authors. The real pilot remains blocked.
 
+### Exact component definitions and limitations
+
+The following describes the implementation, not a proof that these statistics
+identify noise. For one fit partition of `n` documents and `p` word/bigram
+features, let `X` be original TF-IDF and `B_ij = 1[X_ij > 0]`. Transform each
+paired rewrite with the **original fit vocabulary and IDF**, producing
+`B^r`. `rank(v)_j` means the average rank of `v_j` among all `p` features,
+divided by `p`: its range is `[1/p, 1]`, not `[0, 1]`. Ties receive the
+average rank. In particular, if all raw values are zero the ranks are
+`(p+1)/(2p)`, not zero. Ranks are relative to the fit vocabulary.
+
+* **A, author association:** `rank(sum_y (n_y/n) I(B_j; author | Y=y))`.
+  The plug-in empirical mutual information within a label is zero when that
+  label has only one author. A high score can reflect narrative content,
+  topic, author, cohort composition or extraction bias; it is not proof of
+  author-specific noise.
+* **R, rewrite sensitivity:** `rank((1/n) sum_i |B_ij - B^r_ij|)`.
+  The unranked quantity is in `[0,1]`. A changed feature may be important:
+  the Few-Shot rewrite is not a trusted semantic ground truth.
+* **U, instability:** fit one classifier per held-out fit author. For each
+  successful fit let `v_aj` be the coefficient sign `-1, 0, or 1`,
+  `m_j = sign(sum_a v_aj)` and
+  `U_j = rank(1 - mean_a 1[v_aj=m_j])`. A one-class fit supplies predictions
+  using its training prior but does not vote. With no valid votes V3 uses a
+  zero vote. Zero-coefficient ties and few authors make this statistic
+  unstable; a sign change is not necessarily a change in meaning.
+* **E, error-directed contribution:** for the prediction on row `i` from
+  its held-author classifier, let `t_i=1` if predicted probability is at
+  least 0.5 and `-1` otherwise, and let `b_ij` be that classifier's
+  coefficient, or zero if it could not be fitted. With `W` the incorrectly
+  classified rows, `E_j = rank(sum_{i in W} max(0, X_ij b_ij t_i) /
+  max(|W|, 1))`. If there are no errors, all raw values are zero but the
+  tied ranks remain positive. This measures a contribution toward a wrong
+  prediction, not causation or a feature's semantic value.
+* **S, structural association:** `mean_{k:H(M_k)>0}
+  I(B_j; M_k)/H(M_k)`, using empirical mutual information and entropy on
+  fit rows; it is clipped to `[0,1]`. Constant fields are excluded and no
+  varying field is an error, not a zero-signal fallback. Duplicate and
+  correlated fields change the average; rare fields and small folds can
+  produce biased, high-variance estimates. This is not a measure of
+  extraction bias by itself.
+* **d, frequency shrinkage:** `df_j = sum_i B_ij` and
+  `d_j = df_j/(df_j+3)`. With this vectorizer `df_j >= 2`, so
+  `2/5 <= d_j < 1` for the fit features. `3` is the inherited V3
+  hyperparameter, not a learned reliability estimate or a confidence
+  probability. Rare features are shrunk more, not excluded.
+* **P, document-specific protection:** `P_ij` is binary in the supplied
+  span mapper: one if the feature shares a token with any reviewed protected
+  span, zero otherwise. A missing/unknown facet or a fact assessment other
+  than present makes the entire row protected. The scoring API also accepts
+  continuous `[0,1]` values; unknown `NaN` becomes one. An incorrect
+  explicit “absent” is **not** detected by this rule.
+
+The same underlying signal may appear in several components: author-linked
+phrases can also correlate with mask fields, change during rewriting, flip
+coefficients across authors, and contribute to errors. The evidence mapping
+can protect exactly those same phrases. Thus component coefficients and
+individual ablations are not independently identifiable causal effects.
+Report fit-only rank correlations and selection frequencies, and interpret
+ablation changes under repeated author folds with their dependence and small
+sample limitations; do not infer necessity from a single score. Component
+scales differ: `A/R/U/E` are ranks while `S` is a normalized MI, so equal
+coefficients do not imply equal empirical influence.
+
+There is a nested-estimation caveat: V1, V2 and V3 build vocabulary and IDF
+on the entire current fit partition before their internal leave-one-author-out
+statistics. Thus each internal held author influences that vocabulary and
+IDF, although no outer or inner evaluation holdout enters the corresponding
+fit partition. The prepared runner preserves this historical behavior for
+comparability, including in the inherited contextual components; it must
+not be described as fully cross-fitted component estimation. A strictly
+cross-fitted version would need a separate vocabulary per internal fit and
+an explicit mapping to the outer-fit vocabulary. Historical scores should
+not be silently recomputed under a changed implementation.
+
+### Prepared real-Train comparison: EXP-CTX-TRAIN-001
+
+This comparison is **not run** and is separate from the frozen 20-source text
+editing pilot. It needs the exact 96-source Train-only join and manifest
+identified in [algorithm selection](algorithm_selection.md), plus blind
+source-anchored evidence for the same sources. The runner first checks the
+manifest against the independently recorded join fingerprint, then verifies
+the file; a self-declared Train manifest alone is insufficient. It never uses
+the mixed loader. A differently reconstructed join requires independent
+verification and a deliberately updated protocol; do not replace this check
+with a new self-declared checksum.
+
+Use the same eligible leave-pair-of-authors-out outer folds for all arms,
+requiring both labels in fit and held sets and complete held-source coverage.
+Within each outer fit, use the same author-disjoint inner folds, refitting
+vocabulary, IDF, component statistics and mask association on each inner fit.
+Compare Original and the historical Few-Shot pipeline (fit on Original,
+predict rewrites), V1 coefficient shrinkage, V2 and V3 feature weighting,
+contextual weighting, one-component-removed contextual ablations and a
+matched random representation control. V1 post-fit coefficient shrinkage
+differs mechanically from V2/V3 pre-fit feature scaling; these are their
+actual implementations, not interchangeable operations.
+
+Select each family's strength from `{0, 0.5, 1}` by pooled inner Macro-F1,
+then lower Brier score, then smaller strength. These are a **predeclared coarse
+grid**, not fitted thresholds or claims about optimal values. For the full
+contextual method, jointly select either equal nonnegative weights or one of
+five single-component vertices; normalize by the weight sum. These six
+candidates are a limited simplex search, not continuous coefficient learning;
+with `lambda=0` the weights are unidentifiable. Each ablation uses equal
+weights over the remaining components and selects its own strength. Hence
+the ablation is exploratory, not a unique decomposition of the full
+selection. Ties in all selection criteria follow the fixed grid order. The
+random arm uses the full method's selected weights and strength, and shuffles
+its attenuation among **present, unprotected features within each document**.
+It matches the sum of attenuation factors per document, not affected
+features, TF-IDF-weighted magnitude or meaning. It is not a text-edit control.
+For unknown evidence a document is fully protected in both arms.
+Only normalized weights are identifiable: multiplying every `w` by the same
+positive constant leaves `N` unchanged, while `lambda` separately controls
+the intervention magnitude. A future continuous fit could constrain
+`w >= 0, sum(w)=1`, regularize toward a simple baseline, and tune both the
+regularization and `lambda` strictly within inner author folds. It would need
+a separately frozen protocol and outer evaluation; this coarse grid does not
+implement or establish such a fit.
+
+The runner reports classification on probabilities averaged per source over
+overlapping outer folds, separately from the unweighted mean within-fold AUC.
+It also reports selected strengths, contextual weight choices, attenuation per
+present feature and the fraction of held source-fold occurrences attenuated
+or fully protected. A zero-change result is abstention, not successful
+neutralization. Output contains no individual predictions, source IDs or
+texts. A separate content-only logistic probe predicts each template field
+mask from Original, selected contextual and matched-random representations,
+fitting on the same outer fit authors; a constant training field uses its fit
+prevalence. Report the macro AUC over fields varying in the pooled targets,
+after averaging each source's held-fold probabilities. Mask recovery is
+association, not proof of extractor bias. The runner does **not** yet
+measure author identification, style variance, component correlations, or
+semantic preservation; they remain necessary before judging the research question.
+Selection for classification does not establish preservation or prove that
+lower author predictability improves unseen-author generalization.
+
+Local evidence is a UTF-8 JSON object with `train_sha256` equal to the frozen
+join hash, `review_type` equal to `ai` or `human`,
+`blind_to_classifier_predictions: true`, and a `sources` list. Each source
+has a unique `pair_id` and a `facets` object with every facet named in the
+[blind preservation protocol](narrative_preservation_protocol_he.md). Each
+facet has `status` (`present`, `absent`, or `unknown`) and, for `present`,
+nonempty `spans`, each with zero-based Unicode `start`, exclusive `end` and
+the exact `text`. An `absent` assessment must have no spans. Unknown or
+incomplete fact evidence protects the full source; incorrect spans cause an
+error. The IDs must exactly match the join. Keep this file private: it contains
+IDs and quotations. The program validates structure and offsets, not whether
+review was truly blind, independent, correct or human. AI review remains AI.
+
+From a repository checkout, with approved local files and an existing private
+output directory **outside** Git:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m experiments.algorithm_selection.run_contextual --train C:\private\train.csv --manifest C:\private\train.manifest.json --evidence C:\private\evidence.json --out C:\private\contextual_aggregate.json
+python -m pytest -q tests\test_contextual_train.py tests\test_contextual_noise.py
+```
+
+The output must not already exist. Preserve the code revision, software
+versions, input provenance, configuration and audit conditions alongside the
+local result. Review aggregate disclosure and rights before publication.
+
+### Measuring protection reliability
+
+Before interpreting a real run, obtain independent blind source-span
+annotations for all 12 facets and an independent adjudicated reference where
+available. Report per-facet span precision, recall and F1 under a predeclared
+character-overlap or exact-match rule, document/facet coverage, missing and
+unknown rates, and inter-rater agreement. Crucially report **false-unprotected
+risk**: the proportion of reference-important present feature occurrences
+assigned `P=0`, with denominators and author-group uncertainty; also report
+the proportion of documents completely protected. Independently review
+claims, stance, attribution, responsibility, values, negation, modality,
+intensity, causality, numbers, entities and irony against the original,
+without classification predictions. A textual edit needs the separate
+multifacet before/after review; feature attenuation has no rewritten text and
+requires evidence-retention and downstream audits, not a claim that the
+classification's meaning was preserved. If references or reviewers are
+unavailable, report these quantities as unavailable; proxy lexical overlap or
+model agreement does not replace human validation.
+
 ### Synthetic calibration and ablation: EXP-CTX-SYNTH-001
 
 The frozen synthetic fixture has 96 fictional feature-context observations

@@ -25,6 +25,10 @@ registry. See [running status](docs/running.md#execution-status) and
 `EXP-CTX-SYNTH-001` is a synthetic-only contextual-weighting and ablation
 check; its [aggregate](results/selective_neutralization/EXP-CTX-SYNTH-001.json)
 does not establish real-text preservation or classification performance.
+`EXP-CTX-TRAIN-001` is a prepared nested classification comparison, not run;
+its [protocol and prerequisites](docs/selective_neutralization.md#prepared-real-train-comparison-exp-ctx-train-001)
+include verified Train inputs and blind evidence. It does not by itself
+measure semantic preservation or author identification.
 `EXP-SEL-TRAIN-020` is preregistered but blocked: the verified Train-only join
 and a local independent reviewer are unavailable. No 20-source pilot or
 96-source expansion has run. The [protocol](docs/selective_neutralization.md)
@@ -33,7 +37,7 @@ success gate. Synthetic review judgments do not establish preservation.
 
 ## Registry and interpretation
 
-The [experiment registry](experiments/registry.csv) contains 277 records and
+The [experiment registry](experiments/registry.csv) contains 278 records and
 the [metrics registry](results/metrics_registry.csv) contains 3,361 rows.
 Many records describe directories or notebooks rather than verified individual
 runs; unknown metadata and potentially overlapping historical IDs are retained.
