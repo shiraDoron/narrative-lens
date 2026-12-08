@@ -684,8 +684,10 @@ than Soft but lower pooled source AUC; these are distinct estimands, and the
 disagreement plus nine-author sample does not establish a winner. The gate's
 predicted-versus-realized improvement rank correlation is `-0.112`.
 Calibration is separate: the equal blend improves Brier/log loss/ECE relative
-to Original, but Soft has the best values. Calibration changes do not rescue
-the gate's classification result.
+to Original, but Soft has the best values. The gate's ECE is lower than
+Original's, while its Brier and log loss are slightly worse; calibration
+measures therefore disagree. This does not rescue the gate's classification
+result.
 
 Abstention did not produce a reliable improvement. At margin `.025`, coverage
 was 53.1% and selective Macro-F1 .457; at `.05`, coverage was 20.8% and Macro-F1
