@@ -1,0 +1,18 @@
+{
+  "experiment_id": "EXP-BLIND-ROLES-020",
+  "scope": "20-source Train blind-ID cohort; 5/20 overlap frozen source-ID pilot",
+  "execution_commit": "4d04f45",
+  "execution_code_path": "experiments/algorithm_selection/compare_blind_roles.py",
+  "execution_code_git_blob": "a9ea728e658224a24a9c376dd7b64202c44f7ff8",
+  "aggregate_sha256": "eae84b18586ed842190fcf928f992f22890d8d618a78f3eb62ffcc0810125f74",
+  "review_pair": "local role_annotations_ai_pilot.json versus model2_peer_anchored.json",
+  "local_review_sha256": {
+    "role_annotations_ai_pilot.json": "0983c6d9a44fdada2f25dc323d34f04eb608eea19a898296373f59e981ff445d",
+    "model2_peer_anchored.json": "dcd8f66b96161ff30ab2f823827a66459ac24fee22a878f838106b09db10e25a"
+  },
+  "model_versions": "Not recorded in the review artifacts; exact models unknown.",
+  "jaccard": "Micro character-level positive-span Jaccard, with explicitly unknown spans excluded; macro values recomputed separately in EXP-BLIND-ROLES-ALT-001.",
+  "status": "Historical aggregate retained; wrong cohort for canonical inference.",
+  "independence": "Declared, not independently established.",
+  "privacy": "No source text, pair IDs, author IDs, labels or annotation spans included."
+}

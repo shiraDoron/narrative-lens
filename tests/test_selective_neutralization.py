@@ -8,6 +8,7 @@ from neutralization.semantic_protection.selective import (
     Judgment,
     Span,
     neutralize,
+    protected_evidence,
     propose,
 )
 
@@ -81,6 +82,13 @@ def test_unknown_evidence_and_incomplete_review_both_abstain():
     out = neutralize(text, evidence, propose(text), lambda *_: {Facet.FACTS: Judgment.PRESERVED})
     assert out.text == text
     assert out.decisions[0].reason == "review_changed_or_uncertain"
+
+
+def test_unreviewed_facet_is_not_treated_as_absent():
+    text = "The council approved 12 homes."
+    evidence = assessment(text, "The council approved 12 homes.")
+    evidence[Facet.INTENSITY] = Evidence(EvidenceStatus.UNREVIEWED)
+    assert protected_evidence(text, evidence) is None
 
 
 def test_combined_edits_are_reviewed_against_original_not_in_isolation():

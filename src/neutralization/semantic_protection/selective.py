@@ -31,6 +31,7 @@ class EvidenceStatus(str, Enum):
     PRESENT = "present"
     ABSENT = "absent"
     UNKNOWN = "unknown"
+    UNREVIEWED = "unreviewed"
 
 
 class Judgment(str, Enum):
@@ -113,7 +114,8 @@ def protected_evidence(text: str, evidence: Mapping[Facet, Evidence]) -> tuple[S
     if (
         set(evidence) != set(Facet)
         or evidence[Facet.FACTS].status != EvidenceStatus.PRESENT
-        or any(item.status == EvidenceStatus.UNKNOWN for item in evidence.values())
+        or any(item.status in (EvidenceStatus.UNKNOWN, EvidenceStatus.UNREVIEWED)
+               for item in evidence.values())
     ):
         return None
     return tuple(span for item in evidence.values() for span in item.spans)

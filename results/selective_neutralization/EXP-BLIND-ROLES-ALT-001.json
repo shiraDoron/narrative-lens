@@ -1,0 +1,140 @@
+{
+  "experiment_id": "EXP-BLIND-ROLES-ALT-001",
+  "scope": "20-source blind-ID cohort; historical first comparison version; only 5/20 sources overlap frozen source-ID pilot",
+  "review_type": "AI annotation comparison; independence declaration is unverified",
+  "sampling_protocol": "Legacy pipeline sampled on blind IDs instead of frozen pair/source IDs; retain as an alternate-version result, not canonical.",
+  "train_sha256": "e3102b9c73d9af25b974f45f15ae8132cdc822f2ca03cd7530d45710230cad4b",
+  "source_count": 20,
+  "author_groups": 9,
+  "outer_review_blindness": {
+    "labels": true,
+    "authors": true,
+    "classifier_predictions": true,
+    "rewrites": true,
+    "field_masks": true
+  },
+  "role_agreement": {
+    "signal": {
+      "status_pairs": {
+        "present|present": 20,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 0,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 0,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": 1.0,
+      "known_status_denominator": 20,
+      "positive_span_intersection_characters": 349,
+      "positive_span_union_characters": 2950,
+      "first_positive_characters": 349,
+      "second_positive_characters": 2950,
+      "intersection_fraction_first": 1.0,
+      "intersection_fraction_second": 0.1183050847457627,
+      "positive_span_micro_jaccard": 0.1183050847457627,
+      "positive_span_sources": 20
+    },
+    "carrier": {
+      "status_pairs": {
+        "present|present": 20,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 0,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 0,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": 1.0,
+      "known_status_denominator": 20,
+      "positive_span_intersection_characters": 315,
+      "positive_span_union_characters": 2046,
+      "first_positive_characters": 480,
+      "second_positive_characters": 1881,
+      "intersection_fraction_first": 0.65625,
+      "intersection_fraction_second": 0.1674641148325359,
+      "positive_span_micro_jaccard": 0.15395894428152493,
+      "positive_span_sources": 20
+    },
+    "noise": {
+      "status_pairs": {
+        "present|present": 0,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 20,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 0,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": 1.0,
+      "known_status_denominator": 20,
+      "positive_span_intersection_characters": 0,
+      "positive_span_union_characters": 0,
+      "first_positive_characters": 0,
+      "second_positive_characters": 0,
+      "intersection_fraction_first": null,
+      "intersection_fraction_second": null,
+      "positive_span_micro_jaccard": null,
+      "positive_span_sources": 0
+    }
+  },
+  "unknown_role_agreement": {
+    "status_pairs": {
+      "present|present": 13,
+      "absent|present": 7
+    },
+    "known_status_agreement": 0.65,
+    "source_count": 20,
+    "model2_unknown_present_sources": 13,
+    "model1_unknown_present_sources": 20,
+    "both_present_sources": 13,
+    "positive_span_micro_jaccard": 0.20569620253164558
+  },
+  "limitations": [
+    "Despite the historical experiment ID, this is the blind-ID cohort, not the frozen canonical-ID pilot; only 5 sources overlap.",
+    "AI-only annotation; there is no human adjudication or gold reference.",
+    "Signal and Carrier span Jaccard is low; status agreement only says both reviewers found the roles present.",
+    "The annotators differ on Unknown span coverage; unmarked text is not negative evidence.",
+    "No source had a confidently removable Noise span in either review; this does not prove noise is absent elsewhere.",
+    "No full 12-facet evidence bundle exists, so run_signal cannot accept the pilot as a complete experiment input.",
+    "Only 20 sources and one small author-balanced pilot; agreement is not semantic validity.",
+    "This is not a comparison on the canonical frozen 20-source sample.",
+    "Differences between .118/.154 and .506/.447 reflect two different Model 2 review artifacts on the same blind-ID cohort; the first/second review-version distinction is not independent annotation reliability.",
+    "Noise statuses differed across review artifacts; neither absence nor unknown establishes statistical feature-level noise."
+  ],
+  "version_discrepancy": {
+    "first_comparison_signal_micro_character_jaccard": 0.1183050847457627,
+    "first_comparison_carrier_micro_character_jaccard": 0.15395894428152493,
+    "second_model2_review_signal_micro_character_jaccard": 0.5063559322033898,
+    "second_model2_review_carrier_micro_character_jaccard": 0.44691647150663544,
+    "interpretation": "Same wrong blind-ID cohort and same micro character-level Jaccard formula; different Model 2 annotation file versions and span extents. The latter values are recorded in EXP-BLIND-ROLES-020. Not a formula change."
+  },
+  "jaccard_reanalysis": {
+    "unit": "characters in source text",
+    "micro_definition": "sum of per-source positive-span character intersections divided by sum of positive-span character unions, excluding spans explicitly marked unknown",
+    "macro_definition": "mean of per-source character Jaccard over sources with nonempty positive-span union",
+    "earlier_model2_file_version": {
+      "signal_micro": 0.1183050847457627,
+      "signal_macro": 0.12116019832153291,
+      "carrier_micro": 0.15395894428152493,
+      "carrier_macro": 0.17543905684843145
+    },
+    "later_model2_file_version": {
+      "signal_micro": 0.5063559322033898,
+      "signal_macro": 0.5176475500920443,
+      "carrier_micro": 0.44691647150663544,
+      "carrier_macro": 0.45399446016979067
+    },
+    "status_difference": "Earlier pair: Noise absent/absent on all 20. Later pair: Noise absent/unknown on all 20. Neither is evidence about non-removable feature-level shortcuts.",
+    "source_count_for_macro": {
+      "signal": 20,
+      "carrier": 20
+    }
+  }
+}

@@ -295,37 +295,86 @@ The comparison command and its required metadata are listed for the canonical
 source-ID cohort below. Review metadata declares independence and blinding;
 the program can verify hashes and spans, but cannot prove those declarations.
 
-### Blind-ID role pilot: EXP-ROLE-PILOT-CANONICAL-001
+### Role sample correction and Jaccard discrepancy
 
-**Cohort correction:** despite the historical experiment ID, this comparison
-used blind-ID sampling, not the frozen source-ID sample. It overlaps that
-sample in only 5 of 20 sources. The original aggregate figures below remain
-unchanged; they do not establish agreement on the canonical sample.
+The historical `EXP-ROLE-PILOT-CANONICAL-001` sampled on blind IDs, not the
+frozen source IDs. Those 20 texts overlap the correct frozen cohort in only
+5 cases. Its `.118` Signal and `.154` Carrier results therefore do not describe
+the canonical sample. The old aggregate is preserved as
+`EXP-BLIND-ROLES-ALT-001` and explicitly labeled as the alternate cohort.
 
-The 20-source blind-ID sample was annotated
-by two declared independent AI reviewers, each shown only blind IDs and
-Original text. The complete local pilot includes exact spans, rationales and
-confidence; the runner-shaped role JSON has 20 rows, while the full Train
-runner still requires all 96 rows plus the separate 12-facet narrative
-evidence. All spans passed exact Unicode offset checks against the frozen
-Train text. Neither reviewer saw labels, author identities, rewrites, masks or
-classifier predictions.
+The `.118/.154` and `.506/.447` reports use the **same** micro character-level
+Jaccard calculation: total intersecting source characters divided by total
+union characters across sources where both reviewers marked a role present,
+after excluding explicitly unknown spans. The difference comes from two
+different Model 2 annotation files on the same incorrectly sampled cohort,
+with very different Signal span lengths. It is not a micro-versus-macro or
+token-versus-character formula change. The later artifact is recorded in
+[`EXP-BLIND-ROLES-020`](../results/selective_neutralization/EXP-BLIND-ROLES-020.json);
+the earlier one is in
+[`EXP-BLIND-ROLES-ALT-001`](../results/selective_neutralization/EXP-BLIND-ROLES-ALT-001.json).
+Metadata does not establish that the two Model 2 files came from independent
+annotators. Noise also changed from absent to unknown across the versions, so
+neither status establishes feature-level style shortcuts.
 
-| Role | Status agreement | Positive-span micro Jaccard | Observation |
-| --- | ---: | ---: | --- |
-| Signal | 20/20 present | 0.118 | Both found narrative-bearing content, but span boundaries differ substantially. |
-| Carrier | 20/20 present | 0.154 | Relation and context spans overlap only partly. |
-| Noise | 20/20 absent | unavailable | Neither reviewer found a confidently removable span in this sample. |
-| Unknown | 13/20 sources had a span vs. 20/20 | 0.206 | The first-pass review marked uncertainty more broadly. |
+The local file pairing was `role_annotations_ai_pilot.json` with
+`model2_independent_review_comparable.json` for `.118/.154`, and the same
+first file with `model2_peer_anchored.json` for `.506/.447`. The review JSONs
+do not provide a verifiable exact model/runtime version, so that metadata
+remains unknown.
 
-Status agreement does not establish semantic correctness. The low Signal and
-Carrier span overlap and different Unknown coverage mean this pilot is not
-stable enough to expand to 96 or to support a full evidence-guided comparison. No
-unmarked text is treated as negative. The aggregate is
-[recorded here](../results/selective_neutralization/EXP-ROLE-PILOT-CANONICAL-001.json);
-private annotations remain under `local/recovered/20261208/frozen_inputs/`.
-This is the same blind-ID-selected cohort as `EXP-BLIND-ROLES-020`, but with
-a different review comparison.
+The reanalysis also computed per-source macro character Jaccard: earlier
+Signal/Carrier `.121/.175`, later `.518/.454`. These differ from the reported
+micro scores, but both headline pairs were micro; aggregation does not explain
+the discrepancy. The alternate aggregate records the unit, denominator and
+both summaries.
+
+The corrected source-ID-selected cohort has one existing Model 2 AI review:
+Signal and Carrier are present for 20/20; removable text Noise is present for
+1/20 and unknown for 19/20; all 20 have an Unknown span. A second review does
+not cover all 20 corrected sources, so canonical-sample Jaccard is not
+estimable. No status was changed to increase agreement. The aggregate is
+[here](../results/selective_neutralization/EXP-ROLE-PILOT-CANONICAL-001.json).
+Original annotations and the additional AI facet bundle stay local. The bundle
+contains all 12 facet fields for the corrected 20-source sample, with anchored
+spans where assigned and explicit `unknown` where interpretation was not
+secure. It has been exposed to prior Model 2 role labels and is not an
+independent or human reference.
+The separate text-only 20-source packet for a Model 2 review is prepared
+locally; that independent review is pending and is not counted as completed.
+
+“Removable text Noise” and “statistical feature shortcut” are separate
+targets. Sentence length, function-word frequency and other style statistics
+can carry author information even if every text segment is meaningful.
+Feature-level shortcut status in the canonical review is `unreviewed`; it is
+not inferred from absent spans. `absent` means reviewed and not expressed,
+`unknown` means reviewed but uncertain, and `unreviewed` means not assessed.
+Unmarked spans are never negative evidence.
+
+The local AI-only facet pilot assigned a status to every facet in the 20
+canonical sources. The aggregate status counts are below; counts are source
+counts, not agreement scores. Exact spans and rationales remain local.
+
+| Facet | Present | Absent | Unknown |
+| --- | ---: | ---: | ---: |
+| Facts | 20 | 0 | 0 |
+| Stance | 20 | 0 | 0 |
+| Entities | 20 | 0 | 0 |
+| Attribution | 20 | 0 | 0 |
+| Values | 20 | 0 | 0 |
+| Responsibility | 20 | 0 | 0 |
+| Causality | 13 | 0 | 7 |
+| Numbers | 12 | 8 | 0 |
+| Negation | 12 | 8 | 0 |
+| Modality | 11 | 7 | 2 |
+| Intensity | 19 | 0 | 1 |
+| Irony | 9 | 6 | 5 |
+
+All annotations are AI-only. The facet pass saw the earlier Model 2 role
+annotations, so it is not independent. The 20-source handoff packet for a
+separate Model 2 facet review contains only blind IDs and text; that review is
+pending. Statistical style shortcuts remain unreviewed, and the 76 other
+Train sources have no 12-facet review.
 
 ### Conservative partial-evidence signal pilot: EXP-PARTIAL-SIGNAL-020
 
@@ -605,6 +654,57 @@ requires evidence-retention and downstream audits, not a claim that the
 classification's meaning was preserved. If references or reviewers are
 unavailable, report these quantities as unavailable; proxy lexical overlap or
 model agreement does not replace human validation.
+
+### Nested representation policy for unseen authors: EXP-REPRESENTATION-POLICY-LPAO-001
+
+This follow-up compares Original, Few-Shot and Fixed Template Soft using
+identical 96 Train sources and the same 24 overlapping held-author-pair folds.
+For every outer fold, all gate-training probabilities were generated by
+inner author-disjoint OOF fits. The gate receives only per-arm probabilities,
+confidence margins and pairwise disagreements. Three Ridge regressors
+(`alpha=10`, fixed before running) predict each arm's squared error; the gate
+selects the arm with the lowest predicted error. A fixed equal-probability
+blend and a random policy with the same per-fold arm counts are controls.
+Original-only abstention is reported at fixed margins `.025`, `.05`, `.075`
+and `.10`; no threshold was selected on Development.
+
+| Arm | Macro-F1 | Balanced accuracy | Pooled source AUC | Mean fold AUC | Brier | Log loss | ECE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | .480 | .485 | .499 | .652 | .2533 | .6999 | .0309 |
+| Few-Shot | .583 | .585 | .547 | .649 | .2500 | .6933 | .0269 |
+| Fixed Template Soft | .541 | .543 | .593 | .711 | .2448 | .6827 | .0155 |
+| Fixed equal blend | .583 | .583 | .551 | .722 | .2486 | .6904 | .0187 |
+| Adaptive inner-OOF gate | .509 | .509 | .496 | .609 | .2537 | .7008 | .0260 |
+| Random rate-matched | .562 | .564 | .518 | .638 | .2510 | .6951 | .0210 |
+
+The adaptive gate did not improve consistently: it fell below Few-Shot and
+Soft in Macro-F1, below both in mean-fold AUC, and below the random matched
+control in classification metrics. The equal blend has a higher mean-fold AUC
+than Soft but lower pooled source AUC; these are distinct estimands, and the
+disagreement plus nine-author sample does not establish a winner. The gate's
+predicted-versus-realized improvement rank correlation is `-0.112`.
+Calibration is separate: the equal blend improves Brier/log loss/ECE relative
+to Original, but Soft has the best values. Calibration changes do not rescue
+the gate's classification result.
+
+Abstention did not produce a reliable improvement. At margin `.025`, coverage
+was 53.1% and selective Macro-F1 .457; at `.05`, coverage was 20.8% and Macro-F1
+.583 on only 20 sources. Margins `.075` and `.10` retained 6 and 4 sources.
+Those tiny, outcome-dependent subsets are descriptive and unstable, not a
+usable coverage-risk guarantee. The experiment has only nine authors, one
+mixed-label author, and overlapping outer folds. No adaptive rule is
+recommended; retain fixed baselines for further independent evaluation.
+
+The run used no Development or Test data. Aggregate results and exact
+configuration/code hashes are in the
+[result](../results/algorithm_selection/EXP-REPRESENTATION-POLICY-LPAO-001.json)
+and [manifest](../results/algorithm_selection/EXP-REPRESENTATION-POLICY-LPAO-001.manifest.json).
+Per-source probabilities stay under ignored `local/`.
+
+```powershell
+$env:PYTHONPATH = ".;src"
+python -m experiments.algorithm_selection.run_representation_policy --run-id fresh_run_id
+```
 
 ### Signal enhancement and carrier constraints: EXP-SIGNAL-TRAIN-001
 

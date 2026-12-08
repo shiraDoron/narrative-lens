@@ -1,0 +1,40 @@
+{
+  "experiment_id": "EXP-REPRESENTATION-POLICY-LPAO-001",
+  "run_id": "final_frozen_thresholds",
+  "scope": "Frozen 96-source Train only; 9 author groups; nested 24 overlapping held-author-pair folds; no Development or Test",
+  "train_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+  "code_path": "experiments/algorithm_selection/run_representation_policy.py",
+  "code_sha256": "761426ec191117eda6c8410604300f38849181e449f676c6f221ef1b7afed2ab",
+  "configuration": {
+    "gate": "three ridge loss regressors trained only on inner author-disjoint OOF predictions",
+    "ridge_alpha": 10.0,
+    "gate_features": [
+      "p_original",
+      "p_few_shot",
+      "p_soft",
+      "margin_original",
+      "margin_few_shot",
+      "margin_soft",
+      "disagree_original_few_shot",
+      "disagree_original_soft",
+      "disagree_few_shot_soft"
+    ],
+    "blend": "predeclared equal probability average of three arms",
+    "random_control": "same per-fold arm counts as adaptive gate, shuffled across held rows",
+    "abstention": "Original only; report fixed margin thresholds (0.025, 0.05, 0.075, 0.1)"
+  },
+  "aggregate_path": "results/algorithm_selection/EXP-REPRESENTATION-POLICY-LPAO-001.json",
+  "aggregate_sha256": "d6aa536e0a1d5ddbd3c03fb2ee401d098649fb64d8fd3640b2884b1ed500a00a",
+  "private_oof_sha256": "5b97840569cebe51d88ecea5d8ece2f505ce0dc07bbc9ed1582dd44cc5687f24",
+  "private_outputs": "local/recovered/20261208/converted/representation_policy_final_frozen_thresholds_oof_private.jsonl (local only)",
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0"
+  },
+  "execution_base_commit": "8fd26b3",
+  "test_data_accessed": false,
+  "development_data_accessed": false,
+  "privacy": "Only aggregate results committed; row-level predictions and author-group values remain under ignored local/"
+}

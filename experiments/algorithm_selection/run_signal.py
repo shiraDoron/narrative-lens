@@ -150,8 +150,10 @@ def role_matrices(vectorizer, sources: list[Source], annotations: Annotations,
         rid = source.pair.row_id
         evidence = protected_evidence(source.pair.original, annotations[rid])
         signal, carrier = roles[rid]["signal"], roles[rid]["carrier"]
-        signal_spans.append(None if evidence is None or signal.status == EvidenceStatus.UNKNOWN else signal.spans)
-        carrier_spans.append(None if carrier.status == EvidenceStatus.UNKNOWN else carrier.spans)
+        signal_spans.append(None if evidence is None or signal.status in
+                            (EvidenceStatus.UNKNOWN, EvidenceStatus.UNREVIEWED) else signal.spans)
+        carrier_spans.append(None if carrier.status in
+                             (EvidenceStatus.UNKNOWN, EvidenceStatus.UNREVIEWED) else carrier.spans)
     return (span_feature_importance(vectorizer, texts, signal_spans),
             span_feature_importance(vectorizer, texts, carrier_spans))
 
@@ -217,7 +219,8 @@ def _partition_predictions(
         reference_features["estimated_signal"] = signal_held
         reference_features["estimated_carrier"] = carrier_held
         for role in ("signal", "noise", "carrier"):
-            spans = [None if reference[s.pair.row_id][role].status == EvidenceStatus.UNKNOWN
+            spans = [None if reference[s.pair.row_id][role].status in
+                     (EvidenceStatus.UNKNOWN, EvidenceStatus.UNREVIEWED)
                      else reference[s.pair.row_id][role].spans for s in held]
             reference_features[role] = span_feature_importance(state.vectorizer, test.original, spans)
     for signal, importance in ((signal_train, importance_train), (signal_held, importance_held)):

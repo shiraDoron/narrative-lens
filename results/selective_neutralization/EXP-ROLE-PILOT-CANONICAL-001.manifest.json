@@ -1,46 +1,17 @@
 {
   "experiment_id": "EXP-ROLE-PILOT-CANONICAL-001",
-  "date": "2026-12-08",
-  "status": "completed_ai_annotation_pilot; expansion_deferred",
-  "data": {
-    "scope": "Train-only canonical 20-source sample",
-    "sources": 20,
-    "author_groups": 9,
-    "train_sha256": "e3102b9c73d9af25b974f45f15ae8132cdc822f2ca03cd7530d45710230cad4b"
-  },
-  "protocol": {
-    "selection": "existing deterministic author-balanced source-ID protocol in experiments/selective_neutralization/sampling.py",
-    "annotation_view": "Original text only; labels, authors, predictions, rewrites and masks hidden",
-    "roles": [
-      "Noise",
-      "Signal",
-      "Carrier",
-      "Unknown"
-    ],
-    "overlap": "allowed",
-    "unmarked": "not negative"
-  },
-  "reviewers": {
-    "first": "GPT-6.2 AI annotation",
-    "second": "Model 2 independent AI review",
-    "human_review": false,
-    "independence": "declared; not independently verified"
-  },
-  "code": {
-    "comparison": "experiments/algorithm_selection/compare_blind_roles.py",
-    "sha256": "f2a3632fc447b32b0c05c677501546530f46ccbae290d31244095b7da7cf1a60",
-    "commit": "4d04f4510f2ee82ec0386b91e2d3b803ac76af29"
-  },
-  "aggregate": {
-    "path": "results/selective_neutralization/EXP-ROLE-PILOT-CANONICAL-001.json",
-    "sha256": "71891de5c4c69e6b1d6de78972c570ad3fe102c7295615d20de7b51044157c0c"
-  },
-  "private_annotations": "local/recovered/20261208/frozen_inputs/train_blind_roles/; no row-level annotations or source text are committed",
-  "test_access": false,
-  "limitations": [
-    "Low positive-span overlap for Signal and Carrier.",
-    "Unknown span presence differs between reviewers.",
-    "No complete 12-facet narrative evidence, so run_signal full experiment remains blocked.",
-    "AI agreement is not correctness or human validation."
-  ]
+  "scope": "Train-only canonical source-ID sample; aggregate status audit",
+  "data_version": "Frozen 96-source Train join; SHA256 08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+  "sample_n": 20,
+  "sample_rule": "experiments/selective_neutralization/sampling.py: select_train_pilot_blind ranks source IDs and maps to blind IDs after selection",
+  "reviewer": "Model 2 AI; exact model ID and prompt version unavailable in public annotation metadata",
+  "source_packet_sha256": "5f4e41aa89e83311bf35eff75fda43fc4334e9be1cdeb2a7b68832c85417d2a3",
+  "private_review_sha256": "8dfe6268492d5edddbb1873453cca7cd537fd3fc13fc07a0f6cece97b86ee918",
+  "code_path": "experiments/selective_neutralization/sampling.py; role statuses summarized from the local review",
+  "status": "corrected cohort; status-count audit completed",
+  "privacy": "No texts, IDs, labels, authors, spans or local annotation content are included.",
+  "ai_facet_bundle_sha256": "b3d16eb7271e64dc6dcc85cb18cfa62000b80b7667748ced378453e9fbe57416",
+  "facet_annotation_reviewer": "Codex AI; exact runtime model ID unavailable",
+  "facet_annotation_scope": "20 canonical Train sources, 12 facets, anchored spans; feature-level style shortcut labels unreviewed",
+  "aggregate_sha256": "dbd9681192028315b578294c28c24164d9f391c1a13f5027a50347821d04cc2f"
 }

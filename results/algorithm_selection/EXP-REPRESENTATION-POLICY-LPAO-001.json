@@ -1,0 +1,156 @@
+{
+  "experiment_id": "EXP-REPRESENTATION-POLICY-LPAO-001",
+  "scope": "Frozen 96-source Train only; 9 author groups; nested 24 overlapping held-author-pair folds; no Development or Test",
+  "date": "2026-12-08",
+  "train_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+  "n": 96,
+  "author_groups": 9,
+  "mixed_label_author_groups": 1,
+  "outer_folds": 24,
+  "inner_protocol": "Gate trained independently inside each outer fit on probabilities from inner author-disjoint OOF folds; inference features are only three arm probabilities, margins and pairwise disagreements.",
+  "arms": {
+    "Original": {
+      "n": 96,
+      "macro_f1": 0.4800486349065989,
+      "balanced_accuracy": 0.48478260869565215,
+      "pooled_source_auc": 0.49869565217391304,
+      "mean_fold_auc": 0.6524581520818468,
+      "fold_auc_n": 24,
+      "brier": 0.25333720609366983,
+      "log_loss": 0.6999498953273734,
+      "ece_5_bins": 0.030882297798371663
+    },
+    "Few-Shot": {
+      "n": 96,
+      "macro_f1": 0.5831524099001303,
+      "balanced_accuracy": 0.5852173913043479,
+      "pooled_source_auc": 0.5465217391304348,
+      "mean_fold_auc": 0.6485326263992078,
+      "fold_auc_n": 24,
+      "brier": 0.250003882160897,
+      "log_loss": 0.6932612433893528,
+      "ece_5_bins": 0.02692431266461481
+    },
+    "Fixed Template Soft": {
+      "n": 96,
+      "macro_f1": 0.5414676508901433,
+      "balanced_accuracy": 0.5434782608695652,
+      "pooled_source_auc": 0.5934782608695652,
+      "mean_fold_auc": 0.7112931401594285,
+      "fold_auc_n": 24,
+      "brier": 0.24483522094734464,
+      "log_loss": 0.6827485530121535,
+      "ece_5_bins": 0.015487858243739326
+    },
+    "Fixed equal blend": {
+      "n": 96,
+      "macro_f1": 0.5831524099001303,
+      "balanced_accuracy": 0.5834782608695652,
+      "pooled_source_auc": 0.551304347826087,
+      "mean_fold_auc": 0.7219601910425387,
+      "fold_auc_n": 24,
+      "brier": 0.24859809458345972,
+      "log_loss": 0.6903624612686539,
+      "ece_5_bins": 0.01873748283121346
+    },
+    "Adaptive inner-OOF gate": {
+      "n": 96,
+      "macro_f1": 0.5090849744315091,
+      "balanced_accuracy": 0.5091304347826087,
+      "pooled_source_auc": 0.4956521739130435,
+      "mean_fold_auc": 0.6094318054955843,
+      "fold_auc_n": 24,
+      "brier": 0.2537368386547671,
+      "log_loss": 0.7007746729859651,
+      "ece_5_bins": 0.025987563448458234
+    },
+    "Random rate-matched": {
+      "n": 96,
+      "macro_f1": 0.5623100303951367,
+      "balanced_accuracy": 0.5643478260869565,
+      "pooled_source_auc": 0.5178260869565217,
+      "mean_fold_auc": 0.637586282186799,
+      "fold_auc_n": 24,
+      "brier": 0.2509785201551802,
+      "log_loss": 0.6951450321003015,
+      "ece_5_bins": 0.020981387383818217
+    }
+  },
+  "abstention_curve_original": {
+    "0.025": {
+      "coverage": 0.53125,
+      "abstained": 45,
+      "selective_metrics": {
+        "n": 51,
+        "macro_f1": 0.4572329523058731,
+        "balanced_accuracy": 0.45768025078369906,
+        "pooled_source_auc": 0.4702194357366771,
+        "mean_fold_auc": null,
+        "fold_auc_n": 0,
+        "brier": 0.2572145439752465,
+        "log_loss": 0.7078184691638452,
+        "ece_5_bins": 0.09242168475035353
+      }
+    },
+    "0.05": {
+      "coverage": 0.20833333333333334,
+      "abstained": 76,
+      "selective_metrics": {
+        "n": 20,
+        "macro_f1": 0.5833333333333333,
+        "balanced_accuracy": 0.5934065934065934,
+        "pooled_source_auc": 0.45054945054945056,
+        "mean_fold_auc": null,
+        "fold_auc_n": 0,
+        "brier": 0.25091087499556697,
+        "log_loss": 0.6954905814861577,
+        "ece_5_bins": 0.22011232698032396
+      }
+    },
+    "0.075": {
+      "coverage": 0.0625,
+      "abstained": 90,
+      "selective_metrics": {
+        "n": 6,
+        "macro_f1": 0.14285714285714285,
+        "balanced_accuracy": 0.16666666666666666,
+        "pooled_source_auc": 0.11111111111111112,
+        "mean_fold_auc": null,
+        "fold_auc_n": 0,
+        "brier": 0.3278651477485538,
+        "log_loss": 0.851393498714143,
+        "ece_5_bins": 0.2408735884038275
+      }
+    },
+    "0.1": {
+      "coverage": 0.041666666666666664,
+      "abstained": 92,
+      "selective_metrics": {
+        "n": 4,
+        "macro_f1": 0.2,
+        "balanced_accuracy": 0.25,
+        "pooled_source_auc": 0.0,
+        "mean_fold_auc": null,
+        "fold_auc_n": 0,
+        "brier": 0.32121501566723637,
+        "log_loss": 0.8384371086851451,
+        "ece_5_bins": 0.35948658245095366
+      }
+    }
+  },
+  "adaptive_action_counts_per_overlapping_outer_folds": {
+    "Fixed Template Soft": 254,
+    "Original": 77,
+    "Few-Shot": 179
+  },
+  "predicted_vs_actual_improvement_spearman": -0.11215563631260392,
+  "limitations": [
+    "Only nine author groups and one mixed-label group; 24 pair folds overlap and are statistically dependent.",
+    "Gate was fit on small inner OOF meta-samples; no reliable adaptive benefit established.",
+    "Equal blend has mixed ranking across pooled source AUC and mean fold AUC; neither estimate is independent validation.",
+    "Abstention sharply reduces coverage; metrics on the remaining small subsets are unstable.",
+    "Calibration metrics are descriptive and separate from thresholded classification metrics.",
+    "No narrative-preservation reference was used; classification gain does not demonstrate preserved meaning.",
+    "Labels are historical/provisional; no Test or Development data were read."
+  ]
+}

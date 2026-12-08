@@ -37,3 +37,18 @@ def select_train_pilot(records: Sequence[tuple[str, str]]) -> list[str]:
                     break
         round_index += 1
     return chosen
+
+
+def select_train_pilot_blind(records: Sequence[tuple[str, str, str]]) -> list[str]:
+    """Select by frozen source ID, then return its blind ID for annotation packets.
+
+    Never rank or sample on the blind IDs: those labels may be regenerated or
+    permuted independently of the source-keyed frozen selection.
+    """
+    if len(records) != 96 or len({source for source, _, _ in records}) != 96:
+        raise ValueError("Expected 96 unique Train source IDs")
+    if len({blind for _, _, blind in records}) != 96:
+        raise ValueError("Expected 96 unique blind IDs")
+    blind_by_source = {source: blind for source, _, blind in records}
+    selected_sources = select_train_pilot([(source, author) for source, author, _ in records])
+    return [blind_by_source[source] for source in selected_sources]

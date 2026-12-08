@@ -1,0 +1,15 @@
+{
+  "experiment_id": "EXP-BLIND-ROLES-ALT-001",
+  "scope": "Historical alternate-version annotation comparison; blind-ID-selected Train sample",
+  "data_version": "Legacy blind-ID cohort; source hash recorded in historical result e3102b9c73d9af25b974f45f15ae8132cdc822f2ca03cd7530d45710230cad4b",
+  "sample_n": 20,
+  "canonical_overlap_n": 5,
+  "jaccard_unit": "source-text characters",
+  "aggregation": "micro and per-source macro separately; details in aggregate JSON",
+  "historical_code": "Exact code hash for the original comparison is unknown; compare_blind_roles.py is the current verifier, not asserted to be historical producer.",
+  "review_artifacts": "Two distinct Model 2 review file versions on same blind-ID cohort; independence is not established.",
+  "status": "historical cohort reclassified; no annotations changed",
+  "privacy": "No texts, IDs, labels, authors, spans or private review content are included.",
+  "aggregate_sha256": "e8a0d52a609b760e6a861917222a2c16bc0afca1a005b607d75be1c890d2ae9e",
+  "macro_reanalysis": "Recomputed by source; exact values and denominators are in aggregate JSON."
+}

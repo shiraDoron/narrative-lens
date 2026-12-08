@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 ROLES = ("signal", "carrier", "noise")
-STATUSES = ("present", "absent", "unknown")
+STATUSES = ("present", "absent", "unknown", "unreviewed")
 
 
 def _checked_spans(text: str, spans: list[dict]) -> set[int]:
@@ -28,7 +28,7 @@ def _checked_spans(text: str, spans: list[dict]) -> set[int]:
 
 def _assessment(text: str, status: str, spans: list[dict]) -> tuple[str, set[int]]:
     if status not in STATUSES:
-        raise ValueError("Each role must be explicitly present, absent or unknown")
+        raise ValueError("Each role must be explicitly present, absent, unknown or unreviewed")
     positions = _checked_spans(text, spans)
     if (status == "present") != bool(positions):
         raise ValueError("Present requires anchored spans; absent and unknown cannot have spans")
