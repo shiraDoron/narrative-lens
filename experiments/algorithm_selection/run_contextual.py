@@ -23,6 +23,9 @@ from artifacts.experiments.independent_evaluation.feature_noise_neutralization i
 from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import StratifiedKFold
 
+from experiments.algorithm_selection.prepare_recovered_train import (
+    CONVERTED_TRAIN_SHA256, RECOVERED_TRAIN_SHA256, RECOVERY_COMMIT,
+)
 from experiments.algorithm_selection.run_nested import (
     Source, _author_classifier, _mask_predictions, _text_set, digest, load_sources,
 )
@@ -47,10 +50,16 @@ STRENGTHS = (0.0, 0.5, 1.0)
 def load_verified_sources(path: Path, manifest: Path) -> list[Source]:
     """Require the independently recorded Train fingerprint before opening the input."""
     meta = json.loads(manifest.read_text(encoding="utf-8"))
+    fingerprint = meta.get("train_only_output_sha256")
     if (meta.get("split") != "train" or meta.get("sources") != 96
-            or meta.get("train_only_output_sha256") != TRAIN_SHA256):
+            or fingerprint not in (TRAIN_SHA256, CONVERTED_TRAIN_SHA256)):
         raise ValueError("Manifest is not for the frozen Train-only join")
-    if digest(path) != TRAIN_SHA256:
+    if fingerprint == CONVERTED_TRAIN_SHA256 and (
+        meta.get("recovered_train_sha256") != RECOVERED_TRAIN_SHA256
+        or meta.get("recovery_commit") != RECOVERY_COMMIT
+    ):
+        raise ValueError("Recovered Train provenance does not match the verified conversion")
+    if digest(path) != fingerprint:
         raise ValueError("Train-only join does not match the recorded fingerprint")
     sources = load_sources(path, manifest)
     if any(not s.pair.author.strip() or not s.pair.original.strip()
@@ -59,14 +68,15 @@ def load_verified_sources(path: Path, manifest: Path) -> list[Source]:
     return sources
 
 
-def load_evidence(path: Path, sources: list[Source]) -> dict[str, dict[Facet, Evidence]]:
+def load_evidence(path: Path, sources: list[Source],
+                  train_sha256: str = TRAIN_SHA256) -> dict[str, dict[Facet, Evidence]]:
     """Load blind evidence annotations, verifying source alignment and anchored spans later.
 
     The producer must supply exactly one record per source. An unknown facet
     protects that entire document; an absent facet is an explicit assessment.
     """
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if payload.get("train_sha256") != TRAIN_SHA256:
+    if payload.get("train_sha256") != train_sha256:
         raise ValueError("Evidence is not bound to the frozen Train join")
     if payload.get("review_type") not in ("ai", "human"):
         raise ValueError("Declare the evidence review type as ai or human")
@@ -381,8 +391,9 @@ def main() -> None:
     if args.out.exists():
         raise FileExistsError("Output already exists")
     sources = load_verified_sources(args.train, args.manifest)
-    evidence = load_evidence(args.evidence, sources)
+    evidence = load_evidence(args.evidence, sources, digest(args.train))
     result = evaluate(sources, evidence)
+    result["train_sha256"] = digest(args.train)
     result["evidence_review_type"] = json.loads(args.evidence.read_text(encoding="utf-8"))["review_type"]
     with args.out.open("x", encoding="utf-8") as handle:
         json.dump(result, handle, indent=2, allow_nan=False)

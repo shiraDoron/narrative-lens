@@ -24,7 +24,7 @@ from experiments.algorithm_selection.run_contextual import (
     load_verified_sources, split_predictions,
 )
 from experiments.algorithm_selection.run_nested import (
-    Source, _author_classifier, _mask_predictions, _text_set, _vectorize,
+    Source, _author_classifier, _mask_predictions, _text_set, _vectorize, digest,
 )
 from neutralization.evaluation.metrics import classification_metrics, fixed_broken
 from neutralization.models.linear import fit_lr, p_right
@@ -80,10 +80,11 @@ def candidate_grid() -> list[Candidate]:
     )
 
 
-def load_roles(path: Path, sources: list[Source], annotations: Annotations) -> tuple[Roles, str]:
+def load_roles(path: Path, sources: list[Source], annotations: Annotations,
+               train_sha256: str = TRAIN_SHA256) -> tuple[Roles, str]:
     """Validate blind signal/carrier assessments and their source-anchored spans."""
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if payload.get("train_sha256") != TRAIN_SHA256:
+    if payload.get("train_sha256") != train_sha256:
         raise ValueError("Role annotations are not bound to the frozen Train join")
     if payload.get("review_type") not in ("ai", "human"):
         raise ValueError("Declare the role review type as ai or human")
@@ -110,10 +111,10 @@ def load_roles(path: Path, sources: list[Source], annotations: Annotations) -> t
     return roles, payload["review_type"]
 
 
-def load_reference(path: Path, sources: list[Source]) -> tuple[Roles, str]:
+def load_reference(path: Path, sources: list[Source], train_sha256: str = TRAIN_SHA256) -> tuple[Roles, str]:
     """Load a separately annotated blind reference; never use it for model selection."""
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if (payload.get("train_sha256") != TRAIN_SHA256 or payload.get("review_type") not in ("ai", "human")
+    if (payload.get("train_sha256") != train_sha256 or payload.get("review_type") not in ("ai", "human")
             or payload.get("independent_of_role_annotations") is not True
             or payload.get("blind_to_source_labels") is not True
             or payload.get("blind_to_classifier_predictions") is not True):
@@ -132,12 +133,12 @@ def load_reference(path: Path, sources: list[Source]) -> tuple[Roles, str]:
     return references, payload["review_type"]
 
 
-def load_blind_evidence(path: Path, sources: list[Source]) -> Annotations:
+def load_blind_evidence(path: Path, sources: list[Source], train_sha256: str = TRAIN_SHA256) -> Annotations:
     """Require the base evidence annotator to be blind to source labels as well."""
     meta = json.loads(path.read_text(encoding="utf-8"))
     if meta.get("blind_to_source_labels") is not True:
         raise ValueError("Narrative evidence must be blind to source labels")
-    return load_evidence(path, sources)
+    return load_evidence(path, sources, train_sha256)
 
 
 def role_matrices(vectorizer, sources: list[Source], annotations: Annotations,
@@ -544,10 +545,13 @@ def main() -> None:
     if args.out.exists():
         raise FileExistsError("Output already exists")
     sources = load_verified_sources(args.train, args.manifest)
-    annotations = load_blind_evidence(args.evidence, sources)
-    roles, review_type = load_roles(args.roles, sources, annotations)
-    reference, reference_type = load_reference(args.reference, sources) if args.reference else (None, None)
+    train_sha256 = digest(args.train)
+    annotations = load_blind_evidence(args.evidence, sources, train_sha256)
+    roles, review_type = load_roles(args.roles, sources, annotations, train_sha256)
+    reference, reference_type = (load_reference(args.reference, sources, train_sha256)
+                                 if args.reference else (None, None))
     result = evaluate(sources, annotations, roles, reference)
+    result["train_sha256"] = train_sha256
     result["declared_role_review_type"] = review_type
     result["declared_evidence_review_type"] = json.loads(
         args.evidence.read_text(encoding="utf-8")

@@ -3360,3 +3360,71 @@ EXP-CTX-SYNTH-001,no_narrative_protection,synthetic_feature_contexts,held_author
 EXP-CTX-SYNTH-001,no_narrative_protection,synthetic_feature_contexts,held_author_nested_synthetic,oracle_protected_observations,mean_attenuation,0.4680936491763374,results/selective_neutralization/EXP-CTX-SYNTH-001.json
 EXP-CTX-SYNTH-001,posthoc_false_absence,synthetic_feature_contexts,posthoc_held_author_stress,oracle_protected_observations,mean_attenuation,0.8803551862007902,results/selective_neutralization/EXP-CTX-SYNTH-001.json
 EXP-CTX-SYNTH-001,posthoc_unknown_importance,synthetic_feature_contexts,posthoc_held_author_stress,oracle_protected_observations,mean_attenuation,0.0,results/selective_neutralization/EXP-CTX-SYNTH-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,Original,recovered_train_96,fixed_lpao,mean_probability_per_source,macro_f1,0.4800486349065989,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,Original,recovered_train_96,fixed_lpao,mean_within_fold,auc,0.6524581520818468,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,Original,recovered_train_96,fixed_lpao,mean_probability_per_source,balanced_accuracy,0.48478260869565215,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,V3 fixed,recovered_train_96,fixed_lpao,mean_probability_per_source,macro_f1,0.4891352549889135,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,V3 fixed,recovered_train_96,fixed_lpao,mean_within_fold,auc,0.6546615334871942,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,V3 fixed,recovered_train_96,fixed_lpao,mean_probability_per_source,balanced_accuracy,0.49478260869565216,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,V3 fixed L2-renormalized,recovered_train_96,fixed_lpao,mean_probability_per_source,macro_f1,0.4768101434768101,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,V3 fixed L2-renormalized,recovered_train_96,fixed_lpao,mean_within_fold,auc,0.6542788942718344,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,V3 fixed L2-renormalized,recovered_train_96,fixed_lpao,mean_probability_per_source,balanced_accuracy,0.48391304347826086,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,Random V3 fixed,recovered_train_96,fixed_lpao,mean_probability_per_source,macro_f1,0.4920634920634921,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,Random V3 fixed,recovered_train_96,fixed_lpao,mean_within_fold,auc,0.6515406428609753,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-NOISE-DIAGNOSTICS-001,Random V3 fixed,recovered_train_96,fixed_lpao,mean_probability_per_source,balanced_accuracy,0.4956521739130435,results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json
+EXP-RECOVERED-BASELINES-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.4800486349065989,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.49869565217391304,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Original,recovered_train_96,nested_lpao,mean_within_fold,auc,0.6524581520818468,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.48478260869565215,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,fixed,0,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,broken,0,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5831524099001303,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.5465217391304348,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Few-Shot,recovered_train_96,nested_lpao,mean_within_fold,auc,0.6485326263992078,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5852173913043479,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,fixed,20,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,broken,11,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5414676508901433,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.5934782608695652,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_within_fold,auc,0.7112931401594285,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5434782608695652,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,fixed,19,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,broken,14,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.48279274326553046,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.4995652173913044,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V1,recovered_train_96,nested_lpao,mean_within_fold,auc,0.6485857377314912,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.4856521739130435,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,fixed,1,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,broken,1,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.4678492239467849,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.488695652173913,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V2,recovered_train_96,nested_lpao,mean_within_fold,auc,0.6522801739786768,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.47391304347826085,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,fixed,2,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,broken,3,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.4642857142857143,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.49521739130434783,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V3,recovered_train_96,nested_lpao,mean_within_fold,auc,0.6412830606065101,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.47304347826086957,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,fixed,1,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,broken,2,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Random V3,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.45545545545545546,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Random V3,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.48478260869565215,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Random V3,recovered_train_96,nested_lpao,mean_within_fold,auc,0.6442090867862128,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Random V3,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.46304347826086956,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Random V3,recovered_train_96,nested_lpao,mean_probability_per_source,fixed,0,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Random V3,recovered_train_96,nested_lpao,mean_probability_per_source,broken,2,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,mask_macro_field_auc,0.3973867950759376,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,mask_macro_field_auc,0.38623983085588587,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,mask_macro_field_auc,0.7290195962304619,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,mask_macro_field_auc,0.3973867950759376,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,mask_macro_field_auc,0.38503921041152317,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,mask_macro_field_auc,0.39113590226626055,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Random V3,recovered_train_96,nested_lpao,mean_probability_per_source,mask_macro_field_auc,0.40745786951531787,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Original,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.4270833333333333,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Few-Shot,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.4583333333333333,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Fixed Template Soft,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.3229166666666667,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V1:0.5,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.4270833333333333,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V2:0.5,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.46875,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,V3:0.5,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.4479166666666667,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-RECOVERED-BASELINES-001,Random V3:0.5,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.4583333333333333,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json

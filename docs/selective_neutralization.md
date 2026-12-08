@@ -4,12 +4,11 @@
 
 `EXP-SEL-SYNTH-001` is a synthetic software-control experiment, not evidence of
 preservation or useful neutralization on real text. `EXP-SEL-TRAIN-020` is
-preregistered but **blocked and not run**. The previously documented 96-source
-Train-only join and manifest are absent from this checkout and the sibling
-backup inventories checked; no local GGUF or llama-server was found under the
-project parent. The historical mixed archives and Test were not opened. A
-source owner must supply the fingerprinted, physically separate Train join and
-manifest, a local reviewer and the other paired inputs before the pilot.
+preregistered but **blocked and not run**. A physically separated 96-source
+Train recovery is now available locally and has been converted and checked
+against its recovery manifest. It is not byte-identical to the historical
+join. A local independent reviewer and complete paired evidence are still
+needed for the pilot. The historical mixed archives and Test were not opened.
 
 The code proposes two *candidate* types: initial conversational markers and
 repeated question/exclamation marks. Neither is assumed to be stylistic noise.
@@ -153,14 +152,12 @@ not be silently recomputed under a changed implementation.
 ### Prepared real-Train comparison: EXP-CTX-TRAIN-001
 
 This comparison is **not run** and is separate from the frozen 20-source text
-editing pilot. It needs the exact 96-source Train-only join and manifest
-identified in [algorithm selection](algorithm_selection.md), plus blind
-source-anchored evidence for the same sources. The runner first checks the
-manifest against the independently recorded join fingerprint, then verifies
-the file; a self-declared Train manifest alone is insufficient. It never uses
-the mixed loader. A differently reconstructed join requires independent
-verification and a deliberately updated protocol; do not replace this check
-with a new self-declared checksum.
+editing pilot. It needs a verified 96-source Train-only join and manifest plus
+blind source-anchored evidence for the same sources. The runner accepts the
+historical fingerprint or the separately verified recovered conversion; it
+checks the selected fingerprint and provenance before loading. A
+self-declared Train manifest alone is insufficient. It never uses the mixed
+loader. Do not replace these checks with a new self-declared checksum.
 
 Use the same eligible leave-pair-of-authors-out outer folds for all arms,
 requiring both labels in fit and held sets and complete held-source coverage.
@@ -243,6 +240,132 @@ $env:PYTHONPATH = "src"
 python -m experiments.algorithm_selection.run_contextual --train C:\private\train.csv --manifest C:\private\train.manifest.json --evidence C:\private\evidence.json --out C:\private\contextual_aggregate.json
 python -m pytest -q tests\test_contextual_train.py tests\test_contextual_noise.py
 ```
+
+For the recovered Train-only JSONL and its recovery manifest, the checked
+conversion below writes only beneath the ignored `local` directory. It preserves
+IDs, authors, labels and text fields, but does not claim byte identity with the
+historical CSV. Evidence must be bound to the converted CSV fingerprint.
+
+```powershell
+python -m experiments.algorithm_selection.prepare_recovered_train --train local\recovered\20261208\frozen_inputs\separated\train.jsonl --recovery-manifest local\recovered\20261208\frozen_inputs\separated\recovery_manifest.json --out local\recovered\20261208\converted\train_only.csv --manifest local\recovered\20261208\converted\train_only.manifest.json
+```
+
+The output files must not already exist. A blank blind annotation packet is
+not evidence; the contextual and signal runs remain blocked until the
+required source-anchored annotations are independently completed and checked.
+
+### Recovered Train baselines: EXP-RECOVERED-BASELINES-001
+
+The recovered 96 Train sources were evaluated in 24 eligible held-author-pair
+folds. The same source splits are used for each arm. V1, V2 and V3 choose
+strength from `{0, 0.5, 1}` in author-disjoint inner folds using Macro-F1,
+then Brier score and then lower strength. Random V3 permutes V3 scores across
+eligible features and uses the selected V3 strength. This matches the global
+multiset of scores, not necessarily attenuation in each document; it is not
+a matched control for the evidence-gated Contextual method.
+
+| Arm | Macro-F1 | Mean within-fold AUC | Balanced accuracy | Mask macro AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0.480 | 0.652 | 0.485 | 0.397 |
+| Few-Shot | 0.583 | 0.649 | 0.585 | 0.386 |
+| Fixed Template Soft | 0.541 | 0.711 | 0.543 | 0.729 |
+| V1 | 0.483 | 0.649 | 0.486 | 0.397 |
+| V2 | 0.468 | 0.652 | 0.474 | 0.385 |
+| V3 | 0.464 | 0.641 | 0.473 | 0.391 |
+| Random V3 | 0.455 | 0.644 | 0.463 | 0.407 |
+
+Classification Macro-F1 and balanced accuracy use one averaged probability
+per source; AUC is the unweighted mean of within-fold AUCs, not pooled AUC.
+Mask macro AUC averages the pooled source-level AUCs for 12 template fields.
+No historical V1–V3 arm shows a consistent improvement over Original on
+these three classification metrics. Few-Shot improves Macro-F1 but not
+within-fold AUC; Soft's larger mask recovery suggests stronger access to the
+template's structural information, not verified narrative preservation.
+
+At fixed strength 0.5, closed-set author-identification accuracy was 0.427
+for Original, 0.469 for V2, 0.448 for V3 and 0.458 for Random V3. V1 changes
+classifier coefficients rather than its input representation, so its author
+and mask probes equal Original. This two-fold closed-set diagnostic and
+author-centroid dispersion are not direct measures of style alone or
+generalization to unseen authors. V1–V3 share the fit-set vocabulary and IDF
+inside their component-level leave-one-author-out calculations, so those
+internal statistics are not fully cross-fitted.
+
+These are exploratory comparisons with provisional historical labels and no
+independent narrative review. They do not answer whether Contextual weighting,
+Signal enhancement or Carrier constraints work. The
+[aggregate](../results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json)
+also records source-aggregated corrected and new errors, author probe results
+and strength-selection counts; it contains no per-source outputs.
+
+Reproduce with approved local inputs and a new private output:
+
+```powershell
+$env:PYTHONPATH = "src"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+python -m experiments.algorithm_selection.run_recovered_baselines --train local\recovered\20261208\converted\train_only.csv --manifest local\recovered\20261208\converted\train_only.manifest.json --out local\recovered\20261208\converted\baseline_aggregate.json
+```
+
+Train conversion SHA-256:
+`08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712`.
+Python 3.11.9, NumPy 2.2.5, SciPy 1.17.1 and scikit-learn 1.9.0 were used.
+
+### Recovered Train noise diagnostics: EXP-RECOVERED-NOISE-DIAGNOSTICS-001
+
+On the recovered 96 Train sources, 24 eligible held-author-pair folds were
+evaluated with seed 7. These are **fixed-strength V3 diagnostics**, not a
+test of evidence-gated Contextual, Signal or Carrier. V3 strength was fixed at
+0.5, not selected on outer folds. Model inputs were not rewritten.
+
+| Representation | Macro-F1 | Mean within-fold AUC | Balanced accuracy |
+| --- | ---: | ---: | ---: |
+| Original | 0.480 | 0.652 | 0.485 |
+| V3 | 0.489 | 0.655 | 0.495 |
+| V3, L2-renormalized | 0.477 | 0.654 | 0.484 |
+| Random V3 | 0.492 | 0.652 | 0.496 |
+
+Macro-F1 and balanced accuracy use one average probability per source;
+AUC is the unweighted mean of within-fold AUCs, not pooled AUC. The random
+control permutes V3 scores across eligible features, matching the global
+multiset of attenuation scores, not necessarily each document's attenuation.
+These small descriptive differences do not establish improvement.
+
+Mean fit-fold Spearman correlations between feature components were:
+
+| Pair | Correlation | Pair | Correlation |
+| --- | ---: | --- | ---: |
+| author–rewrite sensitivity | 0.094 | author–instability | 0.343 |
+| author–error | 0.431 | author–structure | 0.163 |
+| rewrite sensitivity–instability | -0.112 | rewrite sensitivity–error | 0.310 |
+| rewrite sensitivity–structure | 0.252 | instability–error | 0.282 |
+| instability–structure | -0.141 | error–structure | 0.232 |
+
+All ten correlations were defined in all 24 fit folds. Correlation indicates
+overlap, not causal duplication or proof that a component is unnecessary.
+The mean relative L2 change in effective coefficients after refitting was
+0.163; mean absolute held-probability shifts were 0.0041 without refitting and
+0.0064 after refitting. These measurements do not prove that the classifier
+did or did not compensate for weighting. V3's internal leave-one-author-out
+statistics share the fit-set vocabulary and IDF; they are not fully
+cross-fitted. V3's statistical protection is not narrative evidence.
+
+Reproduce with approved local inputs and a new private output:
+
+```powershell
+$env:PYTHONPATH = "src"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+python -m experiments.algorithm_selection.run_recovered_diagnostics --train local\recovered\20261208\converted\train_only.csv --manifest local\recovered\20261208\converted\train_only.manifest.json --out local\recovered\20261208\converted\noise_diagnostics_aggregate.json
+```
+
+Train conversion SHA-256:
+`08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712`.
+Python 3.11.9, NumPy 2.2.5, SciPy 1.17.1 and scikit-learn 1.9.0 were used.
+The result is exploratory; labels remain historical and provisional. It
+establishes neither human-verified narrative preservation nor signal quality.
+The [aggregate](../results/selective_neutralization/EXP-RECOVERED-NOISE-DIAGNOSTICS-001.json)
+contains unrounded metrics and no per-source outputs.
 
 The output must not already exist. Preserve the code revision, software
 versions, input provenance, configuration and audit conditions alongside the

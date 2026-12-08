@@ -1,0 +1,219 @@
+{
+  "experiment_id": "EXP-RECOVERED-BASELINES-001",
+  "scope": "verified Train only",
+  "outer_folds": 24,
+  "seed": 7,
+  "metrics": {
+    "Original": {
+      "n": 96,
+      "macro_f1": 0.4800486349065989,
+      "roc_auc": 0.49869565217391304,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.031239728738835015,
+      "balanced_accuracy": 0.48478260869565215,
+      "brier": 0.25333720609366983,
+      "mean_p_right": 0.49296694425195264,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6524581520818468,
+      "fixed": 0,
+      "broken": 0
+    },
+    "Few-Shot": {
+      "n": 96,
+      "macro_f1": 0.5831524099001303,
+      "roc_auc": 0.5465217391304348,
+      "accuracy": 0.5833333333333334,
+      "mcc": 0.17088114247200822,
+      "balanced_accuracy": 0.5852173913043479,
+      "brier": 0.250003882160897,
+      "mean_p_right": 0.5060909793312814,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6485326263992078,
+      "fixed": 20,
+      "broken": 11
+    },
+    "Fixed Template Soft": {
+      "n": 96,
+      "macro_f1": 0.5414676508901433,
+      "roc_auc": 0.5934782608695652,
+      "accuracy": 0.5416666666666666,
+      "mcc": 0.0871842563632695,
+      "balanced_accuracy": 0.5434782608695652,
+      "brier": 0.24483522094734464,
+      "mean_p_right": 0.494654524910406,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.7112931401594285,
+      "fixed": 19,
+      "broken": 14
+    },
+    "V1": {
+      "n": 96,
+      "macro_f1": 0.48279274326553046,
+      "roc_auc": 0.4995652173913044,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.029188399795574582,
+      "balanced_accuracy": 0.4856521739130435,
+      "brier": 0.25341279366636127,
+      "mean_p_right": 0.4945413483449681,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6485857377314912,
+      "fixed": 1,
+      "broken": 1,
+      "selected_strength_counts": {
+        "0.0": 9,
+        "0.5": 11,
+        "1.0": 4
+      }
+    },
+    "V2": {
+      "n": 96,
+      "macro_f1": 0.4678492239467849,
+      "roc_auc": 0.488695652173913,
+      "accuracy": 0.4791666666666667,
+      "mcc": -0.05383819020581655,
+      "balanced_accuracy": 0.47391304347826085,
+      "brier": 0.2535882283106359,
+      "mean_p_right": 0.49411297054440917,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6522801739786768,
+      "fixed": 2,
+      "broken": 3,
+      "selected_strength_counts": {
+        "1.0": 10,
+        "0.5": 3,
+        "0.0": 11
+      }
+    },
+    "V3": {
+      "n": 96,
+      "macro_f1": 0.4642857142857143,
+      "roc_auc": 0.49521739130434783,
+      "accuracy": 0.4791666666666667,
+      "mcc": -0.056314789342775916,
+      "balanced_accuracy": 0.47304347826086957,
+      "brier": 0.2538383017706017,
+      "mean_p_right": 0.49430714912594853,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6412830606065101,
+      "fixed": 1,
+      "broken": 2,
+      "selected_strength_counts": {
+        "1.0": 9,
+        "0.0": 11,
+        "0.5": 4
+      }
+    },
+    "Random V3": {
+      "n": 96,
+      "macro_f1": 0.45545545545545546,
+      "roc_auc": 0.48478260869565215,
+      "accuracy": 0.46875,
+      "mcc": -0.07671601999754896,
+      "balanced_accuracy": 0.46304347826086956,
+      "brier": 0.25393286588214414,
+      "mean_p_right": 0.4936417449366817,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6442090867862128,
+      "fixed": 0,
+      "broken": 2,
+      "selected_strength_counts": {
+        "1.0": 9,
+        "0.0": 11,
+        "0.5": 4
+      }
+    }
+  },
+  "mask_recovery": {
+    "Original": {
+      "macro_field_auc": 0.3973867950759376,
+      "fields_with_auc": 12
+    },
+    "Few-Shot": {
+      "macro_field_auc": 0.38623983085588587,
+      "fields_with_auc": 12
+    },
+    "Fixed Template Soft": {
+      "macro_field_auc": 0.7290195962304619,
+      "fields_with_auc": 12
+    },
+    "V1": {
+      "macro_field_auc": 0.3973867950759376,
+      "fields_with_auc": 12
+    },
+    "V2": {
+      "macro_field_auc": 0.38503921041152317,
+      "fields_with_auc": 12
+    },
+    "V3": {
+      "macro_field_auc": 0.39113590226626055,
+      "fields_with_auc": 12
+    },
+    "Random V3": {
+      "macro_field_auc": 0.40745786951531787,
+      "fields_with_auc": 12
+    }
+  },
+  "closed_set_author_probe": {
+    "status": "completed",
+    "protocol": "two closed-set stratified folds; fixed strength 0.5",
+    "metrics": {
+      "Original": {
+        "accuracy": 0.4270833333333333,
+        "macro_f1": 0.34423833247362656,
+        "between_author_centroid_dispersion": 0.19566854352605653,
+        "within_author_dispersion": 0.6345247967601788
+      },
+      "Few-Shot": {
+        "accuracy": 0.4583333333333333,
+        "macro_f1": 0.3725964743508603,
+        "between_author_centroid_dispersion": 0.18853443418015853,
+        "within_author_dispersion": 0.6234639746541288
+      },
+      "Fixed Template Soft": {
+        "accuracy": 0.3229166666666667,
+        "macro_f1": 0.3223438063605266,
+        "between_author_centroid_dispersion": 0.13268561684079042,
+        "within_author_dispersion": 0.4770011132958566
+      },
+      "V1:0.5": {
+        "accuracy": 0.4270833333333333,
+        "macro_f1": 0.34423833247362656,
+        "between_author_centroid_dispersion": 0.19566854352605653,
+        "within_author_dispersion": 0.6345247967601788
+      },
+      "V2:0.5": {
+        "accuracy": 0.46875,
+        "macro_f1": 0.39323839052099924,
+        "between_author_centroid_dispersion": 0.11833774564735386,
+        "within_author_dispersion": 0.37912286958592967
+      },
+      "V3:0.5": {
+        "accuracy": 0.4479166666666667,
+        "macro_f1": 0.37927271938492135,
+        "between_author_centroid_dispersion": 0.1479386931015635,
+        "within_author_dispersion": 0.477369330266846
+      },
+      "Random V3:0.5": {
+        "accuracy": 0.4583333333333333,
+        "macro_f1": 0.4020601312267979,
+        "between_author_centroid_dispersion": 0.15749766017548347,
+        "within_author_dispersion": 0.5061053934441131
+      }
+    },
+    "limitation": "V1 modifies coefficients, so its probed representation is unchanged Original."
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0"
+  },
+  "limitations": [
+    "Provisional historical labels; no independent preservation assessment.",
+    "The matched random control matches V3 attenuation, not contextual evidence-gated noise.",
+    "V1 uses coefficient shrinkage; author and mask probes use its unchanged input.",
+    "V1-V3 internal leave-one-author-out fits share the fit-set vocabulary and IDF.",
+    "Author probe is closed-set; dispersion is not a pure style measurement."
+  ],
+  "train_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712"
+}

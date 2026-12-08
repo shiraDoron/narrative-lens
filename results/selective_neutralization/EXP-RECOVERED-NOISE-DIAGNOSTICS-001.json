@@ -1,0 +1,127 @@
+{
+  "experiment_id": "EXP-RECOVERED-NOISE-DIAGNOSTICS-001",
+  "scope": "verified Train only",
+  "outer_folds": 24,
+  "seed": 7,
+  "v3_fixed_strength": 0.5,
+  "fit_component_spearman": {
+    "author_cond|pair": {
+      "mean": 0.09368887963601162,
+      "valid_folds": 24
+    },
+    "author_cond|unstable": {
+      "mean": 0.3427015656638874,
+      "valid_folds": 24
+    },
+    "author_cond|error": {
+      "mean": 0.4310813996622327,
+      "valid_folds": 24
+    },
+    "author_cond|structure": {
+      "mean": 0.16339562282271555,
+      "valid_folds": 24
+    },
+    "pair|unstable": {
+      "mean": -0.11185732017627259,
+      "valid_folds": 24
+    },
+    "pair|error": {
+      "mean": 0.31008250037775026,
+      "valid_folds": 24
+    },
+    "pair|structure": {
+      "mean": 0.2517659252140626,
+      "valid_folds": 24
+    },
+    "unstable|error": {
+      "mean": 0.2816647874221269,
+      "valid_folds": 24
+    },
+    "unstable|structure": {
+      "mean": -0.14130617001915735,
+      "valid_folds": 24
+    },
+    "error|structure": {
+      "mean": 0.23174795270463103,
+      "valid_folds": 24
+    }
+  },
+  "coefficient_compensation": {
+    "relative_effective_coefficient_l2_change": {
+      "mean": 0.16282516970866331,
+      "valid_folds": 24
+    },
+    "mean_probability_shift_no_refit": {
+      "mean": 0.004129557224663383,
+      "valid_folds": 24
+    },
+    "mean_probability_shift_after_refit": {
+      "mean": 0.006417156636140124,
+      "valid_folds": 24
+    }
+  },
+  "classification": {
+    "Original": {
+      "n": 96,
+      "macro_f1": 0.4800486349065989,
+      "roc_auc": 0.49869565217391304,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.031239728738835015,
+      "balanced_accuracy": 0.48478260869565215,
+      "brier": 0.25333720609366983,
+      "mean_p_right": 0.49296694425195264,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6524581520818468
+    },
+    "V3 fixed": {
+      "n": 96,
+      "macro_f1": 0.4891352549889135,
+      "roc_auc": 0.4991304347826087,
+      "accuracy": 0.5,
+      "mcc": -0.01076763804116331,
+      "balanced_accuracy": 0.49478260869565216,
+      "brier": 0.2528978722899673,
+      "mean_p_right": 0.4928684028543253,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6546615334871942
+    },
+    "V3 fixed L2-renormalized": {
+      "n": 96,
+      "macro_f1": 0.4768101434768101,
+      "roc_auc": 0.5013043478260869,
+      "accuracy": 0.4895833333333333,
+      "mcc": -0.0333940322342272,
+      "balanced_accuracy": 0.48391304347826086,
+      "brier": 0.2533935470456891,
+      "mean_p_right": 0.4912078930808222,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6542788942718344
+    },
+    "Random V3 fixed": {
+      "n": 96,
+      "macro_f1": 0.4920634920634921,
+      "roc_auc": 0.49130434782608695,
+      "accuracy": 0.5,
+      "mcc": -0.00888301269073847,
+      "balanced_accuracy": 0.4956521739130435,
+      "brier": 0.25330977349296174,
+      "mean_p_right": 0.4927853326488852,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6515406428609753
+    }
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0"
+  },
+  "limitations": [
+    "V3 statistical protection is not reviewed narrative evidence.",
+    "Component correlations use fit-only features; they do not establish causal redundancy.",
+    "Fixed strength 0.5 is a diagnostic, not nested parameter selection.",
+    "Refitting and no-refit probability shifts do not prove a causal mechanism or semantic preservation.",
+    "V3 internal leave-one-author-out fits share the fit-set vocabulary and IDF."
+  ],
+  "train_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712"
+}
