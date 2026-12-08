@@ -1,24 +1,24 @@
 # Experiments Log
 
-StyleRemix follow-up (2026-11-22): [paired Train comparison and official quickstart attempt](artifacts/experiments/styleremix_20261122/REPORT_HE.md). Three saved variants were compared on the actual nine Minimal sources using frozen preservation and style metrics, a paired political-direction review, and an Original-trained auxiliary authorship probe. Official StyleRemix yielded no outputs. No Validation or Test development and no main classifier training.
+StyleRemix follow-up (2026-11-22): [paired Train comparison and official quickstart attempt](../../../artifacts/experiments/styleremix_20261122/REPORT_HE.md). Three saved variants were compared on the actual nine Minimal sources using frozen preservation and style metrics, a paired political-direction review, and an Original-trained auxiliary authorship probe. Official StyleRemix yielded no outputs. No Validation or Test development and no main classifier training.
 
-Working-task clarification (2026-11-10; documentation/technical checks only): [scope and human criteria](WORKING_TASK_AND_TRAINING_HANDOFF_HE.md), [start checklist](artifacts/experiments/working_scope_confirmation_20261110/TRAINING_START_CHECKLIST_HE.md). Left/Right remains provisional text-level framing; no data, label, protocol or split change. Existing67 Unclear cases are retained. Eight current research documents now explicitly separate author predictability, classifier reliance on style and unseen-author benefit; historical results unchanged. Frozen source audit and25 runtime tests passed. No model experiment or Test evaluation; human gold/QC/adjudication and signed freeze still required.
+Working-task clarification (2026-11-10; documentation/technical checks only): [scope and human criteria](WORKING_TASK_AND_TRAINING_HANDOFF_HE.md), [start checklist](../../../artifacts/experiments/working_scope_confirmation_20261110/TRAINING_START_CHECKLIST_HE.md). Left/Right remains provisional text-level framing; no data, label, protocol or split change. Existing67 Unclear cases are retained. Eight current research documents now explicitly separate author predictability, classifier reliance on style and unseen-author benefit; historical results unchanged. Frozen source audit and25 runtime tests passed. No model experiment or Test evaluation; human gold/QC/adjudication and signed freeze still required.
 
-Label-construct decision audit (2026-11-10; no model run): [supervisor memo](artifacts/experiments/label_decisions_20261110/RESEARCH_DECISIONS_HE.md). Traced148 provisional labels to assistant proposals (binary label_a/confidence≥2), with NLI only diagnostic. Categorized67 existing Unclear records by interpretive cause, not correctness. Five hypothetical scenarios preserve A–E source parity; removing all67 yields62 train/19 validation versus105/43, with sparse author support and a prospective80-versus140 update decision. No labels/cohort/protocol changed; no human gold or training approval. Newline mismatch documented read-only. Human validation and explicit construct/corpus decisions remain prerequisites; no Test evaluation.
+Label-construct decision audit (2026-11-10; no model run): [supervisor memo](../../../artifacts/experiments/label_decisions_20261110/RESEARCH_DECISIONS_HE.md). Traced148 provisional labels to assistant proposals (binary label_a/confidence≥2), with NLI only diagnostic. Categorized67 existing Unclear records by interpretive cause, not correctness. Five hypothetical scenarios preserve A–E source parity; removing all67 yields62 train/19 validation versus105/43, with sparse author support and a prospective80-versus140 update decision. No labels/cohort/protocol changed; no human gold or training approval. Newline mismatch documented read-only. Human validation and explicit construct/corpus decisions remain prerequisites; no Test evaluation.
 
-Preliminary AI diagnostic import (2026-11-10): [report](artifacts/experiments/ai_preliminary_intake_20261110/REPORT_HE.md), [pair comparison210](artifacts/experiments/ai_preliminary_intake_20261110/PAIR_COMPARISON_210.csv); the individual label comparison remains local. Raw files retained unchanged.358 Original/source bindings match;209/210 exact rewrite bindings, with one LF/CRLF mismatch explicitly quarantined from direct QC comparison.124 close-review/86 not-established pair assessments are preliminary, not semantic validation;81 same proposed labels/67 Unclear, no opposite binary label. Label provenance traced to original machine proposals. No human forms or research inputs changed and no data admitted. Scientific A–E still blocked on human labels/QC/adjudication and signed freeze; no training or Test.
+Preliminary AI diagnostic import (2026-11-10): [report](../../../artifacts/experiments/ai_preliminary_intake_20261110/REPORT_HE.md), [pair comparison210](../../../artifacts/experiments/ai_preliminary_intake_20261110/PAIR_COMPARISON_210.csv); the individual label comparison remains local. Raw files retained unchanged.358 Original/source bindings match;209/210 exact rewrite bindings, with one LF/CRLF mismatch explicitly quarantined from direct QC comparison.124 close-review/86 not-established pair assessments are preliminary, not semantic validation;81 same proposed labels/67 Unclear, no opposite binary label. Label provenance traced to original machine proposals. No human forms or research inputs changed and no data admitted. Scientific A–E still blocked on human labels/QC/adjudication and signed freeze; no training or Test.
 
-Human-validation intake preparation (2026-11-10; no new AI review): [handoff and instructions](artifacts/experiments/human_validation_handoff_20261110/README_HE.md). Created blank148-label and210-pair CSVs plus15-record reading booklets, prioritizing the30 semantic-risk Style pairs without omitting any source or variant. Added exhaustive non-mutating completion/disagreement checker and frozen-policy readiness bridge; initial report0/148 +0/210, no signed freeze. Human conclusions remain blank. Original texts, rewrites, labels, QC and training protocol unchanged; no scientific training or Test evaluation.
+Human-validation intake preparation (2026-11-10; no new AI review): [handoff and instructions](../../../artifacts/experiments/human_validation_handoff_20261110/README_HE.md). Created blank148-label and210-pair CSVs plus15-record reading booklets, prioritizing the30 semantic-risk Style pairs without omitting any source or variant. Added exhaustive non-mutating completion/disagreement checker and frozen-policy readiness bridge; initial report0/148 +0/210, no signed freeze. Human conclusions remain blank. Original texts, rewrites, labels, QC and training protocol unchanged; no scientific training or Test evaluation.
 
-Focused quality critique (2026-11-10; AI only): [64-case summary and reproduction](artifacts/experiments/research_completion_20261110/focused_quality_64_20261110/SUMMARY_HE.md). Revisited exactly57 unresolved +7 concern records with paired texts, prior AI reviews and stored QC. Primary dispositions:7 AI-identified semantic differences,23 unresolved semantic risks after second reading,17 QC-only signals,9 limited-style cases,3 quote-fidelity-only violations,2 style-proxy disagreements,3 contextual resolutions of prior reservations. Not acceptance rates or Human Validation. Previous AI labels/groups and all texts/scores remain unchanged. Detailed per-ID findings and precise lexical diagnostics are archived separately; no model reruns, threshold changes, training or Test evaluation. Human labels105+43, paired QC210/adjudication and signed freeze still block scientific training.
+Focused quality critique (2026-11-10; AI only): [64-case summary and reproduction](../../../artifacts/experiments/research_completion_20261110/focused_quality_64_20261110/SUMMARY_HE.md). Revisited exactly57 unresolved +7 concern records with paired texts, prior AI reviews and stored QC. Primary dispositions:7 AI-identified semantic differences,23 unresolved semantic risks after second reading,17 QC-only signals,9 limited-style cases,3 quote-fidelity-only violations,2 style-proxy disagreements,3 contextual resolutions of prior reservations. Not acceptance rates or Human Validation. Previous AI labels/groups and all texts/scores remain unchanged. Detailed per-ID findings and precise lexical diagnostics are archived separately; no model reruns, threshold changes, training or Test evaluation. Human labels105+43, paired QC210/adjudication and signed freeze still block scientific training.
 
 Most readers should start with the [research storyline below](#research-storyline-start-here).
 The remainder of this document is the detailed chronological experiment log / lab notebook.
-For research status, read [FINAL_RESEARCH_STATUS_HE.md](FINAL_RESEARCH_STATUS_HE.md); for outputs and reproduction guides, use the [artifact index](artifacts/README.md).
+For research status, read [FINAL_RESEARCH_STATUS_HE.md](../../../FINAL_RESEARCH_STATUS_HE.md); for outputs and reproduction guides, use the [artifact index](../../../artifacts/README.md).
 
-Literature/design checkpoint (2026-11-02; no new experiment): [TST and content-preservation Related Work](docs/style_transfer_related_work_he.md), [proposed semantic/style architecture](docs/semantic_style_intervention_design_he.md). The preceding [six-row technical repair debug](artifacts/experiments/style_intervention_v2_20261026/semantic_repair_debug_subset_20261102/DEBUG_SUBSET_RESULTS.md) is reported separately from research outcomes.
+Literature/design checkpoint (2026-11-02; no new experiment): [TST and content-preservation Related Work](../../style_transfer_related_work_he.md), [proposed semantic/style architecture](../../semantic_style_intervention_design_he.md). The preceding [six-row technical repair debug](../../../artifacts/experiments/style_intervention_v2_20261026/semantic_repair_debug_subset_20261102/DEBUG_SUBSET_RESULTS.md) is reported separately from research outcomes.
 
-Existing-tool feasibility checkpoint (2026-11-02; **benchmark not run**): [StyleRemix/BART/Decoupled evaluation](docs/existing_style_transfer_tools_evaluation_he.md). StyleRemix is blocked locally by absent CUDA/capacity and unverified gated-model access; its official demo is in runtime error. BART lacks a transfer checkpoint in the inspected repo; no clear official Decoupled repo was found. A planned nine-TRAIN subset reuses v2 pass/style/both/exact-copy **2/9, 8/9, 2/9, 0/9**; StyleRemix metrics are N/A. No model inference, test/training, new review or further repair development occurred. The interrupted Patch Correctness Evaluation remains incomplete.
+Existing-tool feasibility checkpoint (2026-11-02; **benchmark not run**): [StyleRemix/BART/Decoupled evaluation](../../existing_style_transfer_tools_evaluation_he.md). StyleRemix is blocked locally by absent CUDA/capacity and unverified gated-model access; its official demo is in runtime error. BART lacks a transfer checkpoint in the inspected repo; no clear official Decoupled repo was found. A planned nine-TRAIN subset reuses v2 pass/style/both/exact-copy **2/9, 8/9, 2/9, 0/9**; StyleRemix metrics are N/A. No model inference, test/training, new review or further repair development occurred. The interrupted Patch Correctness Evaluation remains incomplete.
 
 Scope: early entries concern BERTopic representation; later entries cover narrative classification, unseen-author evaluation and interventions. The original topic-model-only scope note does not apply to later classifier experiments. Historical sections are retained in place. **Closed refers to an individual experiment, not the entire author-style research question.**
 
@@ -48,7 +48,7 @@ narrative arc that connects the sections below, in the order the questions were 
 | 16 | Few-shot learning curve (multi-seed confirmatory) | Does Section 35A's single-draw result survive 5 independent sampling seeds per k, and which authors resist adaptation? | **Mostly yes**: k=10 replicates (65.7% vs. 64.9%), but the curve is non-monotonic at k=1 (9/14 authors degrade vs. zero-shot) and one author (`United24Media`) resists adaptation at every k; closes the few-shot line of investigation | §36 |
 
 For the headline in-distribution model comparison (`baseline_fusion` vs. `sbert_only` vs.
-`hybrid` on a random split) that stage 1 above builds on, see [`docs/results.md`](docs/results.md)
+`hybrid` on a random split) that stage 1 above builds on, see [`docs/results.md`](../../results.md)
 rather than this file.
 
 ### Active follow-up and version lineage
@@ -57,12 +57,12 @@ This extends the historical storyline above; it does not reopen or replace the r
 
 | Question / experiment | Type | Result | Status | Observed result | Interpretation / what this does not prove | Evidence and reproduction |
 |---|---|---|---|---|---|---|
-| Can a controlled rewrite isolate style? Initial account pilot | Exploratory | Mixed | Superseded | Completed pilot with limited preservation/attribution control | Motivated a bylined-writer cohort; not verified human-author evidence | [Pilot guide and outputs](artifacts/experiments/author_style_controlled_20261026/README.md) |
-| Does normalization outperform paraphrase on disjoint bylined writers? | Exploratory | Negative | Superseded | Matched mean macro-F1: Normalized 0.543747, Paraphrase 0.590256 | No support for the proposed benefit; two-narrative machine-label study, no causal style-removal claim | [Results](artifacts/experiments/verified_human_style_followup_20261026/RESULTS_HE.md), [reproduce](artifacts/experiments/verified_human_style_followup_20261026/README.md) |
-| Does V2 produce a stronger valid intervention? | Intervention | Mixed | Current | More automatic style changes; Human Validation Pending, no new classifier training | Parent study remains active; automatic acceptance is not meaning verification | [Guide, results and reproduction](artifacts/experiments/style_intervention_v2_20261026/README.md) |
-| Are old rewrites semantically/style valid according to an external LLM? | Diagnostic | Mixed | Closed | Supplied ratings imported for Old Normalized | Historical diagnostic, not human gold and not ratings for new rewrites | [Report and import guide](artifacts/experiments/style_intervention_v2_20261026/external_llm_review_20261101/README.md) |
-| Does a stronger prompt change style while preserving meaning? 30 train originals | Exploratory | Mixed | Current | More substantial style proxies, fewer automatic preservation passes | Semantic preservation is the bottleneck; no test or retraining evidence | [Compare texts](artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/COMPARISON_30_HE.md), [reproduce](artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/README.md) |
-| Which guards agree with External LLM Review - New Normalized? | Diagnostic | Mixed | Current | Imported review and discrepancy analysis completed; Borderline retained separately | Reviewer-relative disagreements, not proven guard error rates; next decision pending | [Report](artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/external_llm_review_20261101/REPORT_HE.md), [reproduce import](artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/external_llm_review_20261101/README.md) |
+| Can a controlled rewrite isolate style? Initial account pilot | Exploratory | Mixed | Superseded | Completed pilot with limited preservation/attribution control | Motivated a bylined-writer cohort; not verified human-author evidence | [Pilot guide and outputs](../../../artifacts/experiments/author_style_controlled_20261026/README.md) |
+| Does normalization outperform paraphrase on disjoint bylined writers? | Exploratory | Negative | Superseded | Matched mean macro-F1: Normalized 0.543747, Paraphrase 0.590256 | No support for the proposed benefit; two-narrative machine-label study, no causal style-removal claim | [Results](../../../artifacts/experiments/verified_human_style_followup_20261026/RESULTS_HE.md), [reproduce](../../../artifacts/experiments/verified_human_style_followup_20261026/README.md) |
+| Does V2 produce a stronger valid intervention? | Intervention | Mixed | Current | More automatic style changes; Human Validation Pending, no new classifier training | Parent study remains active; automatic acceptance is not meaning verification | [Guide, results and reproduction](../../../artifacts/experiments/style_intervention_v2_20261026/README.md) |
+| Are old rewrites semantically/style valid according to an external LLM? | Diagnostic | Mixed | Closed | Supplied ratings imported for Old Normalized | Historical diagnostic, not human gold and not ratings for new rewrites | [Report and import guide](../../../artifacts/experiments/style_intervention_v2_20261026/external_llm_review_20261101/README.md) |
+| Does a stronger prompt change style while preserving meaning? 30 train originals | Exploratory | Mixed | Current | More substantial style proxies, fewer automatic preservation passes | Semantic preservation is the bottleneck; no test or retraining evidence | [Compare texts](../../../artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/COMPARISON_30_HE.md), [reproduce](../../../artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/README.md) |
+| Which guards agree with External LLM Review - New Normalized? | Diagnostic | Mixed | Current | Imported review and discrepancy analysis completed; Borderline retained separately | Reviewer-relative disagreements, not proven guard error rates; next decision pending | [Report](../../../artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/external_llm_review_20261101/REPORT_HE.md), [reproduce import](../../../artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/external_llm_review_20261101/README.md) |
 
 **External LLM Review ? Human Validation.** Automated guards, model-generated label proposals, external LLM ratings, and actual human validation are separate evidence layers. Human Validation is **Pending for this follow-up**; historical Section 29's annotation audit does not validate this new corpus. No imported review fills human fields.
 
@@ -129,7 +129,7 @@ default `ClassTfidfTransformer(bm25_weighting=False, reduce_frequent_words=False
 
 ## 1. Soft (multi-topic) clustering added to BERTopic
 
-**Files:** [src/narrative_lens/topic_modeling/stance.py](src/narrative_lens/topic_modeling/stance.py), [src/narrative_lens/evaluation/analyze_soft_topics.py](src/narrative_lens/evaluation/analyze_soft_topics.py)
+**Files:** [src/narrative_lens/topic_modeling/stance.py](../../../src/narrative_lens/topic_modeling/stance.py), [src/narrative_lens/evaluation/analyze_soft_topics.py](../../../src/narrative_lens/evaluation/analyze_soft_topics.py)
 
 **Goal:** Give the existing BERTopic pipeline the ability to return more than one topic per text
 (a probability distribution over topics), without touching `fusion.py`/`train.py` or breaking the
@@ -171,7 +171,7 @@ Experiment 2 for how this was contained).
 
 ## 2. Model-versioning split + the `save_ctfidf=True` fix
 
-**Files:** [src/narrative_lens/topic_modeling/stance.py](src/narrative_lens/topic_modeling/stance.py), [src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py), [src/narrative_lens/config.py](src/narrative_lens/config.py)
+**Files:** [src/narrative_lens/topic_modeling/stance.py](../../../src/narrative_lens/topic_modeling/stance.py), [src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py), [src/narrative_lens/config.py](../../../src/narrative_lens/config.py)
 
 **Goal:** Fix the `NotFittedError` blocking soft clustering, and prevent the underlying BERTopic
 re-fit (needed to get a ctfidf-saved model) from corrupting the topic ids relied upon by existing
@@ -219,7 +219,7 @@ and `analyze_soft_topics.py` (pointed at soft_v2) produces real normalized distr
 
 ## 3. Preprocessing for URLs / mentions / hashtags (+ bare shortlinks)
 
-**Files:** [src/narrative_lens/topic_modeling/topic_preprocessing.py](src/narrative_lens/topic_modeling/topic_preprocessing.py), [src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py), [src/narrative_lens/topic_modeling/stance.py](src/narrative_lens/topic_modeling/stance.py)
+**Files:** [src/narrative_lens/topic_modeling/topic_preprocessing.py](../../../src/narrative_lens/topic_modeling/topic_preprocessing.py), [src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py), [src/narrative_lens/topic_modeling/stance.py](../../../src/narrative_lens/topic_modeling/stance.py)
 
 **Goal:** A quality-analysis pass (`analyze_soft_topic_quality.py`, see below) found that raw
 Twitter handles and hashtag blobs were leaking into BERTopic as their own junk topics (e.g. a
@@ -278,7 +278,7 @@ topic_id 347).
 
 ## 4. Near-duplicate analysis + retrain test at threshold=0.7
 
-**Files:** [src/narrative_lens/data/text_dedup.py](src/narrative_lens/data/text_dedup.py), [src/narrative_lens/evaluation/analyze_text_duplicates.py](src/narrative_lens/evaluation/analyze_text_duplicates.py), [src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py)
+**Files:** [src/narrative_lens/data/text_dedup.py](../../../src/narrative_lens/data/text_dedup.py), [src/narrative_lens/evaluation/analyze_text_duplicates.py](../../../src/narrative_lens/evaluation/analyze_text_duplicates.py), [src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py)
 
 **Goal:** Determine whether corpus duplication was a significant driver of topic-model noise/size,
 and whether removing near-duplicates before fitting improves soft-clustering quality.
@@ -346,7 +346,7 @@ not sold as a fix for the outlier rate or hard/soft agreement, which are driven 
 
 ## 5. Experiment C — topic representation / label-quality improvement
 
-**Files:** [experiments/topic_modeling/experiment_c_representation.py](experiments/topic_modeling/experiment_c_representation.py), [src/narrative_lens/topic_modeling/topic_preprocessing.py](src/narrative_lens/topic_modeling/topic_preprocessing.py) (`build_multiword_label`), [src/narrative_lens/topic_modeling/stance.py](src/narrative_lens/topic_modeling/stance.py) (`get_topic_label` optional `top_n_words`), [src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py) (`load_deduplicated_training_texts` extraction)
+**Files:** [experiments/topic_modeling/experiment_c_representation.py](../../../experiments/topic_modeling/experiment_c_representation.py), [src/narrative_lens/topic_modeling/topic_preprocessing.py](../../../src/narrative_lens/topic_modeling/topic_preprocessing.py) (`build_multiword_label`), [src/narrative_lens/topic_modeling/stance.py](../../../src/narrative_lens/topic_modeling/stance.py) (`get_topic_label` optional `top_n_words`), [src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py) (`load_deduplicated_training_texts` extraction)
 
 **Goal:** Root-cause analysis (grounded in reading the live model + `train_topics.py`, not
 guesses) found three independent causes of vague/uninformative topic labels: (a) the default
@@ -403,7 +403,7 @@ model and any existing caller.
 
 ## 6. Experiment A — `min_topic_size` sweep (10 / 25 / 35)
 
-**Files:** [experiments/topic_modeling/experiment_a_min_topic_size.py](experiments/topic_modeling/experiment_a_min_topic_size.py), [src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py) (`build_bertopic_model`)
+**Files:** [experiments/topic_modeling/experiment_a_min_topic_size.py](../../../experiments/topic_modeling/experiment_a_min_topic_size.py), [src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py) (`build_bertopic_model`)
 
 **Goal:** Test whether raising `min_topic_size` (HDBSCAN granularity only, nothing else changed)
 fixes the remaining quality issues found in root-cause analysis — most notably the "rulesbased"
@@ -472,7 +472,7 @@ changed by this experiment; only the 3 new paths under `models/experiments/` wer
 
 ## 7. Experiment A2 — additional sweep point at `min_topic_size=15`
 
-**Files:** [experiments/topic_modeling/experiment_a2_mts15.py](experiments/topic_modeling/experiment_a2_mts15.py)
+**Files:** [experiments/topic_modeling/experiment_a2_mts15.py](../../../experiments/topic_modeling/experiment_a2_mts15.py)
 
 **Goal:** Experiment A found mts=25/35 too aggressive; test one more conservative point
 (`min_topic_size=15`) to see if a smaller granularity increase gets some of the benefits (fewer
@@ -545,7 +545,7 @@ decision (kept only long enough to run the comparison) — not committed to git,
 
 ## 8. Experiment B — embedding model swap (`all-MiniLM-L6-v2` → `all-mpnet-base-v2`)
 
-**Files:** [experiments/topic_modeling/experiment_b_embedding_model.py](experiments/topic_modeling/experiment_b_embedding_model.py), [src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py) (`build_bertopic_model` gained an optional `embedding_model` parameter)
+**Files:** [experiments/topic_modeling/experiment_b_embedding_model.py](../../../experiments/topic_modeling/experiment_b_embedding_model.py), [src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py) (`build_bertopic_model` gained an optional `embedding_model` parameter)
 
 **Goal:** With `min_topic_size` sweeps closed (Experiments 6-7) without solving the original
 "rulesbased" duplicate-topic problem, test a different lever entirely: hold `min_topic_size=10`,
@@ -631,7 +631,7 @@ fully replicate across additional seeds.**
 
 ## 9. Experiment B seed-stability check (`random_state` 7, 123, in addition to 42)
 
-**Files:** [experiments/topic_modeling/experiment_b_seed_stability.py](experiments/topic_modeling/experiment_b_seed_stability.py)
+**Files:** [experiments/topic_modeling/experiment_b_seed_stability.py](../../../experiments/topic_modeling/experiment_b_seed_stability.py)
 
 **Goal:** Answer one question directly, per explicit user request: is mpnet consistently better
 than MiniLM across UMAP seeds, or was the original Experiment B result (seed=42) a lucky roll?
@@ -712,9 +712,9 @@ code, `EXPERIMENTS.md`, and suffixed result files are).
 
 ## 10. Experiment D — targeted duplicate-topic detection + rulesbased merge test
 
-**Files:** [experiments/topic_modeling/experiment_d_duplicate_topics.py](experiments/topic_modeling/experiment_d_duplicate_topics.py),
-[artifacts/experiments/profiler_prototype/expD_duplicate_topic_candidates.json](artifacts/experiments/profiler_prototype/expD_duplicate_topic_candidates.json),
-[artifacts/experiments/profiler_prototype/expD_merge_rulesbased_comparison.json](artifacts/experiments/profiler_prototype/expD_merge_rulesbased_comparison.json)
+**Files:** [experiments/topic_modeling/experiment_d_duplicate_topics.py](../../../experiments/topic_modeling/experiment_d_duplicate_topics.py),
+[artifacts/experiments/profiler_prototype/expD_duplicate_topic_candidates.json](../../../artifacts/experiments/profiler_prototype/expD_duplicate_topic_candidates.json),
+[artifacts/experiments/profiler_prototype/expD_merge_rulesbased_comparison.json](../../../artifacts/experiments/profiler_prototype/expD_merge_rulesbased_comparison.json)
 
 **Goal:** Instead of a blanket `min_topic_size` increase or embedding-model swap (both tried and
 rejected/inconclusive in Experiments 6, 7, 8, 9), directly detect which topic pairs in the
@@ -814,8 +814,8 @@ future `min_topic_size`/embedding-model decision.
 
 ## 11. Experiment D2 — soft-distribution stability check for the rulesbased merge
 
-**Files:** [experiments/topic_modeling/experiment_d2_soft_stability_check.py](experiments/topic_modeling/experiment_d2_soft_stability_check.py),
-[artifacts/experiments/profiler_prototype/expD2_soft_stability_check.json](artifacts/experiments/profiler_prototype/expD2_soft_stability_check.json)
+**Files:** [experiments/topic_modeling/experiment_d2_soft_stability_check.py](../../../experiments/topic_modeling/experiment_d2_soft_stability_check.py),
+[artifacts/experiments/profiler_prototype/expD2_soft_stability_check.json](../../../artifacts/experiments/profiler_prototype/expD2_soft_stability_check.json)
 
 **Goal:** Experiment D validated the rulesbased `merge_topics()` call on hard-cluster/outlier/
 topic-count metrics. This closes the remaining gap: does the merge also stay safe for the SOFT
@@ -862,7 +862,7 @@ untouched, read-only experiment artifacts; `saved_topic_model_soft_v2` was not m
 
 ## 12. `recommend_min_topic_size(corpus_size)` — a corpus-size-aware heuristic
 
-**Files:** [src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py) (function `recommend_min_topic_size`,
+**Files:** [src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py) (function `recommend_min_topic_size`,
 alongside `build_bertopic_model`)
 
 **Goal:** `min_topic_size=10` (the value validated for the current ~16K-text corpus across
@@ -883,7 +883,7 @@ best `min_topic_size` stayed at 10 across every one of those sizes — the sqrt 
 have recommended ~5/7/9 at 4K/8K/12K, all of which scored *worse* in the actual sweep (more
 fragmented micro-topics, lower coherence/diversity, worse hard/soft agreement, lower soft-signal
 coverage) than just keeping `min_topic_size=10`. `recommend_min_topic_size()` in
-[src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py) has been rewritten accordingly: it now returns the
+[src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py) has been rewritten accordingly: it now returns the
 constant 10 for any corpus size up to the largest size actually tested (~16,062), and only applies
 a small, explicitly-flagged-as-**unvalidated** log-scaled increase beyond that point (see
 Experiment F for the full reasoning and the updated example-output table). This section is kept
@@ -898,8 +898,8 @@ function is opt-in for future/new experiments only).
 
 ## 13. Experiment E — classic LDA baseline vs. BERTopic Hard / Soft
 
-**Files:** [experiments/topic_modeling/experiment_e_lda_baseline.py](experiments/topic_modeling/experiment_e_lda_baseline.py),
-[artifacts/experiments/profiler_prototype/expE_lda_baseline.json](artifacts/experiments/profiler_prototype/expE_lda_baseline.json),
+**Files:** [experiments/topic_modeling/experiment_e_lda_baseline.py](../../../experiments/topic_modeling/experiment_e_lda_baseline.py),
+[artifacts/experiments/profiler_prototype/expE_lda_baseline.json](../../../artifacts/experiments/profiler_prototype/expE_lda_baseline.json),
 `models/experiments/lda_baseline/` (new, separate artifact — never read by any other code)
 
 **Goal:** Add a classic (pre-embedding) topic-modeling baseline — `gensim`'s LDA — on the exact
@@ -1220,9 +1220,9 @@ recommended based on this experiment.**
 
 ## 16. Experiment F — corpus-size × `min_topic_size` scaling validation
 
-**Files:** [experiments/topic_modeling/corpus_subsampling.py](experiments/topic_modeling/corpus_subsampling.py) (stratified subsampling utility),
-[experiments/topic_modeling/experiment_f_corpus_scaling.py](experiments/topic_modeling/experiment_f_corpus_scaling.py) (the sweep itself),
-[experiments/topic_modeling/experiment_f_analysis.py](experiments/topic_modeling/experiment_f_analysis.py) (scoring/selection + scaling-law fit),
+**Files:** [experiments/topic_modeling/corpus_subsampling.py](../../../experiments/topic_modeling/corpus_subsampling.py) (stratified subsampling utility),
+[experiments/topic_modeling/experiment_f_corpus_scaling.py](../../../experiments/topic_modeling/experiment_f_corpus_scaling.py) (the sweep itself),
+[experiments/topic_modeling/experiment_f_analysis.py](../../../experiments/topic_modeling/experiment_f_analysis.py) (scoring/selection + scaling-law fit),
 raw results in `artifacts/experiments/profiler_prototype/expF_corpus_scaling_results.json`,
 `expF_stratification_report.json`, `expF_selection_and_scaling_law.json`.
 
@@ -1364,7 +1364,7 @@ range we could actually test (4K–16K, a 4× range), it should not change at al
   `min_topic_size`, not treated as a validated trend.
 
 **`recommend_min_topic_size()` updated accordingly** (see
-[src/narrative_lens/train_topics.py](src/narrative_lens/train_topics.py)): now returns the constant 10 for any corpus size up to
+[src/narrative_lens/train_topics.py](../../../src/narrative_lens/train_topics.py)): now returns the constant 10 for any corpus size up to
 ~16,062 (empirically validated by this experiment), and only applies a small, explicitly-flagged
 log-based increase beyond that anchor (`10 + 5·ln(corpus_size / 16062)`, e.g. ≈19 at 100K, ≈31 at
 1M — much gentler than the old sqrt formula's 25/79) as a clearly-labeled, unvalidated
@@ -3869,7 +3869,7 @@ The user-supplied **New Normalized External LLM Review** was subsequently import
 
 Five automatic rejections received strict external preservation approval (`0105f26ef9f1`, `120177`, `212505`, `418620`, `459e183c1d0d`); these are candidate false positives relative to this reviewer. One automatic pass, `423315`, was rated Borderline for meaning. No guard decisions were overridden. Exact evaluator model, evaluation prompt, timestamp and reviewed-text hashes were not provided; blinding and independence are not established. Old external-review ratings apply only to old rewrites.
 
-[Full external review report](artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/external_llm_review_20261101/REPORT_HE.md) · [Frozen Original/Old/New comparison](artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/COMPARISON_30_HE.md) · [Central experiment guide](artifacts/experiments/style_intervention_v2_20261026/EXPERIMENT_GUIDE_HE.md).
+[Full external review report](../../../artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/external_llm_review_20261101/REPORT_HE.md) · [Frozen Original/Old/New comparison](../../../artifacts/experiments/style_intervention_v2_20261026/train_prompt_revision_30_20261101/COMPARISON_30_HE.md) · [Central experiment guide](../../../artifacts/experiments/style_intervention_v2_20261026/EXPERIMENT_GUIDE_HE.md).
 
 No prompt/guard/threshold changes, test use, relabelling, split changes, human-review updates or retraining occurred at this import checkpoint. Stop before further tuning or experiments.
 
@@ -3922,7 +3922,7 @@ No prompt/guard/threshold changes, test use, relabelling, split changes, human-r
 
 שונו בפועל 1/30 טקסטים, באמצעות 1 עריכות משנות־טקסט; 11 אימותים ו־18 הצעות repair נכשלו בחוזה התהליך. בכשל נשמר v2, ללא retry או בחירה לפי ציונים. המימוש לא סיפק מספיק תיקונים תקינים לביסוס שיפור סמנטי; אין בכך הפרכה של הרעיון הדו־שלבי. שינוי במעברי guards יכול לשקף גם תיקון לקסיקלי טכני; אין עדיין דירוגי משמעות/סגנון חיצוניים ל־Repaired v2. לא נמדדו תוצאות test או generalization, לא אומנו מודלים, ולא מולאו שדות אנושיים. עוצרים לפני External LLM Review עיוור חדש.
 
-[Repair report](artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/REPORT_HE.md) · [Blind package](artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/REVIEW_PACKAGE_BLIND_30.md) · [Reproduce](artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/REPRODUCTION.md)
+[Repair report](../../../artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/REPORT_HE.md) · [Blind package](../../../artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/REVIEW_PACKAGE_BLIND_30.md) · [Reproduce](../../../artifacts/experiments/style_intervention_v2_20261026/v2_semantic_repair_30_20261102/REPRODUCTION.md)
 
 ## ChatGPT Style Rewrite — 2026-11-02
 
@@ -3937,7 +3937,7 @@ No prompt/guard/threshold changes, test use, relabelling, split changes, human-r
 
 Automated pass הוא signal בלבד; substantial style הוא proxy. אין עדיין External LLM Review עצמאי לתוצרים אלה או Human Validation, ואין להסיק הצלחת פתרון או generalization. לא שונו guards, ספים, חלוקה, תוויות, scaling או שדות אנושיים קיימים; לא בוצעו training, test evaluation או LoRA. עוצרים לפני ביקורת חיצונית חדשה.
 
-[Report and per-ID diagnostics](artifacts/experiments/chatgpt_style_rewrite_30_20261102/REPORT_HE.md) · [Blind package](artifacts/experiments/chatgpt_style_rewrite_30_20261102/REVIEW_PACKAGE_BLIND_30.md) · [Reproduce](artifacts/experiments/chatgpt_style_rewrite_30_20261102/REPRODUCTION.md)
+[Report and per-ID diagnostics](../../../artifacts/experiments/chatgpt_style_rewrite_30_20261102/REPORT_HE.md) · [Blind package](../../../artifacts/experiments/chatgpt_style_rewrite_30_20261102/REVIEW_PACKAGE_BLIND_30.md) · [Reproduce](../../../artifacts/experiments/chatgpt_style_rewrite_30_20261102/REPRODUCTION.md)
 <!-- END_CHATGPT_REWRITE_30 -->
 
 
@@ -3963,7 +3963,7 @@ Author-ID השתמש בכל 30 זוגות ה־train, בתשעה כותבים ו�
 
 החידוש אינו בהכרח Text Style Transfer חדש. השאלה המחקרית היא האם Narrative Classifier משתמש ב־author style כ־shortcut, והאם הפחתת author-specific style תוך שמירת narrative משפרת generalization ל־unseen authors. ChatGPT rewrite הוא intervention candidate, לא contribution בפני עצמו. לא שונו prompt/guards/thresholds/split, לא אומן Narrative Classifier ולא בוצעו LoRA או test evaluation. אומנו רק probes זמניים של Author-ID, ללא שמירת weights.
 
-[Analysis report](artifacts/experiments/chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/REPORT_HE.md) · [Human package](artifacts/experiments/chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/HUMAN_VALIDATION_30.md) · [Reproduce](artifacts/experiments/chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/REPRODUCTION.md)
+[Analysis report](../../../artifacts/experiments/chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/REPORT_HE.md) · [Human package](../../../artifacts/experiments/chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/HUMAN_VALIDATION_30.md) · [Reproduce](../../../artifacts/experiments/chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/REPRODUCTION.md)
 <!-- END_CHATGPT_REVIEW_AUTHOR_20261102 -->
 
 
@@ -3977,7 +3977,7 @@ For the intervention question, each classifier was fit on **172 different origin
 
 The 30 pairs and blank Human Validation package remain unchanged. ChatGPT External LLM Review is still aggregate-only; per-ID ratings/notes and generator provenance are missing. An exact manifest of **75 additional eligible train Originals** is prepared, with no new rewrites. A main-experiment design separates fixed-model sensitivity from controlled training/unseen-author evaluation; neither main experiment was run. **19 integrity tests passed.**
 
-[Summary](artifacts/experiments/author_style_development_audit_20261108/REPORT_HE.md) · [Corpus](artifacts/experiments/author_style_development_audit_20261108/CORPUS_AUDIT_HE.md) · [Author-ID](artifacts/experiments/author_style_development_audit_20261108/AUTHOR_ID_RESULTS_HE.md) · [Style/content](artifacts/experiments/author_style_development_audit_20261108/PAIRED_STYLE_CONTENT_HE.md) · [Next experiment plan](artifacts/experiments/author_style_development_audit_20261108/MAIN_EXPERIMENT_PLAN_HE.md) · [Reproduce/tests](artifacts/experiments/author_style_development_audit_20261108/REPRODUCTION.md)
+[Summary](../../../artifacts/experiments/author_style_development_audit_20261108/REPORT_HE.md) · [Corpus](../../../artifacts/experiments/author_style_development_audit_20261108/CORPUS_AUDIT_HE.md) · [Author-ID](../../../artifacts/experiments/author_style_development_audit_20261108/AUTHOR_ID_RESULTS_HE.md) · [Style/content](../../../artifacts/experiments/author_style_development_audit_20261108/PAIRED_STYLE_CONTENT_HE.md) · [Next experiment plan](../../../artifacts/experiments/author_style_development_audit_20261108/MAIN_EXPERIMENT_PLAN_HE.md) · [Reproduce/tests](../../../artifacts/experiments/author_style_development_audit_20261108/REPRODUCTION.md)
 <!-- END_DEVELOPMENT_AUTHOR_AUDIT_20261108 -->
 
 ## Research refocus: literature, evidence matrix and frozen sensitivity — 2026-11-09
@@ -3990,7 +3990,7 @@ The evidence audit distinguishes author predictability, narrative dependence on 
 
 No new training, rewrites, guard/threshold changes, validation/test inference or human ratings. Ten focused checks passed. Protocol, checkpoint/source hashes, all probability vectors, transitions, per-ID texts and reproduction instructions are saved in the isolated run.
 
-[Research gap and novelty](RESEARCH_GAP_AND_NOVELTY_HE.md) · [Evidence Matrix](EVIDENCE_MATRIX_HE.md) · [Sensitivity pilot and decisive next design](STYLE_SENSITIVITY_PILOT_HE.md) · [Code/raw results/reproduction](artifacts/experiments/research_refocus_20261109/REPRODUCTION.md)
+[Research gap and novelty](RESEARCH_GAP_AND_NOVELTY_HE.md) · [Evidence Matrix](EVIDENCE_MATRIX_HE.md) · [Sensitivity pilot and decisive next design](STYLE_SENSITIVITY_PILOT_HE.md) · [Code/raw results/reproduction](../../../artifacts/experiments/research_refocus_20261109/REPRODUCTION.md)
 
 ## Formal thesis direction and main A–E experiment preparation — 2026-11-09
 
@@ -4000,7 +4000,7 @@ Actual data audit: **202 raw train / 9 authors; 105 eligible machine-label sourc
 
 Prepared five draft views A Original, B Paraphrase, C Style, D Original+Style, E Original+Paraphrase; **25 configs and 25 deterministic schedules**, same source IDs/labels, same initialization/seeds/model choices, fixed update/example budget; D/E same size and strategy. A future QC contract enforces reviewer identity/type/date, exact text hashes and shared-ID symmetric fallback, preserving Borderline and no outcome-based selection. Sixteen tests passed. The readiness command fails closed; **no new training, generation or test evaluation** occurred. This is data/config preparation, not a completed trainer or a scientific A–E result.
 
-[Canonical thesis direction](THESIS_RESEARCH_DIRECTION_HE.md) · [Full main protocol](MAIN_TRAINING_EXPERIMENT_PROTOCOL_HE.md) · [Deep Related Work](RELATED_WORK_DEEP_REVIEW_HE.md) · [Comparison](RELATED_WORK_COMPARISON.md) · [References](REFERENCES.bib) · [Research gap/contribution](RESEARCH_GAP_AND_CONTRIBUTION_HE.md) · [Preparation/code/intakes](artifacts/experiments/main_training_preparation_20261109/REPRODUCTION.md)
+[Canonical thesis direction](THESIS_RESEARCH_DIRECTION_HE.md) · [Full main protocol](MAIN_TRAINING_EXPERIMENT_PROTOCOL_HE.md) · [Deep Related Work](RELATED_WORK_DEEP_REVIEW_HE.md) · [Comparison](RELATED_WORK_COMPARISON.md) · [References](../../../REFERENCES.bib) · [Research gap/contribution](RESEARCH_GAP_AND_CONTRIBUTION_HE.md) · [Preparation/code/intakes](../../../artifacts/experiments/main_training_preparation_20261109/REPRODUCTION.md)
 
 ## Data completion handoff — 2026-11-09
 
@@ -4012,7 +4012,7 @@ Actual smoke completed on4 train IDs/12 unique texts,synthetic alternating5/6 ta
 
 Descriptive quality groups across105:41 pass all available AI+auto/style checks,57 borderline/unresolved,7 substantial semantic concerns according to AI; none becomes human-validated/accepted. No thresholds,rewrites,source labels or frozen protocols changed.195 distinct tests exercised:193 pass,2 historical author-audit failures (old human CSV hash mismatch and missing trailing notes cells) preserved/documented; all25 new runtime and59 default pytest cases pass,ruff clean. No frozen source/hash was rewritten to hide a failure.
 
-[Trainer/data workflow/reproduction](artifacts/experiments/main_training_runtime_20261110/README_HE.md) · [Quality105](artifacts/experiments/main_training_runtime_20261110/QUALITY_REPORT_HE.md) · [Technical smoke](artifacts/experiments/main_training_runtime_20261110/smoke_runtime/SMOKE_RESULT.json) · [Tests and archive caveat](artifacts/experiments/main_training_runtime_20261110/TEST_RESULTS_HE.md). Human labels105+43,pair QC210/adjudication and signed freeze still block scientific training. No main A–E run or test evaluation.
+[Trainer/data workflow/reproduction](../../../artifacts/experiments/main_training_runtime_20261110/README_HE.md) · [Quality105](../../../artifacts/experiments/main_training_runtime_20261110/QUALITY_REPORT_HE.md) · [Technical smoke](../../../artifacts/experiments/main_training_runtime_20261110/smoke_runtime/SMOKE_RESULT.json) · [Tests and archive caveat](../../../artifacts/experiments/main_training_runtime_20261110/TEST_RESULTS_HE.md). Human labels105+43,pair QC210/adjudication and signed freeze still block scientific training. No main A–E run or test evaluation.
 
 ### Supplied ChatGPT15 review audit and continuation90 — 2026-11-10
 
@@ -4020,7 +4020,7 @@ Preserved the supplied AI_REVIEW_15_HE (1).md byte-for-byte with receipt/hash; p
 
 Continued direct AI review of all remaining90 train pairs, using the same three dimensions. All105 AI ratings: Meaning68 Yes /30 Borderline /7 No; Narrative97/8/0; Style95/8/2. First15 audit alone: Meaning6/8/1, Narrative12/3/0, Style15/0/0. Separate fields prevent confusing content preservation, political framing and style magnitude.59 all-three-Yes judgments are not the full acceptance rule or human-validated examples. No filter, source label, human field, rewrite, guard, threshold or model was changed.10 integrity tests verify raw archival,105 canonical bindings,15+90 coverage, comparison accounting and protected human files; they do not verify semantic correctness.
 
-[AI audit and decision changes](artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/AI_AUDIT_SUMMARY_HE.md) · [Review methodology and non-independence limitations](artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/METHODOLOGY_HE.md). The individual AI ratings remain local. No retraining, test evaluation, external-model API call or Human Validation.
+[AI audit and decision changes](../../../artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/AI_AUDIT_SUMMARY_HE.md) · [Review methodology and non-independence limitations](../../../artifacts/experiments/research_completion_20261110/ai_review_audit_105_20261110/METHODOLOGY_HE.md). The individual AI ratings remain local. No retraining, test evaluation, external-model API call or Human Validation.
 
 ### Development completion / human handoff / readiness — 2026-11-10
 
@@ -4030,33 +4030,33 @@ Compiled the complete105 draft A–E snapshot. Fixed a proven metadata bug: inhe
 
 Added pure, fixture-tested evaluation contracts for2 active labels within7 outputs, inactive-output accounting and paired A–E/seed IDs. No real predictions or training.50 tests passed (16 preparation +18 completion +16 new). Edited the thesis direction for academic Hebrew, removed repetition, preserved reference targets and reported numerical results, and corrected Original-vs-Rewrite interpretation of Author-ID0.4842. No protocol change or literature expansion.
 
-[Human packages/reproduction](artifacts/experiments/research_completion_20261110/README_HE.md) · [Readiness](artifacts/experiments/research_completion_20261110/READINESS_HE.md) · [Risk analysis](artifacts/experiments/research_completion_20261110/QC_FAILURE_ANALYSIS_HE.md) · [Infrastructure findings](artifacts/experiments/research_completion_20261110/INFRASTRUCTURE_REVIEW_HE.md) · [Thesis edit audit](artifacts/experiments/research_completion_20261110/THESIS_EDIT_AUDIT_HE.md). No human adjudication, A–E training, test evaluation, new rewrite or External LLM Review occurred.
+[Human packages/reproduction](../../../artifacts/experiments/research_completion_20261110/README_HE.md) · [Readiness](../../../artifacts/experiments/research_completion_20261110/READINESS_HE.md) · [Risk analysis](../../../artifacts/experiments/research_completion_20261110/QC_FAILURE_ANALYSIS_HE.md) · [Infrastructure findings](../../../artifacts/experiments/research_completion_20261110/INFRASTRUCTURE_REVIEW_HE.md) · [Thesis edit audit](../../../artifacts/experiments/research_completion_20261110/THESIS_EDIT_AUDIT_HE.md). No human adjudication, A–E training, test evaluation, new rewrite or External LLM Review occurred.
 
-**QC completed2026-11-10:** all75 Style pairs and their75 historical Paraphrases were screened with the exact frozen validator and style metrics. Style: preservation42, substantial71, both39, exact0. Paraphrase: preservation43, substantial23, both6, exact12 (denominator75 each). Style failures include negation16, certainty6, future6, quotations6, similarity4, attribution1, framing1, NLI1; numbers/entities0. Multiple flags per pair are possible. GPT-6 /2026-11-09 is now user-declared provenance; exact revision/decoding unknown. [Full report and reproduction](artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/QC_REPORT_HE.md), [per-ID table](artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/QC_COMPARISON_BY_ID_75.csv). All75 remain subject to independent human QC; no preservation gold or rhetorical-intensity validation is inferred. No training/test run or guard/threshold changes.
+**QC completed2026-11-10:** all75 Style pairs and their75 historical Paraphrases were screened with the exact frozen validator and style metrics. Style: preservation42, substantial71, both39, exact0. Paraphrase: preservation43, substantial23, both6, exact12 (denominator75 each). Style failures include negation16, certainty6, future6, quotations6, similarity4, attribution1, framing1, NLI1; numbers/entities0. Multiple flags per pair are possible. GPT-6 /2026-11-09 is now user-declared provenance; exact revision/decoding unknown. [Full report and reproduction](../../../artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/QC_REPORT_HE.md), [per-ID table](../../../artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/QC_COMPARISON_BY_ID_75.csv). All75 remain subject to independent human QC; no preservation gold or rhetorical-intensity validation is inferred. No training/test run or guard/threshold changes.
 
-Intake update: all75 missing train rewrites received across five batches; exact expected ID coverage, no duplicates/empty outputs, raw replies preserved. Run01 rewrites remain local; the [blank human75 pair review](artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/HUMAN_PAIR_REVIEW_NEW75.md) was prepared. Generation model/date metadata are unavailable, explicitly null/provenance incomplete. Only QC dry-run binding and18 infrastructure tests were run, not semantic screening, style evaluation, human validation, training or test inference.
+Intake update: all75 missing train rewrites received across five batches; exact expected ID coverage, no duplicates/empty outputs, raw replies preserved. Run01 rewrites remain local; the [blank human75 pair review](../../../artifacts/experiments/data_completion_20261109/runs/extension_v1_run01/HUMAN_PAIR_REVIEW_NEW75.md) was prepared. Generation model/date metadata are unavailable, explicitly null/provenance incomplete. Only QC dry-run binding and18 infrastructure tests were run, not semantic screening, style evaluation, human validation, training or test inference.
 
-[Package instructions](artifacts/experiments/data_completion_20261109/README_HE.md): 105 train proposed labels for human review (not gold), 75 missing style inputs in five disjoint batches, fixed versioned generation prompt, separate human/LLM intake, unchanged QC and local acceptance rules before classifier outcomes. Existing30 are preserved; no completed human30 file was available on disk. New75 review templates remain pending generation. Eighteen technical tests cover ID/text/hash binding, provenance separation, rejection paths, no overwrite of completed forms, and draft A–E compilation. Fixtures are not scientific rewrites or human ratings. No final experiment, training, or test evaluation executed.
+[Package instructions](../../../artifacts/experiments/data_completion_20261109/README_HE.md): 105 train proposed labels for human review (not gold), 75 missing style inputs in five disjoint batches, fixed versioned generation prompt, separate human/LLM intake, unchanged QC and local acceptance rules before classifier outcomes. Existing30 are preserved; no completed human30 file was available on disk. New75 review templates remain pending generation. Eighteen technical tests cover ID/text/hash binding, provenance separation, rejection paths, no overwrite of completed forms, and draft A–E compilation. Fixtures are not scientific rewrites or human ratings. No final experiment, training, or test evaluation executed.
 # עדכון הכנה — 17.11.2026
 
-נוספה [גרסת Minimal Meaning-Preserving Rewrite ויעד200](artifacts/experiments/minimal_meaning_v1_20261117/PROTOCOL_HE.md), עם ביקורת202 מקורות של כותבי Train ופיילוט מזווג של9 מקורות בארבע גרסאות. אין שינוי בחלוקה הקפואה, בתוויות או בתוצאות הקודמות. אין אימון מרכזי או הערכת Test. תוצאות הפיילוט והגבולות המדעיים מתועדים בנפרד בגרסה החדשה.
+נוספה [גרסת Minimal Meaning-Preserving Rewrite ויעד200](../../../artifacts/experiments/minimal_meaning_v1_20261117/PROTOCOL_HE.md), עם ביקורת202 מקורות של כותבי Train ופיילוט מזווג של9 מקורות בארבע גרסאות. אין שינוי בחלוקה הקפואה, בתוויות או בתוצאות הקודמות. אין אימון מרכזי או הערכת Test. תוצאות הפיילוט והגבולות המדעיים מתועדים בנפרד בגרסה החדשה.
 
-בסבב המשך נוסף באותו תאריך, [v2/v3 וסקר97](artifacts/experiments/minimal_followup_20261117/REPORT_HE.md): שיעור העריכה גדל ל־4.54%/6.89%, ושתי הגרסאות עברו9/9 בסקר האוטומטי, אך0/9 בסף הסגנון המהותי הקיים. שאלות משמעות והדגשה נשמרו לבדיקה עצמאית. הוכנו טפסי97 תוויות ו־45 זוגות עיוורים; סקר AI חילק את97 ל־61 ללא די ראיות ו־36 הכרעות מחקריות, בלי שינוי labels. Minimal מומלצת כרגע כבקרה התפתחותית; אין שינוי זרועות/תקציב ללא אישור מפורש.
+בסבב המשך נוסף באותו תאריך, [v2/v3 וסקר97](../../../artifacts/experiments/minimal_followup_20261117/REPORT_HE.md): שיעור העריכה גדל ל־4.54%/6.89%, ושתי הגרסאות עברו9/9 בסקר האוטומטי, אך0/9 בסף הסגנון המהותי הקיים. שאלות משמעות והדגשה נשמרו לבדיקה עצמאית. הוכנו טפסי97 תוויות ו־45 זוגות עיוורים; סקר AI חילק את97 ל־61 ללא די ראיות ו־36 הכרעות מחקריות, בלי שינוי labels. Minimal מומלצת כרגע כבקרה התפתחותית; אין שינוי זרועות/תקציב ללא אישור מפורש.
 
 ### סגירת פיתוח Minimal והכנת מאגר200 — 17.11.2026
 
-לפי הנחיית החוקרת, פיתוח Minimal נעצר. [המסקנה השלילית נשמרת כתוצאה מחקרית](artifacts/experiments/data_expansion_plan_20261117/MINIMAL_CLOSED_FINDING_HE.md): שימור9/9 בבדיקות האוטומטיות, אך0/9 בסף הסגנון המהותי הקיים גם לאחר הגדלת העריכה. השיטה נשמרת כבקרה אפשרית, ללא ניסיונות שיפור נוספים או שינוי ספים.
+לפי הנחיית החוקרת, פיתוח Minimal נעצר. [המסקנה השלילית נשמרת כתוצאה מחקרית](../../../artifacts/experiments/data_expansion_plan_20261117/MINIMAL_CLOSED_FINDING_HE.md): שימור9/9 בבדיקות האוטומטיות, אך0/9 בסף הסגנון המהותי הקיים גם לאחר הגדלת העריכה. השיטה נשמרת כבקרה אפשרית, ללא ניסיונות שיפור נוספים או שינוי ספים.
 
-[ביקורת המאמרים ותוכנית איסוף/אימות](artifacts/experiments/data_expansion_plan_20261117/README_HE.md) מצאה208 כתובות מאמר ייחודיות של כותבי Train, כולל6 מעבר למאגר202. הוכנו14 קטעים מקוריים ממאמרים שאינם ב־105 (6 מאמרים שהתגלו +8 קטעים חלופיים מפתיחים עמומים), עם ראיות AI וטפסי אדם עיוורים. אין14 תוויות אדם חדשות: החוסר95 בהנחת אישור105, או81 אם גם14 יאושרו.1673 חלונות טקסט אינם דוגמאות עצמאיות. שמונה כתובות ארכיון נוספות הן כנראה aliases; דגל ייחוס byline/body אחד נשמר לבדיקה, ללא שינוי זהות כותב. השלמה מתוכננת מאותם9 כותבים, אצווה45 וכיול שיעור קבלה, כ־35–55 שעות־אדם לנתונים/תיוג בתרחיש המפורט. Left/Right נשאר מדד צר למסגור ולא אימות נרטיבים רחבים. הפרוטוקול, התקציב, החלוקה והקורפוס הקפואים לא שונו; לא נוצרו שכתובים ולא בוצעו אימון מרכזי או הערכת Test.
+[ביקורת המאמרים ותוכנית איסוף/אימות](../../../artifacts/experiments/data_expansion_plan_20261117/README_HE.md) מצאה208 כתובות מאמר ייחודיות של כותבי Train, כולל6 מעבר למאגר202. הוכנו14 קטעים מקוריים ממאמרים שאינם ב־105 (6 מאמרים שהתגלו +8 קטעים חלופיים מפתיחים עמומים), עם ראיות AI וטפסי אדם עיוורים. אין14 תוויות אדם חדשות: החוסר95 בהנחת אישור105, או81 אם גם14 יאושרו.1673 חלונות טקסט אינם דוגמאות עצמאיות. שמונה כתובות ארכיון נוספות הן כנראה aliases; דגל ייחוס byline/body אחד נשמר לבדיקה, ללא שינוי זהות כותב. השלמה מתוכננת מאותם9 כותבים, אצווה45 וכיול שיעור קבלה, כ־35–55 שעות־אדם לנתונים/תיוג בתרחיש המפורט. Left/Right נשאר מדד צר למסגור ולא אימות נרטיבים רחבים. הפרוטוקול, התקציב, החלוקה והקורפוס הקפואים לא שונו; לא נוצרו שכתובים ולא בוצעו אימון מרכזי או הערכת Test.
 
 ### איסוף פעיל וחבילת שני סוקרים —17.11.2026
 
-[גרסת האיסוף החדשה](artifacts/experiments/train_collection_v2_20261117/REPORT_HE.md):158 מאמרים חדשים הורדו בפועל ממקורות ציבוריים של אותם9 כותבי Train.366 כתובות מאמר נבדקו;18 מקורות הוחרגו ו־348 קטעים ייחודיים הוכנו לשני סוקרים עצמאיים, עם Left/Right/Unclear והכרעת מחלוקות.122 תיעדופים פוליטיים מבוססים על סימני טקסט בלבד ואינם תוויות. לא מולאו הכרעות אדם.
+[גרסת האיסוף החדשה](../../../artifacts/experiments/train_collection_v2_20261117/REPORT_HE.md):158 מאמרים חדשים הורדו בפועל ממקורות ציבוריים של אותם9 כותבי Train.366 כתובות מאמר נבדקו;18 מקורות הוחרגו ו־348 קטעים ייחודיים הוכנו לשני סוקרים עצמאיים, עם Left/Right/Unclear והכרעת מחלוקות.122 תיעדופים פוליטיים מבוססים על סימני טקסט בלבד ואינם תוויות. לא מולאו הכרעות אדם.
 
 ממצא תקפות חדש: fingerprints של גופי מאמרים חשפו13 חפיפות Train/החזקה (8 Test/5 Validation), בנוסף5 בעיות קרדיט/ייחוס.9 מקורות מה־105 הקודמים מושפעים:5 בחפיפות ו־4 בקרדיט; כולם מחוץ לחבילה החדשה.96 הישנים שנותרו ועוד252 מועמדים אחרים עדיין טעונים אימות. אין שינוי בתוויות/תוצאות/חלוקה ההיסטוריות, אך אין להציג את105 הישנים כנתונים נקיים על סמך בדיקת hashes של HTML/קטעים בלבד. גוף ההחזקה שימש רק לחסימת כפילויות דטרמיניסטית, בלי תחזיות או מדדי ביצוע. לא נמצאו כפילויות שנותרו בסף המילולי המוגדר, ואין מכך הוכחה לעצמאות סמנטית/אירועית. פיתוח Minimal נשאר עצור, עם9/9 בסקר שימור אוטומטי ו־0/9 שינוי סגנוני מהותי גם ב־v3; שלוש שאלות המחקר והגבלת Left/Right נשמרות בנפרד. אין שכתוב למועמדים, אימון מרכזי או הערכת Test.
 
 ### מסירה סופית לאימות200 Train —17.11.2026
 
-האיסוף נעצר ונוצרו [שתי חבילות סוקרים נפרדות](artifacts/experiments/human_validation_final_20261117/README_HE.md). כל348 המקורות מופיעים פעם אחת בכל חבילה, עם122 המתועדפים תחילה,226 אחריהם וסדרים שונים בתוך כל מקטע. אין בחבילות תוויות AI, שמות מחברים, מקורות או תשובות הסוקר האחר. הכלי החדש מאחד גם תשובות חלקיות, מחשב הסכמה גולמית ומטריצת3×3 ו־Cohen κ לפני הכרעה, מייצא מחלוקות ומחייב אדם שלישי להכרעתן, עםhash של המקור ושל שתי הסקירות כדי למנוע הכרעות מיושנות. כל ריצה וקלטיה נשמרים בנפרד; אין עדכון קורפוס, בחירת200 או אימון אוטומטיים. דוח ההתחלה0/200 ללא תשובות אדם.
+האיסוף נעצר ונוצרו [שתי חבילות סוקרים נפרדות](../../../artifacts/experiments/human_validation_final_20261117/README_HE.md). כל348 המקורות מופיעים פעם אחת בכל חבילה, עם122 המתועדפים תחילה,226 אחריהם וסדרים שונים בתוך כל מקטע. אין בחבילות תוויות AI, שמות מחברים, מקורות או תשובות הסוקר האחר. הכלי החדש מאחד גם תשובות חלקיות, מחשב הסכמה גולמית ומטריצת3×3 ו־Cohen κ לפני הכרעה, מייצא מחלוקות ומחייב אדם שלישי להכרעתן, עםhash של המקור ושל שתי הסקירות כדי למנוע הכרעות מיושנות. כל ריצה וקלטיה נשמרים בנפרד; אין עדכון קורפוס, בחירת200 או אימון אוטומטיים. דוח ההתחלה0/200 ללא תשובות אדם.
 
 בדיקת עומק של9 המקורות נשמרת בנפרד:5 גופי מאמר זהים תחת רישומי Jim Hightower ב־Train ו־Joe Conason ב־Test, ו־4 מאמרים בקרדיט משותף (3 עם כותב Test ואחד עםJames Carter שאינו בחלוקה). בכל9 ההחרגה נשארת. התייחסות ל־Brian Domitrovic כמי שכתב ספר עםKudlow אינה ראיה למחבר המאמר; הייחוס Kudlow/Carter אומת בנפרד בפרסום מסונדיקט. אין שחזור אוטומטי או תיקון כותבים/חלוקה בקבצים הקפואים. Minimal נשמר כממצא שלילי גם לאחר6.9% עריכה, ו־Left/Right נשאר מדד מצומצם למסגור, בנפרד משלוש שאלות המחקר. לא בוצעו איסוף, שכתוב, אימון או הערכת Test.

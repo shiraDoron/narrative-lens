@@ -12,6 +12,6 @@
 
 בהמשך105 המקורות הקפואים: A–C עם105 שורות ו-D/E עם210, אותם IDs ואותם5 seeds;140 עדכונים ו2240 דוגמאות מעובדות לכל זרוע, אותה ארכיטקטורה/Adam, אותו Validation Original43 ו-checkpoint סופי קבוע. אין שינוי בתקציב, בספים, ב-fallback או בחלוקת כותבים.
 
-[פרטי היישום והפקודות](../main_training_runtime_20261110/README_HE.md) · [קריטריונים וסמכויות הכרעה](../../../WORKING_TASK_AND_TRAINING_HANDOFF_HE.md) · [טופסי האדם](../human_validation_handoff_20261110/forms/INDEX_HE.md).
+[פרטי היישום והפקודות](../main_training_runtime_20261110/README_HE.md) · [קריטריונים וסמכויות הכרעה](../../../docs/archive/root-history/WORKING_TASK_AND_TRAINING_HANDOFF_HE.md) · [טופסי האדם](../human_validation_handoff_20261110/forms/INDEX_HE.md).
 
 הפקודות המדעיות לא הופעלו. בדיקות25 של ה-runtime עברו בשלב זה; הן אינן ראיות מחקריות או אימות אדם.

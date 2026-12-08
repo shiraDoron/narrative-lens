@@ -1,6 +1,6 @@
 ﻿# Model 2 semantic research archive
 
-The frozen research tree is `ce50eeb` on `research/semantic-narrative`. Its successor `research/semantic-evidence-followup` branched from this exact tree. The catalog records prior, already completed runs and assigns stable IDs to artifacts that lacked one. [Machine-readable manifest](artifacts/experiments/narrative_semantic_decomposition/model2_archive_manifest.json)
+The frozen research tree is `ce50eeb` on `research/semantic-narrative`. Its successor `research/semantic-evidence-followup` branched from this exact tree. The catalog records prior, already completed runs and assigns stable IDs to artifacts that lacked one. [Machine-readable manifest](../../../artifacts/experiments/narrative_semantic_decomposition/model2_archive_manifest.json)
 
 Two current aggregate files and their producers omit author-level details; their
 originals remain in a restricted local backup and in historical Git objects.
@@ -24,10 +24,10 @@ current publication-safe replacements. Old Git history remains public.
 
 ## Reproduction boundary
 
-Use `git show ce50eeb:<path>` to retrieve the exact historical source and declared configuration. Protocols and source roles are recorded in [extraction](artifacts/experiments/narrative_semantic_decomposition/EXTRACTION_PROTOCOL.md), [external cohort](artifacts/experiments/narrative_semantic_decomposition/EXTERNAL_PROTOCOL.md), [review](artifacts/experiments/narrative_semantic_decomposition/REVIEW_PROTOCOL.md), and [advanced protocol](artifacts/experiments/narrative_semantic_decomposition/advanced/PROTOCOL.md). Historical corpus-loading commands may read a combined corpus before filtering. Inspect their code and supply prefiltered inputs for any future replay under the current split restriction. The safe software check needs no corpus.
+Use `git show ce50eeb:<path>` to retrieve the exact historical source and declared configuration. Protocols and source roles are recorded in [extraction](../../../artifacts/experiments/narrative_semantic_decomposition/EXTRACTION_PROTOCOL.md), [external cohort](../../../artifacts/experiments/narrative_semantic_decomposition/EXTERNAL_PROTOCOL.md), [review](../../../artifacts/experiments/narrative_semantic_decomposition/REVIEW_PROTOCOL.md), and [advanced protocol](../../../artifacts/experiments/narrative_semantic_decomposition/advanced/PROTOCOL.md). Historical corpus-loading commands may read a combined corpus before filtering. Inspect their code and supply prefiltered inputs for any future replay under the current split restriction. The safe software check needs no corpus.
 
 ```powershell
 python -m pytest -q artifacts/experiments/narrative_semantic_decomposition/advanced/test_evidence.py
 ```
 
-The shared research checkout retains private representations, prediction and mask traces, paired reviews and evidence-window packets under ignored or untracked `local` directories. The archived independent calibration failure and mixed or negative Development results remain relevant. External labels are provisional or AI-proposed, and held-author Train and historical Development metrics have different comparison units. [Research report](artifacts/experiments/narrative_semantic_decomposition/REPORT_HE.md) · [Advanced report](artifacts/experiments/narrative_semantic_decomposition/advanced/REPORT.md)
+The shared research checkout retains private representations, prediction and mask traces, paired reviews and evidence-window packets under ignored or untracked `local` directories. The archived independent calibration failure and mixed or negative Development results remain relevant. External labels are provisional or AI-proposed, and held-author Train and historical Development metrics have different comparison units. [Research report](../../../artifacts/experiments/narrative_semantic_decomposition/REPORT_HE.md) · [Advanced report](../../../artifacts/experiments/narrative_semantic_decomposition/advanced/REPORT.md)

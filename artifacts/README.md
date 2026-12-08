@@ -16,7 +16,7 @@ inputs. See [execution status](../docs/running.md#execution-status).
 
 | Experiment | Status when reported | Current disposition | Purpose | Main human-readable result | Artifacts | Reproduction guide |
 |---|---|---|---|---|---|---|
-| Earlier normalization (§28) | Closed | Historical evidence | Test style normalization on unseen social-media authors | [Lab notebook §28](../EXPERIMENTS.md#28-style-normalization-intervention-does-removing-author-specific-formattingstyle-signal-improve-unseen-author-generalization) | [Outputs](experiments/narrative_style_normalization_author_signature/) | [Guide](../EXPERIMENTS.md#reproducibility) |
+| Earlier normalization (§28) | Closed | Historical evidence | Test style normalization on unseen social-media authors | [Lab notebook §28](../docs/archive/root-history/EXPERIMENTS.md#28-style-normalization-intervention-does-removing-author-specific-formattingstyle-signal-improve-unseen-author-generalization) | [Outputs](experiments/narrative_style_normalization_author_signature/) | [Guide](../docs/archive/root-history/EXPERIMENTS.md#reproducibility) |
 | Controlled author-style pilot | Superseded by bylined-writer follow-up | Historical evidence | Separate rewriting effects from original text | [Report](experiments/author_style_controlled_20261026/final_research_report_he.md) | [Pilot directory](experiments/author_style_controlled_20261026/) | [Guide](experiments/author_style_controlled_20261026/README.md) |
 | Verified-bylined-writer follow-up | Superseded by V2 | Historical evidence; labels were machine proposals | Explore two-narrative, author-disjoint evaluation | [Results](experiments/verified_human_style_followup_20261026/RESULTS_HE.md) | [Outputs](experiments/verified_human_style_followup_20261026/) | [Guide](experiments/verified_human_style_followup_20261026/README.md) |
 | Style intervention V2 | Parent study; human validation pending | Historical evidence; validation not reverified | Strengthen normalization with unchanged preservation checks | [Central guide](experiments/style_intervention_v2_20261026/EXPERIMENT_GUIDE_HE.md) / [Final report](experiments/style_intervention_v2_20261026/FINAL_REPORT_HE.md) | [V2 directory](experiments/style_intervention_v2_20261026/) | [Guide](experiments/style_intervention_v2_20261026/README.md) |
@@ -44,7 +44,7 @@ Four related-but-distinct locations, each with one job:
   is where the human-readable metrics/results *about* those checkpoints live.
 - **[Research status](../FINAL_RESEARCH_STATUS_HE.md)** summarizes current
   findings and limitations; the **[experiment index](../EXPERIMENT_INDEX.md)**
-  locates experiment records and evidence. **[EXPERIMENTS.md](../EXPERIMENTS.md)**
+  locates experiment records and evidence. **[EXPERIMENTS.md](../docs/archive/root-history/EXPERIMENTS.md)**
   is the chronological historical narrative, not a universal authority over
   individual runs.
 
@@ -67,7 +67,7 @@ Generated analysis outputs, split by purpose:
   after its producing script (e.g. `narrative_ablation_loao/`, `narrative_entity_shortcut/`,
   `narrative_stance_entity/`, `profiler_prototype/` - see `experiments/*/*.py`'s
   `REPORT_DIR`/`OUT_DIR` constant for the exact mapping). Most come from a script under
-  `experiments/<theme>/` (methodology documented in [`EXPERIMENTS.md`](../EXPERIMENTS.md) and
+  `experiments/<theme>/` (methodology documented in [`EXPERIMENTS.md`](../docs/archive/root-history/EXPERIMENTS.md) and
   `experiments/README.md`); the `narrative_audit/` folder instead comes from the label-quality
   audit scripts in `src/narrative_lens/data/audit_*.py` / `analyze_human_validation.py`
   (documented in [`docs/label_quality_audit.md`](../docs/label_quality_audit.md) and

@@ -7,7 +7,7 @@
 
 **תיקון ביבליוגרפי חשוב:** הכותרת הרשמית של עבודת Feder et al. ב־NeurIPS 2023 היא **Data Augmentations for Improved (Large) Language Model Generalization**. CATO הוא שם השיטה; “Causal-structure Driven Augmentations for Text OOD Generalization” מופיע בכותרת גרסת טיוטה/עמוד מוסדי, ואינו הכותרת בדף הפרסום הסופי. אין לערבב את CATO(A) בייצוגים עם CATO(B) המשכתב טקסט.
 
-רשומות ביבליוגרפיות מלאות ב־[REFERENCES.bib](REFERENCES.bib). נשמר [קטלוג מקורות מובנה](artifacts/experiments/main_training_preparation_20261109/LITERATURE_CATALOG.json), עם provenance ופרטי הקריאה. אין כאן שכפול טקסטי המאמרים או המצאת מימושים רשמיים.
+רשומות ביבליוגרפיות מלאות ב־[REFERENCES.bib](../../../REFERENCES.bib). נשמר [קטלוג מקורות מובנה](../../../artifacts/experiments/main_training_preparation_20261109/LITERATURE_CATALOG.json), עם provenance ופרטי הקריאה. אין כאן שכפול טקסטי המאמרים או המצאת מימושים רשמיים.
 
 הסקירה מרחיבה את [המיפוי הקודם](RESEARCH_GAP_AND_NOVELTY_HE.md), ולא מחליפה תוצאות היסטוריות. תחומים: shortcut/style (1–7,18), counterfactuals (2,8,11), authorship (4,9–10), OOD/invariance (2,7,12–14), framing/narrative (15–17).
 

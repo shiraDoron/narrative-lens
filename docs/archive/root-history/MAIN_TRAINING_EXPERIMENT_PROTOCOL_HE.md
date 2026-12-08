@@ -20,7 +20,7 @@
 
 אותן assignments קיימות נשמרות; אין split search או שינוי labels. שכפול מקור/מאמר וגרסאותיו נשארים באותה קבוצה. נבדקו hash collisions בין splits ולא נמצאו; audit near-duplicates הקודם כיסה train202 בלבד. העדר collision אינו שולל paraphrase/event leakage. בקרת topic/time מתועדת; אין להציג אותה כבידוד סיבתי מלא.
 
-[ספירות class/author מלאות](artifacts/experiments/main_training_preparation_20261109/AUTHOR_CLASS_COUNTS.csv): ב־train105 יש לפחות חמישה מקורות לכותב (Marc Dion), וב־common30 יש כותבים עם שני זוגות בלבד. Left ו־Right מיוצגים בחמישה כותבי train כל אחד, עם חפיפה של Froma Harrop בשני ה־classes; אין “חמישה ועוד חמישה” כותבים נפרדים. זה מספיק לבניית pilot טכני, לא להבטחת כוח סטטיסטי או benchmark מאוזן. אם ה־secondary accepted intersection מאבד class או משאיר אותו בכותב יחיד, אין להציגו כמבחן הכללה יציב; יש לדווח attrition ולהימנע מהערכת יתר.
+[ספירות class/author מלאות](../../../artifacts/experiments/main_training_preparation_20261109/AUTHOR_CLASS_COUNTS.csv): ב־train105 יש לפחות חמישה מקורות לכותב (Marc Dion), וב־common30 יש כותבים עם שני זוגות בלבד. Left ו־Right מיוצגים בחמישה כותבי train כל אחד, עם חפיפה של Froma Harrop בשני ה־classes; אין “חמישה ועוד חמישה” כותבים נפרדים. זה מספיק לבניית pilot טכני, לא להבטחת כוח סטטיסטי או benchmark מאוזן. אם ה־secondary accepted intersection מאבד class או משאיר אותו בכותב יחיד, אין להציגו כמבחן הכללה יציב; יש לדווח attrition ולהימנע מהערכת יתר.
 
 כרגע source human labels=0 ו־pair human judgments=0 בקבצים הזמינים. המשתמש דיווח ספירות סיכום; אין קובץ מלא חדש שניתן לייחס לאדם. סקירת Claude יובאה לפי ID בנפרד, כולל notes. לא מסיקים דירוגי אדם מהספירות ולא משנים human fields. נדרש reviewer_id/date/type והכרעה עצמאית; הערות מסייעות של AI אינן אדם שני לצורך agreement.
 
@@ -76,4 +76,4 @@ Checkpoint ראשי: סוף התקציב הקבוע, ללא early stopping נפ�
 
 ## שחזור ומצב ביצוע
 
-[הוראות, קוד וטיוטות](artifacts/experiments/main_training_preparation_20261109/REPRODUCTION.md). קיימים 25 configs ו־25 סדרי batches משוחזרים לחמש זרועות וחמישה seeds. `check_readiness.py` מחזיר exit2 ומונה חסרים; אינו יכול להשיק אימון. **אין כאן trainer מאושר end-to-end או תוצאה חדשה של A–E.** חיבור ה־trainer להרצה ייעשה אחרי נעילת gold/QC/provenance, בלי להסתמך על configs כתחליף לשערים האלה.
+[הוראות, קוד וטיוטות](../../../artifacts/experiments/main_training_preparation_20261109/REPRODUCTION.md). קיימים 25 configs ו־25 סדרי batches משוחזרים לחמש זרועות וחמישה seeds. `check_readiness.py` מחזיר exit2 ומונה חסרים; אינו יכול להשיק אימון. **אין כאן trainer מאושר end-to-end או תוצאה חדשה של A–E.** חיבור ה־trainer להרצה ייעשה אחרי נעילת gold/QC/provenance, בלי להסתמך על configs כתחליף לשערים האלה.

@@ -107,7 +107,7 @@ python -m narrative_lens.data.build_telegram_dataset
 
 The historical project's research focus moved from "which architecture wins on a random split" to "does
 the classifier generalize to an unseen author, or does it rely on an author-identity shortcut"
-(see [`EXPERIMENTS.md`](../EXPERIMENTS.md)'s "Research storyline" table and §18–§28). These 3
+(see [`EXPERIMENTS.md`](archive/root-history/EXPERIMENTS.md)'s "Research storyline" table and §18–§28). These 3
 examples illustrate that historical context. They are not a current reproduction
 recommendation and require access to the original inputs:
 
@@ -124,7 +124,7 @@ recommendation and require access to the original inputs:
 
 2. **Unseen-author (LOAO) evaluation** (slow — a full feature-extraction pass over the whole
    corpus is required per held-out author, documented at several hours wall-clock on a CPU-only
-   machine; see [`EXPERIMENTS.md`](../EXPERIMENTS.md) §18 for the original timing note):
+   machine; see [`EXPERIMENTS.md`](archive/root-history/EXPERIMENTS.md) §18 for the original timing note):
    ```bash
    python -m narrative_lens.train --model baseline_fusion --split leave_one_author --held-out-author IDF
    ```
@@ -132,7 +132,7 @@ recommendation and require access to the original inputs:
    `models/`. What it does: trains from scratch with every post by `IDF` held out entirely, then
    reports recall on that author's held-out posts. Expected qualitative outcome: recall well
    below the random-split Zionist F1 reported in `docs/results.md` — the generalization gap
-   documented in [`EXPERIMENTS.md §18`](../EXPERIMENTS.md#18-narrative-classification-leave-one-author-out-loao-generalization-test).
+   documented in [`EXPERIMENTS.md §18`](archive/root-history/EXPERIMENTS.md#18-narrative-classification-leave-one-author-out-loao-generalization-test).
    If you don't want to wait for a fresh training run, the already-computed, frozen numbers for
    this exact command are in `artifacts/experiments/narrative_ablation_loao/` and EXPERIMENTS.md
    §18-§19.
@@ -150,12 +150,12 @@ recommendation and require access to the original inputs:
    qualitative outcome: author-identification accuracy far above the majority-class/chance
    baseline in every narrative — direct evidence that narrative labels partly encode *who wrote
    it*, not just *what it says* (frozen numbers in
-   [`EXPERIMENTS.md §27`](../EXPERIMENTS.md#27-author-signature-diagnostics-does-the-text-itself-identify-its-author-decision-tree)
+   [`EXPERIMENTS.md §27`](archive/root-history/EXPERIMENTS.md#27-author-signature-diagnostics-does-the-text-itself-identify-its-author-decision-tree)
    and `artifacts/experiments/narrative_author_signature_diagnostics/`).
 
 ## Reproducing the experiments in `EXPERIMENTS.md`
 
-Most historical experiments documented in [`EXPERIMENTS.md`](../EXPERIMENTS.md) have code under
+Most historical experiments documented in [`EXPERIMENTS.md`](archive/root-history/EXPERIMENTS.md) have code under
 `experiments/{topic_modeling,feature_ablation,author_generalization}/`.
 These scripts require the same input and split-safety review as the examples above. See
 [`experiments/README.md`](../experiments/README.md) for the full list and what each folder covers.

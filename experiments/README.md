@@ -20,7 +20,7 @@ different-experiments-subfolder sibling import (not covered by the package insta
 `topic_modeling/` - each adds just that one sibling folder to `sys.path`, not all of `src/`.
 
 Full methodology, results, and conclusions for every experiment are documented in
-[`EXPERIMENTS.md`](../EXPERIMENTS.md) at the repo root - this folder only holds the code.
+[`EXPERIMENTS.md`](../docs/archive/root-history/EXPERIMENTS.md) at the repo root - this folder only holds the code.
 
 ## `topic_modeling/`
 

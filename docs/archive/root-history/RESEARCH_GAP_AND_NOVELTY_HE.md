@@ -11,7 +11,7 @@
 
 ## היקף הקריאה ואופן ביסוס הטענות
 
-נקראו התיעוד המקומי [Related Work](docs/style_transfer_related_work_he.md), [הערכת כלים קיימים](docs/existing_style_transfer_tools_evaluation_he.md), דוחות הניסויים והמקורות הראשוניים המקושרים להלן. בוצע חיפוש ממוקד במונחי style obfuscation, counterfactual augmentation, caregiver/author-invariant classification, narrative/framing ו־OOD. זו סקירה ממוקדת, לא systematic review ממצה. “לא נבדק” להלן פירושו שלא הודגם **במאמר הנדון**, ולא טענה שאין עבודה אחרת בעולם. אין להשתמש בהיעדר תוצאת חיפוש כהוכחת ראשוניות.
+נקראו התיעוד המקומי [Related Work](../../style_transfer_related_work_he.md), [הערכת כלים קיימים](../../existing_style_transfer_tools_evaluation_he.md), דוחות הניסויים והמקורות הראשוניים המקושרים להלן. בוצע חיפוש ממוקד במונחי style obfuscation, counterfactual augmentation, caregiver/author-invariant classification, narrative/framing ו־OOD. זו סקירה ממוקדת, לא systematic review ממצה. “לא נבדק” להלן פירושו שלא הודגם **במאמר הנדון**, ולא טענה שאין עבודה אחרת בעולם. אין להשתמש בהיעדר תוצאת חיפוש כהוכחת ראשוניות.
 
 המונחים שונים: style הוא אופן הביטוי; stance היא עמדה כלפי יעד; framing כולל בחירת היבטים, תפקידים, סיבתיות ועוצמה; narrative הוא מבנה פרשני רחב יותר. Left/Right אצלנו הן קטגוריות אידאולוגיות גסות, לא הטקסונומיה הסיפורית העשירה של SemEval. שינוי ניסוח כגון `riots`→`protests` עלול לשנות את האות הרלוונטי לתווית, ולא רק nuisance סגנוני.
 

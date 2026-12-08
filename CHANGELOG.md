@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08
+
+- Simplified repository entry points, archived historical root documents,
+  replaced the experiment index with cohort-specific navigation tables, and
+  added a visual algorithm overview with implementation links.
+
 ## 2026-12-07
 
 - Integrated the oracle/AI-review and Semantic Evidence Followup histories into

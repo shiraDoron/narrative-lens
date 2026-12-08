@@ -24,4 +24,4 @@ python experiments/neutralization/reconcile_labeling_workbook.py --local local/h
 python -m pytest -q tests/test_human_labeling_workbook.py tests/test_semantic_audit_metrics.py tests/test_oracle_and_noise_audit.py
 ```
 
-[Aggregates and input fingerprints](results/workbook_reconciliation.json) · [Manifest](results/workbook_reconciliation.manifest.json)
+[Aggregates and input fingerprints](../../../results/workbook_reconciliation.json) · [Manifest](../../../results/workbook_reconciliation.manifest.json)

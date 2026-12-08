@@ -37,7 +37,7 @@ Both are **pinned** and must never be retrained/overwritten in place:
 ## `models/experiments/`
 
 Disposable, isolated BERTopic/model variants from the experiments documented in
-[`EXPERIMENTS.md`](../EXPERIMENTS.md) - never read by the production pipeline
+[`EXPERIMENTS.md`](../docs/archive/root-history/EXPERIMENTS.md) - never read by the production pipeline
 (`narrative_lens.models.fusion`/`narrative_lens.train`/`narrative_lens.topic_modeling.stance`).
 Safe to delete and regenerate from the corresponding
 `experiments/topic_modeling/*.py` / `experiments/feature_ablation/*.py` /

@@ -32,7 +32,7 @@ python -m narrative_lens.train --model sbert_only --split random
 
 using the existing `models/saved_topic_model` (legacy) topic model as-is - no retraining
 needed. This ranking is not necessarily the same under generalization splits - see below and
-[`EXPERIMENTS.md`](../EXPERIMENTS.md) sections 15-19 for the Leave-One-Author-Out picture.
+[`EXPERIMENTS.md`](archive/root-history/EXPERIMENTS.md) sections 15-19 for the Leave-One-Author-Out picture.
 
 Interpretability for the Hybrid model is intended to come from **ablation studies** (removing
 one feature group at a time and measuring the Macro-F1 drop) rather than learned fusion
@@ -77,7 +77,7 @@ assign `topic_id` before splitting.
 - **`artifacts/experiments/`** - raw per-run confusion matrices, split summaries, logs, and full
   per-experiment result dumps (Leave-One-Author-Out ablation, topic-representation ablation,
   profiler-prototype development).
-- **[`EXPERIMENTS.md`](../EXPERIMENTS.md)** - the full narrative of every experiment: what was
+- **[`EXPERIMENTS.md`](archive/root-history/EXPERIMENTS.md)** - the full narrative of every experiment: what was
   tried, why, and what was concluded.
 
 ## Future work

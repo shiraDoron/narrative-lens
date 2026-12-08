@@ -70,5 +70,5 @@ separate, reproducibly-seeded reference baseline (`models/experiments/soft_v2_ba
 `UMAP(..., random_state=42)`, since BERTopic's own default UMAP has no fixed seed). None of
 these findings have been adopted into the production topic models yet. Full methodology,
 results and conclusions for each (Experiments A/A2/B/B-seed-stability/C/D/D2/E/F) are in
-[`EXPERIMENTS.md`](../EXPERIMENTS.md); code is in
+[`EXPERIMENTS.md`](archive/root-history/EXPERIMENTS.md); code is in
 [`experiments/topic_modeling/`](../experiments/topic_modeling/).

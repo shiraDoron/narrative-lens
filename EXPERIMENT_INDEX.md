@@ -1,127 +1,42 @@
 # Experiment index
 
-This index locates experiment records and their evidence; the
-[research status](FINAL_RESEARCH_STATUS_HE.md) summarizes current findings,
-while [EXPERIMENTS.md](EXPERIMENTS.md) is a chronological historical archive.
-In a discrepancy, compare the dated protocol, manifest and available results;
-do not silently choose a summary over its underlying evidence.
+A navigation table for the two current research directions. Each row names the
+cohort and estimand so similarly named reviews are not mistaken for the same
+study. Use the linked report or manifest for protocol details; use the
+[research status](FINAL_RESEARCH_STATUS_HE.md) for the current overall
+conclusion. The chronological notebook is preserved in the
+[archive](docs/archive/root-history/EXPERIMENTS.md).
 
-## What can be reproduced?
+## Structural Shortcut Bias
 
-| Category | Example and limit |
-| --- | --- |
-| Checked in a clean-input context | [EXP-SEL-SYNTH-001](docs/selective_neutralization.md#synthetic-controls-and-reproduction): synthetic gate and sampling checks; no real corpus or model. Passing them does not reproduce the real-text pilot. |
-| Historical aggregate replay checked | [EXP-LLM-HISTORICAL-DEV-REPLAY-002](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_FRESH_REPLAY_HE.md): five arms matched historical aggregate metrics on eight Dev sources; exact historical representations and individual predictions were not verified. Repeating it requires authorized local inputs and model dependencies. |
-| Code preserved; approved local inputs required | [EXP-ALG-COMBINED-001](docs/algorithm_selection.md): requires the verified, physically separated Train join and manifest. The selective 20-source pilot additionally requires an independent reviewer and paired inputs and has not run. Availability and reproducibility must be checked for each experiment. |
-| Historical documentation only for a safe current run | [EXP-LLM-HISTORICAL-DEV-001](artifacts/experiments/narrative_semantic_decomposition/advanced/LLM_HISTORICAL_DEV.md): its [original loader](artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_checkpoint.py) can read mixed Test data; do not run it while Test is closed. |
+| Experiment / question | Sample and design | Main result | Main limitation | Evidence |
+| --- | --- | --- | --- | --- |
+| `structural-mask-audit-v1` - Do extracted field-presence patterns predict labels or authors? | 96 Train sources; 9 authors; 24 held-author-pair folds | Mask-only narrative AUC .689. Field effects varied: `values` +.067 AUC; authorship probe was weak (14.6% closed-set accuracy). | Association cannot separate narrative, author, topic and extraction causes; author details for the mixed-label author stay local. | [Field audit](results/structural_shortcut/FIELDS_HE.md); [manifest](results/structural_shortcut/structural-mask-audit-v1.manifest.json) |
+| `structural-extractor-stability-v1` - How sensitive is extraction to prompt, model and input changes? | Small paired Train extraction pilot; 4-6 sources per comparison | Reversing field order changed 12/52 cells; alternate names 18/52; alternate NULL instruction 20/52. | Small exploratory panels; zero-shot only (no prompt examples to reorder); model/version changes are partly confounded. | [Extractor report](results/structural_shortcut/EXTRACTOR_HE.md); [manifest](results/structural_shortcut/structural-extractor-stability-v1.manifest.json) |
+| `fixed-template-structure-v1` - Does fixed-template rewriting improve classification? | 96 Train sources; 9 authors; same 24 folds | Mean-fold AUC: Original .652, Few-Shot .649, Soft .711, Ultra .705. | Train-only predictive result; improved AUC does not establish preservation or a causal structural shortcut. | [Matched comparison](results/evaluation_repro/comparison.md); [template report](results/template_structure/REPORT_HE.md) |
+| `structural-neutralization-v1` - Does the new representation suppress recoverable mask information? | Same 96 Train sources and 24 folds | Soft mask AUC .835; field-values-only .551; content+mask .866; Combined content channel .387. | Mask accessibility and narrative classification are different outcomes; an explicit mask channel remains perfectly recoverable by design. | [Neutralization report](results/structural_shortcut/NEUTRALIZATION_HE.md); [manifest](results/structural_shortcut/structural-neutralization-v1.manifest.json) |
+| `structural-preservation-v1` - What narrative damage appears in fixed-template outputs? | AI review of 16 Soft/Ultra rewrites from 8 sources | Reviews found omissions and meaning/attribution/stance changes across reviewed variants. | AI review, small sample; not human adjudication and not a causal explanation of classification gains. | [Preservation report](results/structural_shortcut/PRESERVATION_HE.md); [manifest](results/structural_shortcut/structural-preservation-v1.manifest.json) |
+| `EXP-LBL-WORKBOOK-003` - Do field-value labels and preservation pairs agree with prior AI review? | 106 narrative labels; 40 Original/Few-Shot pairs; 94 evidence spans | Reconciliation and disagreement summaries were recorded. | AI labels are not human verification; source-level workbook is not distributed. | [Workbook reconciliation](docs/archive/root-history/MODEL2_WORKBOOK_RECONCILIATION.md) |
 
-These are examples, not a complete reproducibility classification of the
-registry. See [running status](docs/running.md#execution-status) and
-[reproduction limits](docs/reproducibility.md).
+## Unseen-author generalization and narrative evidence
 
-## Selective neutralization
+| Experiment / question | Sample and design | Main result | Main limitation | Evidence |
+| --- | --- | --- | --- | --- |
+| `EXP-BLIND-ROLES-020` - Can paired AI role reviews identify Signal/Carrier spans? (blind-ID cohort) | Two reviews of 20 Train originals; only 5 overlap the canonical sample | Signal span Jaccard .506; Carrier .447; status known for all 20. | Exploratory blind-ID sample, not the frozen source-ID pilot; spans differ and no human gold. | [Protocol and aggregate](docs/selective_neutralization.md#blind-role-agreement-exp-blind-roles-020); [aggregate JSON](results/selective_neutralization/EXP-BLIND-ROLES-020.json) |
+| `EXP-ROLE-PILOT-CANONICAL-001` - Does the frozen canonical-ID role pilot support expansion? | Two AI reviews of the same 20 source-ID-selected Train texts | Signal/Carrier status agreed 20/20, but span Jaccard was .118/.154; Unknown coverage differed. | Separate cohort from the blind-ID review above; low span overlap blocks expansion and role-guided modeling. | [Pilot report](docs/selective_neutralization.md#canonical-blind-role-pilot-exp-role-pilot-canonical-001); [aggregate JSON](results/selective_neutralization/EXP-ROLE-PILOT-CANONICAL-001.json) |
+| `EXP-RECOVERED-BASELINES-001` - Does V3 improve unseen-author baselines? | 96 Train sources; 9 authors; nested 24 held-author-pair folds | Fixed Template Soft AUC .711 vs Original .652; V3 did not show consistent improvement. | Small author count, label composition and fold dependence constrain inference. | [Recovered baselines](docs/selective_neutralization.md#recovered-train-baselines-exp-recovered-baselines-001); [comparison](results/evaluation_repro/comparison.md) |
+| `EXP-RECOVERED-ADAPTIVE-AUTHOR-001` - Can an inference-time gate choose when V3 helps an unseen author? | Same 96 Train sources; nested 24 folds; gate sees model probabilities/margins only | Macro-F1 .492 vs .480 Original, but pooled AUC .495 vs .499 and predicted gain correlated -0.295 with realized gain. | Exploratory small-sample policy; no reliable adaptive benefit established. | [Adaptive-policy report](docs/selective_neutralization.md#adaptive-choice-for-an-unseen-author-exp-recovered-adaptive-author-001); [aggregate](results/algorithm_selection/EXP-RECOVERED-ADAPTIVE-AUTHOR-001.json) |
+| `EXP-ALG-COMBINED-001` - Does Combined add value over existing representations? | Same 96 Train sources and folds; nested parameter selection on Train | Combined mean-fold AUC .683 vs .711 Soft; mask recovery from content fell, but mask channel was selected in 22/24 folds. | No consistent classification gain; structural signal was separated, not removed. | [Method selection](results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md); [aggregate](results/algorithm_selection/) |
+| `EXP-LLM-COMBINED-001` - Does Combined help a local LLM? | 8 Train sources in one held-author fold; local Qwen 2.5 0.5B | Combined did not outperform Original; each arm received distinct inputs. | Tiny pilot and small model; not a stable ranking or a feature-weighting equivalent. | [Method selection and LLM pilot](results/algorithm_selection/FINAL_METHOD_SELECTION_HE.md) |
+| `EXP-SEL-SYNTH-001` - Can selective neutralization preserve narrative while editing? | Synthetic controls; separate 20-source AI role pilot | Synthetic gates passed; real-text edit and Signal/Carrier classification experiment was not run. | Synthetic success does not establish real-text efficacy; evidence annotations are incomplete and AI-generated. | [Protocol and status](docs/selective_neutralization.md); [synthetic controls](results/selective_neutralization/EXP-SEL-SYNTH-001.json) |
 
-`EXP-SEL-SYNTH-001` records the synthetic gate and sampling controls.
-`EXP-CTX-SYNTH-001` is a synthetic-only contextual-weighting and ablation
-check; its [aggregate](results/selective_neutralization/EXP-CTX-SYNTH-001.json)
-does not establish real-text preservation or classification performance.
-`EXP-CTX-TRAIN-001` is a prepared nested classification comparison, not run;
-its [protocol and prerequisites](docs/selective_neutralization.md#prepared-real-train-comparison-exp-ctx-train-001)
-include verified Train inputs and blind evidence. A recovered Train conversion
-is available locally, but complete blind evidence is not. Its author probe is
-closed-set; it does not measure semantic preservation.
-`EXP-SIGNAL-TRAIN-001` is a prepared, unrun comparison of noise reduction,
-signal enhancement and carrier constraints; see its
-[protocol](docs/selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001).
-`EXP-BLIND-ROLES-020` compares
-[two AI role reviews](docs/selective_neutralization.md#blind-role-agreement-exp-blind-roles-020)
-on 20 matched Train sources; its blind-ID sample differs from the frozen
-canonical-ID pilot and does not establish human validation.
-`EXP-ROLE-PILOT-CANONICAL-001` compares two AI reviews on the frozen
-[author-balanced source-ID sample](docs/selective_neutralization.md#canonical-blind-role-pilot-exp-role-pilot-canonical-001).
-Status agreement was high, but span overlap was low and Unknown coverage
-differed; expansion and role-guided classification remain deferred.
-`EXP-RECOVERED-NOISE-DIAGNOSTICS-001` reports
-[fixed-strength V3 Train diagnostics](docs/selective_neutralization.md#recovered-train-noise-diagnostics-exp-recovered-noise-diagnostics-001);
-these are not evidence-gated Contextual or Signal results.
-`EXP-RECOVERED-BASELINES-001` reports the
-[nested Train baseline comparison](docs/selective_neutralization.md#recovered-train-baselines-exp-recovered-baselines-001).
-`EXP-RECOVERED-ADAPTIVE-AUTHOR-001` reports a nested LPAO policy pilot that
-chooses between Original and fixed V3 from inference-time probabilities. The
-gate's predicted gains were negatively associated with realized gains; this
-small sample does not support an adaptive rule.
-`EXP-SEL-TRAIN-020` has a completed 20-source AI role annotation pilot, but
-the low span agreement blocks expansion to 96 and the `run_signal` comparison.
-The runner also needs complete 12-facet narrative evidence. The
-[protocol](docs/selective_neutralization.md) defines the review requirements,
-arms, metrics and success gate. AI review does not establish preservation.
+## Reading metrics and reproducibility
 
-## Registry and interpretation
-
-The [experiment registry](experiments/registry.csv) and
-the [metrics registry](results/metrics_registry.csv) index research records
-and aggregate measurements.
-Many records describe directories or notebooks rather than verified individual
-runs; unknown metadata and potentially overlapping historical IDs are retained.
-A code or local-only path does not prove that a run is reproducible. See
-[limitations](docs/known_limitations.md) and [reproduction](docs/reproducibility.md).
-
-The [workbook reconciliation](MODEL2_WORKBOOK_RECONCILIATION.md) compared 106 AI
-labels and 40 Original/Few-Shot pairs. A later
-[Fixed Template review](artifacts/experiments/narrative_semantic_decomposition/advanced/FIXED_TEMPLATE_REVIEW.md)
-reviewed 16 Soft/Ultra renderings from eight sources. Neither is human
-adjudication or establishes extractor bias. The five-arm historical LLM replay
-matched aggregate metrics, but historical representation and per-source
-prediction equality remain unverified. Its
-[historical loader](artifacts/experiments/narrative_semantic_decomposition/advanced/llm_historical_checkpoint.py)
-can read mixed Test inputs and must not be used while Test is closed.
-
-The historical `train-paired75-local` automatic joint preservation/style
-check passed 39/75 Style and 6/75 Paraphrase examples. Split attribution was
-not independently reverified; these are neither human validation nor
-classification results.
-
-The registry combines numbered lab-notebook sections, tracked experiment directories, and identifiable aggregate artifacts from
-integration d03914b and the model branches at ce50eeb and e582453. A directory
-entry identifies an archive, which may contain multiple runs. Only explicitly
-audited entries have run-level metadata. Unknown fields and unverified artifacts
-are retained as such. See the original [lab notebook](EXPERIMENTS.md).
-
-| Comparison set | Cohort and estimand | Appropriate comparison |
-| --- | --- | --- |
-| Current matched cohort | 96 Train texts, nine authors, 24 eligible author pairs | Compare identical held-out source/fold predictions. Separate fixed arms from nested choices. |
-| Integrated V3 | Same Train cohort and nested folds, plus historical Development | Match Train family settings; keep historical Development in its own panel. |
-| Earlier semantic and noise experiments | Train LOAO and historical Development | Descriptive historical context; different held-out units and tuning. |
-| Style pilots and rewriting QC | Historical controlled subsets or paired preservation tasks | Compare within the recorded pilot; no substitution for LPAO. |
-| Early topic, entity and author generalization experiments | Earlier corpus/model and varied splits | Use the archived notebooks and reports for each protocol. |
-| External candidate and blind-audit work | Proposed labels, model agreement and occasional human review are distinct | Keep audit agreement separate from classification evidence. |
-
-- [Methodology](docs/methodology.md)
-- [Reproducibility](docs/reproducibility.md)
-- [Dataset versions](docs/dataset_versions.md)
-- [Model versions](docs/model_versions.md)
-- [Timeline](docs/research_timeline.md)
-
-- [Matched LPAO results](results/evaluation_repro/comparison.md)
-- [Hebrew research report](results/evaluation_repro/REPORT_HE.md)
-- [Metric registry](results/metrics_registry.csv)
-
-## Fixed Template follow-up
-
-The experiment fixed-template-structure-v1 has a separate [report](results/template_structure/REPORT_HE.md),
-[aggregate metrics](results/template_structure/aggregate.json) and [manifest](results/template_structure/manifest_and_audit.json).
-Only the 96 matched Train sources and the 24 existing author-pair folds are used.
-The configuration and checksums are available for [reproduction](docs/template_structure.md).
-
-## Structural Shortcut Bias follow-up
-
-| Experiment ID | Result | Manifest |
-| --- | --- | --- |
-| structural-mask-audit-v1 | [Field and author audit](results/structural_shortcut/FIELDS_HE.md) | [Manifest](results/structural_shortcut/structural-mask-audit-v1.manifest.json) |
-| structural-preservation-v1 | [Preservation and annotation export](results/structural_shortcut/PRESERVATION_HE.md) | [Manifest](results/structural_shortcut/structural-preservation-v1.manifest.json) |
-
-| structural-neutralization-v1 | [Classification and mask recovery](results/structural_shortcut/NEUTRALIZATION_HE.md) | [Manifest](results/structural_shortcut/structural-neutralization-v1.manifest.json) |
-
-| structural-extractor-stability-v1 | [Paired extractor pilot](results/structural_shortcut/EXTRACTOR_HE.md) | [Manifest](results/structural_shortcut/structural-extractor-stability-v1.manifest.json) |
-
-See the [reproduction instructions](docs/structural_shortcut.md).
+Do not compare pooled source AUC, mean-fold AUC, LOAO, LPAO, Train and
+Development as if they were the same estimand. The [metrics registry](results/metrics_registry.csv)
+and [experiment registry](experiments/registry.csv) preserve recorded values
+and IDs; some historical entries identify an archive or directory rather than
+a verified individual run. Unknown metadata is left unknown. Code or an
+aggregate alone does not prove a run can be reproduced. See
+[reproduction limits](docs/reproducibility.md), [known limitations](docs/known_limitations.md),
+and [running instructions](docs/running.md).
