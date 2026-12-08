@@ -286,7 +286,8 @@ review proves correctness or human-verified preservation.
 Each source has explicit uncertain spans; they and the private annotations
 remain local. The 12-facet evidence required by the existing formula runners
 is not complete, and those runners require the full verified 96-source join.
-No signal/carrier or Contextual classification experiment has been run.
+The full Signal/Carrier and Contextual classification experiments have not
+been run; the narrower exploratory partial-Signal diagnostic is described below.
 Author-disjoint classification on this 20-source cohort must not be reported
 as a 96-source result or represented as passing the unrelated text-edit gate.
 
@@ -294,9 +295,14 @@ The comparison command and its required metadata are listed for the canonical
 source-ID cohort below. Review metadata declares independence and blinding;
 the program can verify hashes and spans, but cannot prove those declarations.
 
-### Canonical blind role pilot: EXP-ROLE-PILOT-CANONICAL-001
+### Blind-ID role pilot: EXP-ROLE-PILOT-CANONICAL-001
 
-The 20-source sample selected by the frozen source-ID protocol was annotated
+**Cohort correction:** despite the historical experiment ID, this comparison
+used blind-ID sampling, not the frozen source-ID sample. It overlaps that
+sample in only 5 of 20 sources. The original aggregate figures below remain
+unchanged; they do not establish agreement on the canonical sample.
+
+The 20-source blind-ID sample was annotated
 by two declared independent AI reviewers, each shown only blind IDs and
 Original text. The complete local pilot includes exact spans, rationales and
 confidence; the runner-shaped role JSON has 20 rows, while the full Train
@@ -314,12 +320,109 @@ classifier predictions.
 
 Status agreement does not establish semantic correctness. The low Signal and
 Carrier span overlap and different Unknown coverage mean this pilot is not
-stable enough to expand to 96 or to drive a classification experiment. No
+stable enough to expand to 96 or to support a full evidence-guided comparison. No
 unmarked text is treated as negative. The aggregate is
 [recorded here](../results/selective_neutralization/EXP-ROLE-PILOT-CANONICAL-001.json);
 private annotations remain under `local/recovered/20261208/frozen_inputs/`.
-This canonical-ID cohort is separate from the previously recorded blind-ID
-cohort `EXP-BLIND-ROLES-020`.
+This is the same blind-ID-selected cohort as `EXP-BLIND-ROLES-020`, but with
+a different review comparison.
+
+### Conservative partial-evidence signal pilot: EXP-PARTIAL-SIGNAL-020
+
+**Protocol fixed before classification results.** After verifying a cohort
+mismatch, this representation-level diagnostic uses the canonical 20-source
+Train sample and its one available blind AI review. It is a new exploratory
+protocol, not completion of the frozen selective-*editing* pilot. That pilot's
+gate is unchanged; this diagnostic cannot pass it or authorize expansion.
+No Test or Development inputs are read.
+
+Noise scores are fit-derived statistical suspicions; neither a Noise span nor
+absence of a Signal mark establishes noise. The mathematical formula does
+not require 12 semantic facets. The existing runner's conservative
+`protected_evidence` implementation does: if any facet is unknown or missing,
+it protects the entire source. Its Signal branch also abstains on the entire
+source in this case. This is a safety policy of that implementation, not a
+mathematical necessity. For this pilot, keep `P=1` for every feature, so
+`N=d*mean(c)*(1-P)=0`: noise-only and Contextual are exactly Original. We do
+not infer that the statistical suspicion itself is zero.
+
+Only positively marked Signal can be enhanced; everything else is unknown,
+not negative. For each source and TF-IDF unigram/bigram, mark `Q=1` only if
+**every occurrence** of that feature is wholly contained in a Signal span
+and no part overlaps an explicit Unknown span. Otherwise `Q=unknown` and
+its final weight is exactly 1. Check exact original offsets. Reject tokenizers
+or transformations that cannot preserve those offsets. The source text is
+never edited. This deliberately conservative feature mapping is not proof
+that a marked Signal is correct or that all relevant evidence is found.
+
+Use the existing bounded `W=1-alpha*N+beta*Q`, with `alpha=0` because `N=0`;
+select `beta` from `{0, 0.5, 1}` in inner author-disjoint folds using pooled
+Macro-F1, lower Brier, then lower beta. Fit vocabulary, IDF and classifier in
+each inner fit; evaluate once per outer LPAO fold on the same authors and
+sources for the available reviewer. Report source-averaged Macro-F1, balanced accuracy
+and pooled AUC separately from mean within-fold AUC, paired fixed/broken counts,
+selected strengths and the fraction of present features changed. Reviewer
+sensitivity is not estimable for this cohort: the other review covers only
+five of these sources. The single review is AI, not human reference.
+
+Combined equals Signal here because no feature can be attenuated. The
+Carrier floor `max(1,W)` has no effect because all weights are already at
+least 1, but unknown Carrier may trigger abstention from enhancement in the
+existing weighting function. A Carrier arm is not executed, so its causal
+contribution and carrier preservation are unmeasurable. A random control limited to known eligible Signal features
+permutes identical positive weights, hence is exactly Signal and is marked
+degenerate rather than an independent comparison. No claim is made about
+noise reduction, a new shortcut, preservation or improvement over random.
+Post-weight L2 renormalization would also change unknown features, so it is
+not included in this conservative protocol; the existing fixed-V3
+normalization diagnostic is separate. Report held probability changes before
+and after refitting and effective coefficient changes as descriptive checks,
+not causal proof. A separate two-fold closed-set author probe uses beta 0.5,
+independently of outer choices; it does not measure unseen-author
+generalization and cannot isolate style from content. Missing or invalid
+role anchors must stop the run.
+
+The runner checks a pre-run fingerprint of the private AI review and its
+binding to the canonical packet. The fingerprint is kept locally.
+
+| Arm | Macro-F1 | Mean within-fold AUC | Pooled AUC | Balanced accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Original (also Contextual and Noise-only under full protection) | 0.373 | 0.427 | 0.394 | 0.419 |
+| Signal (also Combined under full protection) | 0.375 | 0.389 | 0.374 | 0.384 |
+
+These are exploratory results for 20 sources and 24 overlapping author-pair
+folds, not 96-source or held-out Test results. Strengths 0, 0.5 and 1 were
+selected in 10, 7 and 7 outer folds, respectively. Signal corrected one
+pooled source classification and introduced two errors. Among held
+source-fold occurrences, 57.5% received some enhancement; 47.9% of present
+document-feature entries were enhanced. The small Macro-F1 increase does not
+establish an improvement: both AUC estimands and balanced accuracy decreased.
+
+At fixed beta 0.5, closed-set author accuracy was 0.15 for Original and 0.10
+for Signal. With the selected strengths, the mean absolute held probability
+change was 0.0119 without refitting and 0.0175 after refitting; the mean
+relative effective-coefficient L2 difference was 0.326. These descriptive
+checks do not establish stylistic invariance, narrative preservation, or
+whether refitting compensated for the weights. No independent review of
+false enhancement or carrier preservation was available.
+
+To reproduce with approved local inputs and a fresh output path:
+
+```powershell
+$env:PYTHONPATH = ".;src"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+$review = "local\recovered\20261208\frozen_inputs\train_blind_roles\model2_pilot_anchored.json"
+$reviewHash = (Get-FileHash -Algorithm SHA256 $review).Hash.ToLowerInvariant()
+python -m experiments.algorithm_selection.run_partial_signal_pilot --train local\recovered\20261208\converted\train_only.csv --manifest local\recovered\20261208\converted\train_only.manifest.json --blind-dir local\recovered\20261208\frozen_inputs\train_blind_roles --review-sha256 $reviewHash --out local\recovered\20261208\partial_signal_replay.json
+```
+
+Compare the review fingerprint with the one recorded privately at the
+original run; recomputing it alone does not establish historical identity.
+The original aggregate used Python 3.11.9, NumPy 2.2.5, SciPy 1.17.1 and
+scikit-learn 1.9.0. Inputs, annotations and source-level predictions are not
+published.
 
 Recompute the aggregate comparison from the local blind packet and reviews
 using a fresh output path:

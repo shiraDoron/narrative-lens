@@ -1,8 +1,8 @@
 {
   "experiment_id": "EXP-ROLE-PILOT-CANONICAL-001",
-  "scope": "20-source author-balanced canonical-ID Train-only AI role annotation pilot",
+  "scope": "20-source author-balanced blind-ID Train-only AI role annotation pilot; only 5 overlap the frozen canonical-ID sample",
   "review_type": "two declared independent AI annotations; not human validation",
-  "sampling_protocol": "experiments/selective_neutralization/sampling.py; source IDs selected by the frozen author-balanced round-robin hash protocol; blind IDs only shown to annotators",
+  "sampling_protocol": "experiments/selective_neutralization/sampling.py applied to blind IDs rather than source IDs; blind IDs only shown to annotators",
   "train_sha256": "e3102b9c73d9af25b974f45f15ae8132cdc822f2ca03cd7530d45710230cad4b",
   "source_count": 20,
   "author_groups": 9,
@@ -97,6 +97,7 @@
     "positive_span_micro_jaccard": 0.20569620253164558
   },
   "limitations": [
+    "Despite the historical experiment ID, this is the blind-ID cohort, not the frozen canonical-ID pilot; only 5 sources overlap.",
     "AI-only annotation; there is no human adjudication or gold reference.",
     "Signal and Carrier span Jaccard is low; status agreement only says both reviewers found the roles present.",
     "The annotators differ on Unknown span coverage; unmarked text is not negative evidence.",
