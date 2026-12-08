@@ -772,6 +772,26 @@ Consequently no claim can yet be made about the relative classification
 benefits, a new shortcut, annotation-error sensitivity or Carrier preservation.
 The role-agreement study above is not a classification experiment.
 
+**Input verification.** The recovered Train join contains 96 verified sources.
+Source IDs were independently selected using the frozen source-ID sampling
+function; all 20 canonical packet texts and all 96 blind-packet texts were
+matched exactly to the verified join. Review-to-packet and first facet-bundle
+checksums matched. These checks do not prove reviewer independence or semantic
+correctness.
+
+The available 12-facet AI reviews and Signal/Carrier roles cover the canonical
+20, not the remaining 76 sources. In the first facet review, 10 of the 20
+sources contain an unknown facet and are fully protected by the existing
+runner; for the other 10, at least one Signal span is not contained in a
+protected facet span, so the role loader rejects it. In the second facet
+review, 8 sources contain an unknown facet and all remaining 12 have at least
+one unsupported Signal span. The second review uses a different span field
+name; any conversion must preserve the exact anchors and unknown assessments.
+Do not broaden evidence, change unknown to absent, or drop protection to make
+the join pass. Reconcile the roles and facet evidence against the originals
+and complete the remaining source-aligned reviews before the 96-source run.
+Both reviews are AI, and the first facet reviewer saw prior role annotations.
+
 **Noise** is the existing `N_ij` above: a fit-derived combination of author
 association, rewrite sensitivity, instability, error contribution and mask
 association, multiplied by `d_j(1-P_ij)`. **Signal**, denoted `Q_ij` to
@@ -855,7 +875,8 @@ control, not a random text edit. If no eligible change exists the control is
 degenerate and must not be interpreted as a meaningful neutralization.
 
 Report Macro-F1, balanced accuracy, pooled-source AUC, mean within-fold AUC,
-and fixed/broken source counts against Original, using source-averaged
+Brier score, five-equal-width-bin expected calibration error (ECE) and
+fixed/broken source counts against Original, using source-averaged
 probabilities for pooled metrics and paired counts. Report the counts of
 selected parameters and the magnitude and prevalence of changes. A
 content-only mask probe predicts the field mask from held-author
@@ -869,6 +890,25 @@ sample-weighted held grand mean. Within-author dispersion is the unweighted
 mean of each author's average squared distance from its held centroid; it is
 unavailable unless every held author has at least two texts. Both quantities
 mix style, topic and narrative and are not pure style measures.
+
+Brier score combines calibration and discrimination, while ECE summarizes
+bin-level calibration and may be unstable on small samples. Neither measures
+narrative preservation.
+
+The runner reports counts of attenuated, enhanced and unchanged **present
+feature occurrences** on held source-folds; overlapping folds can count the
+same source more than once. For the selected Carrier arm it also counts
+features whose unconstrained weight was below one and was raised by the
+Carrier floor, plus all changed factors. Its probability comparison refits
+with and without Carrier at the same selected parameters, so it describes
+the constraint at those parameters rather than a separately nested comparison.
+
+The L2 diagnostic compares `||x*w-x||` with
+`||normalize(x*w)-normalize(x)||` on held representations. It does not
+retrain or change the experiment's primary, unnormalized-after-weighting
+arms. Mean probability shifts with and without refitting and relative
+effective-coefficient differences are descriptive checks for adaptation, not
+proof that the classifier compensated or used the intended narrative.
 
 The runner also reports post-selection **representation sensitivity**
 separately for marking all previously marked signal as absent, promoting all

@@ -9,7 +9,7 @@ from experiments.algorithm_selection.run_contextual import TRAIN_SHA256
 from experiments.algorithm_selection.run_nested import Source
 from experiments.algorithm_selection.run_signal import (
     _partition_predictions, author_probe, evaluate, load_blind_evidence, load_reference, load_roles,
-    matched_random_weights, reference_totals, role_matrices, select,
+    matched_random_weights, reference_totals, representation_diagnostics, role_matrices, select,
 )
 from neutralization.data.loader import Pair
 from neutralization.semantic_protection.selective import Evidence, EvidenceStatus, Facet, Span
@@ -121,6 +121,18 @@ def test_random_control_matches_positive_and_negative_changes_without_touching_c
         matched_random_weights(np.array([[1.1, 1., 1., 1., 1., 1.]]), importance, x, carrier, 7)
 
 
+def test_representation_diagnostics_count_changes_and_l2_cancellation() -> None:
+    original = np.array([[0.6, 0.8, 0.0], [1.0, 0.0, 0.0]])
+    factors = np.array([[2.0, 2.0, 0.5], [0.5, 1.5, 1.0]])
+    result = representation_diagnostics(original, factors)
+    assert result["enhanced_features"] == 2
+    assert result["attenuated_features"] == 1
+    assert result["unchanged_features"] == 0
+    assert result["raw_distance_sum"] == pytest.approx(1.5)
+    assert result["normalized_distance_sum"] == pytest.approx(0.0)
+    assert result["normalization_reduced_distance_sources"] == 2
+
+
 def test_new_arms_never_use_held_labels() -> None:
     sources, evidence, roles = fixtures()
     fit, held = sources[:8], sources[8:]
@@ -145,6 +157,13 @@ def test_new_arms_never_use_held_labels() -> None:
     assert "Fixed Template Soft" in first
     assert diagnostics["signal@balanced:0.0:0.5"]["signal_omission_change"] > 0
     assert diagnostics["carrier@balanced:0.5:0.5"]["carrier_omission_change"] > 0
+    carrier = diagnostics["carrier@balanced:0.5:0.5"]
+    assert carrier["carrier_floor_protected_features"] > 0
+    assert carrier["carrier_changed_features"] >= carrier["carrier_floor_protected_features"]
+    assert carrier["carrier_probability_shift"] >= 0
+    unchanged = diagnostics["carrier@balanced:0.0:0.0"]
+    assert unchanged["attenuated_features"] == unchanged["enhanced_features"] == 0
+    assert unchanged["carrier_floor_protected_features"] == 0
     for name in first:
         np.testing.assert_allclose(first[name], second[name])
     with pytest.raises(ValueError, match="author-disjoint"):
@@ -187,10 +206,23 @@ def test_evaluation_publishes_only_aggregate_results(monkeypatch) -> None:
     def fake(fit, held, evidence, roles, probes, requested, diagnostics, *,
              reference=None, reference_features=None):
         assert {s.pair.author for s in fit}.isdisjoint(s.pair.author for s in held)
-        p = np.array([0.6 if s.pair.label == "Right-wing" else 0.4 for s in held])
+        p = np.array([0.75 if s.pair.label == "Right-wing" else 0.25 for s in held])
         base = np.stack([s.mask for s in held])
         for key in requested:
             probes[key] = (np.stack([s.mask for s in fit]), base)
+            if key != "Original":
+                n = len(held)
+                diagnostics[key] = {
+                    "active": 2 * n, "increase": 0, "decrease": n,
+                    "sources": n, "changed": n, "signal_unknown_sources": 0,
+                    "carrier_unknown_sources": 0, "attenuated_features": n,
+                    "enhanced_features": 0, "unchanged_features": n,
+                    "raw_distance_sum": n, "normalized_distance_sum": n / 2,
+                    "normalization_reduced_distance_sources": n,
+                    "probability_shift_no_refit": 0, "probability_shift_after_refit": 0,
+                    "carrier_floor_protected_features": n, "carrier_changed_features": n,
+                    "carrier_probability_shift": 0,
+                }
         if reference is not None:
             signal = np.tile([1., 0.], (len(held), 1))
             noise = np.tile([0., 1.], (len(held), 1))
@@ -204,6 +236,10 @@ def test_evaluation_publishes_only_aggregate_results(monkeypatch) -> None:
     assert result["metrics"]["combined"]["n"] == len(sources)
     assert result["mask_recovery"]["combined"]["fields_with_auc"] == 2
     assert result["metrics"]["combined"]["fixed"] == 0
+    assert result["metrics"]["combined"]["ece_5_bins"] == pytest.approx(0.25)
+    assert result["metrics"]["combined"]["attenuated_present_features"] > 0
+    assert result["metrics"]["carrier"]["carrier_floor_protected_present_features"] > 0
+    assert result["metrics"]["carrier"]["mean_l2_normalized_representation_distance"] == 0.5
     assert sources[0].pair.original not in json.dumps(result)
     assert sources[0].pair.author not in json.dumps(result)
     with_reference = evaluate(sources, evidence, roles, reference=roles)

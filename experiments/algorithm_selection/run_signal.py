@@ -18,6 +18,7 @@ import scipy
 import sklearn
 from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import normalize
 
 from experiments.algorithm_selection.run_contextual import (
     SEED, STRENGTHS, TRAIN_SHA256, _source_folds, load_evidence,
@@ -26,6 +27,7 @@ from experiments.algorithm_selection.run_contextual import (
 from experiments.algorithm_selection.run_nested import (
     Source, _author_classifier, _mask_predictions, _text_set, _vectorize, digest,
 )
+from experiments.algorithm_selection.run_representation_policy import _ece
 from neutralization.evaluation.metrics import classification_metrics, fixed_broken
 from neutralization.models.linear import fit_lr, p_right
 from neutralization.noise_detection.contextual_noise import (
@@ -191,6 +193,26 @@ def _component_weights(component: str) -> dict[str, float]:
     return {name: float(name == component) for name in COMPONENTS}
 
 
+def representation_diagnostics(original: np.ndarray, factor: np.ndarray) -> dict[str, float]:
+    """Count changes to present features and compare L2 distances before and after normalization."""
+    if original.ndim != 2 or original.shape != factor.shape:
+        raise ValueError("Original representation and factors must be aligned matrices")
+    if not np.isfinite(original).all() or not np.isfinite(factor).all():
+        raise ValueError("Representation and factors must be finite")
+    present = original != 0
+    weighted = original * factor
+    raw_distance = np.linalg.norm(weighted - original, axis=1)
+    normalized_distance = np.linalg.norm(normalize(weighted) - normalize(original), axis=1)
+    return {
+        "attenuated_features": float((present & (factor < 1)).sum()),
+        "enhanced_features": float((present & (factor > 1)).sum()),
+        "unchanged_features": float((present & (factor == 1)).sum()),
+        "raw_distance_sum": float(raw_distance.sum()),
+        "normalized_distance_sum": float(normalized_distance.sum()),
+        "normalization_reduced_distance_sources": float((normalized_distance < raw_distance).sum()),
+    }
+
+
 def _partition_predictions(
     fit: list[Source], held: list[Source], annotations: Annotations, roles: Roles,
     probes: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
@@ -234,6 +256,7 @@ def _partition_predictions(
     predictions["Fixed Template Soft"] = p_right(fit_lr(soft_train, state.y, seed=SEED), soft_held, state.prior)
     if probes is not None and requested_probes is not None and "Original" in requested_probes:
         probes["Original"] = (state.X, held_x)
+    baseline_model = fit_lr(state.X, state.y, seed=SEED) if diagnostics is not None else None
     for candidate in candidate_grid():
         weights = _component_weights(candidate.component)
         noise_train = contextual_noise(components, state.reliability, importance_train, weights)
@@ -258,10 +281,11 @@ def _partition_predictions(
         ]
         for name, factor_fit, factor_held in variants:
             x_fit, x_held = state.X * factor_fit, held_x * factor_held
-            predictions[name] = p_right(fit_lr(x_fit, state.y, seed=SEED), x_held, state.prior)
+            model = fit_lr(x_fit, state.y, seed=SEED)
+            predictions[name] = p_right(model, x_held, state.prior)
             if probes is not None and requested_probes is not None and name in requested_probes:
                 probes[name] = (x_fit, x_held)
-            if diagnostics is not None:
+            if diagnostics is not None and (requested_probes is None or name in requested_probes):
                 delta = (factor_held - 1.0) * (held_x != 0)
                 diagnostics[name] = {"active": float((held_x != 0).sum()),
                                      "increase": float(np.maximum(delta, 0).sum()),
@@ -270,6 +294,23 @@ def _partition_predictions(
                                      "changed": float(np.any(delta != 0, axis=1).sum()),
                                      "signal_unknown_sources": float(np.isnan(signal_held).all(axis=1).sum()),
                                      "carrier_unknown_sources": float(np.isnan(carrier_held).all(axis=1).sum())}
+                diagnostics[name].update(representation_diagnostics(held_x, factor_held))
+                baseline_probabilities = p_right(baseline_model, held_x, state.prior)
+                diagnostics[name]["probability_shift_no_refit"] = float(np.abs(
+                    p_right(baseline_model, x_held, state.prior) - baseline_probabilities
+                ).sum())
+                diagnostics[name]["probability_shift_after_refit"] = float(
+                    np.abs(predictions[name] - baseline_probabilities).sum()
+                )
+                if baseline_model is not None and model is not None:
+                    baseline_coefficient = baseline_model.coef_[0]
+                    baseline_norm = float(np.linalg.norm(baseline_coefficient))
+                    if baseline_norm > 0:
+                        difference = np.linalg.norm(
+                            factor_held * model.coef_[0] - baseline_coefficient, axis=1
+                        ) / baseline_norm
+                        diagnostics[name]["relative_coefficient_difference_sum"] = float(difference.sum())
+                        diagnostics[name]["relative_coefficient_difference_sources"] = float(len(held))
                 if name == candidate.name and candidate.family in ("signal", "combined", "carrier"):
                     known = ~np.isnan(signal_held)
                     no_signal = np.where(known, 0.0, np.nan)
@@ -290,6 +331,24 @@ def _partition_predictions(
                         (np.abs(held_factor - broad_signal_factor) * active).sum()
                     )
                     if carrier:
+                        no_carrier_fit = signal_noise_weights(
+                            noise_train, signal_train, candidate.alpha, candidate.beta
+                        )
+                        no_carrier_held = signal_noise_weights(
+                            noise_held, signal_held, candidate.alpha, candidate.beta
+                        )
+                        floor_changed = active & (carrier_held == 1) & (no_carrier_held < 1) & (held_factor > no_carrier_held)
+                        diagnostics[name]["carrier_floor_protected_features"] = float(floor_changed.sum())
+                        diagnostics[name]["carrier_changed_features"] = float(
+                            (active & (held_factor != no_carrier_held)).sum()
+                        )
+                        no_carrier_model = fit_lr(state.X * no_carrier_fit, state.y, seed=SEED)
+                        no_carrier_probabilities = p_right(
+                            no_carrier_model, held_x * no_carrier_held, state.prior
+                        )
+                        diagnostics[name]["carrier_probability_shift"] = float(
+                            np.abs(predictions[name] - no_carrier_probabilities).sum()
+                        )
                         omitted_carrier = np.where(np.isnan(carrier_held), np.nan, 0.0)
                         carrier_factor = signal_noise_weights(
                             noise_held, signal_held, candidate.alpha, candidate.beta, omitted_carrier
@@ -469,6 +528,7 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
     metrics = {}
     for family, probability in average.items():
         metrics[family] = classification_metrics(y, probability)
+        metrics[family]["ece_5_bins"] = _ece(y, probability)
         metrics[family]["mean_fold_auc"] = float(np.mean(fold_auc[family]))
         metrics[family].update(fixed_broken(y, probability, average["Original"]))
         if family in totals:
@@ -479,7 +539,27 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
                 "changed_source_fold_fraction": d["changed"] / d["sources"],
                 "signal_unknown_source_fold_fraction": d["signal_unknown_sources"] / d["sources"],
                 "carrier_unknown_source_fold_fraction": d["carrier_unknown_sources"] / d["sources"],
+                "attenuated_present_features": int(d["attenuated_features"]),
+                "enhanced_present_features": int(d["enhanced_features"]),
+                "unchanged_present_features": int(d["unchanged_features"]),
+                "mean_raw_representation_distance": d["raw_distance_sum"] / d["sources"],
+                "mean_l2_normalized_representation_distance": d["normalized_distance_sum"] / d["sources"],
+                "normalization_reduced_distance_source_fraction": (
+                    d["normalization_reduced_distance_sources"] / d["sources"]
+                ),
+                "mean_probability_shift_no_refit": d["probability_shift_no_refit"] / d["sources"],
+                "mean_probability_shift_after_refit": d["probability_shift_after_refit"] / d["sources"],
+                "relative_effective_coefficient_l2_change": (
+                    d["relative_coefficient_difference_sum"] / d["relative_coefficient_difference_sources"]
+                    if d["relative_coefficient_difference_sources"] else None
+                ),
             })
+            if family == "carrier":
+                metrics[family].update({
+                    "carrier_floor_protected_present_features": int(d["carrier_floor_protected_features"]),
+                    "carrier_changed_present_features": int(d["carrier_changed_features"]),
+                    "mean_carrier_probability_shift": d["carrier_probability_shift"] / d["sources"],
+                })
             for key in ("signal_omission_change", "signal_promotion_change", "carrier_omission_change"):
                 if key in d:
                     metrics[family][key + "_per_present_feature"] = d[key] / d["active"] if d["active"] else None
