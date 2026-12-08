@@ -9,7 +9,7 @@ from numpy.typing import NDArray
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import mutual_info_score
 
-from neutralization.semantic_protection.selective import Candidate, CandidateGate, Evidence, Facet, protected_evidence
+from neutralization.semantic_protection.selective import Candidate, CandidateGate, Evidence, Facet, Span, protected_evidence
 
 COMPONENTS = ("author_cond", "pair", "unstable", "error", "structure")
 
@@ -42,6 +42,19 @@ def evidence_importance(
     """Protect word features sharing a token with a reviewed span; unknown evidence protects all."""
     if len(texts) != len(evidence):
         raise ValueError("Texts and evidence must be aligned")
+    spans = [protected_evidence(text, annotation)
+             for text, annotation in zip(texts, evidence, strict=True)]
+    return np.nan_to_num(span_feature_importance(vectorizer, texts, spans), nan=1.0)
+
+
+def span_feature_importance(
+    vectorizer: TfidfVectorizer,
+    texts: Sequence[str],
+    spans_by_text: Sequence[Sequence[Span] | None],
+) -> NDArray:
+    """Map anchored spans to token-sharing features; None marks unknown, not absent."""
+    if len(texts) != len(spans_by_text):
+        raise ValueError("Texts and spans must be aligned")
     if (vectorizer.analyzer != "word" or vectorizer.tokenizer is not None
             or vectorizer.preprocessor is not None or vectorizer.token_pattern != r"(?u)\b\w\w+\b"):
         raise ValueError("Evidence protection requires the standard word tokenizer")
@@ -50,16 +63,47 @@ def evidence_importance(
     vocab = vectorizer.vocabulary_
     feature_tokens = {term: set(term.split()) for term in vocab}
     importance = np.zeros((len(texts), len(vocab)), dtype=float)
-    for row, (text, annotation) in enumerate(zip(texts, evidence, strict=True)):
-        spans = protected_evidence(text, annotation)
+    for row, (text, spans) in enumerate(zip(texts, spans_by_text, strict=True)):
         if spans is None:
-            importance[row, :] = 1.0
+            importance[row, :] = np.nan
             continue
+        for span in spans:
+            if not 0 <= span.start < span.end <= len(text) or text[span.start:span.end] != span.text:
+                raise ValueError("Span must match a nonempty interval in the original text")
         protected_tokens = {token for span in spans for token in tokenize(preprocess(span.text))}
         for term, tokens in feature_tokens.items():
             if tokens & protected_tokens:
                 importance[row, vocab[term]] = 1.0
     return importance
+
+
+def signal_noise_weights(
+    noise: NDArray,
+    signal: NDArray,
+    alpha: float,
+    beta: float,
+    carrier: NDArray | None = None,
+) -> NDArray:
+    """Combine attenuation and enhancement; unknown signal/carrier leaves weights unchanged."""
+    noise = np.asarray(noise, dtype=float)
+    signal = np.asarray(signal, dtype=float)
+    if noise.ndim != 2 or noise.shape != signal.shape:
+        raise ValueError("Noise and signal must be aligned 2-D arrays")
+    if not np.isfinite(noise).all() or np.any((noise < 0) | (noise > 1)):
+        raise ValueError("Noise must be finite and in [0, 1]")
+    if not (np.isnan(signal) | ((signal >= 0) & (signal <= 1))).all():
+        raise ValueError("Signal must be in [0, 1] or unknown")
+    if not np.isfinite(alpha) or not np.isfinite(beta) or not 0 <= alpha <= 1 or not 0 <= beta <= 1:
+        raise ValueError("Strengths must be finite and in [0, 1]")
+    known = ~np.isnan(signal)
+    weights = 1.0 - alpha * noise + beta * np.where(known, signal, 0.0)
+    if carrier is not None:
+        carrier = np.asarray(carrier, dtype=float)
+        if carrier.shape != noise.shape or not (np.isnan(carrier) | np.isin(carrier, (0, 1))).all():
+            raise ValueError("Carrier must be aligned, binary or unknown")
+        known &= ~np.isnan(carrier)
+        weights = np.where(carrier == 1, np.maximum(weights, 1.0), weights)
+    return np.where(known, weights, 1.0)
 
 
 def contextual_noise(

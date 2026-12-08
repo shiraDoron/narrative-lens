@@ -267,6 +267,199 @@ classification's meaning was preserved. If references or reviewers are
 unavailable, report these quantities as unavailable; proxy lexical overlap or
 model agreement does not replace human validation.
 
+### Signal enhancement and carrier constraints: EXP-SIGNAL-TRAIN-001
+
+This Train-only experiment is **prepared, not run**. It is an extension of
+`EXP-CTX-TRAIN-001`, not a validated signal-processing model. The signal,
+noise and carrier terms below are overlapping research concepts, not
+orthogonal physical waveforms. The exact Train join, blind original-evidence
+annotations and separate blind role annotations are required. No historical
+Test result, Dev result or classifier prediction is used to label signal.
+
+**Noise** is the existing `N_ij` above: a fit-derived combination of author
+association, rewrite sensitivity, instability, error contribution and mask
+association, multiplied by `d_j(1-P_ij)`. **Signal**, denoted `Q_ij` to
+avoid confusion with the earlier structural `S_j`, is *not* `1-N` and is
+not computed from the class label or a classifier score. A reviewer marks
+source spans relevant to the narrative: claims and assessments, stance,
+values, responsibility, state role, legitimacy, causality, negation, modality
+or intensity. A present feature gets `Q=1` if any of its word tokens occurs
+in a marked span; other features get zero. Every signal span must be
+contained in a previously marked protected narrative span. Unknown signal or
+incomplete base evidence produces unknown `Q` for the whole source. A marked
+span is a hypothesis about relevance, not proof: semantic importance, narrative
+importance and label predictiveness are different constructs. Token sharing
+may spread a span's status to other occurrences and boundary bigrams; TF-IDF
+cannot distinguish their local roles or reliably represent discourse.
+
+**Carrier** is a proposed preservation constraint on linguistic or structural
+context that helps interpret a narrative: attribution context, connections,
+syntax and discourse cues. A separate blind reviewer marks source spans, which
+map to binary `C_ij` by the same conservative token rule. Carrier can overlap
+noise, signal and ordinary syntax; it is not assumed to be a measurable
+independent factor. An explicitly absent carrier has `C=0`; an unknown
+assessment makes all carrier-constrained weights for that source equal to one.
+Word/bigram TF-IDF omits much syntax and punctuation, so this constraint
+cannot guarantee that a carrier is retained in the representation.
+
+For `alpha,beta in [0,1]`, the deliberately simple candidate is:
+
+```
+W_ij = 1 - alpha*N_ij + beta*Q_ij
+W^carrier_ij = max(1, W_ij) if C_ij = 1 else W_ij
+X'_ij = X_ij * W_ij
+```
+
+`N,Q` are in `[0,1]`, so `W` is in `[0,2]`: negative weights are impossible
+and amplification is bounded. An unknown `Q` leaves the entire source
+unchanged in signal/combined arms; an unknown `C` also does so in the carrier
+arm. The noise-only baseline retains the original unknown-evidence
+abstention, without depending on signal annotations. Protection and
+enhancement intentionally have different roles: `P` prevents attenuation;
+`Q` adds amplification only on a reviewer-designated subset of `P`. This
+avoids adding `P` itself as another bonus, but signal and protection are
+still dependent and their effects cannot be interpreted as independent
+causes. A false positive `Q` can amplify a shortcut; a false negative `P` or
+`C` can permit harmful attenuation. Carrier and signal spans may overlap.
+
+An alternative `exp(-alpha*N + beta*Q)` is positive but changes the
+interaction and scale of feature weights and can amplify more rapidly. There
+is no evidence here that it is preferable; the prepared comparison therefore
+uses the bounded linear form rather than adding an uncalibrated nonlinear
+family. Weights apply to the representation both when fitting the classifier
+and when transforming held texts; the original texts are unchanged. Scaling
+features also changes effective regularization, so a classification gain
+alone is not evidence that the underlying narrative was enhanced.
+
+**Predeclared comparison.** On the same valid nested Train-only
+leave-pair-of-authors-out folds, compare Original, noise-only, signal-only,
+combined, carrier-constrained, matched random for each intervention,
+Few-Shot, Fixed Template Soft and V1–V3. Few-Shot uses the historical
+Original-fit/rewrite-predict pipeline; Fixed Template fits its own vocabulary.
+V1–V3 retain their historical algorithms and their internal vocabulary/IDF
+caveat described above. For each inner fit, recompute vocabulary, IDF, noise
+components and masks only from its fit partition. `alpha` and `beta` use the
+inherited coarse grid `{0, 0.5, 1}`; noise component weights are either
+balanced or one of the five simplex vertices. These are comparison candidates,
+not empirically established optima. Select each method inside the inner folds
+by pooled Macro-F1, lower Brier, then smaller `alpha+beta`; exact remaining
+ties follow grid order. Zero strength is allowed and reported. The
+carrier-constrained and unconstrained methods select separately, so differences
+mix the constraint with nested parameter selection. The zero-alpha and
+zero-beta arms are explicit signal/noise ablations; `C` is removed in the
+combined arm.
+
+Each random control inherits its corresponding selected weights and strengths.
+Within each source it shuffles negative changes among present `P=0` features
+and positive changes among present `P=1` features; the carrier control
+excludes marked carrier features from negative changes. This matches the sums
+of positive and negative weight changes per source, not their positions,
+TF-IDF-weighted magnitude or semantic safety. It is a representation-level
+control, not a random text edit. If no eligible change exists the control is
+degenerate and must not be interpreted as a meaningful neutralization.
+
+Report Macro-F1, balanced accuracy, pooled-source AUC, mean within-fold AUC,
+and fixed/broken source counts against Original, using source-averaged
+probabilities for pooled metrics and paired counts. Report the counts of
+selected parameters and the magnitude and prevalence of changes. A
+content-only mask probe predicts the field mask from held-author
+representations and reports macro field AUC; association is not a causal
+extractor-bias measurement. The closed-set author probe uses two
+author-stratified folds, selection within their fit partitions, and reports
+accuracy and Macro-F1; it is **not** unseen-author generalization. For each
+such fold, between-author dispersion is the unweighted mean across authors of
+the squared Euclidean distance of the held author centroid from the
+sample-weighted held grand mean. Within-author dispersion is the unweighted
+mean of each author's average squared distance from its held centroid; it is
+unavailable unless every held author has at least two texts. Both quantities
+mix style, topic and narrative and are not pure style measures.
+
+The runner also reports post-selection **representation sensitivity**
+separately for marking all previously marked signal as absent, promoting all
+protected-but-unmarked features to signal, and marking carrier absent. These
+are deterministic perturbations on held representations after parameter
+selection, with a fixed fitted method: they report mean absolute weight-factor
+change per present feature. They do not measure actual annotation-error rates
+or classifier-level sensitivity, and promoting an unmarked protected feature
+does not prove it was a false signal. Independent blind annotations are
+needed for false-unprotected and false-enhanced rates, per-facet coverage,
+precision/recall, agreement and critical preservation failures. AI annotation
+is AI review, not human verification.
+
+**Signal-to-noise proxy.** Do not call the fitted model's own scores an
+objective signal-to-noise ratio. With a *separate* blind reference assigning
+binary narrative `Q*` and noise `T*`, for the same held source-feature
+occurrences define
+`E_signal = sum X_ij^2 W_ij^2 1[Q*_ij=1,T*_ij=0]` and
+`E_noise = sum X_ij^2 W_ij^2 1[T*_ij=1,Q*_ij=0]`; report
+`E_signal/E_noise` only when both classes are present and `E_noise>0`.
+Exclude overlaps and unknowns, report their counts and annotation provenance,
+and use identical held folds and denominators across methods. It is an
+annotation-dependent representation-energy proxy, not a physical SNR or a
+measure of correct meaning. Energies are summed across held source-fold
+occurrences, so overlapping folds count a source more than once. The runner
+reports numerator, denominator and feature counts, and returns unavailable
+when no reference exists or the denominator is zero. With a reference it also
+reports signal and carrier feature TP/FP/FN/unknown counts, reference-signal
+and carrier attenuation counts, and reference-noise amplification counts.
+These lexical indicators are not multifacet semantic validation.
+
+**Decision rule, fixed before data access.** Treat a method as an exploratory
+candidate for improvement only if both pooled Macro-F1 and mean fold AUC are
+strictly higher than Original and its corresponding matched random control,
+balanced accuracy is not below Original, and there is a nonzero intervention.
+For a combined-over-single-arm claim, it must also exceed both signal-only
+and noise-only on both metrics. For a Carrier added-value claim, carrier must
+exceed combined on both metrics, its own matched random control, and actually
+change at least one carrier-protected weight relative to the unconstrained
+factor. All claims additionally require independently reviewed evidence that
+reference-important features were not attenuated, per-facet preservation
+assessment without classifier predictions, no critical known failure, and
+reported unknowns. Unavailable audits make the decision unavailable, not a
+pass; these exploratory point-estimate conditions are not a significance
+test. Report negative or inconclusive results unchanged, with overlapping
+folds and author-level uncertainty acknowledged. Do not select or alter this
+rule after viewing results.
+
+The additional private UTF-8 role JSON has the frozen `train_sha256`,
+`review_type` (`ai` or `human`), `blind_to_source_labels: true`,
+`blind_to_classifier_predictions: true`, and one `sources` entry per
+`pair_id`. Each entry has `signal` and `carrier` objects with `status`
+(`present`, `absent`, `unknown`); `present` requires nonempty `spans` with
+zero-based Unicode `start`, exclusive `end` and exact `text`. Absent or
+unknown roles must have no spans. The base evidence JSON must additionally
+declare `blind_to_source_labels: true`. These declarations are not verified
+review independence. IDs and quotations remain local.
+
+An optional `--reference` points to a separate private JSON with the same
+fingerprint, reviewer type and blindness declarations, plus
+`independent_of_role_annotations: true`. Each source has `signal`, `noise`
+and `carrier` assessments in the same span format. This reference is used
+only for outer held-feature audit and the energy proxy, never selection or
+training. Declared independence is not established by code; record whether
+annotations are AI or human and how independence was assessed.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m experiments.algorithm_selection.run_signal --train C:\private\train.csv --manifest C:\private\train.manifest.json --evidence C:\private\evidence.json --roles C:\private\roles.json --out C:\private\signal_aggregate.json
+python -m pytest -q tests\test_signal_train.py tests\test_contextual_noise.py
+```
+
+Output must not exist and must be outside Git. Save the code revision and
+review provenance privately. No source-level output is written.
+
+**Research basis, not validation of this formula:** the distinction between
+benchmark performance and transferable shortcuts is motivated by
+[Geirhos et al., *Shortcut Learning*](https://arxiv.org/abs/2004.07780);
+the need to evaluate evidence alignment separately from model faithfulness by
+[DeYoung et al., *ERASER*](https://arxiv.org/abs/1911.03429); and robustness
+across training environments by
+[Arjovsky et al., *Invariant Risk Minimization*](https://arxiv.org/abs/1907.02893).
+None of these sources establishes our proposed weights, carrier definition,
+protection quality, or benefit on this corpus. The carrier analogy and bounded
+linear form are hypotheses motivated by the supervisor and the existing
+implementation, not a result borrowed from those papers.
+
 ### Synthetic calibration and ablation: EXP-CTX-SYNTH-001
 
 The frozen synthetic fixture has 96 fictional feature-context observations

@@ -11,6 +11,8 @@ from neutralization.noise_detection.contextual_noise import (
     candidate_noise_gate,
     contextual_noise,
     evidence_importance,
+    signal_noise_weights,
+    span_feature_importance,
     structural_association,
 )
 from neutralization.semantic_protection.selective import (
@@ -80,6 +82,31 @@ def test_bad_evidence_and_unsupported_analyzer_fail_closed() -> None:
     char_vectorizer = TfidfVectorizer(analyzer="char").fit([text])
     with pytest.raises(ValueError, match="standard word tokenizer"):
         evidence_importance(char_vectorizer, [text], [_evidence(text, "council")])
+
+
+def test_signal_and_carrier_are_independent_and_unknown_abstains() -> None:
+    noise = np.array([[0.8, 0.6, 0.3, 0.4]])
+    signal = np.array([[0.0, 0.5, 0.0, np.nan]])
+    carrier = np.array([[0.0, 0.0, 1.0, 0.0]])
+    np.testing.assert_allclose(signal_noise_weights(noise, signal, 0.5, 0.4, carrier),
+                               [[0.6, 0.9, 1.0, 1.0]])
+    np.testing.assert_allclose(signal_noise_weights(noise, signal, 1.0, 1.0),
+                               [[0.2, 0.9, 0.7, 1.0]])
+    with pytest.raises(ValueError, match="Strengths"):
+        signal_noise_weights(noise, signal, 1.1, 0.0)
+    with pytest.raises(ValueError, match="Carrier"):
+        signal_noise_weights(noise, signal, 0.5, 0.5, np.array([[0.5] * 4]))
+
+
+def test_span_feature_mapping_distinguishes_unknown_from_absent() -> None:
+    text = "The council did not approve housing."
+    vectorizer = TfidfVectorizer(ngram_range=(1, 2)).fit([text])
+    start = text.index("not approve")
+    span = Span(start, start + len("not approve"), "not approve")
+    mapped = span_feature_importance(vectorizer, [text, text, text], [[span], [], None])
+    assert mapped[0, vectorizer.vocabulary_["did not"]] == 1
+    assert not mapped[1].any()
+    assert np.isnan(mapped[2]).all()
 
 
 def test_scored_candidates_still_require_evidence_and_independent_review() -> None:

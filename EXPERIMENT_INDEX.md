@@ -29,6 +29,9 @@ does not establish real-text preservation or classification performance.
 its [protocol and prerequisites](docs/selective_neutralization.md#prepared-real-train-comparison-exp-ctx-train-001)
 include verified Train inputs and blind evidence. Its author probe is
 closed-set; it does not measure semantic preservation.
+`EXP-SIGNAL-TRAIN-001` is a prepared, unrun comparison of noise reduction,
+signal enhancement and carrier constraints; see its
+[protocol](docs/selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001).
 `EXP-SEL-TRAIN-020` is preregistered but blocked: the verified Train-only join
 and a local independent reviewer are unavailable. No 20-source pilot or
 96-source expansion has run. The [protocol](docs/selective_neutralization.md)
@@ -37,7 +40,7 @@ success gate. Synthetic review judgments do not establish preservation.
 
 ## Registry and interpretation
 
-The [experiment registry](experiments/registry.csv) contains 278 records and
+The [experiment registry](experiments/registry.csv) contains 279 records and
 the [metrics registry](results/metrics_registry.csv) contains 3,361 rows.
 Many records describe directories or notebooks rather than verified individual
 runs; unknown metadata and potentially overlapping historical IDs are retained.
