@@ -329,19 +329,27 @@ micro scores, but both headline pairs were micro; aggregation does not explain
 the discrepancy. The alternate aggregate records the unit, denominator and
 both summaries.
 
-The corrected source-ID-selected cohort has one existing Model 2 AI review:
-Signal and Carrier are present for 20/20; removable text Noise is present for
-1/20 and unknown for 19/20; all 20 have an Unknown span. A second review does
-not cover all 20 corrected sources, so canonical-sample Jaccard is not
-estimable. No status was changed to increase agreement. The aggregate is
+The corrected source-ID-selected cohort's original Model 2 role review has
+Signal and Carrier present for 20/20; Noise is present for 1/20 and unknown
+for 19/20; all 20 have an Unknown span. A second text-only Model 2 AI review
+covers the same 20 sources. Its first noise output marked removable text
+Noise present for 5 and absent for 15 under a narrow rule limited to visible
+encoding artifacts. **All five `present` spans were zero-length and failed
+exact-anchor validation.** Model 2 then corrected that separate clarification
+artifact: the five apparent marks were ordinary em-dash punctuation, and the
+review now marks encoding-artifact Noise absent for all 20 under that narrow
+scope. The prior role review's broader Noise field remains unchanged. These
+scopes are not a like-for-like agreement estimate, and the corrected absence
+does not imply that all stylistic or statistical shortcuts are absent. No
+original annotation was changed. The aggregate is
 [here](../results/selective_neutralization/EXP-ROLE-PILOT-CANONICAL-001.json).
 Original annotations and the additional AI facet bundle stay local. The bundle
 contains all 12 facet fields for the corrected 20-source sample, with anchored
 spans where assigned and explicit `unknown` where interpretation was not
-secure. It has been exposed to prior Model 2 role labels and is not an
-independent or human reference.
-The separate text-only 20-source packet for a Model 2 review is prepared
-locally; that independent review is pending and is not counted as completed.
+secure. It has been exposed to prior Model 2 role labels, so it is not
+independent of those labels or a human reference. Model 2's
+second review was blind to the Codex facet bundle; its local packet hash and
+review hash are recorded in the manifest.
 
 “Removable text Noise” and “statistical feature shortcut” are separate
 targets. Sentence length, function-word frequency and other style statistics
@@ -354,6 +362,11 @@ Unmarked spans are never negative evidence.
 The local AI-only facet pilot assigned a status to every facet in the 20
 canonical sources. The aggregate status counts are below; counts are source
 counts, not agreement scores. Exact spans and rationales remain local.
+The 12 fields are the current annotation schema required by the evidence
+loader, not a claim that every field is present or independently useful in
+each text. The full Train runner also requires a validated 96-source join;
+this 20-source packet is valid for blinded annotation and pilot review, not a
+full-run input. The pilot cannot establish that all 12 fields are necessary.
 
 | Facet | Present | Absent | Unknown |
 | --- | ---: | ---: | ---: |
@@ -370,17 +383,48 @@ counts, not agreement scores. Exact spans and rationales remain local.
 | Intensity | 19 | 0 | 1 |
 | Irony | 9 | 6 | 5 |
 
-All annotations are AI-only. The facet pass saw the earlier Model 2 role
-annotations, so it is not independent. The 20-source handoff packet for a
-separate Model 2 facet review contains only blind IDs and text; that review is
-pending. Statistical style shortcuts remain unreviewed, and the 76 other
-Train sources have no 12-facet review.
+The text-only Model 2 pass also marked a phrase-level rhetorical/style cue in
+each of the 20 sources. Those spans can carry stance or irony and were not
+treated as removable. Statistical feature candidates (sentence length,
+function-word rates, punctuation and capitalization rates) remain
+`unreviewed`: no feature values or association tests were computed. Thus this
+AI review does not claim to have found a predictive author shortcut.
+
+Across the two AI facet annotations, status agreement and exact-span character
+Jaccard were as follows. Known-status agreement excludes unknown/unreviewed;
+span Jaccard compares only sources marked present by both.
+
+| Facet | Known status n | Status agreement | Micro character Jaccard | Macro source Jaccard |
+| --- | ---: | ---: | ---: | ---: |
+| Facts | 20 | 1.000 | .204 | .312 |
+| Stance | 20 | 1.000 | .147 | .235 |
+| Entities | 20 | 1.000 | .464 | .583 |
+| Attribution | 20 | .900 | .245 | .461 |
+| Values | 18 | .833 | .413 | .537 |
+| Responsibility | 20 | 1.000 | .295 | .437 |
+| Causality | 13 | .846 | .471 | .614 |
+| Numbers | 20 | .900 | .869 | .941 |
+| Negation | 20 | .850 | .454 | .578 |
+| Modality | 17 | .706 | .565 | .633 |
+| Intensity | 19 | 1.000 | .354 | .543 |
+| Irony | 12 | 1.000 | .801 | .876 |
+
+Agreement is AI-to-AI annotation consistency, not truth or human validation.
+The Codex pass had prior Model 2 role labels in context, so annotator inputs
+were not fully independent. The per-facet spans and denominators are in the
+aggregate JSON; source-level reviews remain local.
+
+All annotations are AI-only. Model 2's text-only review of the 20-source
+packet is complete; exact model versions are unavailable. Its initial noise
+clarification and corrected follow-up are retained locally with the anchor
+audit. Statistical style shortcuts remain unreviewed, and the 76 other Train
+sources have no 12-facet review.
 
 ### Conservative partial-evidence signal pilot: EXP-PARTIAL-SIGNAL-020
 
 **Protocol fixed before classification results.** After verifying a cohort
 mismatch, this representation-level diagnostic uses the canonical 20-source
-Train sample and its one available blind AI review. It is a new exploratory
+Train sample and its one aligned blind Signal review. It is a new exploratory
 protocol, not completion of the frozen selective-*editing* pilot. That pilot's
 gate is unchanged; this diagnostic cannot pass it or authorize expansion.
 No Test or Development inputs are read.

@@ -9,9 +9,18 @@
   "private_review_sha256": "8dfe6268492d5edddbb1873453cca7cd537fd3fc13fc07a0f6cece97b86ee918",
   "code_path": "experiments/selective_neutralization/sampling.py; role statuses summarized from the local review",
   "status": "corrected cohort; status-count audit completed",
-  "privacy": "No texts, IDs, labels, authors, spans or local annotation content are included.",
+  "privacy": "All row-level text, labels, mappings, spans and AI review bundles remain under ignored local/.",
   "ai_facet_bundle_sha256": "b3d16eb7271e64dc6dcc85cb18cfa62000b80b7667748ced378453e9fbe57416",
   "facet_annotation_reviewer": "Codex AI; exact runtime model ID unavailable",
   "facet_annotation_scope": "20 canonical Train sources, 12 facets, anchored spans; feature-level style shortcut labels unreviewed",
-  "aggregate_sha256": "dbd9681192028315b578294c28c24164d9f391c1a13f5027a50347821d04cc2f"
+  "aggregate_sha256": "d9f7dbf3d0b63f18f96a178ff9055412bc062c3aad51baba2ef87eeb3284a370",
+  "second_model2_review_sha256": "19b6d9e5dbf824d7569d4ebaaa4dff98d98c2e5663988edd458c1044c09859f5",
+  "noise_clarification_sha256": "da2e0d11e0978542aedb5d9a2a33c06f393d076febc0b5b5d39cfb2d62eff896",
+  "facet_comparison_aggregate_sha256": "aeddd60aa77c669898c265108c795e888627a4a2e78512badcceb07bf50a2749",
+  "facet_agreement_scope": "AI-AI consistency only; Codex review exposed to prior Model 2 role labels; Model 2 text-only review did not inspect it.",
+  "noise_span_audit": "Initial five positive marks were zero-length and invalid; corrected follow-up identifies ordinary em-dash punctuation and records absent for the narrow encoding-artifact scope. Broader role Noise and statistical feature shortcuts are separate; latter remains unreviewed.",
+  "source_packet_12facet_sha256": "324610702394bd04ef67e548afecd44be85116024249d973d5eb15a6df3db860",
+  "comparison_code": "experiments/algorithm_selection/compare_facet_annotations.py",
+  "comparison_code_sha256": "86e7b6bd71b24406e7adf7b407776f5e191ca7b75916d39974120d896cc121c4",
+  "corrected_noise_followup_sha256": "da2e0d11e0978542aedb5d9a2a33c06f393d076febc0b5b5d39cfb2d62eff896"
 }

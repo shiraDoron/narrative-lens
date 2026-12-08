@@ -1,9 +1,9 @@
 {
   "experiment_id": "EXP-ROLE-PILOT-CANONICAL-001",
   "scope": "Frozen source-ID-selected 20-source Train pilot; canonical sample from the 96-source Train join",
-  "status": "corrected cohort; single AI reviewer only",
+  "status": "corrected cohort; AI-only; original Model 2 roles, text-only Model 2 facet review, and Codex facet annotation",
   "selection": "Source IDs selected with select_train_pilot; blind IDs are labels only and are mapped after selection.",
-  "review_type": "AI only; Model 2 role annotation; exact model version unavailable in public metadata",
+  "review_type": "AI-only; Model 2 review model/version unavailable; Codex exact runtime model ID unavailable",
   "source_count": 20,
   "author_groups": 9,
   "role_status_counts": {
@@ -29,7 +29,7 @@
     }
   },
   "span_validation": "Model 2 spans remain in local-only annotation files and are checked against the packet text by the local validator; no row-level spans are published.",
-  "independent_agreement": "not estimable: no second review covers all 20 canonical sources; only five legacy-sample source texts overlap.",
+  "independent_agreement": "Same-cohort 12-facet AI review exists, but it did not use the Signal/Carrier role rubric; canonical Signal/Carrier role agreement is not estimable. Facet agreement is reported separately and is AI-to-AI only.",
   "related_wrong_cohort_results": {
     "EXP-BLIND-ROLES-ALT-001": "Signal/Carrier .118/.154 on an earlier Model 2 review version",
     "EXP-BLIND-ROLES-020": "Signal/Carrier .506/.447 on a later Model 2 review version"
@@ -37,9 +37,9 @@
   "limitations": [
     "AI labels are not human validation or a gold standard.",
     "All 20 Signal and Carrier statuses are present, but span agreement is not estimable for this cohort.",
-    "Noise was unknown for 19 sources and present for one; there are no confidently absent Noise cases in this AI review.",
     "No segment-level Noise finding assesses feature-level author or style shortcuts such as sentence length or function-word frequency.",
-    "Only 20 of 96 sources; remaining source annotations are not represented here."
+    "Only 20 of 96 sources; remaining source annotations are not represented here.",
+    "The original broad role review remains Noise present in 1/20 and unknown in 19/20; a separate corrected narrow artifact review records absent in 20/20. Statistical/style feature shortcuts remain unreviewed."
   ],
   "facet_ai_annotation": {
     "reviewer": "Codex AI semantic annotation; exact runtime model ID unavailable",
@@ -95,5 +95,207 @@
     "independent_of_prior_role_annotations": false,
     "human_validation": false,
     "spans_and_rationales": "local-only; exact spans validated against source packet"
+  },
+  "facet_ai_cross_review": {
+    "reviewer_1": "Codex AI semantic annotation; exact runtime model unavailable; exposed to prior Model 2 role annotations",
+    "reviewer_2": "Model 2 text-only independent-input AI review; exact runtime model unavailable",
+    "n": 20,
+    "packet_sha256": "324610702394bd04ef67e548afecd44be85116024249d973d5eb15a6df3db860",
+    "agreement_definition": "Known status agreement includes present/absent pairs only; unknown/unreviewed excluded. Positive-span micro/macro Jaccard is computed only where both annotators mark present, on exact Unicode character offsets.",
+    "facets": {
+      "facts": {
+        "status_pairs": {
+          "present|present": 20
+        },
+        "known_status_agreement": 1.0,
+        "known_status_n": 20,
+        "both_present_sources": 20,
+        "micro_character_jaccard": 0.20360702420503085,
+        "macro_source_character_jaccard": 0.3123702675107113
+      },
+      "stance": {
+        "status_pairs": {
+          "present|present": 20
+        },
+        "known_status_agreement": 1.0,
+        "known_status_n": 20,
+        "both_present_sources": 20,
+        "micro_character_jaccard": 0.14682779456193354,
+        "macro_source_character_jaccard": 0.23548056132450323
+      },
+      "entities": {
+        "status_pairs": {
+          "present|present": 20
+        },
+        "known_status_agreement": 1.0,
+        "known_status_n": 20,
+        "both_present_sources": 20,
+        "micro_character_jaccard": 0.4637096774193548,
+        "macro_source_character_jaccard": 0.5833867276887872
+      },
+      "attribution": {
+        "status_pairs": {
+          "present|present": 18,
+          "present|absent": 2
+        },
+        "known_status_agreement": 0.9,
+        "known_status_n": 20,
+        "both_present_sources": 18,
+        "micro_character_jaccard": 0.24509803921568626,
+        "macro_source_character_jaccard": 0.46145046900022874
+      },
+      "values": {
+        "status_pairs": {
+          "present|present": 15,
+          "present|absent": 3,
+          "present|unknown": 2
+        },
+        "known_status_agreement": 0.8333333333333334,
+        "known_status_n": 18,
+        "both_present_sources": 15,
+        "micro_character_jaccard": 0.41289198606271776,
+        "macro_source_character_jaccard": 0.5371839696839698
+      },
+      "responsibility": {
+        "status_pairs": {
+          "present|present": 20
+        },
+        "known_status_agreement": 1.0,
+        "known_status_n": 20,
+        "both_present_sources": 20,
+        "micro_character_jaccard": 0.29493545183714004,
+        "macro_source_character_jaccard": 0.4373575151051766
+      },
+      "causality": {
+        "status_pairs": {
+          "unknown|absent": 4,
+          "unknown|present": 2,
+          "present|absent": 2,
+          "present|present": 11,
+          "unknown|unknown": 1
+        },
+        "known_status_agreement": 0.8461538461538461,
+        "known_status_n": 13,
+        "both_present_sources": 11,
+        "micro_character_jaccard": 0.47058823529411764,
+        "macro_source_character_jaccard": 0.6142270548784219
+      },
+      "numbers": {
+        "status_pairs": {
+          "present|present": 12,
+          "absent|absent": 6,
+          "absent|present": 2
+        },
+        "known_status_agreement": 0.9,
+        "known_status_n": 20,
+        "both_present_sources": 12,
+        "micro_character_jaccard": 0.8686131386861314,
+        "macro_source_character_jaccard": 0.9413194444444445
+      },
+      "negation": {
+        "status_pairs": {
+          "present|present": 11,
+          "absent|present": 2,
+          "absent|absent": 6,
+          "present|absent": 1
+        },
+        "known_status_agreement": 0.85,
+        "known_status_n": 20,
+        "both_present_sources": 11,
+        "micro_character_jaccard": 0.4543010752688172,
+        "macro_source_character_jaccard": 0.5776801968189528
+      },
+      "modality": {
+        "status_pairs": {
+          "absent|absent": 3,
+          "present|absent": 1,
+          "present|present": 9,
+          "absent|present": 4,
+          "unknown|present": 1,
+          "present|unknown": 1,
+          "unknown|absent": 1
+        },
+        "known_status_agreement": 0.7058823529411765,
+        "known_status_n": 17,
+        "both_present_sources": 9,
+        "micro_character_jaccard": 0.5652173913043478,
+        "macro_source_character_jaccard": 0.6326634784968118
+      },
+      "intensity": {
+        "status_pairs": {
+          "present|present": 19,
+          "unknown|absent": 1
+        },
+        "known_status_agreement": 1.0,
+        "known_status_n": 19,
+        "both_present_sources": 19,
+        "micro_character_jaccard": 0.35394456289978676,
+        "macro_source_character_jaccard": 0.5432404540763675
+      },
+      "irony": {
+        "status_pairs": {
+          "present|present": 9,
+          "unknown|present": 3,
+          "absent|absent": 3,
+          "absent|unknown": 3,
+          "unknown|unknown": 2
+        },
+        "known_status_agreement": 1.0,
+        "known_status_n": 12,
+        "both_present_sources": 9,
+        "micro_character_jaccard": 0.8011869436201781,
+        "macro_source_character_jaccard": 0.8760141093474427
+      }
+    },
+    "limitations": [
+      "The Codex facet pass had prior Model 2 role annotations in context; reviewer inputs are not fully independent.",
+      "Model 2 reviewed only the canonical text packet and did not consult Codex facets, labels, author mapping, predictions, rewrites or Test.",
+      "Agreement and span overlap measure AI annotation consistency, not truth, human validation or predictive relevance.",
+      "Known status agreement excludes unknown/unreviewed; spans compared only when both mark present.",
+      "Phrase-level rhetorical cues may be meaningful and are not classified as removable noise.",
+      "Statistical style-feature shortcuts remain unreviewed."
+    ],
+    "aggregate_method": {
+      "code": "experiments/algorithm_selection/compare_facet_annotations.py",
+      "output": "local-only aggregate; exact packet and annotation hashes in local manifests",
+      "span_alignment": "exact Unicode character offsets; unknown may contain inconclusive cited spans; present requires a nonempty anchor; absent cannot carry a span"
+    }
+  },
+  "second_model2_noise_review": {
+    "reported_status_counts": {
+      "present": 5,
+      "absent": 15
+    },
+    "span_validation": {
+      "present_status_sources": 5,
+      "present_spans_with_nonempty_exact_anchor": 0,
+      "present_spans_invalid_zero_length": 5
+    },
+    "effective_evidence_status_counts_after_validation": {
+      "absent": 15,
+      "unknown": 5
+    },
+    "previous_role_review_vs_new_raw_status_pairs": {
+      "unknown|absent": 14,
+      "unknown|present_unanchored": 5,
+      "present|absent": 1
+    },
+    "scope": "Corrected follow-up defines removable text Noise narrowly as visible encoding artifacts; it is not the broader stylistic/feature-level shortcut construct in the original roles.",
+    "phrase_level_style_or_rhetorical_cue_sources": 20,
+    "statistical_feature_level_shortcut_status_counts": {
+      "unreviewed": 20
+    },
+    "interpretation": "The initial five positive decisions were unanchored and invalid. The corrected follow-up independently clarifies those marks as ordinary punctuation and records absence under the narrow encoding-artifact scope. Preserve the initial artifact as an audit trail; do not treat either pass as evidence about statistical style-feature shortcuts.",
+    "corrected_followup": {
+      "status_counts": {
+        "absent": 20
+      },
+      "scope": "Visible encoding artifacts only; follow-up confirmed the five zero-length prior marks were ordinary em-dash punctuation.",
+      "previous_role_review_vs_corrected_followup_status_pairs": {
+        "unknown|absent": 19,
+        "present|absent": 1
+      },
+      "interpretation": "All 20 are absent only for this narrow artifact definition. This does not establish absence of meaningful style variation or statistical author shortcuts; feature-level candidates remain unreviewed."
+    }
   }
 }
