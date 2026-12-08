@@ -20,7 +20,12 @@ from artifacts.experiments.independent_evaluation.feature_noise_neutralization i
     feature_noise_neutralization as v1,
     feature_noise_v2 as v2,
 )
-from experiments.algorithm_selection.run_nested import Source, _mask_predictions, _text_set, digest, load_sources
+from sklearn.metrics import accuracy_score, f1_score
+from sklearn.model_selection import StratifiedKFold
+
+from experiments.algorithm_selection.run_nested import (
+    Source, _author_classifier, _mask_predictions, _text_set, digest, load_sources,
+)
 from neutralization.data.loader import Pair, leave_pair_of_authors_out_folds
 from neutralization.evaluation.metrics import classification_metrics
 from neutralization.models.linear import fit_lr, p_right
@@ -136,9 +141,10 @@ def split_predictions(fit: list[Source], held: list[Source],
                       annotations: dict[str, dict[Facet, Evidence]],
                       diagnostics: dict[str, dict[str, float]] | None = None,
                       probe_data: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
-                      probe_candidates: set[str] | None = None) -> dict[str, np.ndarray]:
+                      probe_candidates: set[str] | None = None,
+                      *, shared_author_probe: bool = False) -> dict[str, np.ndarray]:
     """Fit every feature statistic on fit authors and predict held authors once."""
-    if {s.pair.author for s in fit} & {s.pair.author for s in held}:
+    if not shared_author_probe and {s.pair.author for s in fit} & {s.pair.author for s in held}:
         raise ValueError("Fit and held authors must be disjoint")
     train = _text_set(fit)
     test = _text_set(held)
@@ -227,6 +233,44 @@ def choose(inner: list[tuple[list[Source], list[Source]]],
     return selected
 
 
+def author_probe(sources: list[Source], annotations: dict[str, dict[Facet, Evidence]]) -> dict:
+    """Closed-set, two-fold author recovery; never an unseen-author generalization score."""
+    authors = np.asarray([s.pair.author for s in sources])
+    _, counts = np.unique(authors, return_counts=True)
+    if len(counts) < 2 or np.any(counts < 2):
+        return {"status": "unavailable", "reason": "At least two sources per author are required."}
+    splitter = StratifiedKFold(n_splits=2, shuffle=True, random_state=SEED)
+    actual: list[str] = []
+    predicted: dict[str, list[str]] = defaultdict(list)
+    for fit_index, held_index in splitter.split(np.zeros(len(sources)), authors):
+        fit = [sources[i] for i in fit_index]
+        held = [sources[i] for i in held_index]
+        try:
+            inner = _source_folds(fit)
+        except ValueError as exc:
+            return {"status": "unavailable", "reason": f"Author-probe inner folds: {exc}"}
+        selected = choose(inner, annotations)
+        families = ("Original", "full", "random")
+        probe_candidates = {selected[family] for family in families}
+        probes: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+        split_predictions(fit, held, annotations, probe_data=probes,
+                          probe_candidates=probe_candidates, shared_author_probe=True)
+        fit_authors = np.asarray([s.pair.author for s in fit])
+        held_authors = np.asarray([s.pair.author for s in held])
+        actual.extend(held_authors.tolist())
+        for family in families:
+            train_x, held_x = probes[selected[family]]
+            _, guesses = _author_classifier(train_x, held_x, fit_authors, held_authors)
+            predicted[family].extend(guesses.tolist())
+    metrics = {
+        family: {"accuracy": float(accuracy_score(actual, guesses)),
+                 "macro_f1": float(f1_score(actual, guesses, average="macro", zero_division=0)),
+                 "n": len(actual)}
+        for family, guesses in predicted.items()
+    }
+    return {"status": "completed", "protocol": "two stratified closed-set author folds", "metrics": metrics}
+
+
 def evaluate(sources: list[Source], annotations: dict[str, dict[Facet, Evidence]]) -> dict:
     """Nested author-held-out evaluation; return aggregate results, not source predictions."""
     pooled: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
@@ -310,12 +354,14 @@ def evaluate(sources: list[Source], annotations: dict[str, dict[Facet, Evidence]
             "interpretation": "source-averaged held-author predictions; association, not extractor bias",
         }
     return {"experiment_id": "EXP-CTX-TRAIN-001", "scope": "verified Train only",
-            "outer_folds": len(folds), "metrics": metrics, "mask_recovery": mask_recovery, "seed": SEED,
+            "outer_folds": len(folds), "metrics": metrics, "mask_recovery": mask_recovery,
+            "closed_set_author_probe": author_probe(sources, annotations), "seed": SEED,
             "software": {"python": platform.python_version(), "numpy": np.__version__,
                          "scipy": scipy.__version__, "scikit_learn": sklearn.__version__},
             "limitations": [
                 "Evidence annotations and their claimed independence are not verified by code.",
                 "Feature weights affect classifier representations, not the original text.",
+                "Author recovery is closed-set and not unseen-author generalization.",
                 "Internal V1-V3 leave-one-author-out statistics share fit-set vocabulary and IDF.",
                 "Nested classification selection does not validate narrative preservation.",
                 "Random control uses the full method's selected weights and strength and matches per-document attenuation.",

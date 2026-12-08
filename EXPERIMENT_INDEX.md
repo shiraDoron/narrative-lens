@@ -27,8 +27,8 @@ check; its [aggregate](results/selective_neutralization/EXP-CTX-SYNTH-001.json)
 does not establish real-text preservation or classification performance.
 `EXP-CTX-TRAIN-001` is a prepared nested classification comparison, not run;
 its [protocol and prerequisites](docs/selective_neutralization.md#prepared-real-train-comparison-exp-ctx-train-001)
-include verified Train inputs and blind evidence. It does not by itself
-measure semantic preservation or author identification.
+include verified Train inputs and blind evidence. Its author probe is
+closed-set; it does not measure semantic preservation.
 `EXP-SEL-TRAIN-020` is preregistered but blocked: the verified Train-only join
 and a local independent reviewer are unavailable. No 20-source pilot or
 96-source expansion has run. The [protocol](docs/selective_neutralization.md)

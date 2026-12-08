@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from experiments.algorithm_selection.run_contextual import (
-    TRAIN_SHA256, choose, evaluate, load_evidence, load_verified_sources, matched_random_noise,
+    TRAIN_SHA256, author_probe, choose, evaluate, load_evidence, load_verified_sources, matched_random_noise,
     split_predictions,
 )
 from experiments.algorithm_selection.run_nested import Source
@@ -134,6 +134,7 @@ def test_nested_result_contains_only_aggregate_data(monkeypatch) -> None:
         return {key: predictions for key in probe_candidates}
 
     monkeypatch.setattr(runner, "split_predictions", fake_predictions)
+    monkeypatch.setattr(runner, "author_probe", lambda sources, evidence: {"status": "unavailable"})
     result = evaluate(items, annotations(items))
     assert result["metrics"]["Original"]["n"] == len(items)
     assert result["metrics"]["Original"]["mean_fold_auc"] == 1
@@ -142,3 +143,27 @@ def test_nested_result_contains_only_aggregate_data(monkeypatch) -> None:
     assert "author0" not in serialized
     assert items[0].pair.original not in serialized
     assert "p_right" not in result
+
+
+def test_author_probe_is_closed_set_and_has_explicit_unavailable_status(monkeypatch) -> None:
+    import experiments.algorithm_selection.run_contextual as runner
+
+    items = sources()
+    monkeypatch.setattr(runner, "_source_folds", lambda fit: [])
+    monkeypatch.setattr(runner, "choose", lambda folds, evidence: {
+        "Original": "Original", "full": "full@balanced:0.0", "random": "random@balanced:0.0"
+    })
+
+    def fake_predictions(fit, held, evidence, *, probe_data, probe_candidates, shared_author_probe):
+        assert shared_author_probe
+        assert {s.pair.author for s in fit} == {s.pair.author for s in held}
+        for key in probe_candidates:
+            probe_data[key] = (np.ones((len(fit), 1)), np.ones((len(held), 1)))
+
+    monkeypatch.setattr(runner, "split_predictions", fake_predictions)
+    monkeypatch.setattr(runner, "_author_classifier", lambda x, xt, a, b: (b, b))
+    result = author_probe(items, annotations(items))
+    assert result["status"] == "completed"
+    assert result["metrics"]["full"]["accuracy"] == 1
+    result = author_probe(items[:3], annotations(items))
+    assert result["status"] == "unavailable"

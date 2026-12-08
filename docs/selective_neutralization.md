@@ -207,9 +207,18 @@ mask from Original, selected contextual and matched-random representations,
 fitting on the same outer fit authors; a constant training field uses its fit
 prevalence. Report the macro AUC over fields varying in the pooled targets,
 after averaging each source's held-fold probabilities. Mask recovery is
-association, not proof of extractor bias. The runner does **not** yet
-measure author identification, style variance, component correlations, or
-semantic preservation; they remain necessary before judging the research question.
+association, not proof of extractor bias. A separate two-fold, author-stratified
+closed-set probe fits a balanced logistic author classifier on each fit
+partition and measures accuracy and Macro-F1 for Original, contextual and
+matched random. Its contextual weights and strength are chosen in
+author-disjoint inner folds of that fit partition, without held probe document
+labels; author identity is used to stratify the probe split. The held texts
+share authors with the fit; this measures
+author recoverability, **not** unseen-author generalization. If an author
+has fewer than two sources or valid inner folds are unavailable, the probe
+reports unavailable, not zero. The runner does **not** yet measure style
+variance, component correlations or semantic preservation; they remain
+necessary before judging the research question.
 Selection for classification does not establish preservation or prove that
 lower author predictability improves unseen-author generalization.
 
