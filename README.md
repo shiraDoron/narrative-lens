@@ -49,6 +49,7 @@ equivalent. See the [experiment index](EXPERIMENT_INDEX.md), [metrics registry](
 | Narrative preservation | [Preservation failure analysis](docs/narrative_preservation_failure_analysis_he.md) |
 | Structural shortcuts and extractor sensitivity | [Structural shortcut studies](EXPERIMENT_INDEX.md#structural-shortcut-bias-follow-up) |
 | Algorithms and evaluation | [Algorithm overview](ALGORITHM_HE.md) and [methodology](METHODOLOGY.md) |
+| Mathematical and literature basis | [Theoretical foundations (Hebrew)](docs/theoretical_foundations_he.md) |
 | Selective neutralization | [Protocol and pilot status](docs/selective_neutralization.md) |
 | Historical research | [Experiment narrative](EXPERIMENTS.md) and [historical results](docs/results.md) |
 | Data and model provenance | [Dataset versions](docs/dataset_versions.md) and [model versions](docs/model_versions.md) |
