@@ -1,17 +1,40 @@
 # Architecture
 
-## Current research extensions
+## Current research component map
 
-`src/neutralization/` contains the data loader, preprocessing, linear models,
-feature noise V3, author-invariance components, semantic mask and evaluation.
-Template and structural prototypes remain in `template_structure.py` and
-`structural_shortcut.py`; the separate offset-based V2 adapter is retained in
-`artifacts/experiments/narrative_semantic_decomposition/advanced/`. Research
-scripts, configs and aggregate results remain in their historical paths to
-preserve reproducibility. Raw texts, model weights and review keys require local
-handling and rights review; see [limitations](known_limitations.md).
+The current research examines structural shortcuts and generalization to
+unseen authors, alongside narrative preservation. These are exploratory
+experiments, not a single production pipeline. The later provisional Left/Right
+opinion study uses different data and protocols from the historical
+seven-narrative project described below.
 
-## Pipeline overview
+| Component | Purpose | Where to start |
+| --- | --- | --- |
+| Inputs | Verify approved, split-separated local Train inputs for experiments that need them. Private source texts and review keys remain local. | [Train conversion](../experiments/algorithm_selection/prepare_recovered_train.py); [running guide](running.md) |
+| Structural shortcuts | Study extracted template fields and whether field-presence patterns carry predictive information. | [Template code](../src/neutralization/template_structure.py); [structural analysis](../src/neutralization/structural_shortcut.py) |
+| Feature weighting | Estimate suspected noise and explore context-dependent Noise, Signal and Carrier weights in the classifier representation. This does not rewrite the text. | [Feature Noise V3](../src/neutralization/noise_detection/feature_noise_v3.py); [contextual weighting](../src/neutralization/noise_detection/contextual_noise.py) |
+| Narrative protection | Represent anchored evidence and review possible local edits; missing or uncertain evidence can prevent a change. | [Selective neutralization](../src/neutralization/semantic_protection/selective.py); [protocol](selective_neutralization.md) |
+| Evaluation and results | Evaluate methods using the split and metrics specified for each experiment; preserve aggregate results separately from private source-level outputs. | [Experiment runners](../experiments/algorithm_selection/); [experiment index](../EXPERIMENT_INDEX.md); [research status](../FINAL_RESEARCH_STATUS_HE.md) |
+
+The separate offset-based Semantic Protector V2 adapter is retained in
+[`artifacts/experiments/narrative_semantic_decomposition/advanced/`](../artifacts/experiments/narrative_semantic_decomposition/advanced/).
+These components are not all connected in every experiment: representation
+weighting and text editing are distinct interventions, and evidence-based
+protection requires appropriate reviewed inputs. See the [algorithm overview](../ALGORITHM_HE.md)
+for formulas and the [running guide](running.md) before executing anything.
+Results are exploratory, AI review is not human validation, and Test remains
+closed.
+
+## Historical seven-narrative project
+
+The following pipeline, fusion model and topic-model versions describe the
+earlier project. They are retained for context and reproducibility, not as the
+current research workflow or recommended commands. Its datasets, splits and
+results are not interchangeable with those of the later study. Historical
+loaders and commands can access mixed splits or train models; consult the
+[running guide](running.md) and [limitations](known_limitations.md) first.
+
+### Historical pipeline overview
 
 1. **Data collection**: `data/build_twitter_dataset.py` / `data/build_telegram_dataset.py` scrape
    narrative-labeled posts from a fixed set of accounts/channels per narrative;
@@ -26,7 +49,7 @@ handling and rights review; see [limitations](known_limitations.md).
    lightweight, dependency-free (pandas/numpy only) profiling of each narrative's agendas,
    rhetoric, ideology, and per-account internal diversity — independent of the trained model.
 
-## Model architecture (`fusion.py`)
+### Historical model architecture (`fusion.py`)
 
 Each input text passes through several frozen feature extractors, each producing a
 narrative-oriented vector, which are combined by a learned weighted-sum fusion network:
@@ -46,7 +69,7 @@ frozen SBERT sentence embedding (`sentence-transformers/all-MiniLM-L6-v2`) and t
 feature vectors (agenda and ideology, reusing `AGENDA_PATTERNS`/`IDEOLOGY_PATTERNS` from
 `features/analyze_agendas.py`) before an MLP head, instead of a linear weighted-sum.
 
-## Topic model versions (`models/saved_topic_model*`)
+### Historical topic model versions (`models/saved_topic_model*`)
 
 There are two separate saved BERTopic artifacts, and they are **not interchangeable**:
 

@@ -34,7 +34,9 @@ registries are [`experiments/registry.csv`](experiments/registry.csv) and
 ## Code and checks
 
 Algorithm code lives in `src/neutralization/`; experiment runners and configs
-are under `experiments/` and `configs/`. Install development dependencies and
+are under `experiments/` and `configs/`. The [architecture map](docs/architecture.md)
+distinguishes the current research components from the historical pipeline.
+Install development dependencies and
 run the selective-neutralization synthetic software checks from the repository
 root:
 
