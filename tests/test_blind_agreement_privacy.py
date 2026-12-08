@@ -33,7 +33,7 @@ def test_summary_omits_duplicate_group_identifiers(tmp_path, monkeypatch):
 
 def test_public_review_reports_omit_individual_identifiers():
     paths = [
-        "RESULTS_SUMMARY_HE.md",
+        "docs/archive/root-history/RESULTS_SUMMARY_HE.md",
         "FINAL_RESEARCH_STATUS_HE.md",
         "artifacts/experiments/fixed_template_repair_20261130/FS_DEV_PROTOCOL.md",
     ]
