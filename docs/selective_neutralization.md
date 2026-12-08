@@ -779,18 +779,21 @@ matched exactly to the verified join. Review-to-packet and first facet-bundle
 checksums matched. These checks do not prove reviewer independence or semantic
 correctness.
 
-The available 12-facet AI reviews and Signal/Carrier roles cover the canonical
-20, not the remaining 76 sources. In the first facet review, 10 of the 20
-sources contain an unknown facet and are fully protected by the existing
-runner; for the other 10, at least one Signal span is not contained in a
-protected facet span, so the role loader rejects it. In the second facet
-review, 8 sources contain an unknown facet and all remaining 12 have at least
-one unsupported Signal span. The second review uses a different span field
-name; any conversion must preserve the exact anchors and unknown assessments.
-Do not broaden evidence, change unknown to absent, or drop protection to make
-the join pass. Reconcile the roles and facet evidence against the originals
-and complete the remaining source-aligned reviews before the 96-source run.
-Both reviews are AI, and the first facet reviewer saw prior role annotations.
+AI-only source-aligned 12-facet and Signal/Carrier packets have now been
+assembled locally for all 96 Train sources: the canonical 20 are reused and
+the other 76 received a new text-only review. The evidence loader accepts all
+96 rows. The active role loader rejects 53 present Signal spans because they
+are not contained in the union of protected facet spans; the remaining rows
+pass that particular containment check, including rows whose facet evidence
+is incomplete and therefore remains fully protected. This is an annotation
+alignment failure, not a classification result. Preserve the underlying
+reviews and unknown statuses; do not broaden evidence, change unknown to
+absent, trim spans, or drop protection to make the loader pass. The canonical
+20 role reviewer and the 76-source reviewer differ, and exact model versions
+are unavailable; Codex's canonical facet pass also had prior role tags in its
+context. Statistical/style feature-level shortcut candidates remain
+unreviewed. The packet is AI annotation, not human validation, and no
+96-source efficacy run has been performed.
 
 **Noise** is the existing `N_ij` above: a fit-derived combination of author
 association, rewrite sensitivity, instability, error contribution and mask

@@ -16,6 +16,12 @@ No evaluated intervention has established both narrative preservation and
 reliable improvement on unseen authors. Results are exploratory Train evidence;
 Test is closed.
 
+For side-by-side methods, cohorts, metrics and limitations, start with the
+[experiment index](EXPERIMENT_INDEX.md). The two studies share tools and
+motivation but have different datasets: structural-mask results concern the
+provisional bylined-opinion corpus, while the older seven-narrative study is
+historical and is not directly comparable.
+
 ## Start here
 
 1. [Research status](FINAL_RESEARCH_STATUS_HE.md) — conclusions and open limits.
