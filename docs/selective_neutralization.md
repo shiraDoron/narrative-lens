@@ -250,9 +250,54 @@ historical CSV. Evidence must be bound to the converted CSV fingerprint.
 python -m experiments.algorithm_selection.prepare_recovered_train --train local\recovered\20261208\frozen_inputs\separated\train.jsonl --recovery-manifest local\recovered\20261208\frozen_inputs\separated\recovery_manifest.json --out local\recovered\20261208\converted\train_only.csv --manifest local\recovered\20261208\converted\train_only.manifest.json
 ```
 
-The output files must not already exist. A blank blind annotation packet is
-not evidence; the contextual and signal runs remain blocked until the
-required source-anchored annotations are independently completed and checked.
+The output files must not already exist. An incomplete blind annotation
+packet is not a complete evidence set; the contextual and signal runs remain
+blocked until the required source-anchored annotations are completed and checked.
+
+### Blind role agreement: EXP-BLIND-ROLES-020
+
+Two AI reviewers independently labeled the same 20 Train originals, blind to
+source labels and predictions. Independence and reviewer identity are
+declared, not independently verified. The second reviewer used the
+author-balanced sampling function with **blind IDs**, whereas the frozen
+`EXP-SEL-TRAIN-020` protocol ranks **source IDs**. Only 5 of those 20 overlap
+the canonical-ID sample. Therefore this is a separate exploratory annotation
+cohort, not the preregistered pilot or a basis for its expansion gate.
+
+| Role | Known-status agreement | Positive-span micro Jaccard | Limitation |
+| --- | ---: | ---: | --- |
+| Signal | 20/20 present/present | 0.506 | One reviewer marked substantially broader spans. |
+| Carrier | 20/20 present/present | 0.447 | Span boundaries and covered context differ. |
+| Noise | unavailable: 0 known pairs | unavailable | One reviewer marked unknown on all 20; the other marked absent. |
+
+Signal and Carrier status agreement is uninformative about absence because
+both reviewers marked each present. Character-level Jaccard uses the
+intersection divided by the union of positive spans on present/present
+sources after excluding either reviewer's explicitly unknown spans; unmarked
+text is not treated as negative. For Signal, the intersection contains 0.508
+of reviewer 1's positive characters and 0.995 of reviewer 2's. This asymmetry
+illustrates different span granularity, not a reference-based precision or
+recall. The [aggregate](../results/selective_neutralization/EXP-BLIND-ROLES-020.json)
+contains denominators and status-pair counts. Neither agreement nor AI
+review proves correctness or human-verified preservation.
+
+Each source has explicit uncertain spans; they and the private annotations
+remain local. The 12-facet evidence required by the existing formula runners
+is not complete, and those runners require the full verified 96-source join.
+No signal/carrier or Contextual classification experiment has been run.
+Author-disjoint classification on this 20-source cohort must not be reported
+as a 96-source result or represented as passing the unrelated text-edit gate.
+
+The comparison command requires the private blind packet, the first frozen AI
+review, the second completed blind-review CSV, and its metadata. The metadata
+must declare `review_type`, a distinct `reviewer`, blinding and independence
+booleans, and `review_sha256` for the CSV; these declarations are not proof.
+The output is aggregate-only and must be a new path under ignored `local`.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m experiments.algorithm_selection.compare_blind_roles --packet local\recovered\20261208\frozen_inputs\train_blind_roles\model2_peer_blind.json --first local\recovered\20261208\frozen_inputs\train_blind_roles\model2_peer_anchored.json --second local\recovered\20261208\frozen_inputs\train_blind_roles\train_blind_role_review.csv --second-metadata local\recovered\20261208\frozen_inputs\train_blind_roles\annotation_pilot_manifest.json --out local\recovered\20261208\frozen_inputs\train_blind_roles\new_agreement.json
+```
 
 ### Recovered Train baselines: EXP-RECOVERED-BASELINES-001
 
@@ -398,6 +443,17 @@ noise and carrier terms below are overlapping research concepts, not
 orthogonal physical waveforms. The exact Train join, blind original-evidence
 annotations and separate blind role annotations are required. No historical
 Test result, Dev result or classifier prediction is used to label signal.
+
+| Requested comparison | Current evidence |
+| --- | --- |
+| Original | Existing Train baseline; not yet evaluated on a matched formula pilot. |
+| Noise-only / Signal-only / Combined / Carrier-constrained | Not run: complete 12-facet evidence and aligned role inputs are unavailable. |
+| Matched random reweighting | Not run for these interventions. |
+| Contextual Noise Scoring | Not run on real data with complete narrative evidence. |
+
+Consequently no claim can yet be made about the relative classification
+benefits, a new shortcut, annotation-error sensitivity or Carrier preservation.
+The role-agreement study above is not a classification experiment.
 
 **Noise** is the existing `N_ij` above: a fit-derived combination of author
 association, rewrite sensitivity, instability, error contribution and mask

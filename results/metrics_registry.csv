@@ -3428,3 +3428,7 @@ EXP-RECOVERED-BASELINES-001,V1:0.5,recovered_train_96,fixed_twofold_closed_set,s
 EXP-RECOVERED-BASELINES-001,V2:0.5,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.46875,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
 EXP-RECOVERED-BASELINES-001,V3:0.5,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.4479166666666667,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
 EXP-RECOVERED-BASELINES-001,Random V3:0.5,recovered_train_96,fixed_twofold_closed_set,sources,author_accuracy,0.4583333333333333,results/selective_neutralization/EXP-RECOVERED-BASELINES-001.json
+EXP-BLIND-ROLES-020,signal,train_blind_id_20,independent_ai_reviews,known_status_pairs,status_agreement,1.0,results/selective_neutralization/EXP-BLIND-ROLES-020.json
+EXP-BLIND-ROLES-020,signal,train_blind_id_20,independent_ai_reviews,present_present_non_unknown_characters,micro_jaccard,0.5063559322033898,results/selective_neutralization/EXP-BLIND-ROLES-020.json
+EXP-BLIND-ROLES-020,carrier,train_blind_id_20,independent_ai_reviews,known_status_pairs,status_agreement,1.0,results/selective_neutralization/EXP-BLIND-ROLES-020.json
+EXP-BLIND-ROLES-020,carrier,train_blind_id_20,independent_ai_reviews,present_present_non_unknown_characters,micro_jaccard,0.44691647150663544,results/selective_neutralization/EXP-BLIND-ROLES-020.json

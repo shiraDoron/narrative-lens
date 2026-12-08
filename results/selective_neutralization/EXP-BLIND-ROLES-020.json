@@ -1,0 +1,82 @@
+{
+  "scope": "20 matched Train sources",
+  "review_type": "two AI reviews; independence is declared, not verified by this program",
+  "status": "completed",
+  "roles": {
+    "signal": {
+      "status_pairs": {
+        "present|present": 20,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 0,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 0,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": 1.0,
+      "known_status_denominator": 20,
+      "positive_span_intersection_characters": 2868,
+      "positive_span_union_characters": 5664,
+      "first_positive_characters": 5651,
+      "second_positive_characters": 2881,
+      "intersection_fraction_first": 0.5075207927800389,
+      "intersection_fraction_second": 0.9954876778896217,
+      "positive_span_micro_jaccard": 0.5063559322033898,
+      "positive_span_sources": 20
+    },
+    "carrier": {
+      "status_pairs": {
+        "present|present": 20,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 0,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 0,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": 1.0,
+      "known_status_denominator": 20,
+      "positive_span_intersection_characters": 1145,
+      "positive_span_union_characters": 2562,
+      "first_positive_characters": 1848,
+      "second_positive_characters": 1859,
+      "intersection_fraction_first": 0.6195887445887446,
+      "intersection_fraction_second": 0.615922538999462,
+      "positive_span_micro_jaccard": 0.44691647150663544,
+      "positive_span_sources": 20
+    },
+    "noise": {
+      "status_pairs": {
+        "present|present": 0,
+        "present|absent": 0,
+        "present|unknown": 0,
+        "absent|present": 0,
+        "absent|absent": 0,
+        "absent|unknown": 0,
+        "unknown|present": 0,
+        "unknown|absent": 20,
+        "unknown|unknown": 0
+      },
+      "known_status_agreement": null,
+      "known_status_denominator": 0,
+      "positive_span_intersection_characters": 0,
+      "positive_span_union_characters": 0,
+      "first_positive_characters": 0,
+      "second_positive_characters": 0,
+      "intersection_fraction_first": null,
+      "intersection_fraction_second": null,
+      "positive_span_micro_jaccard": null,
+      "positive_span_sources": 0
+    }
+  },
+  "limitations": [
+    "Unknown statuses are excluded from known-status agreement but reported in status pairs.",
+    "Overlap uses positive spans only on sources marked present by both reviewers.",
+    "Explicit unknown spans are excluded; unmarked text is not treated as a negative example.",
+    "Agreement is not a human reference or proof of correct narrative interpretation."
+  ]
+}

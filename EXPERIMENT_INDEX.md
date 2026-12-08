@@ -33,6 +33,10 @@ closed-set; it does not measure semantic preservation.
 `EXP-SIGNAL-TRAIN-001` is a prepared, unrun comparison of noise reduction,
 signal enhancement and carrier constraints; see its
 [protocol](docs/selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001).
+`EXP-BLIND-ROLES-020` compares
+[two AI role reviews](docs/selective_neutralization.md#blind-role-agreement-exp-blind-roles-020)
+on 20 matched Train sources; its blind-ID sample differs from the frozen
+canonical-ID pilot and does not establish human validation.
 `EXP-RECOVERED-NOISE-DIAGNOSTICS-001` reports
 [fixed-strength V3 Train diagnostics](docs/selective_neutralization.md#recovered-train-noise-diagnostics-exp-recovered-noise-diagnostics-001);
 these are not evidence-gated Contextual or Signal results.
