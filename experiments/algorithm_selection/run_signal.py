@@ -230,6 +230,7 @@ def _partition_predictions(
     *, shared_author_probe: bool = False,
     reference: Roles | None = None,
     reference_features: dict[str, np.ndarray] | None = None,
+    changed_sources: dict[str, set[str]] | None = None,
 ) -> dict[str, np.ndarray]:
     if not shared_author_probe and {s.pair.author for s in fit} & {s.pair.author for s in held}:
         raise ValueError("Classification folds must be author-disjoint")
@@ -295,13 +296,27 @@ def _partition_predictions(
                 probes[name] = (x_fit, x_held)
             if diagnostics is not None and (requested_probes is None or name in requested_probes):
                 delta = (factor_held - 1.0) * (held_x != 0)
+                active = held_x != 0
+                if changed_sources is not None:
+                    changed_sources[name] = {
+                        source.pair.row_id for source, changed in
+                        zip(held, np.any(delta != 0, axis=1), strict=True) if changed
+                    }
                 diagnostics[name] = {"active": float((held_x != 0).sum()),
                                      "increase": float(np.maximum(delta, 0).sum()),
                                      "decrease": float(np.maximum(-delta, 0).sum()),
                                      "sources": float(len(held)),
                                      "changed": float(np.any(delta != 0, axis=1).sum()),
                                      "signal_unknown_sources": float(np.isnan(signal_held).all(axis=1).sum()),
-                                     "carrier_unknown_sources": float(np.isnan(carrier_held).all(axis=1).sum())}
+                                     "carrier_unknown_sources": float(np.isnan(carrier_held).all(axis=1).sum()),
+                                     "known_signal_features": float((active & (signal_held == 1)).sum()),
+                                     "attenuated_known_signal_features": float(
+                                         (active & (signal_held == 1) & (factor_held < 1)).sum()),
+                                     "known_carrier_features": float((active & (carrier_held == 1)).sum()),
+                                     "attenuated_known_carrier_features": float(
+                                         (active & (carrier_held == 1) & (factor_held < 1)).sum()),
+                                     "attenuated_protected_features": float(
+                                         (active & (importance_held == 1) & (factor_held < 1)).sum())}
                 diagnostics[name].update(representation_diagnostics(held_x, factor_held))
                 baseline_probabilities = p_right(baseline_model, held_x, state.prior)
                 diagnostics[name]["probability_shift_no_refit"] = float(np.abs(
@@ -485,6 +500,41 @@ def author_probe(sources: list[Source], annotations: Annotations, roles: Roles) 
     return {"status": "completed", "protocol": "two stratified closed-set author folds", "metrics": metrics}
 
 
+def paired_author_bootstrap(
+    y: np.ndarray, probabilities: dict[str, np.ndarray], authors: np.ndarray,
+    samples: int = 2000, seed: int = SEED,
+) -> dict[str, dict[str, dict[str, float]]]:
+    """Describe paired pooled Macro-F1 differences using author-cluster resampling.
+
+    This holds the fitted out-of-fold predictions fixed; it does not refit
+    models or remove dependence between overlapping training folds.
+    """
+    groups, author_index = np.unique(authors, return_inverse=True)
+    if len(groups) < 2:
+        raise ValueError("Author bootstrap requires at least two authors")
+    draws = np.random.default_rng(seed).integers(0, len(groups), size=(samples, len(groups)))
+    scores = {}
+    for family, probability in probabilities.items():
+        predicted = probability >= 0.5
+        counts = np.stack([
+            np.bincount(author_index, weights=(y == actual) & (predicted == prediction),
+                        minlength=len(groups))
+            for actual, prediction in ((0, 0), (0, 1), (1, 0), (1, 1))
+        ], axis=1)
+        tn, fp, fn, tp = counts[draws].sum(axis=1).T
+        denominators = np.stack((2 * tn + fp + fn, 2 * tp + fp + fn), axis=1)
+        numerators = np.stack((2 * tn, 2 * tp), axis=1)
+        values = np.divide(numerators, denominators, out=np.zeros_like(numerators), where=denominators > 0)
+        scores[family] = values.sum(axis=1) / (denominators > 0).sum(axis=1)
+    comparisons: dict[str, dict[str, dict[str, float]]] = {}
+    for family in FAMILIES:
+        comparisons[family] = {}
+        for reference in ("Original", "random_" + family):
+            low, high = np.quantile(scores[family] - scores[reference], (0.025, 0.975))
+            comparisons[family][reference] = {"lower_95": float(low), "upper_95": float(high)}
+    return comparisons
+
+
 def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
              reference: Roles | None = None) -> dict:
     """Evaluate every arm on identical nested author-held-out Train folds."""
@@ -496,6 +546,7 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
     selected_parameters: dict[str, list[tuple[str, float, float]]] = defaultdict(list)
     mask_predictions: dict[str, dict[str, list[np.ndarray]]] = defaultdict(lambda: defaultdict(list))
     masks: dict[str, np.ndarray] = {}
+    changed_ids: dict[str, set[str]] = defaultdict(set)
     folds = _source_folds(sources)
     for fit, held in folds:
         selected = select(_source_folds(fit), annotations, roles)
@@ -503,11 +554,15 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
         probes: dict[str, tuple[np.ndarray, np.ndarray]] = {}
         requested = {selected[family] for family in PROBE_FAMILIES}
         reference_features: dict[str, np.ndarray] = {}
+        fold_changes: dict[str, set[str]] = {}
         if reference is None:
-            predictions = _partition_predictions(fit, held, annotations, roles, probes, requested, diagnostics)
+            predictions = _partition_predictions(
+                fit, held, annotations, roles, probes, requested, diagnostics, changed_sources=fold_changes
+            )
         else:
             predictions = _partition_predictions(fit, held, annotations, roles, probes, requested, diagnostics,
-                                                 reference=reference, reference_features=reference_features)
+                                                 reference=reference, reference_features=reference_features,
+                                                 changed_sources=fold_changes)
         masks_fit = np.stack([s.mask for s in fit])
         for family in PROBE_FAMILIES:
             x_fit, x_held = probes[selected[family]]
@@ -520,6 +575,7 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
                 mask_predictions[family][source.pair.row_id].append(prediction)
         y = np.asarray([int(s.pair.label == "Right-wing") for s in held])
         for family, candidate in selected.items():
+            changed_ids[family].update(fold_changes.get(candidate, set()))
             probabilities = predictions[candidate]
             if "@" in candidate:
                 head, alpha, beta = candidate.rsplit(":", 2)
@@ -550,6 +606,12 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
                 "attenuated_present_features": int(d["attenuated_features"]),
                 "enhanced_present_features": int(d["enhanced_features"]),
                 "unchanged_present_features": int(d["unchanged_features"]),
+                "changed_unique_sources": len(changed_ids[family]),
+                "known_signal_present_features": int(d["known_signal_features"]),
+                "attenuated_known_signal_present_features": int(d["attenuated_known_signal_features"]),
+                "known_carrier_present_features": int(d["known_carrier_features"]),
+                "attenuated_known_carrier_present_features": int(d["attenuated_known_carrier_features"]),
+                "attenuated_protected_present_features": int(d["attenuated_protected_features"]),
                 "mean_raw_representation_distance": d["raw_distance_sum"] / d["sources"],
                 "mean_l2_normalized_representation_distance": d["normalized_distance_sum"] / d["sources"],
                 "normalization_reduced_distance_source_fraction": (
@@ -578,6 +640,36 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
                 "alpha": dict(Counter(str(a) for _, a, _ in choices)),
                 "beta": dict(Counter(str(b) for _, _, b in choices)),
             }
+    active_subgroups = {}
+    for family in (*FAMILIES, *(f"random_{family}" for family in FAMILIES)):
+        selected_rows = np.asarray([rid in changed_ids[family] for rid in ids])
+        if not selected_rows.any():
+            active_subgroups[family] = {"n": 0}
+            continue
+        active_y = y[selected_rows]
+        active_subgroups[family] = {
+            "n": int(selected_rows.sum()),
+            "method": classification_metrics(active_y, average[family][selected_rows]),
+            "Original_same_sources": classification_metrics(active_y, average["Original"][selected_rows]),
+        }
+        for result in (active_subgroups[family]["method"], active_subgroups[family]["Original_same_sources"]):
+            if not np.isfinite(result["roc_auc"]):
+                result["roc_auc"] = None
+    source_by_id = {source.pair.row_id: source for source in sources}
+    authors = np.asarray([source_by_id[rid].pair.author for rid in ids])
+    paired_uncertainty = paired_author_bootstrap(y, average, authors)
+    fold_auc_comparisons = {}
+    for family in FAMILIES:
+        fold_auc_comparisons[family] = {}
+        for baseline in ("Original", "random_" + family):
+            differences = np.asarray(fold_auc[family]) - np.asarray(fold_auc[baseline])
+            fold_auc_comparisons[family][baseline] = {
+                "mean_difference": float(np.mean(differences)),
+                "median_difference": float(np.median(differences)),
+                "folds_higher": int((differences > 0).sum()),
+                "folds_lower": int((differences < 0).sum()),
+                "folds_equal": int((differences == 0).sum()),
+            }
     mask_recovery = {}
     for family, rows in mask_predictions.items():
         actual = np.stack([masks[rid] for rid in ids])
@@ -599,6 +691,16 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
         "experiment_id": "EXP-SIGNAL-TRAIN-001", "scope": "verified Train only", "outer_folds": len(folds),
         "seed": SEED, "train_sha256": TRAIN_SHA256, "metrics": metrics, "mask_recovery": mask_recovery,
         "closed_set_author_probe": author_probe(sources, annotations, roles),
+        "fully_protected_unique_sources": sum(
+            protected_evidence(source.pair.original, annotations[source.pair.row_id]) is None
+            for source in sources
+        ),
+        "active_subgroups": active_subgroups,
+        "paired_uncertainty": {
+            "method": "2000 paired author-cluster bootstrap draws of fixed pooled-source predictions",
+            "seed": SEED, "macro_f1_difference_percentile_95": paired_uncertainty,
+            "mean_fold_auc_paired_differences": fold_auc_comparisons,
+        },
         "reference_feature_audit": reference_metrics if reference is not None else None,
         "software": {"python": platform.python_version(), "numpy": np.__version__,
                      "scipy": scipy.__version__, "scikit_learn": sklearn.__version__},
@@ -617,6 +719,8 @@ def evaluate(sources: list[Source], annotations: Annotations, roles: Roles,
             "Random controls match signed changes among present protected and unprotected features.",
             "Role perturbations measure representation-factor sensitivity, not actual annotation-error rates.",
             "Reference provenance and independence are declarations; feature-token agreement is not semantic validation.",
+            "Active subgroups are selected by observed intervention and are not unbiased generalization estimates.",
+            "Author bootstrap conditions on fitted predictions; overlapping training folds remain dependent.",
         ],
     }
 

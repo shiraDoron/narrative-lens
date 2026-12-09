@@ -964,6 +964,23 @@ Carrier floor, plus all changed factors. Its probability comparison refits
 with and without Carrier at the same selected parameters, so it describes
 the constraint at those parameters rather than a separately nested comparison.
 
+Before the full run, add the following reporting diagnostics without changing
+the selection grid or decision rule. Count unique sources changed in at least
+one held fold per arm; report pooled metrics for those same sources and for
+Original on that subset. This intervention-selected subset is descriptive and
+is not an unbiased unseen-author estimate. Count fully protected sources and
+held feature occurrences marked Signal or Carrier and attenuated, as well as
+attenuated protected occurrences. These refer to the supplied AI annotations,
+not independent evidence or human validation.
+
+For uncertainty, use 2,000 paired author-cluster bootstrap draws (seed 7) of
+the fixed pooled-source predictions to describe Macro-F1 differences against
+Original and the matched control. Report percentile 95% intervals and paired
+fold-AUC difference summaries. The nine authors are the resampling units;
+the bootstrap does not refit models, account fully for overlapping training
+folds, or provide a formal significance test. These diagnostics do not alter
+the predeclared success gate or correct for multiple comparisons.
+
 The L2 diagnostic compares `||x*w-x||` with
 `||normalize(x*w)-normalize(x)||` on held representations. It does not
 retrain or change the experiment's primary, unnormalized-after-weighting

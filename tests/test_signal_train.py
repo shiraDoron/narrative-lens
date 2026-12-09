@@ -9,7 +9,7 @@ from experiments.algorithm_selection.run_contextual import TRAIN_SHA256
 from experiments.algorithm_selection.run_nested import Source
 from experiments.algorithm_selection.run_signal import (
     _partition_predictions, author_probe, evaluate, load_blind_evidence, load_reference, load_roles,
-    matched_random_weights, reference_totals, representation_diagnostics, role_matrices, select,
+    matched_random_weights, paired_author_bootstrap, reference_totals, representation_diagnostics, role_matrices, select,
     validate_signal_protection,
 )
 from neutralization.data.loader import Pair
@@ -141,6 +141,20 @@ def test_representation_diagnostics_count_changes_and_l2_cancellation() -> None:
     assert result["normalization_reduced_distance_sources"] == 2
 
 
+def test_paired_author_bootstrap_reports_paired_differences_without_identifiers() -> None:
+    y = np.array([0, 1, 0, 1])
+    authors = np.array(["a", "a", "b", "b"])
+    original = np.array([0.1, 0.9, 0.1, 0.9])
+    worse = np.array([0.9, 0.1, 0.9, 0.1])
+    probabilities = {"Original": original}
+    for family in ("noise", "signal", "combined", "carrier"):
+        probabilities[family] = worse
+        probabilities["random_" + family] = original
+    result = paired_author_bootstrap(y, probabilities, authors, samples=20, seed=7)
+    assert result["noise"]["Original"] == {"lower_95": -1.0, "upper_95": -1.0}
+    assert result["carrier"]["random_carrier"] == {"lower_95": -1.0, "upper_95": -1.0}
+
+
 def test_new_arms_never_use_held_labels() -> None:
     sources, evidence, roles = fixtures()
     fit, held = sources[:8], sources[8:]
@@ -212,13 +226,14 @@ def test_evaluation_publishes_only_aggregate_results(monkeypatch) -> None:
     monkeypatch.setattr(runner, "author_probe", lambda sources, evidence, roles: {"status": "unavailable"})
 
     def fake(fit, held, evidence, roles, probes, requested, diagnostics, *,
-             reference=None, reference_features=None):
+             reference=None, reference_features=None, changed_sources=None):
         assert {s.pair.author for s in fit}.isdisjoint(s.pair.author for s in held)
         p = np.array([0.75 if s.pair.label == "Right-wing" else 0.25 for s in held])
         base = np.stack([s.mask for s in held])
         for key in requested:
             probes[key] = (np.stack([s.mask for s in fit]), base)
             if key != "Original":
+                changed_sources[key] = {held[0].pair.row_id}
                 n = len(held)
                 diagnostics[key] = {
                     "active": 2 * n, "increase": 0, "decrease": n,
@@ -248,6 +263,12 @@ def test_evaluation_publishes_only_aggregate_results(monkeypatch) -> None:
     assert result["metrics"]["combined"]["attenuated_present_features"] > 0
     assert result["metrics"]["carrier"]["carrier_floor_protected_present_features"] > 0
     assert result["metrics"]["carrier"]["mean_l2_normalized_representation_distance"] == 0.5
+    assert 0 < result["metrics"]["combined"]["changed_unique_sources"] <= len(sources)
+    assert result["active_subgroups"]["combined"]["n"] == result["metrics"]["combined"]["changed_unique_sources"]
+    assert result["fully_protected_unique_sources"] == 0
+    assert result["paired_uncertainty"]["macro_f1_difference_percentile_95"]["combined"]["Original"] == {
+        "lower_95": 0.0, "upper_95": 0.0,
+    }
     assert sources[0].pair.original not in json.dumps(result)
     assert sources[0].pair.author not in json.dumps(result)
     with_reference = evaluate(sources, evidence, roles, reference=roles)
