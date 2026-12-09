@@ -782,10 +782,10 @@ correctness.
 AI-only source-aligned 12-facet and Signal/Carrier packets have now been
 assembled locally for all 96 Train sources: the canonical 20 are reused and
 the other 76 received a new text-only review. The evidence loader accepts all
-96 rows. The active role loader rejects 53 present Signal spans because they
-are not contained in the union of protected facet spans; the remaining rows
-pass that particular containment check, including rows whose facet evidence
-is incomplete and therefore remains fully protected. This is an annotation
+96 rows. On the audited bundle, 69 Signal spans in 53 sources are not each
+contained in a single protected facet span, as required by the role loader;
+67 of those spans are not even covered by the union of protected spans.
+The loader consequently rejects the bundle. This is an annotation
 alignment failure, not a classification result. Preserve the underlying
 reviews and unknown statuses; do not broaden evidence, change unknown to
 absent, trim spans, or drop protection to make the loader pass. The canonical
@@ -794,6 +794,20 @@ are unavailable; Codex's canonical facet pass also had prior role tags in its
 context. Statistical/style feature-level shortcut candidates remain
 unreviewed. The packet is AI annotation, not human validation, and no
 96-source efficacy run has been performed.
+
+An additional read-only preflight used the 24 eligible author-pair folds,
+fitting each vocabulary on its fit authors and inspecting only the held
+feature representations; it did not fit or evaluate a classifier. Thirty
+sources (31.25%) have at least one unknown facet and are fully protected by
+the existing gate. Across the 24 held folds, 66 of 96 sources (68.75%) have
+at least one present feature outside that protection in at least one fold;
+this is an opportunity for attenuation, not evidence that an intervention
+occurred. Of 14,439 held source-feature occurrences, 2,825 (19.57%) are
+unprotected. A separate diagnostic found 780 occurrences across 34 unique
+sources where a feature marked Signal is not protected; the experiment's
+feature-level safety check rejects these too. Counts over held folds repeat
+sources, and this feature mapping is not evidence that unprotected text is
+noise or that marked Signal is correct.
 
 **Noise** is the existing `N_ij` above: a fit-derived combination of author
 association, rewrite sensitivity, instability, error contribution and mask
