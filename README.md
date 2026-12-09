@@ -84,7 +84,7 @@ not established signal-processing measurements.
 | Same Train cohort, field-presence mask only | AUC .689 | Structure is predictive; its cause has not been established. |
 | Feature Noise V1–V3 | No consistent improvement | Results depend on protocol and metric; see the linked comparisons. |
 | Conservative Signal pilot, 20 Train sources | Macro-F1 .375 vs .373 Original; mean-fold AUC .389 vs .427 | No consistent gain; this is not the full Noise/Signal/Carrier experiment. |
-| Full `EXP-SIGNAL-TRAIN-001` | Input validation reported; no classifier run reported | The contribution of the full formula and Carrier remains untested. |
+| Full `EXP-SIGNAL-TRAIN-001`, 96 Train sources | Original mean-fold AUC .652; Noise .633, Signal .642, Combined .623, Carrier .624 | None meets the frozen improvement rule; AI evidence is not independent preservation validation. |
 | Author-channel diagnostic, 96 Train sources | Few-Shot: 66 style proxies .406→.240 author accuracy; word/bigram content .438→.532; char n-grams .499→.521 | Five dependent closed-set folds; feature groups mix style, topic, stance and narrative. This is not evidence of causal style removal or unseen-author improvement. |
 
 The sample has only nine authors, and overlapping author-pair folds are

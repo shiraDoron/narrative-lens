@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-SIGNAL-TRAIN-001",
+  "scope": "96 verified Train sources; 9 authors; 24 nested held-author-pair folds",
+  "runner_commit": "26435583931a489955a4c667edf50ce8dd786c47",
+  "runner": "experiments/algorithm_selection/run_signal.py",
+  "runner_sha256": "99fda0dd71c260015a4b8e9a4276b4c2fda391ea4b654439df484e17b970a955",
+  "contextual_runner_sha256": "e40624837bd2a7b18a496b4ce4bf358ca4eb9118f54030cb43de255021e165c1",
+  "weighting_code_sha256": "233ea5a528c2de4f25b93e8d4d3c3cdaf4e8ca7f5693d472211a9c9b4c2c4029",
+  "train_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+  "evidence_bundle_sha256": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a",
+  "role_bundle_sha256": "570803eb0194c7f1ab455ec7e101fd694275e81eae0df6b818f68e05cf3b6e4c",
+  "aggregate_sha256": "bcc34d1e67bd39dcd86210bc9fa84a74b63f85cb78a3931ed57bd6910ad37431",
+  "annotation_provenance": "AI-only evidence and roles; adjudicated bundle; no independent reference or human verification",
+  "privacy": "Only aggregate metrics and full-bundle fingerprints are public; source texts, IDs, labels, annotations and individual predictions remain private.",
+  "protocol": "docs/selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001"
+}

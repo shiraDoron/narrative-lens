@@ -74,7 +74,7 @@ G_j=q_j\frac{\sum_k w_k C_{kj}}{\sum_k w_k},\qquad N_{ij}=(1-p_{ij})G_j,
 
 והשקילה מחדש היא `a_ij=1-lambda*N_ij`, עם `a_ij` בתחום `[1-lambda,1]`. המקדמים `w_k` אי-שליליים וסכומם חייב להיות חיובי; הם אינם נגזרים מתיאוריה. אי-הידיעה לגבי ראיות מטופלת כהגנה (abstention), לא כראיה שאין תוכן. גם הגנת טוקן משותף גסה: מילה יכולה להיות סגנונית ונרטיבית בעת ובעונה אחת.
 
-ב-commit המקורי Contextual Noise Scoring מדכא תכונות; בדיקת `EXP-CTX-SYNTH-001` היא על נתונים סינתטיים בלבד, ואין הצלחה על טקסט אמיתי. פונקציית השקלול מקבלת את `w_k` מהקורא; אין בה מקדמים מאומנים מטקסטי הנרטיב. בפיילוט הסינתטי בלבד, הקוד מאמד מקדמים לא-שליליים שסכומם לכל היותר 1 על תוויות רעש שהוזרקו לנתונים מדומים, באמצעות מזעור MSE עם SLSQP; התאמת העוצמה נעשית בקפלי GroupKFold פנימיים. אין להעביר את המקדמים האלה לנתוני טקסט. ב-commit `5c6118c` נוספה הרחבת Signal/Carrier לקראת ניסוי `EXP-SIGNAL-TRAIN-001`, אך היא הוכנה ולא הורצה. יש להבחין בין קוד ומבחני תוכנה שנשמרו, פיילוט סינתטי, לבין תועלת על טקסטים אמיתיים.
+ב-commit המקורי Contextual Noise Scoring מדכא תכונות; בדיקת `EXP-CTX-SYNTH-001` היא על נתונים סינתטיים בלבד. פונקציית השקלול מקבלת את `w_k` מהקורא; אין בה מקדמים מאומנים מטקסטי הנרטיב. בפיילוט הסינתטי בלבד, הקוד מאמד מקדמים לא-שליליים שסכומם לכל היותר 1 על תוויות רעש שהוזרקו לנתונים מדומים, באמצעות מזעור MSE עם SLSQP; התאמת העוצמה נעשית בקפלי GroupKFold פנימיים. אין להעביר את המקדמים האלה לנתוני טקסט. ב-commit `5c6118c` נוספה הרחבת Signal/Carrier; בהמשך הורץ `EXP-SIGNAL-TRAIN-001` על 96 מקורות Train. יש להבחין בין בדיקות תוכנה, פיילוט סינתטי ותוצאות הסיווג על טקסטים אמיתיים.
 
 ### הרחבת Signal ו-Carrier — EXP-SIGNAL-TRAIN-001
 
@@ -88,7 +88,7 @@ W_{ij}=1-\alpha N_{ij}+\beta Q_{ij},\quad X'_{ij}=X_{ij}W_{ij},\quad \alpha,\bet
 
 כאשר `Q_ij` ידוע, המימוש מחשב את `W_ij` לעיל; כאשר `Q_ij` אינו ידוע, הוא קובע `W_ij=1`. בזרוע Carrier נדרש גם `C_ij` ידוע: אם הוא אינו ידוע, המשקל הוא 1; אם `C_ij=1`, כופים `Wcarrier_ij=max(1,W_ij)`; ואם `C_ij=0`, שומרים על `W_ij`. בזרוע Noise בלבד משתמשים ב־`1−αN_ij` ללא תלות בסימון Signal, אך חשיבות ראיה לא ידועה הופכת ל־`P_ij=1` ולכן מונעת החלשה. עבור `N,Q` ידועים בתחום `[0,1]`, משקל `W` בתחום `[0,2]`, כלומר אין ערכים שליליים וההגברה חסומה. המיפוי ממקטע לטוקנים עלול להרחיב סימון לתכונות נוספות, ותיוג Signal/Carrier הוא השערת תפקיד ולא אמת סמנטית. אי-ודאות בראיה מביאה להימנעות משינוי; תיוג שגוי עדיין עלול לחזק קיצור דרך או לאפשר החלשה מזיקה.
 
-הגריד שהוכן משתמש ב-α,β מתוך {0, 0.5, 1}, במשקולות רכיבי רעש מאוזנות או בקודקוד simplex אחד, ובבחירה מקוננת על Train לפי Macro-F1, אחר כך Brier ולבסוף סכום העוצמות הקטן. זהו כלל בחירה מתוכנן, לא הוכחה שאחד הערכים מיטבי. ההשוואה כוללת Noise, Signal, Combined, Carrier ובקרות אקראיות מול Original, Few-Shot, Fixed Template Soft ו-V1–V3. לפי מסמך הניסוי, `EXP-SIGNAL-TRAIN-001` עדיין **מוכן ולא הורץ**; אין תוצאות אמיתיות לסיווג, לשחזור mask/author או לשימור נרטיב.
+הגריד משתמש ב-α,β מתוך {0, 0.5, 1}, במשקולות רכיבי רעש מאוזנות או בקודקוד simplex אחד, ובבחירה מקוננת על Train לפי Macro-F1, אחר כך Brier ולבסוף סכום העוצמות הקטן. זהו כלל בחירה, לא הוכחה שאחד הערכים מיטבי. בהשוואה על 96 מקורות Train ו־24 קפלי זוג מחברים, AUC ממוצע לקפל היה .652 ב־Original לעומת .633 ב־Noise, ‏.642 ב־Signal, ‏.623 ב־Combined ו־.624 ב־Carrier. אף זרוע לא עמדה בכלל ההצלחה הקפוא; השימור העצמאי לא נמדד. [התוצאות והבקרות](selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001).
 
 ### ראיות חלקיות: הגנה ושקילת Signal
 
@@ -163,8 +163,8 @@ W_{ij}=1-\alpha N_{ij}+\beta Q_{ij},\quad X'_{ij}=X_{ij}W_{ij},\quad \alpha,\bet
 | Original מול Fixed Template Soft, 96 Train, 24 קפלי זוג מחברים מוחזקים | AUC ממוצע לקפל .652 מול .711; מסכת שדות בלבד .689 | מבנה/ייצוג מנבא; אינו מזהה אם האות נרטיבי, מחברי או תוצר מחלץ. |
 | Original מול V2 winner, LOAO Train | Macro-F1 .438 מול .431; AUC .383 מול .372 | אין תועלת בגרסה שנבחרה בהגדרה זו. |
 | V3 nested LPAO Train | Original F1 .480/AUC .499; Few-Shot .583/.547; hard removal .525/.497; semantic-aware .447/.456 | תוצאה חקירתית, פרוטוקול שונה; אין הוכחת שימור או הכללה עצמאית. |
-| Contextual Noise Scoring | ניסוי סינתטי בלבד ב-`EXP-CTX-SYNTH-001` | בדיקת מימוש/התנהגות על נתונים מדומים; לא הצלחה על טקסטים. |
-| Signal/Carrier | `EXP-SIGNAL-TRAIN-001` הוכן ב-commit `5c6118c`, אך לא הורץ | אין תוצאת סיווג, שימור או probe על נתוני טקסט. |
+| Contextual Noise Scoring | זרוע Noise ב־`EXP-SIGNAL-TRAIN-001`: ‏AUC ממוצע לקפל .633 לעומת .652 ב־Original | לא הודגם שיפור; הניסוי הנפרד `EXP-CTX-TRAIN-001` לא הורץ. |
+| Signal/Carrier | `EXP-SIGNAL-TRAIN-001`: ‏Signal ‏.642, ‏Combined ‏.623, ‏Carrier ‏.624 לעומת Original ‏.652 | תוצאות Train בלבד; אין ביקורת שימור עצמאית או אימות אנושי. |
 
 הנתונים הם מדגם קטן, התוויות נרטיביות היסטוריות/זמניות והמחברים משמשים קירוב לדומיינים. יש להציג תוצאות יחד עם פרוטוקול, קבוצת השוואה, פיזור בין קפלים ומגבלת השימור. לא להציג קשר סטטיסטי כהוכחת סיבתיות.
 
@@ -174,4 +174,4 @@ W_{ij}=1-\alpha N_{ij}+\beta Q_{ij},\quad X'_{ij}=X_{ij}W_{ij},\quad \alpha,\bet
 - [מימוש V2](../artifacts/experiments/independent_evaluation/feature_noise_neutralization/feature_noise_v2.py), [תוצאות V2](../artifacts/experiments/independent_evaluation/feature_noise_neutralization/results/v2_train_loao_and_dev.json).
 - [מימוש V3](../src/neutralization/noise_detection/feature_noise_v3.py), [תצורה](../configs/feature_noise_v3.json), [סיכום V3](../results/feature_noise_v3/aggregate.json).
 - [Contextual scoring והפרוטוקול הסינתטי](selective_neutralization.md), [אינדקס ניסויים](../EXPERIMENT_INDEX.md).
-- [תכנון ניסוי Signal/Carrier (מוכן, לא הורץ)](selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001), [runner](../experiments/algorithm_selection/run_signal.py), [מבחני תוכנה](../tests/test_signal_train.py).
+- [ניסוי Signal/Carrier ותוצאותיו](selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001), [runner](../experiments/algorithm_selection/run_signal.py), [מבחני תוכנה](../tests/test_signal_train.py).

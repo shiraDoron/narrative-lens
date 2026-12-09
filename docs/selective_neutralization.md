@@ -6,9 +6,10 @@
 preservation or useful neutralization on real text. The 20-source AI role
 annotation pilot for `EXP-SEL-TRAIN-020` is complete, with a separate AI
 review, but low span overlap means it is not ready for expansion or model
-selection. The frozen text-edit and Signal/Carrier classification experiments
-remain **not run**; complete 12-facet evidence is missing. A physically
-separated 96-source Train recovery is available locally and was checked
+selection. The frozen text-edit experiment remains **not run**. The separate
+Signal/Carrier classification experiment has now run with adjudicated
+AI-only evidence on 96 Train sources; it did not meet the frozen improvement
+rule. A physically separated 96-source Train recovery is available locally and was checked
 against its recovery manifest. It is not byte-identical to the historical
 join. The historical mixed archives and Test were not opened.
 
@@ -284,10 +285,9 @@ contains denominators and status-pair counts. Neither agreement nor AI
 review proves correctness or human-verified preservation.
 
 Each source has explicit uncertain spans; they and the private annotations
-remain local. The 12-facet evidence required by the existing formula runners
-is not complete, and those runners require the full verified 96-source join.
-The full Signal/Carrier and Contextual classification experiments have not
-been run; the narrower exploratory partial-Signal diagnostic is described below.
+remain local. At the time of this pilot, the 96-source evidence was not
+complete. The subsequent full Signal/Carrier classification experiment is
+reported below; the separate `EXP-CTX-TRAIN-001` remains unrun.
 Author-disjoint classification on this 20-source cohort must not be reported
 as a 96-source result or represented as passing the unrelated text-edit gate.
 
@@ -754,23 +754,19 @@ python -m experiments.algorithm_selection.run_representation_policy --run-id fre
 
 ### Signal enhancement and carrier constraints: EXP-SIGNAL-TRAIN-001
 
-This Train-only experiment is **prepared, not run**. It is an extension of
+This Train-only experiment has been **run**. It is an extension of
 `EXP-CTX-TRAIN-001`, not a validated signal-processing model. The signal,
 noise and carrier terms below are overlapping research concepts, not
 orthogonal physical waveforms. The exact Train join, blind original-evidence
 annotations and separate blind role annotations are required. No historical
 Test result, Dev result or classifier prediction is used to label signal.
 
-| Requested comparison | Current evidence |
-| --- | --- |
-| Original | Existing Train baseline; not yet evaluated on a matched formula pilot. |
-| Noise-only / Signal-only / Combined / Carrier-constrained | Not run: complete 12-facet evidence and aligned role inputs are unavailable. |
-| Matched random reweighting | Not run for these interventions. |
-| Contextual Noise Scoring | Not run on real data with complete narrative evidence. |
-
-Consequently no claim can yet be made about the relative classification
-benefits, a new shortcut, annotation-error sensitivity or Carrier preservation.
-The role-agreement study above is not a classification experiment.
+The [aggregate result](../results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json)
+and [manifest](../results/selective_neutralization/EXP-SIGNAL-TRAIN-001.manifest.json)
+record the completed comparison. The separate `EXP-CTX-TRAIN-001` remains
+unrun; the Noise-only arm here evaluates the same contextual attenuation
+formula under this experiment's nested grid and controls. The role-agreement
+study above is not a classification experiment.
 
 **Input verification.** The recovered Train join contains 96 verified sources.
 Source IDs were independently selected using the frozen source-ID sampling
@@ -800,8 +796,8 @@ no known Signal or Carrier feature weights. Statistical/style feature-level
 shortcut candidates remain unreviewed. The canonical 20 role reviewer and
 76-source reviewer differ; exact model versions are unavailable, and Codex's
 canonical facet pass had prior role tags in its context. All reviews and the
-adjudication are AI-only, not human validation. No 96-source efficacy run has
-been performed.
+adjudication are AI-only, not human validation. This paragraph describes the
+input state before the 96-source efficacy run.
 
 An earlier, pre-adjudication read-only preflight used the 24 eligible author-pair folds,
 fitting each vocabulary on its fit authors and inspecting only the held
@@ -825,7 +821,7 @@ one such occurrence and 66 had at least one present Signal feature in a held
 fold. These are opportunities for weighting, not observed intervention or
 semantic validation; source-feature occurrences repeat across folds.
 
-The input package for the full Train-only run is now ready for Model 2. It uses
+The full Train-only run used the corrected local package. It uses
 the adjudicated local role and facet bundles, preserves the original review
 files, and is bound to the verified Train CSV SHA-256
 `08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712`.
@@ -855,8 +851,120 @@ python -m experiments.algorithm_selection.run_signal `
 The bundle uses the runner's versioned source/facet/role schema, keyed by the
 frozen `pair_id`; span offsets are validated against each exact source text.
 Source/facet/role checksums and the Train fingerprint are recorded in the
-local package. No Dev or Test input is read by this command. The full
-classification experiment has not yet run.
+local package. No Dev or Test input is read by this command.
+
+#### Results on all 96 sources
+
+Code revision `26435583931a489955a4c667edf50ce8dd786c47`, seed 7; Python
+3.11.9, NumPy 2.2.5, SciPy 1.17.1 and scikit-learn 1.9.0. All rows use the
+same 24 outer folds. Pooled scores average each source's held-out probabilities;
+mean AUC averages within-fold AUCs. Author-ID accuracy is a separate two-fold
+closed-set probe; mask AUC is mean field-recovery AUC on held authors.
+
+| Arm | Macro-F1 | Mean-fold AUC | Pooled AUC | Balanced accuracy | Brier | Author-ID accuracy | Mask AUC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | .480 | .652 | .499 | .485 | .253 | .427 | .397 |
+| Noise | .477 | .633 | .489 | .484 | .254 | .448 | .395 |
+| Random Noise | .489 | .640 | .494 | .495 | .253 | .448 | .394 |
+| Signal | .483 | .642 | .490 | .486 | .254 | .438 | .398 |
+| Random Signal | .534 | .644 | .483 | .537 | .254 | .427 | .401 |
+| Combined | .501 | .623 | .487 | .506 | .255 | .427 | .394 |
+| Random Combined | .510 | .635 | .485 | .516 | .254 | .438 | .400 |
+| Carrier | .513 | .624 | .491 | .517 | .255 | .438 | .397 |
+| Random Carrier | .522 | .641 | .502 | .526 | .254 | .448 | .405 |
+| Few-Shot | .583 | .649 | .547 | .585 | .250 | — | — |
+| Fixed Template Soft | .541 | .711 | .593 | .543 | .245 | — | — |
+
+The author and mask probes were not run for Few-Shot or Soft in this
+experiment; their separate historical probes use different protocols.
+All four formula arms have lower mean-fold AUC than both Original and their
+own random control, so **none meets the predeclared point-estimate rule**.
+Combined has higher Macro-F1 but lower mean-fold AUC than both single arms.
+Carrier is slightly higher than Combined on both point estimates but below
+its random control on both; independent preservation requirements are also
+unavailable. The constraint and unconstrained arms select parameters
+separately, so their difference is not an isolated causal effect.
+
+#### What actually changed
+
+Percentages below use 14,439 present held source-feature occurrences; the
+same source can occur in multiple folds. Unique sources are counted once if
+changed in any held fold. `S↓` and `C↓` count attenuation of present
+AI-marked Signal and Carrier occurrences, respectively; the denominators are
+4,288 and 4,804. Carrier floor is the number of occurrences whose weight was
+raised to 1 relative to the unconstrained factor at the selected parameters.
+
+| Arm | Attenuated | Enhanced | Unchanged | Unique sources changed | Carrier floor | S↓ / C↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 0% | 0% | 100% | 0 | — | 0 / 0 |
+| Noise | 9.87% | 0% | 90.13% | 58 | — | 0 / 312 |
+| Random Noise | 9.87% | 0% | 90.13% | 58 | — | 0 / 312 |
+| Signal | 0% | 14.24% | 85.76% | 57 | — | 0 / 0 |
+| Random Signal | 0% | 14.24% | 85.76% | 57 | — | 0 / 0 |
+| Combined | 9.38% | 13.39% | 77.23% | 65 | — | 0 / 287 |
+| Random Combined | 9.38% | 13.39% | 77.23% | 65 | — | 0 / 287 |
+| Carrier | 8.22% | 15.96% | 75.82% | 64 | 306 | 0 / 0 |
+| Random Carrier | 8.22% | 15.96% | 75.82% | 64 | — | 0 / 0 |
+
+No AI-marked protected or Signal occurrence was attenuated; this partly
+follows from the feature-level protection invariant and is **not** independent
+evidence of preservation. Noise and Combined did attenuate AI-marked Carrier
+occurrences. Carrier's 306 floor changes and mean absolute probability shift
+of .00183 versus its same-parameter unconstrained refit show an actual
+representation effect, not proof of semantic preservation. Thirty sources
+with unknown facets were fully protected and unchanged in these arms.
+Zero strength was selected in 7/24 Noise folds, 12/24 Signal folds, 6/24
+Combined alpha folds and 13/24 Combined beta folds; Carrier selected zero
+alpha in 5/24 and zero beta in 11/24.
+
+The mean held raw versus L2-normalized representation distances were
+.0468/.0453 for Noise, .2145/.0849 for Signal, .2296/.1142 for Combined and
+.2614/.1243 for Carrier. This is a separate distance diagnostic, not a
+retrained normalized arm. Mean probability shifts without/with refit were
+.0014/.0027, .0064/.0112, .0066/.0121 and .0078/.0136, respectively; the
+relative effective-coefficient changes were .112, .221, .277 and .310.
+These quantities show adaptation and normalization effects but do not prove
+either compensation or the classifier's use of the marked evidence.
+Closed-set author accuracy did not decrease consistently; mask AUC varied
+slightly and does not establish a causal shortcut or its removal.
+In the Signal arm, removing all marked Signal or promoting all protected
+features to Signal changed held weight factors by .142 and .103 per present
+feature, respectively. Removing marked Carrier in the Carrier arm changed
+them by .0076. These are deterministic factor perturbations, not measured
+annotation-error rates, classifier-level sensitivity or inter-reviewer
+agreement; the 96-source run used one adjudicated AI package.
+
+#### Intervention-selected diagnostic, not an unbiased estimate
+
+For each arm the subgroup contains sources changed in at least one held fold;
+probabilities are still averaged across **all** held folds for those sources.
+Original is evaluated on exactly that arm's subgroup. These post-selection
+subsets differ between arms and are not an independent generalization test.
+
+| Arm | Sources | Macro-F1 arm / Original | Pooled AUC arm / Original |
+| --- | ---: | ---: | ---: |
+| Noise | 58 | .410 / .396 | .399 / .417 |
+| Signal | 57 | .475 / .431 | .478 / .489 |
+| Combined | 65 | .480 / .417 | .432 / .431 |
+| Carrier | 64 | .492 / .423 | .440 / .438 |
+
+The paired author-cluster bootstrap 95% intervals for pooled Macro-F1
+difference versus Original were Noise [−.027, .028], Signal [−.073, .065],
+Combined [−.048, .094] and Carrier [−.045, .117]. Resampling only nine
+authors, holding the fitted predictions fixed and overlapping training folds
+make these descriptive, not formal significance tests; multiple comparisons
+were not corrected. The mean paired fold-AUC differences versus Original
+were −.019, −.010, −.029 and −.029 respectively. The full aggregate includes
+matched-control intervals, calibration, paired fixed/broken counts, and
+selection counts.
+
+No separate blinded reference annotations were supplied: independent
+feature-level false-attenuation, false-enhancement, SNR proxy, multifacet
+preservation and human validation are unavailable. The observed AI-based
+protection counts cannot substitute for them. The 30 abstaining sources, small
+author count and label/author confounding limit generalization. These results
+do not establish that the formula helps unseen authors or reduces author
+information, nor that it is better than matched random reweighting.
 
 **Noise** is the existing `N_ij` above: a fit-derived combination of author
 association, rewrite sensitivity, instability, error contribution and mask
@@ -1074,8 +1182,9 @@ python -m experiments.algorithm_selection.run_signal `
 python -m pytest -q tests\test_signal_train.py tests\test_contextual_noise.py
 ```
 
-Output must not exist and must be outside Git. Save the code revision and
-review provenance privately. The evidence and role JSON files are local AI
+The runner output must not exist and must be outside Git. Keep the evidence,
+roles and individual records private; the checked aggregate and execution
+provenance are linked above. The evidence and role JSON files are local AI
 annotations: 30 sources contain at least one unknown facet and remain fully
 protected, and no feature-level style shortcut audit is included. This command
 evaluates Train only; it does not read Development or Test. No source-level

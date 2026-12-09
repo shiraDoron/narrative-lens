@@ -3782,3 +3782,105 @@ EXP-FS-PRESERVATION-TRAIN-PILOT-010,Few-Shot minus Original,verified_train_96,de
 EXP-FS-PRESERVATION-TRAIN-PILOT-010,Few-Shot minus Original,verified_train_96,deterministic_author_balanced_10_pair_sample,paired descriptive delta / AI review count,pairs_moving_ttr_decreased,8,results/algorithm_selection/EXP-FS-PRESERVATION-TRAIN-PILOT-010.json
 EXP-FS-PRESERVATION-TRAIN-PILOT-010,Few-Shot minus Original,verified_train_96,deterministic_author_balanced_10_pair_sample,paired descriptive delta / AI review count,ai_review_low_risk_pairs,2,results/algorithm_selection/EXP-FS-PRESERVATION-TRAIN-PILOT-010.json
 EXP-FS-PRESERVATION-TRAIN-PILOT-010,Few-Shot minus Original,verified_train_96,deterministic_author_balanced_10_pair_sample,paired descriptive delta / AI review count,ai_review_high_risk_pairs,2,results/algorithm_selection/EXP-FS-PRESERVATION-TRAIN-PILOT-010.json
+EXP-SIGNAL-TRAIN-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.4800486349065989,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.49869565217391304,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.48478260869565215,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.25333720609366983,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Original,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.030882297798371663,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Original,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6524581520818468,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5831524099001303,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.5465217391304348,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5852173913043479,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.250003882160897,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Few-Shot,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.02692431266461481,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Few-Shot,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6485326263992078,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.48279274326553046,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.4995652173913044,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.4856521739130435,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.25341279366636127,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V1,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.04055523285659286,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V1,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6485857377314912,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.4678492239467849,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.488695652173913,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.47391304347826085,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.2535882283106359,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V2,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.027497397195383633,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V2,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6522801739786768,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.4642857142857143,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.49521739130434783,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.47304347826086957,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.2538383017706017,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V3,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.02770692441114482,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,V3,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6412830606065101,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5414676508901433,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.5934782608695652,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5434782608695652,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.24483522094734464,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Fixed Template Soft,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.015487858243739326,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Fixed Template Soft,recovered_train_96,nested_lpao,within_fold,mean_auc,0.7112931401594285,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,noise,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.4768101434768101,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,noise,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.4891304347826087,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,noise,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.48391304347826086,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,noise,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.25366757665902023,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,noise,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.039517852069039905,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,noise,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6332511423583994,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,signal,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.48279274326553046,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,signal,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.4895652173913043,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,signal,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.4856521739130435,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,signal,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.25428706983090377,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,signal,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.029304514352352956,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,signal,recovered_train_96,nested_lpao,within_fold,mean_auc,0.642465980774538,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,combined,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5012711396042887,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,combined,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.487391304347826,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,combined,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5056521739130435,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,combined,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.2546841722559149,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,combined,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.030259497795834277,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,combined,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6233010810183391,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,carrier,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5132275132275133,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,carrier,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.4908695652173913,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,carrier,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5165217391304348,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,carrier,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.2550801738631166,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,carrier,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.03071906948143978,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,carrier,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6235528847474713,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_noise,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.4891352549889135,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_noise,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.49434782608695654,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_noise,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.49478260869565216,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_noise,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.25342834135257736,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_noise,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.031380587222784244,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_noise,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6396457891809021,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_signal,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5343915343915344,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_signal,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.48347826086956525,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_signal,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5373913043478261,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_signal,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.2540784189321183,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_signal,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.042161646477435935,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_signal,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6438945276980763,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_combined,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5104212860310421,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_combined,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.48478260869565215,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_combined,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5156521739130435,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_combined,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.25408302973931435,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_combined,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.0436217598369215,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_combined,recovered_train_96,nested_lpao,within_fold,mean_auc,0.6346748297988442,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_carrier,recovered_train_96,nested_lpao,mean_probability_per_source,macro_f1,0.5224936443019785,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_carrier,recovered_train_96,nested_lpao,mean_probability_per_source,auc,0.5017391304347827,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_carrier,recovered_train_96,nested_lpao,mean_probability_per_source,balanced_accuracy,0.5265217391304348,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_carrier,recovered_train_96,nested_lpao,mean_probability_per_source,brier,0.2534941849078876,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_carrier,recovered_train_96,nested_lpao,mean_probability_per_source,ece_5_bins,0.045745934054261826,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_carrier,recovered_train_96,nested_lpao,within_fold,mean_auc,0.641549709102192,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Original,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4270833333333333,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,noise,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4479166666666667,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,signal,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4375,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,combined,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4270833333333333,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,carrier,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4375,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_noise,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4479166666666667,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_signal,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4270833333333333,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_combined,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4375,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_carrier,recovered_train_96,two_fold_author_probe,closed_set,author_accuracy,0.4479166666666667,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,Original,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.3973867950759376,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,noise,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.39515048203812686,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,signal,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.39761958519060775,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,combined,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.39422149745434226,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,carrier,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.39722746563424577,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_noise,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.3944027318704956,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_signal,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.40114417121141055,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_combined,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.399594016086208,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
+EXP-SIGNAL-TRAIN-001,random_carrier,recovered_train_96,nested_lpao_mask_probe,mean_probability_per_source,macro_field_auc,0.4046880143994749,results/selective_neutralization/EXP-SIGNAL-TRAIN-001.json
