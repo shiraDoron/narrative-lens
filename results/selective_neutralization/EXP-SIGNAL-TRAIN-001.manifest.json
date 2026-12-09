@@ -10,6 +10,13 @@
   "evidence_bundle_sha256": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a",
   "role_bundle_sha256": "570803eb0194c7f1ab455ec7e101fd694275e81eae0df6b818f68e05cf3b6e4c",
   "aggregate_sha256": "bcc34d1e67bd39dcd86210bc9fa84a74b63f85cb78a3931ed57bd6910ad37431",
+  "fingerprint_note": "Top-level hashes are raw execution-time bytes, including Windows line endings. Git blob hashes below are SHA-256 of the committed bytes.",
+  "git_blob_sha256": {
+    "aggregate": "86b506cc2542232af2cc6ed0c1b037f035c5cdfe3e771184c52bb3af7f0119ee",
+    "runner": "bd08b44c46cddb6fd5dde7dccce2248ad2f39681d7b7e00354ac7e18633890b5",
+    "contextual_runner": "005885d0a572c656defd2113c1d36184197aab0d8ebca39b4d0d79531fabc144",
+    "weighting_code": "a3ad4f3b68ac34f7f6ac0760ff4ee73e3bd4340615368b3bf40ca591b0cd4114"
+  },
   "annotation_provenance": "AI-only evidence and roles; adjudicated bundle; no independent reference or human verification",
   "privacy": "Only aggregate metrics and full-bundle fingerprints are public; source texts, IDs, labels, annotations and individual predictions remain private.",
   "protocol": "docs/selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001"
