@@ -1,0 +1,195 @@
+{
+  "experiment_id": "EXP-TOPIC-SHORTCUT-TRAIN-001",
+  "scope": "verified 96-source Train only; no Development or Test",
+  "self_audit_type": "same AI reviewer; blind to author and narrative metadata but aware of prior aggregate results",
+  "self_audit_counts": {
+    "unknown": 5,
+    "plausible": 54,
+    "ambiguous": 37
+  },
+  "eligibility_rule": "Topic: >=12 sources and >=3 sources from >=2 authors per label; fit: >=3 sources from >=2 authors per label; held: >=2 sources per label and >=2 authors.",
+  "folds": 24,
+  "paired_known_and_self_audited_subsets": {
+    "known_topic": {
+      "cohort_sources": 91,
+      "valid_folds": 24,
+      "unique_held_sources": 91,
+      "held_source_occurrences": 485,
+      "metrics": {
+        "AI topic|Original": {
+          "auc": 0.7129513482820974,
+          "macro_f1": 0.576768272770895
+        },
+        "Full text|Original": {
+          "auc": 0.6234153455526271,
+          "macro_f1": 0.46517996340180096
+        },
+        "Full text|Few-Shot": {
+          "auc": 0.6299717683586503,
+          "macro_f1": 0.504333350919239
+        }
+      }
+    },
+    "self_audit_plausible": {
+      "cohort_sources": 54,
+      "valid_folds": 20,
+      "unique_held_sources": 54,
+      "held_source_occurrences": 243,
+      "metrics": {
+        "AI topic|Original": {
+          "auc": 0.7817509920634921,
+          "macro_f1": 0.7053842416613315
+        },
+        "Full text|Original": {
+          "auc": 0.568313492063492,
+          "macro_f1": 0.4955826921616396
+        },
+        "Full text|Few-Shot": {
+          "auc": 0.5896190476190476,
+          "macro_f1": 0.5385385739991002
+        }
+      }
+    }
+  },
+  "within_topic": {
+    "elections": {
+      "sources": 20,
+      "authors": 6,
+      "valid_folds": 7,
+      "unique_held_sources": 20,
+      "metrics": {
+        "Full text|Original": {
+          "auc": 0.5396825396825397,
+          "macro_f1": 0.3940630797773655
+        },
+        "Full text|Few-Shot": {
+          "auc": 0.3150793650793651,
+          "macro_f1": 0.3504844361987219
+        }
+      }
+    },
+    "government": {
+      "sources": 14,
+      "authors": 6,
+      "valid_folds": 0,
+      "unique_held_sources": 0,
+      "metrics": {}
+    },
+    "economy": {
+      "sources": 19,
+      "authors": 5,
+      "valid_folds": 0,
+      "unique_held_sources": 0,
+      "metrics": {}
+    }
+  },
+  "known_vs_new_topic_support": {
+    "known_source_occurrences": 426,
+    "known_supported_folds": 20,
+    "new_source_occurrences": 59,
+    "new_supported_folds": 2,
+    "paired_supported_folds": 1
+  },
+  "leave_one_topic_out": {
+    "elections": {
+      "held_sources": 20,
+      "held_author_groups": 6,
+      "held_sources_with_known_author": 20,
+      "author_disjoint_fit_supported": false,
+      "metrics": {
+        "Full text|Original": {
+          "auc": 0.7171717171717171,
+          "macro_f1": 0.6419437340153453
+        },
+        "Full text|Few-Shot": {
+          "auc": 0.7171717171717171,
+          "macro_f1": 0.52
+        }
+      }
+    },
+    "government": {
+      "held_sources": 14,
+      "held_author_groups": 6,
+      "held_sources_with_known_author": 14,
+      "author_disjoint_fit_supported": false,
+      "metrics": {
+        "Full text|Original": {
+          "auc": 0.725,
+          "macro_f1": 0.6888888888888889
+        },
+        "Full text|Few-Shot": {
+          "auc": 0.9,
+          "macro_f1": 0.7543859649122806
+        }
+      }
+    },
+    "economy": {
+      "held_sources": 19,
+      "held_author_groups": 5,
+      "held_sources_with_known_author": 5,
+      "author_disjoint_fit_supported": false,
+      "metrics": {
+        "Full text|Original": {
+          "auc": 0.7291666666666667,
+          "macro_f1": 0.26111111111111107
+        },
+        "Full text|Few-Shot": {
+          "auc": 0.7708333333333334,
+          "macro_f1": 0.5043478260869565
+        }
+      }
+    }
+  },
+  "within_topic_cross_author_lexical_similarity": {
+    "elections": {
+      "different_label": {
+        "pairs": 93,
+        "mean_cosine": 0.07182293667264611
+      },
+      "same_label": {
+        "pairs": 67,
+        "mean_cosine": 0.07532401437102908
+      }
+    },
+    "government": {
+      "same_label": {
+        "pairs": 38,
+        "mean_cosine": 0.0839229717447721
+      },
+      "different_label": {
+        "pairs": 40,
+        "mean_cosine": 0.07156382886332127
+      }
+    },
+    "economy": {
+      "different_label": {
+        "pairs": 48,
+        "mean_cosine": 0.07417511549376721
+      },
+      "same_label": {
+        "pairs": 75,
+        "mean_cosine": 0.08233876824812741
+      }
+    }
+  },
+  "author_conditional_feature_topic_overlap": {
+    "supported_folds": 24,
+    "mean_matched_features_per_fold": 34.125,
+    "mean_frequency_matched_conditional_mi_difference_nats": 0.008550771201065626,
+    "mean_spearman_author_rank_vs_topic_mi": 0.09148340950958216
+  },
+  "input_sha256": {
+    "train": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+    "topics_private": "7494f1d8c33a6c42d3ac3e6ef2a40bd7ff44f454d2ae034c6f42a5620594253f",
+    "self_audit_private": "f838c322c0e9e7abc6a35cd2f4578429f65e1b6755ecdc1ce03a8083c1c749ff",
+    "execution_code": "d9161529e72eced5196900dbf464f33bdc604101e268d18d1d0f20152a13fc95"
+  },
+  "limitations": [
+    "Same-reviewer AI self-audit is not independent or human validation.",
+    "AI topics are coarse, transductively defined on all blind texts, and may encode stance or author cues.",
+    "Few-Shot groups use Original topic judgments; rewrite topic preservation is unverified.",
+    "Small author groups, overlapping folds, dependent pairs and exploratory subgroup selection preclude causal conclusions.",
+    "Leave-one-topic-out uses a taxonomy defined with held texts and may retain authors in both fit and held.",
+    "Conditional mutual-information associations are biased in small samples and do not imply topic is noise."
+  ]
+}

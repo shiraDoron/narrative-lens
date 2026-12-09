@@ -255,6 +255,133 @@ or re-annotation is not an exact reproduction. The recorded run used Python
 3.11.9, NumPy 2.2.5, SciPy 1.17.1 and scikit-learn 1.9.0; the aggregate records
 the input and execution-code SHA-256 fingerprints.
 
+### Topic shortcut audit on Train
+
+`EXP-TOPIC-SHORTCUT-TRAIN-001` investigates, but does not establish, the
+topic-shortcut hypothesis. The earlier .697 topic-only versus .654 full-text
+mean-fold AUC used AI topics assigned to the held texts as well as a taxonomy
+refined on the complete blind corpus. Thus the topic arm has access to a
+manually inferred feature unavailable to the full-text classifier and is
+transductive; it is not an independently validated subject-only benchmark.
+
+The same AI reviewer revisited all 96 assignments in a reshuffled packet
+without author or narrative metadata, **after seeing the previous aggregate
+results**. In this subjective self-audit, 54 were considered plausibly concrete
+subjects, 37 broad, mixed, stance-adjacent or underspecified, and five
+remained Unknown. This is not a second independent review, human validation,
+or an estimate of topic-label accuracy. Some categories mix institutional
+actors, events, policy areas and cultural objects: a candidate may be grouped
+as an election when the excerpt discusses foreign policy, while “government”
+may name an official or a stance rather than a specific issue. A value-laden
+subject such as rights or an economic ideology can itself contain legitimate
+narrative information. An exact anchor verifies source alignment, not that
+the chosen category is neutral, primary or complete.
+
+All comparisons below are exploratory fixed-`C=1` balanced logistic probes
+using the existing 24 author-pair folds. Each TF-IDF vocabulary, IDF and
+classifier is fit on the current fit rows only. A category is eligible when it
+has at least 12 sources and, for each label, at least three sources from two
+authors; each fit subset must also have three sources from two authors per
+label, and each held subset at least two sources per label and two authors
+overall. These support rules are feasibility checks, not guarantees of
+statistical power or of author–label separation. Unknown topics are excluded
+from both sides in these subset and held-topic analyses.
+
+| Same-cohort author-held-out comparison | Sources | Valid overlapping folds | Topic-only mean AUC | Original mean AUC | Few-Shot mean AUC |
+|---|---:|---:|---:|---:|---:|
+| Known AI topic | 91 | 24 | .713 | .623 | .630 |
+| Self-audit “plausible” subset | 54 | 20 | .782 | .568 | .590 |
+
+These are paired within each row, not comparable as a randomized intervention
+across rows. The second subset was selected by the original annotator with
+knowledge of the previous aggregate result; the larger gap does not validate
+the labels or prove a shortcut. Topic is annotated on Original and reused to
+group Few-Shot; topic preservation in rewrites was not reviewed.
+
+Three broad categories meet the full-cohort support rule, but only **elections**
+has supported within-topic author-held-out folds: 20 sources, six authors,
+seven overlapping folds, Original AUC .540 and Few-Shot .315. Government and
+economy have no supported folds under the rule. In the 24 original folds, 20
+support an AUC for held texts with an AI topic seen in fit, only two support it
+for an unseen topic, and just **one** supports both; no meaningful paired
+known-versus-new-topic estimate is reported. The 59 new-topic source
+occurrences are repeated fold occurrences, not 59 independent documents.
+
+Leave-one-topic-out is possible as a **topic-held-out, not author-held-out**
+exploration on these three categories. For elections, government and economy
+respectively, Original AUC was .717, .725 and .729; Few-Shot AUC was .717,
+.900 and .771. The held sources whose authors were present in fit were
+20/20, 14/14 and 5/19, respectively. Removing all held authors leaves
+insufficient class/author support in every case. The results therefore mix
+known- and new-author cases and do not establish joint generalization to a
+new topic and new author. All three groups were defined by the transductive
+AI taxonomy.
+
+As a lexical descriptive check within the three supported categories,
+different-author pairs with the same label versus different labels had
+mean TF-IDF cosine .075 versus .072 for elections, .084 versus .072 for
+government, and .082 versus .074 for economy. These are repeated, dependent
+document pairs; similarity does not distinguish shared subject from author,
+stance or other lexical overlap.
+
+For the formula connection, each author-pair fit partition recomputes the
+existing V3 **conditional author** feature rank, then measures conditional
+topic mutual information on held authors, separately within each narrative
+label. Top-quartile author-associated features are compared with other
+features matched on held document frequency within each label. Across 24
+overlapping folds the mean matched difference is +.0086 nats and mean
+Spearman correlation on the matched-feature set is .091. This small,
+exploratory association is compatible with some author/topic overlap but does
+not establish feature use, causality or statistical significance. Small samples
+and correlated features bias MI; held labels often have only one author, so conditioning on
+label cannot isolate topic from author. A topic-associated feature is **not
+automatically noise** and may contain essential narrative evidence. The
+weighting formula was not modified.
+
+**Practical future corpus target, not a change to the frozen splits:** seek
+20–30 independently attributed authors across at least four shared topics and
+two narrative labels. As an initial feasibility target, aim for at least five
+training authors and two distinct prospective held-out authors per
+topic–label cell, with at least three distinct source articles per author/cell:
+four topics × two labels × seven authors × three articles gives 168
+article-level observations before losses or duplicate checks. The same author
+may contribute to multiple cells; do not manufacture a second narrative for an
+author who does not actually express it. Existing totals of 429 excerpts and
+19 authors do not establish these cells, rights, or human label quality. Audit
+coverage using authorized Train and inventory metadata only; recruit additional
+appropriately licensed authors if necessary. Do not move any existing frozen
+source or use the existing Test set.
+
+Before outcome analysis, define a policy-subject taxonomy with multi-topic and
+Unknown options and separate it from stance/ideology. Have at least two human
+reviewers label topic and narrative independently, without bylines, author IDs,
+provisional labels or classifier outputs; retain uncertainty and adjudicate
+disagreements separately. Text may still reveal identity or stance. Measure
+agreement without equating agreement with truth, review reuse rights, and group
+by author, article and near-duplicate family before assigning any **new,
+separately authorized** prospective evaluation. Predefine author-held-out,
+topic-held-out and jointly held-out contrasts and matched Original/Few-Shot
+comparisons; use only sufficiently populated cells. No non-Train pool is
+opened or reassigned by this plan.
+
+Reproduce the numeric analysis only with the private, frozen Train, topic and
+self-audit inputs:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m experiments.algorithm_selection.run_topic_shortcut_audit `
+  --train local\recovered\20261208\converted\train_only.csv `
+  --manifest local\recovered\20261208\converted\train_only.manifest.json `
+  --topics local\recovered\20261208\corpus_confounds\blind_topics_original_ai.json `
+  --audit local\recovered\20261208\corpus_confounds\topic_self_audit.json `
+  --out local\recovered\20261208\corpus_confounds\fresh_topic_audit_aggregate.json
+```
+
+The output path must be fresh. The private judgments remain local; the
+[aggregate result](../results/algorithm_selection/EXP-TOPIC-SHORTCUT-TRAIN-001.json)
+contains no individual judgments, texts, authors, identifiers or predictions.
+The run used Python 3.11.9, NumPy 2.2.5, SciPy 1.17.1 and scikit-learn 1.9.0.
+
 ## Local LLM pilot
 
 `EXP-LLM-COMBINED-001` uses an already available local Qwen 2.5 0.5B Instruct
