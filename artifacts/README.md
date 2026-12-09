@@ -14,6 +14,11 @@ pending reviews are described as reported then and are not independently
 reverified here. Reproduction links are archival, not permission to run mixed
 inputs. See [execution status](../docs/running.md#execution-status).
 
+Some historical links point to files absent from a fresh clone. Private inputs
+may be excluded; other references may be obsolete. Consult the
+[reproduction limits](../docs/reproducibility.md) rather than assuming that a
+missing link authorizes restoring or opening its target.
+
 | Experiment | Status when reported | Current disposition | Purpose | Main human-readable result | Artifacts | Reproduction guide |
 |---|---|---|---|---|---|---|
 | Earlier normalization (§28) | Closed | Historical evidence | Test style normalization on unseen social-media authors | [Lab notebook §28](../docs/archive/root-history/EXPERIMENTS.md#28-style-normalization-intervention-does-removing-author-specific-formattingstyle-signal-improve-unseen-author-generalization) | [Outputs](experiments/narrative_style_normalization_author_signature/) | [Guide](../docs/archive/root-history/EXPERIMENTS.md#reproducibility) |
