@@ -2,7 +2,7 @@
 
 המשתמש דיווח שמילא Human Validation עם ספירות 30 meaning Yes,30 stance Yes,28 style Yes/2 Borderline,30 drift No. בבדיקה בפועל של הרפו ותיקיית Downloads לא נמצא קובץ אדם מלא חדש; `HUMAN_VALIDATION_30.md/.csv` ריקים לאחר הפרדת Claude. אין להסיק מהעדר קובץ שהמשתמש לא ביצע קריאה; פשוט אין בידינו מקור שניתן לייבא ולייחס ברמת ID.
 
-הקובץ המלא הזמין הוא `EXTERNAL_LLM_REVIEW_CLAUDE_20261109.md`, המצהיר Claude ו־LLM-based. הוא תועתק ל־[CLAUDE_REVIEW_PER_ID_IMPORTED.csv](CLAUDE_REVIEW_PER_ID_IMPORTED.csv) עם דירוגים והערות, ללא שינוי. ספירות הדיווח האנושי נשמרו בנפרד ב־[HUMAN_REVIEW_IMPORT_STATUS.json](HUMAN_REVIEW_IMPORT_STATUS.json), ולא כמילוי human fields. אין ביכולתנו להשוות אדם מול LLM לפי ID לפני קבלת הקובץ המלא.
+הקובץ המלא הזמין הוא `EXTERNAL_LLM_REVIEW_CLAUDE_20261109.md`, המצהיר Claude ו־LLM-based. הוא תועתק ל־CLAUDE_REVIEW_PER_ID_IMPORTED.csv (artifact not distributed with public repo) עם דירוגים והערות, ללא שינוי. ספירות הדיווח האנושי נשמרו בנפרד ב־HUMAN_REVIEW_IMPORT_STATUS.json (artifact not distributed with public repo), ולא כמילוי human fields. אין ביכולתנו להשוות אדם מול LLM לפי ID לפני קבלת הקובץ המלא.
 
 סקירת LLM קודמת קיימת רק במצטבר: meaning24Yes/6Borderline; certainty26Yes/2Borderline/2No; rhetorical intensity19Yes/10Borderline/1No; drift3Yes/11Borderline/16No. Claude09Nov נותן meaning30Yes/drift30No. זו אי־הסכמה בין סקירות, לא majority vote ולא gold. ללא ID ratings של הסקירה המוקדמת אי אפשר לבנות confusion/agreement, לזהות 16 “clean IDs”, או לחשב agreement של בני אדם.
 

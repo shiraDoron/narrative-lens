@@ -21,7 +21,7 @@
 | Left/Right זמני | העמדה האידאולוגית/המסגור המובעים בקטע עצמו | התערבות שינתה ביצועי סיווג מסגור בינארי לכותבים שלא נראו, במערך הזה | זוהו כל הנרטיבים הפוליטיים, או הוכחה נטייתו הכוללת של הכותב |
 | סיווג נרטיבים רחב | סיפור/הסבר עם סוכנים, אירועים, אחריות, סיבתיות ומסגור, לפי טקסונומיה מאושרת | ביצועי זיהוי נרטיבים שהוגדרו ותויגו לכך | תוויות Left/Right מספיקות לביסוסו ללא תיוג נוסף |
 
-התוויות הקיימות נגזרו מהצעות עוזר טקסטואליות: label_a ב-Left/Right ו-confidence≥2/3. **2/3 אינו הסתברות של67%, אינו כיול ואינו אמינות אדם**; זה ציון סודר שהעוזר נתן וכלל בחירה של מאגר provisional. הסכמת NLI נפרדת הייתה אבחון, לא תנאי קבלה. מקור וראיות: [ביקורת lineage והקוד](../../../artifacts/experiments/label_decisions_20261110/LABEL_CONSTRUCT_AND_PROTOCOL_HE.md), [מפת148](../../../artifacts/experiments/ai_preliminary_intake_20261110/LABEL_LINEAGE_148.csv). השמות narrative_name או “verified_human” אינם הוכחת Gold.
+התוויות הקיימות נגזרו מהצעות עוזר טקסטואליות: label_a ב-Left/Right ו-confidence≥2/3. **2/3 אינו הסתברות של67%, אינו כיול ואינו אמינות אדם**; זה ציון סודר שהעוזר נתן וכלל בחירה של מאגר provisional. הסכמת NLI נפרדת הייתה אבחון, לא תנאי קבלה. מקור וראיות: [ביקורת lineage והקוד](../../../artifacts/experiments/label_decisions_20261110/LABEL_CONSTRUCT_AND_PROTOCOL_HE.md), מפת148 (artifact not distributed with public repo). השמות narrative_name או “verified_human” אינם הוכחת Gold.
 
 ## קריטריונים מוצעים לסוקרים — לא שינוי תוויות
 
@@ -52,7 +52,7 @@
 | אדם מכריע או דיון מתועד | Borderline, מחלוקת, Unclear/Mixed/Other, שוני מהצעה קיימת, או סתירת meaning/drift | רשומת adjudication נפרדת; אין last-row-wins או עריכת היסטוריה |
 | החוקרת האחראית | חתימת corpus/QC/provenance/config freeze לאחר סגירת המקרים | חתימה בעותק נפרד, לא סימון אוטומטי בידי AI |
 
-שמות האנשים טרם נמסרו, ולכן לא הומצאו. טופסי האדם הקיימים נשארים מוכנים וריקים: [148 תוויות](../../../artifacts/experiments/human_validation_handoff_20261110/forms/LABELS_148.csv), [210 זוגות](../../../artifacts/experiments/human_validation_handoff_20261110/forms/PAIRS_210.csv), [חוברות הקריאה](../../../artifacts/experiments/human_validation_handoff_20261110/forms/INDEX_HE.md). קדימות30 הזוגות אינה עיוורון ואינה מחליפה את שאר הבדיקה. אדם שכבר ראה AI יסמן זאת.
+שמות האנשים טרם נמסרו, ולכן לא הומצאו. טופסי האדם הקיימים נשארים מוכנים וריקים: 148 תוויות (artifact not distributed with public repo), [210 זוגות](../../../artifacts/experiments/human_validation_handoff_20261110/forms/PAIRS_210.csv), [חוברות הקריאה](../../../artifacts/experiments/human_validation_handoff_20261110/forms/INDEX_HE.md). קדימות30 הזוגות אינה עיוורון ואינה מחליפה את שאר הבדיקה. אדם שכבר ראה AI יסמן זאת.
 
 ## רשימת העברה לאימון — ללא הפעלה כעת
 

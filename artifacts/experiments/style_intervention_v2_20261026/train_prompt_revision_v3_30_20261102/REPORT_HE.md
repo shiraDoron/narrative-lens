@@ -126,7 +126,7 @@ original_span_restored_v2_span_absent מציין שחזור מילולי של ה
 ## תוצרים ושחזור
 
 - [כל 30 ההשוואות](COMPARISON_V2_V3_30.md) ו־[CSV](comparison_v2_v3_30.csv).
-- [כל תוצאות ה־guards](rewrite_validation.csv), [מדדי style](style_metrics_v2_v3.csv), [66 מאפיינים לשתי הגרסאות](explicit_style_changes_v2_v3.csv).
+- כל תוצאות ה־guards (artifact not distributed with public repo), [מדדי style](style_metrics_v2_v3.csv), [66 מאפיינים לשתי הגרסאות](explicit_style_changes_v2_v3.csv).
 - [חבילת הבדיקה המלאה](REVIEW_PACKAGE_30.md); היא מכילה ציונים ולכן אינה עיוורת.
 - [חבילה ללא ציונים/גרסה קודמת/שמות כותבים](REVIEW_PACKAGE_BLIND_30.md) לשלב החיצוני הנפרד.
 - [ה־prompt](prompt_v3.txt), [תוספות לעומת v2](prompt_delta.diff), [פרוטוקול](protocol.json), [סיכום](summary.json), [תקינות קלטים](integrity_audit.json), [בקשות Original-only](request_integrity_audit.json).

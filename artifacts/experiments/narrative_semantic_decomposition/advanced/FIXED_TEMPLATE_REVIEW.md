@@ -16,7 +16,7 @@ The sample was drawn by a split-local source-ID hash before reading its predicti
 
 The literal check covered all 1,807 source-field cells. It found 567 empty values, 149 literal source candidates and 1,091 values awaiting semantic review. On the eight-source qualitative sample, 35 filled fields were supported, 24 partly supported, six unsupported or assigned the wrong role, and one unclear. The two AI reviews agreed on 72/144 axis judgments. Unfilled fields and values lacking a literal match remain distinct. Absence of a literal match does not establish lack of semantic support. The workbook contains 278 pair rows. Sixteen pair rows have a qualitative AI review. The other 262 carry scope/status and automated number cues. The local model's output is exploratory. It gave identical Soft and Ultra axis vectors on this sample and showed disagreements with the separate qualitative review, including failure to flag written-out quantity omissions. The qualitative decisions are also AI proposals.
 
-[Local Qwen and full cue metrics](fixed_template_review_results.json) · [Qualitative AI aggregates](fixed_codex_results.json) · [Manifest](fixed_template_review.manifest.json)
+Local Qwen and full cue metrics (artifact not distributed with public repo) · [Qualitative AI aggregates](fixed_codex_results.json) · Manifest (artifact not distributed with public repo)
 
 ## Reproduce
 

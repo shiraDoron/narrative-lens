@@ -4,8 +4,8 @@
 לכל סוקר רק את קובץ ה־ZIP שלו.** אין צורך בעוד איסוף או שכתובים לפני הסבב הזה.
 לא נשלחו הקבצים לאנשים; בחבילות לא מולאו שמות או הכרעות אדם.
 
-- [חבילת סוקר א׳](REVIEWER_A_ONLY.zip)
-- [חבילת סוקר ב׳](REVIEWER_B_ONLY.zip)
+- חבילת סוקר א׳ (artifact not distributed with public repo)
+- חבילת סוקר ב׳ (artifact not distributed with public repo)
 - [דוח התקדמות התחלתי](initial_state/PROGRESS_HE.md)
 - [בדיקת עומק של תשעת המקורות](NINE_SOURCES_HE.md)
 

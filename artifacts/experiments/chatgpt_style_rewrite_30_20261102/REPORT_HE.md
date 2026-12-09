@@ -85,7 +85,7 @@ Outcome מבוסס Pareto על שני דגלים בלבד: preservation pass ו�
 
 ## תוצרים ועצירה
 
-[השוואת טקסטים](COMPARISON_30.md), [CSV מזווג](comparison_v2_v3_chatgpt_30.csv), [כל מדדי style](style_metrics_v2_v3_chatgpt.csv), [66 מאפיינים](explicit_style_changes_v2_v3_chatgpt.csv), [guards](rewrite_validation.csv), [blind package](REVIEW_PACKAGE_BLIND_30.md), [שחזור](REPRODUCTION.md). חבילת הביקורת כוללת רק ID, Original ו־ChatGPT Style Rewrite, ללא מחבר, labels, גרסאות קודמות או מדדים. לא בוצע review כחלק מהריצה.
+[השוואת טקסטים](COMPARISON_30.md), [CSV מזווג](comparison_v2_v3_chatgpt_30.csv), [כל מדדי style](style_metrics_v2_v3_chatgpt.csv), [66 מאפיינים](explicit_style_changes_v2_v3_chatgpt.csv), guards (artifact not distributed with public repo), [blind package](REVIEW_PACKAGE_BLIND_30.md), [שחזור](REPRODUCTION.md). חבילת הביקורת כוללת רק ID, Original ו־ChatGPT Style Rewrite, ללא מחבר, labels, גרסאות קודמות או מדדים. לא בוצע review כחלק מהריצה.
 
 כל 30 הרשומות הן train; התוויות, החלוקה, השדות האנושיים הקודמים, guards, thresholds ו־scaling לא שונו. לא בוצעו retraining, LoRA או test evaluation. עוצרים לפני External LLM Review עצמאי.
 

@@ -2,7 +2,7 @@
 
 ## מה נבדק
 
-כל 57 הזוגות בקבוצת borderline_or_unresolved_quality וכל 7 הזוגות בקבוצת ai_substantial_semantic_concern. לא נבחרו רק הצלחות. 41 הזוגות האחרים לא נבדקו מחדש בשלב זה; גם הם אינם מאומתים אנושית. כל זוג נבדק מול המקור, השכתוב, ציוני QC והנימוקים הקודמים, ולאחר מכן נקרא שוב. זהו ניתוח AI מסייע QC של ChatGPT/Codex, לא Claude, לא סקירה עיוורת ולא Human Validation. [טבלה לפי ID](CASE_TABLE_64_HE.md), [ניתוח זוגות מלא](CASE_ANALYSIS_64_HE.md), [CSV מפורט](FOCUSED_QUALITY_REVIEW_64.csv).
+כל 57 הזוגות בקבוצת borderline_or_unresolved_quality וכל 7 הזוגות בקבוצת ai_substantial_semantic_concern. לא נבחרו רק הצלחות. 41 הזוגות האחרים לא נבדקו מחדש בשלב זה; גם הם אינם מאומתים אנושית. כל זוג נבדק מול המקור, השכתוב, ציוני QC והנימוקים הקודמים, ולאחר מכן נקרא שוב. זהו ניתוח AI מסייע QC של ChatGPT/Codex, לא Claude, לא סקירה עיוורת ולא Human Validation. [טבלה לפי ID](CASE_TABLE_64_HE.md), [ניתוח זוגות מלא](CASE_ANALYSIS_64_HE.md), CSV מפורט (artifact not distributed with public repo).
 
 ## תוצאות אנליטיות, לא החלטות קבלה
 

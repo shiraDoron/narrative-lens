@@ -80,7 +80,7 @@ Meaning נבחן כטענות, יחסים, ייחוס, מודאליות, כמת�
 
 - [סקירת המקור שנשמרה](SOURCE_CHATGPT_REVIEW_15_RECEIVED.md).
 - [ביקורת15 עם כל הטקסטים](SECOND_AI_REVIEW_15_HE.md), [טבלת שינויי הכרעה](DECISION_COMPARISON_15.csv).
-- [סקירת יתר90 עם כל הטקסטים](AI_REVIEW_REMAINING_90_HE.md), [כל105 ב־CSV](AI_REVIEW_ALL_105.csv).
+- [סקירת יתר90 עם כל הטקסטים](AI_REVIEW_REMAINING_90_HE.md), כל105 ב־CSV (artifact not distributed with public repo).
 - REVIEW_PROVENANCE.json ו־SOURCE_RECEIPT.json מתעדים זהות AI, חשיפה ל־QC, מגבלות והגנה על מקורות.
 
 ההכרעות נרשמו ידנית ב־review_decisions.py לאחר קריאה, ולא מחושבות מה־guards. build_reports.py מסדר אותן ושומר raw; הוא מסרב לדרוס snapshot קיים. בדיקות השחזור מאמתות ספירות/IDs/hashes, לא נכונות סמנטית.

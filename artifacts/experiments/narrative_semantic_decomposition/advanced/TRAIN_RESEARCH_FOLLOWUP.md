@@ -51,7 +51,7 @@ support, or are empty. These observations concern three sources and do not
 estimate population rates. Exact quotations, offsets,
 field-level decisions and the separate workbook copy remain local under
 `oracle_wt/local/human_labeling/`. The source workbook was not overwritten.
-[Aggregate field counts and manifest](fixed_codex_train_review_results.json).
+Aggregate field counts and manifest (artifact not distributed with public repo).
 Together with the earlier review, seven Train and four Development sources have
 received qualitative AI review; the approaches and axes differ, so their
 judgments should not be pooled without reconciliation.

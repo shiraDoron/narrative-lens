@@ -11,7 +11,7 @@
 3. label_b מגיע מ-[annotate_nli.py](../verified_human_style_followup_20261026/annotate_nli.py): DeBERTa zero-shot בין השערות מחלקה, עם abstention. זהו מודל, לא אדם. ציוני entailment אינם הסתברות מכוילת לתווית נכונה; אותו NLI משמש גם בסינון שכתובים, כך שזו אינה בקרת איכות בלתי תלויה לחלוטין.
 4. הכלל שהפיק את provisional_narrative הוא **label_a ב-Left/Right ו-confidence_a≥2**. בקוד ההרכבה הפעיל לא נדרשת הסכמת label_b. confidence≥2 הוא כלל בחירה קיים, לא סף ששונה כאן. אין להסיק ששתי הערכות הסכימו על כל148.
 5. analysis_cohort.csv מקבע את narrative_name ואת split של הרשומות שנבחרו.148 כאן הם105 train ו-43 validation. אלה אינן כל הדוגמאות הגולמיות ולא מדגם אקראי של כלל הטקסטים. הבחירה מראש לפי בהירות מכונה יכולה להגביל את אוכלוסיית המסקנה.
-6. [LABEL_LINEAGE_148.csv](../ai_preliminary_intake_20261110/LABEL_LINEAGE_148.csv) שומר את שתי ההצעות, agreement, provisional eligibility ו-gold_status לכל ID. אין שדות אדם שהושלמו מכוח שרשרת זו.
+6. LABEL_LINEAGE_148.csv (artifact not distributed with public repo) שומר את שתי ההצעות, agreement, provisional eligibility ו-gold_status לכל ID. אין שדות אדם שהושלמו מכוח שרשרת זו.
 
 ה-1.5B הדו־קריאתי שמופיע בפונקציה ההיסטורית experiment.py אינו מקור ה-label_a הנוכחי: annotation_method מסמן את ניסיון המודל החלש כ-aborted, וקוד assemble מחליף את המקור בהצעות העוזר. יש להסתמך על provenance של התוצרים הנוכחיים, לא על פונקציה ישנה או על שם תיקייה “verified_human”.
 

@@ -29,7 +29,7 @@ quote_fidelity: 11/11 Yes בין המקרים הרלוונטיים; 19 N/A. clea
 
 ## Human Validation
 
-[HUMAN_VALIDATION_30.md](HUMAN_VALIDATION_30.md) ו־[CSV](HUMAN_VALIDATION_30.csv) כוללים רק ID, Original, ChatGPT Style Rewrite וחמשת השדות הריקים המבוקשים. אין guards, גרסאות קודמות, scores, review או מחבר. כל 30 הזוגות נכללו. אין הכרעות אנושיות עדיין; Human Validation = Pending. פרטי הסוקר/ת ותאריך אפשר לתעד בנפרד. לא שונו שדות review קיימים.
+[HUMAN_VALIDATION_30.md](HUMAN_VALIDATION_30.md) ו־CSV (artifact not distributed with public repo) כוללים רק ID, Original, ChatGPT Style Rewrite וחמשת השדות הריקים המבוקשים. אין guards, גרסאות קודמות, scores, review או מחבר. כל 30 הזוגות נכללו. אין הכרעות אנושיות עדיין; Human Validation = Pending. פרטי הסוקר/ת ותאריך אפשר לתעד בנפרד. לא שונו שדות review קיימים.
 
 כלל acceptance אפשרי לעתיד: Human meaning=Yes AND Human stance=Yes AND Human style=Yes, החל על כל 30. לא הוחל כעת, ולא נבחרו רק 16 מקרי no-drift.
 
@@ -57,7 +57,7 @@ quote_fidelity: 11/11 Yes בין המקרים הרלוונטיים; 19 N/A. clea
 
 ירידה רק ב־Original-fit→Rewrite-dev עשויה להעיד על domain shift, גם אם מסווג שמאומן מחדש על rewrites עדיין מזהה כותבים. המדגם זעיר ואבחוני, ויש ערבוב אפשרי של תוכן, אורך, פרסום ונרטיב גם במאפייני style. אין כאן הסקת causal effect או שיפור narrative generalization.
 
-[Protocol](author_id_protocol.json), [per-seed metrics](author_id_seed_metrics.csv), [predictions](author_id_predictions.csv), [fold IDs](author_id_fold_assignments.csv). Confusion matrices pooled across the same five seeds (rows=true, columns=predicted): [Original](confusion_Original.csv), [Rewrite](confusion_Rewrite.csv), [Original-fit→Rewrite-dev](confusion_Original_fit_Rewrite_dev.csv).
+[Protocol](author_id_protocol.json), [per-seed metrics](author_id_seed_metrics.csv), predictions (artifact not distributed with public repo), [fold IDs](author_id_fold_assignments.csv). Confusion matrices pooled across the same five seeds (rows=true, columns=predicted): [Original](confusion_Original.csv), Rewrite (artifact not distributed with public repo), Original-fit→Rewrite-dev (artifact not distributed with public repo).
 
 ## שאלת המחקר והעצירה
 

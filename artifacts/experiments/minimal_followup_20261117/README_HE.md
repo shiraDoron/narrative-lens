@@ -4,9 +4,9 @@
 זהו פיתוח על Train בלבד; ללא אימון מרכזי, הערכת Test או שינוי תקציב/פרוטוקול.
 
 לסוקרי התוויות יש למסור רק [המדריך](LABEL_GUIDE_HE.md),
-[LABEL_97_BLIND.csv](LABEL_97_BLIND.csv) וחמש חוברות LABEL_BOOKLET לקריאה.
+LABEL_97_BLIND.csv (artifact not distributed with public repo) וחמש חוברות LABEL_BOOKLET לקריאה.
 אין למסור מראש את LABEL_97_PRIVATE_KEY.csv או AI_LABEL_SCREEN.csv.
-טופס45 זוגות השכתוב: [PILOT_HUMAN_BLIND.csv](PILOT_HUMAN_BLIND.csv);
+טופס45 זוגות השכתוב: PILOT_HUMAN_BLIND.csv (artifact not distributed with public repo);
 המפתח PILOT_HUMAN_KEY.csv נפרד. הכפילויות בין גרסאות נשמרות לצורך ההשוואה
 והתחשבות בתלות בין זוגות; אין45 מקורות בלתי תלויים. שדות האדם ריקים.
 

@@ -5,10 +5,10 @@
 אלו תנאים לחישוב, לא119 תוויות מאושרות. כל פסילה מוסיפה לחוסר.
 
 - [תוכנית מעשית, מקורות, סינון, שעות ומגבלות Left/Right](COLLECTION_AND_VALIDATION_PLAN_HE.md).
-- [טופס אדם עיוור ל־14](CANDIDATE_HUMAN_BLIND_14.csv) ו־[חוברת קריאה](CANDIDATE_REVIEW_14_HE.md).
-- להתחלת האימות המשותף: [טופס119 עיוור](LABEL_STARTER_119_BLIND.csv), כולל105 המקוריים ו־14 המועמדים, בלי הצעות תווית או ציון מאיזה cohort הגיעו. לכל סוקר עותק נפרד; המפתח LABEL_STARTER_PRIVATE_KEY_119.csv נשאר אצל אוצר הנתונים.
+- טופס אדם עיוור ל־14 (artifact not distributed with public repo) ו־[חוברת קריאה](CANDIDATE_REVIEW_14_HE.md).
+- להתחלת האימות המשותף: טופס119 עיוור (artifact not distributed with public repo), כולל105 המקוריים ו־14 המועמדים, בלי הצעות תווית או ציון מאיזה cohort הגיעו. לכל סוקר עותק נפרד; המפתח LABEL_STARTER_PRIVATE_KEY_119.csv נשאר אצל אוצר הנתונים.
 - [מדריך התיוג](../minimal_followup_20261117/LABEL_GUIDE_HE.md): Left / Right / Unclear לפי הטקסט בלבד.
-- [סקר AI עם ראיות](AI_CANDIDATES_14.csv) ו־[מפתח פרטי](CANDIDATE_PRIVATE_KEY_14.csv): לא למסור למתייג לפני סיום.
+- [סקר AI עם ראיות](AI_CANDIDATES_14.csv) ו־מפתח פרטי (artifact not distributed with public repo): לא למסור למתייג לפני סיום.
 - [רשימת תשעת כותבי Train ומקורותיהם](TRAIN_COLLECTION_TARGETS.csv).
 - [סגירת פיתוח Minimal והממצא השלילי](MINIMAL_CLOSED_FINDING_HE.md).
 

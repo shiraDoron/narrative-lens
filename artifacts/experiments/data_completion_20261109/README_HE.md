@@ -4,7 +4,7 @@
 
 לשחזור QC והשוואה ראו פקודות בדוח. בדיקת עקביות: `python artifacts/experiments/data_completion_20261109/verify_qc_results.py --run extension_v1_run01`. קובצי הניתוח והדגלים אינם חלק מהחבילה העיוורת לאדם. טפסים ריקים נוספים שה־validator מפיק אוטומטית אינם הגרסה למסירה; יש להשתמש בחבילת HUMAN_PAIR_REVIEW_NEW75 הקיימת.
 
-**המצב העדכני: כל חמשת ה־batches התקבלו, 75/75 IDs צפויים וייחודיים.** נשמרו raw ו־receipts ללא עריכת שכתובים. [הקובץ המאוחד](runs/extension_v1_run01/received_rewrites_75.csv) ו־[חבילת אימות אנושי מלאה ל־75](runs/extension_v1_run01/HUMAN_PAIR_REVIEW_NEW75.md) מוכנים. אפשר למלא במקום Markdown את [ה־CSV המקביל](runs/extension_v1_run01/HUMAN_PAIR_REVIEW_NEW75.csv), לא את שניהם. הסוקר מקבל רק זוגות ושדות ריקים, ללא ציונים או תוויות.
+**המצב העדכני: כל חמשת ה־batches התקבלו, 75/75 IDs צפויים וייחודיים.** נשמרו raw ו־receipts ללא עריכת שכתובים. הקובץ המאוחד (artifact not distributed with public repo) ו־[חבילת אימות אנושי מלאה ל־75](runs/extension_v1_run01/HUMAN_PAIR_REVIEW_NEW75.md) מוכנים. אפשר למלא במקום Markdown את ה־CSV המקביל (artifact not distributed with public repo), לא את שניהם. הסוקר מקבל רק זוגות ושדות ריקים, ללא ציונים או תוויות.
 
 קליטת run01 השתמשה ב־metadata template עם ערכי מודל/מועד null: זהו רישום מפורש של מידע חסר, לא metadata שהתקבל מהמשתמש ולא הוכחה לפרוטוקול היצירה בפועל. receipt מסמן `provenance_complete=false`. יש לשמור השלמת metadata בעתיד בנפרד, בלי לדרוס receipt מקורי. בוצע QC dry-run לבדיקת binding וקוד קפוא בלבד; **טרם הורצו guards סמנטיים או style metrics**, ולא התקבלו הכרעות אנושיות. אין אישור אימון. עדכוני הקליטה החלקיים בהמשך הם היסטוריים.
 
@@ -22,11 +22,11 @@
 
 לפתוח שיחה חדשה לכל batch ולהשתמש **באותו מודל גלוי ובאותו prompt**:
 
-1. [STYLE_REWRITE_PROMPT_V1.txt](STYLE_REWRITE_PROMPT_V1.txt) — הוראות קבועות. זהו prompt חדש לגרסת המשך, לא הפרומפט המקורי שאינו מתועד.
+1. STYLE_REWRITE_PROMPT_V1.txt (artifact not distributed with public repo) — הוראות קבועות. זהו prompt חדש לגרסת המשך, לא הפרומפט המקורי שאינו מתועד.
 2. אחד מקובצי [chatgpt_batches](chatgpt_batches/): `BATCH_01_15.csv` עד `BATCH_05_15.csv`. חמישה batches, בכל אחד 15 מקורות; לא לצרף את כל75 בכל שיחה בנוסף ל־batch.
-3. לבקש פלט CSV בלבד עם `id,chatgpt_style_rewrite`, ולשמור כל תשובה בקובץ נפרד. [תבנית פלט](STYLE_REWRITE_OUTPUT_TEMPLATE_75.csv) מתארת את הסכימה לכל75; היא אינה תשובה שנוצרה.
+3. לבקש פלט CSV בלבד עם `id,chatgpt_style_rewrite`, ולשמור כל תשובה בקובץ נפרד. תבנית פלט (artifact not distributed with public repo) מתארת את הסכימה לכל75; היא אינה תשובה שנוצרה.
 
-אפשר להשתמש ב־[STYLE_REWRITE_INPUT_75.csv](STYLE_REWRITE_INPUT_75.csv) כקובץ המקורות המלא, אבל החלוקה לחמישה מפחיתה סיכון לקטיעת תשובות. אין לשלוח את `PRIVATE_SPLIT_AND_LABEL_KEY_75.csv`, הערכות, שמות כותבים, תוצאות guards או מסווג.
+אפשר להשתמש ב־STYLE_REWRITE_INPUT_75.csv (artifact not distributed with public repo) כקובץ המקורות המלא, אבל החלוקה לחמישה מפחיתה סיכון לקטיעת תשובות. אין לשלוח את `PRIVATE_SPLIT_AND_LABEL_KEY_75.csv`, הערכות, שמות כותבים, תוצאות guards או מסווג.
 
 לפני batch1 יש לתעד ב־[GENERATION_METADATA_TEMPLATE.json](GENERATION_METADATA_TEMPLATE.json) את interface, visible_model_name ומועד. להמשיך באותה בחירת מודל בכל חמש השיחות; אם השתנתה, לתעד ולסמן cohort נפרד. exact_model_revision ופרמטרים לא גלויים ב־UI נשארים null עם הסבר, לא ערכי ברירת מחדל מומצאים. ב־API לתעד את הפרמטרים והגרסה שנשלחו בפועל. לשמור raw replies ו־finish_reason אם זמין. [מניפסט קפוא](GENERATION_PROTOCOL.json) מכיל hashes של prompt ובאצ׳ים.
 
@@ -34,9 +34,9 @@
 
 ## מה דורש אדם
 
-- [NARRATIVE_LABEL_VALIDATION_105.md](NARRATIVE_LABEL_VALIDATION_105.md), או [ה־CSV](NARRATIVE_LABEL_VALIDATION_105.csv): כל105 Originals, תווית מוצעת והגדרות. למלא אחד מהם בלבד. ההצעה אינה gold; יש אפשרויות Unclear/Mixed/Other.
-- קובץ האימות המלא שכבר מולא עבור legacy30: לשמור אותו כ־CSV/Markdown ולייבא עם הסוקר והתאריך, לפי ההוראות להלן. לא צריך למלא שוב אם קיים קובץ תקף. אם אין עותק זמין, [HUMAN_PAIR_REVIEW_LEGACY30.md](HUMAN_PAIR_REVIEW_LEGACY30.md)/[CSV](HUMAN_PAIR_REVIEW_LEGACY30.csv) הן תבניות ריקות של אותם זוגות.
-- [HUMAN_PAIR_REVIEW_NEW75_TEMPLATE.md](HUMAN_PAIR_REVIEW_NEW75_TEMPLATE.md)/[CSV](HUMAN_PAIR_REVIEW_NEW75_TEMPLATE.csv): **עדיין לא למילוי** — Rewrite ריק ומסומן pending. אחרי קליטת התשובות תיווצר חבילה מלאה בשם `runs/<run>/HUMAN_PAIR_REVIEW_NEW75.md/.csv`, והיא הקובץ שיש למסור לאדם.
+- [NARRATIVE_LABEL_VALIDATION_105.md](NARRATIVE_LABEL_VALIDATION_105.md), או ה־CSV (artifact not distributed with public repo): כל105 Originals, תווית מוצעת והגדרות. למלא אחד מהם בלבד. ההצעה אינה gold; יש אפשרויות Unclear/Mixed/Other.
+- קובץ האימות המלא שכבר מולא עבור legacy30: לשמור אותו כ־CSV/Markdown ולייבא עם הסוקר והתאריך, לפי ההוראות להלן. לא צריך למלא שוב אם קיים קובץ תקף. אם אין עותק זמין, [HUMAN_PAIR_REVIEW_LEGACY30.md](HUMAN_PAIR_REVIEW_LEGACY30.md)/CSV (artifact not distributed with public repo) הן תבניות ריקות של אותם זוגות.
+- [HUMAN_PAIR_REVIEW_NEW75_TEMPLATE.md](HUMAN_PAIR_REVIEW_NEW75_TEMPLATE.md)/CSV (artifact not distributed with public repo): **עדיין לא למילוי** — Rewrite ריק ומסומן pending. אחרי קליטת התשובות תיווצר חבילה מלאה בשם `runs/<run>/HUMAN_PAIR_REVIEW_NEW75.md/.csv`, והיא הקובץ שיש למסור לאדם.
 - פרפרזות105 ו־validation source labels43 עדיין דורשים QC/gold לפני ניסוי A–E; הקבצים הקיימים ב־main_training_preparation נשמרים. הבקשה הנוכחית אינה הופכת אותם למאומתים.
 
 ## ייבוא האימות שכבר מולא

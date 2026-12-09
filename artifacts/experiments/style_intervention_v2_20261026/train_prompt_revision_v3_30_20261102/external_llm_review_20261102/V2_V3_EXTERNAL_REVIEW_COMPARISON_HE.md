@@ -105,9 +105,9 @@ v2 לא אסף quote_fidelity/rhetorical_intensity כשדות נפרדים. לכ
 
 ## תוצרים ושחזור
 
-- [כל השדות, ההערות והתוצאות לפי ID](V2_V3_EXTERNAL_REVIEW_COMPARISON_30.csv).
+- כל השדות, ההערות והתוצאות לפי ID (artifact not distributed with public repo).
 - [ספירות outcome](OUTCOME_COUNTS.csv), [מעברי שדות](FIELD_TRANSITIONS.csv), [סוגי שגיאות מדווחות](REPORTED_ERROR_TYPE_COUNTS.csv).
-- [מקור v3 ללא שינוי](V3_BLIND_EXTERNAL_LLM_REVIEW_30_20261102.csv), [סיכום](summary.json), [בדיקת תקינות](import_comparison_audit.json).
+- מקור v3 ללא שינוי (artifact not distributed with public repo), [סיכום](summary.json), [בדיקת תקינות](import_comparison_audit.json).
 
 להרצה חוזרת של הייבוא/הסיכום בלבד, מתיקיית הרפו:
 

@@ -2,9 +2,9 @@
 
 נבנו שתי חבילות עיוורות נפרדות עבור **אותם 45 מקורות Train** מתוך הבנק הקיים של 348 מקורות מועמדים. בכל חבילה יש REVIEW.csv ריק וחוברת הנחיות. החבילות שומרות את מזהי הסקירה, הטקסט והסדר היחסי המקורי של כל סוקר, ולכן שני הסוקרים מקבלים סדרים שונים. חבילת הסוקר כוללת את הקטע ומזהה הסקירה ואת שדות התשובה. נתוני המחבר, כתובת המקור, שכבת הדגימה ותשובות מהסוקר השני מיועדים למתאם בלבד.
 
-- [חבילת סוקר א׳](REVIEWER_A_CALIBRATION_ONLY.zip)
-- [חבילת סוקר ב׳](REVIEWER_B_CALIBRATION_ONLY.zip)
-- [מניפסט למתאם בלבד](CALIBRATION_MANIFEST.json)
+- חבילת סוקר א׳ (artifact not distributed with public repo)
+- חבילת סוקר ב׳ (artifact not distributed with public repo)
+- מניפסט למתאם בלבד (artifact not distributed with public repo)
 
 ## בחירה ובדיקת תאימות
 

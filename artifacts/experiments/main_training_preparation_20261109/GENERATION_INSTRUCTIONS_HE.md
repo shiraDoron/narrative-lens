@@ -1,6 +1,6 @@
 # הכנת batch השכתובים — לא prompt מקורי ולא הרשאת יצירה
 
-הקובץ [STYLE_REWRITE_MISSING_75.csv](STYLE_REWRITE_MISSING_75.csv) מכיל ID ו־Original של 75 מקורות train החסרים, ללא מחבר, תווית, scores או תוצאות מודל. לא יוצרו עבורם שכתובים כאן. פרפרזות קיימות לכולם; אין צורך לייצר עוד 75 פרפרזות רק כדי להגיע ל־105 shared IDs.
+הקובץ STYLE_REWRITE_MISSING_75.csv (artifact not distributed with public repo) מכיל ID ו־Original של 75 מקורות train החסרים, ללא מחבר, תווית, scores או תוצאות מודל. לא יוצרו עבורם שכתובים כאן. פרפרזות קיימות לכולם; אין צורך לייצר עוד 75 פרפרזות רק כדי להגיע ל־105 shared IDs.
 
 [GENERATOR_PROVENANCE.json](GENERATOR_PROVENANCE.json) מתעד את הידוע: ChatGPT לפי דיווח המשתמש, קובץ התקבל ב־2026-11-02, Original-only לפי דיווח. **המודל המדויק, נוסח system/user prompt, decoding parameters והיסטוריית בקשות אינם ידועים.** תאריך קבלת הקובץ אינו הוכחת מועד יצירה; אין finish_reason אמיתי שמוכיח שלמות.
 

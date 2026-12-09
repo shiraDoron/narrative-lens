@@ -90,7 +90,7 @@ v3 attempted to encode more semantic-preservation constraints in a single rewrit
 ## קישורים
 
 - [השוואה מלאה לכל ID](COMPARISON_30.md), [CSV](comparison_v2_v3_repair.csv).
-- [אימות מקומי](verification_results.csv), [פלטים מתוקנים](repaired_outputs.csv), [guards ללא שינוי](rewrite_validation.csv).
+- [אימות מקומי](verification_results.csv), [פלטים מתוקנים](repaired_outputs.csv), guards ללא שינוי (artifact not distributed with public repo).
 - [style metrics](style_metrics_v2_v3_repair.csv), [66 מאפיינים](explicit_style_changes_v2_v3_repair.csv).
 - [חבילת ID/Original/Repaired בלבד](REVIEW_PACKAGE_BLIND_30.md).
 - [Prompt תיקון](SEMANTIC_REPAIR_PROMPT.txt), [Prompt אימות](SEMANTIC_VERIFICATION_PROMPT.txt), [פרוטוקול](protocol.json), [סיכום](summary.json), [תקינות](integrity_audit.json), [שחזור](REPRODUCTION.md).

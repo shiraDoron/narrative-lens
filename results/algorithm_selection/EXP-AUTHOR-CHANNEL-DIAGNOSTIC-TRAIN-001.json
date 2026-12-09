@@ -1,0 +1,849 @@
+{
+  "experiment_id": "EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001",
+  "parent_experiment": "EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001",
+  "scope": "verified frozen 96-source Train only; no Dev/Test",
+  "sources": 96,
+  "authors": 9,
+  "fold_protocol": "same five shuffled StratifiedKFold-by-author splits (seed 7) for every arm, feature family and target",
+  "classifier": "LogisticRegression(C=1, class_weight=balanced, lbfgs, max_iter=1000)",
+  "nlp_model": "en_core_web_trf",
+  "feature_notes": [
+    "Style proxies: exact operational feature groups of the prior 66-feature study, not style-pure.",
+    "Content words are spaCy lemmatized NOUN/PROPN/VERB/ADJ/ADV with stop words excluded.",
+    "Entity lexical arm uses spaCy NER surface spans and is sensitive to entity-recognition errors.",
+    "POS/dependency rates can encode both syntax and lexical/topic mixture.",
+    "Narrative labels are the existing binary labels; there is no independent topic annotation."
+  ],
+  "metrics": {
+    "All 66 style proxies|Original|author": {
+      "accuracy": 0.40631578947368413,
+      "balanced_accuracy": 0.37407407407407406,
+      "macro_f1": 0.3404232804232804,
+      "fold_accuracy": [
+        0.4,
+        0.3684210526315789,
+        0.47368421052631576,
+        0.5789473684210527,
+        0.21052631578947367
+      ]
+    },
+    "All 66 style proxies|Original|narrative": {
+      "accuracy": 0.6668421052631579,
+      "balanced_accuracy": 0.6703282828282828,
+      "macro_f1": 0.6651373531868888,
+      "fold_accuracy": [
+        0.65,
+        0.6842105263157895,
+        0.7894736842105263,
+        0.6842105263157895,
+        0.5263157894736842
+      ]
+    },
+    "Length and sentence|Original|author": {
+      "accuracy": 0.20842105263157892,
+      "balanced_accuracy": 0.2018518518518518,
+      "macro_f1": 0.17767195767195768,
+      "fold_accuracy": [
+        0.2,
+        0.10526315789473684,
+        0.10526315789473684,
+        0.3684210526315789,
+        0.2631578947368421
+      ]
+    },
+    "Length and sentence|Original|narrative": {
+      "accuracy": 0.6342105263157894,
+      "balanced_accuracy": 0.635959595959596,
+      "macro_f1": 0.6305267960453719,
+      "fold_accuracy": [
+        0.75,
+        0.6842105263157895,
+        0.5263157894736842,
+        0.7368421052631579,
+        0.47368421052631576
+      ]
+    },
+    "Function words|Original|author": {
+      "accuracy": 0.19842105263157891,
+      "balanced_accuracy": 0.20925925925925926,
+      "macro_f1": 0.1684704184704185,
+      "fold_accuracy": [
+        0.15,
+        0.21052631578947367,
+        0.3684210526315789,
+        0.2631578947368421,
+        0.0
+      ]
+    },
+    "Function words|Original|narrative": {
+      "accuracy": 0.5826315789473685,
+      "balanced_accuracy": 0.5815151515151514,
+      "macro_f1": 0.5768857915539838,
+      "fold_accuracy": [
+        0.65,
+        0.631578947368421,
+        0.5789473684210527,
+        0.631578947368421,
+        0.42105263157894735
+      ]
+    },
+    "Punctuation and formatting|Original|author": {
+      "accuracy": 0.2805263157894736,
+      "balanced_accuracy": 0.25925925925925924,
+      "macro_f1": 0.22432098765432099,
+      "fold_accuracy": [
+        0.35,
+        0.42105263157894735,
+        0.3157894736842105,
+        0.21052631578947367,
+        0.10526315789473684
+      ]
+    },
+    "Punctuation and formatting|Original|narrative": {
+      "accuracy": 0.6552631578947368,
+      "balanced_accuracy": 0.6592171717171718,
+      "macro_f1": 0.6504349210039748,
+      "fold_accuracy": [
+        0.75,
+        0.6842105263157895,
+        0.631578947368421,
+        0.6842105263157895,
+        0.5263157894736842
+      ]
+    },
+    "Lexical diversity|Original|author": {
+      "accuracy": 0.0831578947368421,
+      "balanced_accuracy": 0.1,
+      "macro_f1": 0.029243719243719248,
+      "fold_accuracy": [
+        0.1,
+        0.10526315789473684,
+        0.0,
+        0.10526315789473684,
+        0.10526315789473684
+      ]
+    },
+    "Lexical diversity|Original|narrative": {
+      "accuracy": 0.46947368421052627,
+      "balanced_accuracy": 0.4691161616161616,
+      "macro_f1": 0.46105680868838766,
+      "fold_accuracy": [
+        0.4,
+        0.5263157894736842,
+        0.3684210526315789,
+        0.47368421052631576,
+        0.5789473684210527
+      ]
+    },
+    "POS and dependency profile|Original|author": {
+      "accuracy": 0.3121052631578947,
+      "balanced_accuracy": 0.3388888888888889,
+      "macro_f1": 0.2931216931216931,
+      "fold_accuracy": [
+        0.35,
+        0.3684210526315789,
+        0.2631578947368421,
+        0.42105263157894735,
+        0.15789473684210525
+      ]
+    },
+    "POS and dependency profile|Original|narrative": {
+      "accuracy": 0.6657894736842105,
+      "balanced_accuracy": 0.6617676767676768,
+      "macro_f1": 0.6591265597147951,
+      "fold_accuracy": [
+        0.75,
+        0.631578947368421,
+        0.6842105263157895,
+        0.5789473684210527,
+        0.6842105263157895
+      ]
+    },
+    "Word and bigram content|Original|author": {
+      "accuracy": 0.4378947368421052,
+      "balanced_accuracy": 0.39444444444444443,
+      "macro_f1": 0.36169312169312173,
+      "fold_accuracy": [
+        0.4,
+        0.47368421052631576,
+        0.47368421052631576,
+        0.47368421052631576,
+        0.3684210526315789
+      ]
+    },
+    "Word and bigram content|Original|narrative": {
+      "accuracy": 0.7710526315789473,
+      "balanced_accuracy": 0.7735858585858586,
+      "macro_f1": 0.7649856807017933,
+      "fold_accuracy": [
+        0.75,
+        0.7894736842105263,
+        0.7894736842105263,
+        0.7894736842105263,
+        0.7368421052631579
+      ]
+    },
+    "Character n-grams|Original|author": {
+      "accuracy": 0.49947368421052635,
+      "balanced_accuracy": 0.3888888888888889,
+      "macro_f1": 0.3475356742023409,
+      "fold_accuracy": [
+        0.55,
+        0.631578947368421,
+        0.3684210526315789,
+        0.47368421052631576,
+        0.47368421052631576
+      ]
+    },
+    "Character n-grams|Original|narrative": {
+      "accuracy": 0.6768421052631579,
+      "balanced_accuracy": 0.6845707070707071,
+      "macro_f1": 0.6740315025531745,
+      "fold_accuracy": [
+        0.7,
+        0.5263157894736842,
+        0.7368421052631579,
+        0.6842105263157895,
+        0.7368421052631579
+      ]
+    },
+    "Content words only|Original|author": {
+      "accuracy": 0.5110526315789474,
+      "balanced_accuracy": 0.45,
+      "macro_f1": 0.4049254449254449,
+      "fold_accuracy": [
+        0.45,
+        0.5263157894736842,
+        0.3684210526315789,
+        0.6842105263157895,
+        0.5263157894736842
+      ]
+    },
+    "Content words only|Original|narrative": {
+      "accuracy": 0.751578947368421,
+      "balanced_accuracy": 0.7581818181818181,
+      "macro_f1": 0.7389381647054281,
+      "fold_accuracy": [
+        0.6,
+        0.631578947368421,
+        0.9473684210526315,
+        0.7894736842105263,
+        0.7894736842105263
+      ]
+    },
+    "Named entities lexical|Original|author": {
+      "accuracy": 0.44842105263157894,
+      "balanced_accuracy": 0.4296296296296297,
+      "macro_f1": 0.3914285714285714,
+      "fold_accuracy": [
+        0.4,
+        0.6842105263157895,
+        0.2631578947368421,
+        0.5263157894736842,
+        0.3684210526315789
+      ]
+    },
+    "Named entities lexical|Original|narrative": {
+      "accuracy": 0.7710526315789473,
+      "balanced_accuracy": 0.7731565656565657,
+      "macro_f1": 0.7683438134979392,
+      "fold_accuracy": [
+        0.75,
+        0.7368421052631579,
+        0.8421052631578947,
+        0.8421052631578947,
+        0.6842105263157895
+      ]
+    },
+    "Structure mask|Original|author": {
+      "accuracy": 0.09473684210526315,
+      "balanced_accuracy": 0.08703703703703705,
+      "macro_f1": 0.05040021706688373,
+      "fold_accuracy": [
+        0.0,
+        0.10526315789473684,
+        0.15789473684210525,
+        0.15789473684210525,
+        0.05263157894736842
+      ]
+    },
+    "Structure mask|Original|narrative": {
+      "accuracy": 0.6052631578947368,
+      "balanced_accuracy": 0.5990151515151515,
+      "macro_f1": 0.5956773618538325,
+      "fold_accuracy": [
+        0.5,
+        0.7368421052631579,
+        0.47368421052631576,
+        0.7894736842105263,
+        0.5263157894736842
+      ]
+    },
+    "All 66 style proxies|Few-Shot|author": {
+      "accuracy": 0.24,
+      "balanced_accuracy": 0.19999999999999998,
+      "macro_f1": 0.18576719576719575,
+      "fold_accuracy": [
+        0.2,
+        0.21052631578947367,
+        0.21052631578947367,
+        0.42105263157894735,
+        0.15789473684210525
+      ]
+    },
+    "All 66 style proxies|Few-Shot|narrative": {
+      "accuracy": 0.55,
+      "balanced_accuracy": 0.5409343434343434,
+      "macro_f1": 0.5331582356262663,
+      "fold_accuracy": [
+        0.75,
+        0.42105263157894735,
+        0.5789473684210527,
+        0.631578947368421,
+        0.3684210526315789
+      ]
+    },
+    "Length and sentence|Few-Shot|author": {
+      "accuracy": 0.18684210526315786,
+      "balanced_accuracy": 0.2018518518518518,
+      "macro_f1": 0.15765432098765433,
+      "fold_accuracy": [
+        0.25,
+        0.15789473684210525,
+        0.10526315789473684,
+        0.15789473684210525,
+        0.2631578947368421
+      ]
+    },
+    "Length and sentence|Few-Shot|narrative": {
+      "accuracy": 0.5199999999999999,
+      "balanced_accuracy": 0.5202020202020202,
+      "macro_f1": 0.5151466567488239,
+      "fold_accuracy": [
+        0.6,
+        0.47368421052631576,
+        0.47368421052631576,
+        0.5263157894736842,
+        0.5263157894736842
+      ]
+    },
+    "Function words|Few-Shot|author": {
+      "accuracy": 0.1463157894736842,
+      "balanced_accuracy": 0.14259259259259258,
+      "macro_f1": 0.13271604938271606,
+      "fold_accuracy": [
+        0.1,
+        0.10526315789473684,
+        0.10526315789473684,
+        0.3157894736842105,
+        0.10526315789473684
+      ]
+    },
+    "Function words|Few-Shot|narrative": {
+      "accuracy": 0.5105263157894736,
+      "balanced_accuracy": 0.5014393939393939,
+      "macro_f1": 0.4960411845897779,
+      "fold_accuracy": [
+        0.5,
+        0.5263157894736842,
+        0.5263157894736842,
+        0.5789473684210527,
+        0.42105263157894735
+      ]
+    },
+    "Punctuation and formatting|Few-Shot|author": {
+      "accuracy": 0.24,
+      "balanced_accuracy": 0.22037037037037038,
+      "macro_f1": 0.18185185185185185,
+      "fold_accuracy": [
+        0.2,
+        0.10526315789473684,
+        0.3684210526315789,
+        0.3157894736842105,
+        0.21052631578947367
+      ]
+    },
+    "Punctuation and formatting|Few-Shot|narrative": {
+      "accuracy": 0.571578947368421,
+      "balanced_accuracy": 0.5720707070707072,
+      "macro_f1": 0.564222421511424,
+      "fold_accuracy": [
+        0.7,
+        0.42105263157894735,
+        0.5789473684210527,
+        0.631578947368421,
+        0.5263157894736842
+      ]
+    },
+    "Lexical diversity|Few-Shot|author": {
+      "accuracy": 0.09421052631578947,
+      "balanced_accuracy": 0.17777777777777776,
+      "macro_f1": 0.03788680455347122,
+      "fold_accuracy": [
+        0.05,
+        0.05263157894736842,
+        0.15789473684210525,
+        0.10526315789473684,
+        0.10526315789473684
+      ]
+    },
+    "Lexical diversity|Few-Shot|narrative": {
+      "accuracy": 0.43684210526315786,
+      "balanced_accuracy": 0.44459595959595954,
+      "macro_f1": 0.43502039412256127,
+      "fold_accuracy": [
+        0.5,
+        0.3684210526315789,
+        0.5263157894736842,
+        0.5263157894736842,
+        0.2631578947368421
+      ]
+    },
+    "POS and dependency profile|Few-Shot|author": {
+      "accuracy": 0.2610526315789473,
+      "balanced_accuracy": 0.20925925925925926,
+      "macro_f1": 0.19220458553791886,
+      "fold_accuracy": [
+        0.2,
+        0.15789473684210525,
+        0.3157894736842105,
+        0.15789473684210525,
+        0.47368421052631576
+      ]
+    },
+    "POS and dependency profile|Few-Shot|narrative": {
+      "accuracy": 0.6552631578947368,
+      "balanced_accuracy": 0.6526767676767676,
+      "macro_f1": 0.6502005439857103,
+      "fold_accuracy": [
+        0.75,
+        0.5789473684210527,
+        0.6842105263157895,
+        0.5263157894736842,
+        0.7368421052631579
+      ]
+    },
+    "Word and bigram content|Few-Shot|author": {
+      "accuracy": 0.5321052631578947,
+      "balanced_accuracy": 0.4666666666666667,
+      "macro_f1": 0.4096536796536797,
+      "fold_accuracy": [
+        0.45,
+        0.5789473684210527,
+        0.42105263157894735,
+        0.6842105263157895,
+        0.5263157894736842
+      ]
+    },
+    "Word and bigram content|Few-Shot|narrative": {
+      "accuracy": 0.74,
+      "balanced_accuracy": 0.7352525252525253,
+      "macro_f1": 0.7347924901185771,
+      "fold_accuracy": [
+        0.7,
+        0.7894736842105263,
+        0.631578947368421,
+        0.8947368421052632,
+        0.6842105263157895
+      ]
+    },
+    "Character n-grams|Few-Shot|author": {
+      "accuracy": 0.5210526315789473,
+      "balanced_accuracy": 0.45,
+      "macro_f1": 0.4179012345679013,
+      "fold_accuracy": [
+        0.5,
+        0.7368421052631579,
+        0.3684210526315789,
+        0.47368421052631576,
+        0.5263157894736842
+      ]
+    },
+    "Character n-grams|Few-Shot|narrative": {
+      "accuracy": 0.7284210526315789,
+      "balanced_accuracy": 0.7274747474747475,
+      "macro_f1": 0.7245694935626286,
+      "fold_accuracy": [
+        0.8,
+        0.5789473684210527,
+        0.5789473684210527,
+        0.8421052631578947,
+        0.8421052631578947
+      ]
+    },
+    "Content words only|Few-Shot|author": {
+      "accuracy": 0.5015789473684211,
+      "balanced_accuracy": 0.44259259259259254,
+      "macro_f1": 0.39356902356902357,
+      "fold_accuracy": [
+        0.35,
+        0.631578947368421,
+        0.47368421052631576,
+        0.5789473684210527,
+        0.47368421052631576
+      ]
+    },
+    "Content words only|Few-Shot|narrative": {
+      "accuracy": 0.7405263157894737,
+      "balanced_accuracy": 0.7486111111111111,
+      "macro_f1": 0.7370733594040904,
+      "fold_accuracy": [
+        0.65,
+        0.7368421052631579,
+        0.6842105263157895,
+        0.7894736842105263,
+        0.8421052631578947
+      ]
+    },
+    "Named entities lexical|Few-Shot|author": {
+      "accuracy": 0.4268421052631579,
+      "balanced_accuracy": 0.3814814814814814,
+      "macro_f1": 0.3296119929453263,
+      "fold_accuracy": [
+        0.45,
+        0.5789473684210527,
+        0.3157894736842105,
+        0.3684210526315789,
+        0.42105263157894735
+      ]
+    },
+    "Named entities lexical|Few-Shot|narrative": {
+      "accuracy": 0.7921052631578948,
+      "balanced_accuracy": 0.7973989898989899,
+      "macro_f1": 0.7884953286494544,
+      "fold_accuracy": [
+        0.75,
+        0.7894736842105263,
+        0.8421052631578947,
+        0.8421052631578947,
+        0.7368421052631579
+      ]
+    },
+    "Structure mask|Few-Shot|author": {
+      "accuracy": 0.09473684210526315,
+      "balanced_accuracy": 0.08703703703703705,
+      "macro_f1": 0.05040021706688373,
+      "fold_accuracy": [
+        0.0,
+        0.10526315789473684,
+        0.15789473684210525,
+        0.15789473684210525,
+        0.05263157894736842
+      ]
+    },
+    "Structure mask|Few-Shot|narrative": {
+      "accuracy": 0.6052631578947368,
+      "balanced_accuracy": 0.5990151515151515,
+      "macro_f1": 0.5956773618538325,
+      "fold_accuracy": [
+        0.5,
+        0.7368421052631579,
+        0.47368421052631576,
+        0.7894736842105263,
+        0.5263157894736842
+      ]
+    }
+  },
+  "paired_accuracy_differences": {
+    "POS and dependency profile|author": {
+      "few_shot_minus_original_mean": -0.05105263157894735,
+      "fold_differences": [
+        -0.14999999999999997,
+        -0.21052631578947367,
+        0.05263157894736842,
+        -0.2631578947368421,
+        0.3157894736842105
+      ],
+      "min_fold_difference": -0.2631578947368421,
+      "max_fold_difference": 0.3157894736842105
+    },
+    "POS and dependency profile|narrative": {
+      "few_shot_minus_original_mean": -0.010526315789473694,
+      "fold_differences": [
+        0.0,
+        -0.05263157894736836,
+        0.0,
+        -0.052631578947368474,
+        0.05263157894736836
+      ],
+      "min_fold_difference": -0.052631578947368474,
+      "max_fold_difference": 0.05263157894736836
+    },
+    "Content words only|author": {
+      "few_shot_minus_original_mean": -0.009473684210526323,
+      "fold_differences": [
+        -0.10000000000000003,
+        0.10526315789473684,
+        0.10526315789473684,
+        -0.10526315789473684,
+        -0.05263157894736842
+      ],
+      "min_fold_difference": -0.10526315789473684,
+      "max_fold_difference": 0.10526315789473684
+    },
+    "Content words only|narrative": {
+      "few_shot_minus_original_mean": -0.011052631578947359,
+      "fold_differences": [
+        0.050000000000000044,
+        0.10526315789473684,
+        -0.26315789473684204,
+        0.0,
+        0.05263157894736836
+      ],
+      "min_fold_difference": -0.26315789473684204,
+      "max_fold_difference": 0.10526315789473684
+    },
+    "All 66 style proxies|author": {
+      "few_shot_minus_original_mean": -0.1663157894736842,
+      "fold_differences": [
+        -0.2,
+        -0.15789473684210525,
+        -0.2631578947368421,
+        -0.1578947368421053,
+        -0.05263157894736842
+      ],
+      "min_fold_difference": -0.2631578947368421,
+      "max_fold_difference": -0.05263157894736842
+    },
+    "All 66 style proxies|narrative": {
+      "few_shot_minus_original_mean": -0.1168421052631579,
+      "fold_differences": [
+        0.09999999999999998,
+        -0.26315789473684215,
+        -0.21052631578947367,
+        -0.052631578947368474,
+        -0.15789473684210525
+      ],
+      "min_fold_difference": -0.26315789473684215,
+      "max_fold_difference": 0.09999999999999998
+    },
+    "Length and sentence|author": {
+      "few_shot_minus_original_mean": -0.02157894736842105,
+      "fold_differences": [
+        0.04999999999999999,
+        0.05263157894736842,
+        0.0,
+        -0.21052631578947367,
+        0.0
+      ],
+      "min_fold_difference": -0.21052631578947367,
+      "max_fold_difference": 0.05263157894736842
+    },
+    "Length and sentence|narrative": {
+      "few_shot_minus_original_mean": -0.1142105263157895,
+      "fold_differences": [
+        -0.15000000000000002,
+        -0.21052631578947373,
+        -0.05263157894736842,
+        -0.21052631578947367,
+        0.05263157894736842
+      ],
+      "min_fold_difference": -0.21052631578947373,
+      "max_fold_difference": 0.05263157894736842
+    },
+    "Lexical diversity|author": {
+      "few_shot_minus_original_mean": 0.011052631578947366,
+      "fold_differences": [
+        -0.05,
+        -0.05263157894736842,
+        0.15789473684210525,
+        0.0,
+        0.0
+      ],
+      "min_fold_difference": -0.05263157894736842,
+      "max_fold_difference": 0.15789473684210525
+    },
+    "Lexical diversity|narrative": {
+      "few_shot_minus_original_mean": -0.032631578947368435,
+      "fold_differences": [
+        0.09999999999999998,
+        -0.15789473684210525,
+        0.15789473684210525,
+        0.05263157894736842,
+        -0.31578947368421056
+      ],
+      "min_fold_difference": -0.31578947368421056,
+      "max_fold_difference": 0.15789473684210525
+    },
+    "Word and bigram content|author": {
+      "few_shot_minus_original_mean": 0.0942105263157895,
+      "fold_differences": [
+        0.04999999999999999,
+        0.10526315789473689,
+        -0.05263157894736842,
+        0.21052631578947373,
+        0.15789473684210525
+      ],
+      "min_fold_difference": -0.05263157894736842,
+      "max_fold_difference": 0.21052631578947373
+    },
+    "Word and bigram content|narrative": {
+      "few_shot_minus_original_mean": -0.031052631578947377,
+      "fold_differences": [
+        -0.050000000000000044,
+        0.0,
+        -0.1578947368421053,
+        0.10526315789473684,
+        -0.05263157894736836
+      ],
+      "min_fold_difference": -0.1578947368421053,
+      "max_fold_difference": 0.10526315789473684
+    },
+    "Structure mask|author": {
+      "few_shot_minus_original_mean": 0.0,
+      "fold_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_fold_difference": 0.0,
+      "max_fold_difference": 0.0
+    },
+    "Structure mask|narrative": {
+      "few_shot_minus_original_mean": 0.0,
+      "fold_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_fold_difference": 0.0,
+      "max_fold_difference": 0.0
+    },
+    "Character n-grams|author": {
+      "few_shot_minus_original_mean": 0.02157894736842104,
+      "fold_differences": [
+        -0.050000000000000044,
+        0.10526315789473684,
+        0.0,
+        0.0,
+        0.05263157894736842
+      ],
+      "min_fold_difference": -0.050000000000000044,
+      "max_fold_difference": 0.10526315789473684
+    },
+    "Character n-grams|narrative": {
+      "few_shot_minus_original_mean": 0.05157894736842108,
+      "fold_differences": [
+        0.10000000000000009,
+        0.052631578947368474,
+        -0.1578947368421052,
+        0.1578947368421052,
+        0.10526315789473684
+      ],
+      "min_fold_difference": -0.1578947368421052,
+      "max_fold_difference": 0.1578947368421052
+    },
+    "Function words|author": {
+      "few_shot_minus_original_mean": -0.05210526315789473,
+      "fold_differences": [
+        -0.04999999999999999,
+        -0.10526315789473684,
+        -0.2631578947368421,
+        0.05263157894736842,
+        0.10526315789473684
+      ],
+      "min_fold_difference": -0.2631578947368421,
+      "max_fold_difference": 0.10526315789473684
+    },
+    "Function words|narrative": {
+      "few_shot_minus_original_mean": -0.07210526315789474,
+      "fold_differences": [
+        -0.15000000000000002,
+        -0.10526315789473684,
+        -0.052631578947368474,
+        -0.05263157894736836,
+        0.0
+      ],
+      "min_fold_difference": -0.15000000000000002,
+      "max_fold_difference": 0.0
+    },
+    "Named entities lexical|author": {
+      "few_shot_minus_original_mean": -0.02157894736842105,
+      "fold_differences": [
+        0.04999999999999999,
+        -0.10526315789473684,
+        0.05263157894736842,
+        -0.15789473684210525,
+        0.05263157894736842
+      ],
+      "min_fold_difference": -0.15789473684210525,
+      "max_fold_difference": 0.05263157894736842
+    },
+    "Named entities lexical|narrative": {
+      "few_shot_minus_original_mean": 0.021052631578947368,
+      "fold_differences": [
+        0.0,
+        0.052631578947368474,
+        0.0,
+        0.0,
+        0.05263157894736836
+      ],
+      "min_fold_difference": 0.0,
+      "max_fold_difference": 0.052631578947368474
+    },
+    "Punctuation and formatting|author": {
+      "few_shot_minus_original_mean": -0.040526315789473674,
+      "fold_differences": [
+        -0.14999999999999997,
+        -0.3157894736842105,
+        0.05263157894736842,
+        0.10526315789473684,
+        0.10526315789473684
+      ],
+      "min_fold_difference": -0.3157894736842105,
+      "max_fold_difference": 0.10526315789473684
+    },
+    "Punctuation and formatting|narrative": {
+      "few_shot_minus_original_mean": -0.0836842105263158,
+      "fold_differences": [
+        -0.050000000000000044,
+        -0.26315789473684215,
+        -0.05263157894736836,
+        -0.052631578947368474,
+        0.0
+      ],
+      "min_fold_difference": -0.26315789473684215,
+      "max_fold_difference": 0.0
+    }
+  },
+  "fold_sizes": [
+    {
+      "fold": 1,
+      "fit": 76,
+      "held": 20
+    },
+    {
+      "fold": 2,
+      "fit": 77,
+      "held": 19
+    },
+    {
+      "fold": 3,
+      "fit": 77,
+      "held": 19
+    },
+    {
+      "fold": 4,
+      "fit": 77,
+      "held": 19
+    },
+    {
+      "fold": 5,
+      "fit": 77,
+      "held": 19
+    }
+  ],
+  "uncertainty": "Fold ranges are reported in aggregate metrics; five folds are overlapping/dependent, so no inferential confidence interval is claimed.",
+  "limitations": [
+    "Closed-set author identification does not evaluate unseen authors.",
+    "Author and narrative signals are entangled; topic has no independent labels in this corpus.",
+    "Feature-family accuracy is not a causal decomposition or proof of semantic relevance.",
+    "Only nine authors and five dependent folds; estimates are exploratory."
+  ],
+  "train_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+  "code_sha256": "41724dfd86ce325f9c72b842a2a7baaf5648758d848f71b2ebc029420228e7a4"
+}

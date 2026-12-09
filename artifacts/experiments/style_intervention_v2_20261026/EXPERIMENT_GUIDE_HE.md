@@ -330,7 +330,7 @@ It turns out that the Southern Poverty Law Center, the most generous funder of w
 המדגם נבחר במכוון בשלוש קבוצות מכותבי האימון. ה־LLM ראה שמות כותבים, הצעות נרטיב וציוני סינון; אין כאן בדיקה עיוורת. גרסת המודל, prompt ההערכה ותאריך ביצוע ההערכה לא סופקו. אין להסיק agreement בין בני אדם או עצמאות מהתיוגים הקודמים.
 אין תוצאת Macro-F1 חדשה, אין Author Identification חדש ואין הוכחה להסרת shortcut. לא הורץ אימון מחדש ולא שונו חלוקת הנתונים, test, תוויות אנושיות או קוד אימון. אימות אנושי אמיתי עדיין נדרש לפני מעבר בשער האימון; ה־External LLM Review אינו פותח אותו. אין כרגע הצדקה חדשה ל־LoRA/DoRA.
 
-[הסיכום המלא וכל 30 הדירוגים](external_llm_review_20261101/EXTERNAL_LLM_REVIEW_SUMMARY_HE.md) · [קובץ המקור ללא שינוי](external_llm_review_20261101/LLM_EXTERNAL_REVIEW_30_20261101.csv) · [ספירות ניתנות לשחזור](external_llm_review_20261101/summary.json)
+[הסיכום המלא וכל 30 הדירוגים](external_llm_review_20261101/EXTERNAL_LLM_REVIEW_SUMMARY_HE.md) · קובץ המקור ללא שינוי (artifact not distributed with public repo) · [ספירות ניתנות לשחזור](external_llm_review_20261101/summary.json)
 
 ## Train-only prompt revision — 2026-11-01
 

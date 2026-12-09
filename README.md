@@ -85,6 +85,7 @@ not established signal-processing measurements.
 | Feature Noise V1–V3 | No consistent improvement | Results depend on protocol and metric; see the linked comparisons. |
 | Conservative Signal pilot, 20 Train sources | Macro-F1 .375 vs .373 Original; mean-fold AUC .389 vs .427 | No consistent gain; this is not the full Noise/Signal/Carrier experiment. |
 | Full `EXP-SIGNAL-TRAIN-001` | Input validation reported; no classifier run reported | The contribution of the full formula and Carrier remains untested. |
+| Author-channel diagnostic, 96 Train sources | Few-Shot: 66 style proxies .406→.240 author accuracy; word/bigram content .438→.532; char n-grams .499→.521 | Five dependent closed-set folds; feature groups mix style, topic, stance and narrative. This is not evidence of causal style removal or unseen-author improvement. |
 
 The sample has only nine authors, and overlapping author-pair folds are
 dependent. Labels and evidence have limitations; **AI review is not human

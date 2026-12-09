@@ -1,0 +1,59 @@
+{
+  "experiment_id": "EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001",
+  "date": "2026-12-09",
+  "status": "completed_exploratory",
+  "scope": "Verified frozen 96-source Train only; Development and Test not accessed",
+  "data": {
+    "sources": 96,
+    "author_groups": 9,
+    "sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712"
+  },
+  "protocol": {
+    "folds": "same five shuffled StratifiedKFold-by-author splits (seed 7) for every arm, feature family and target",
+    "targets": [
+      "closed-set author identity",
+      "existing binary narrative label"
+    ],
+    "feature_families": [
+      "66 style proxies: aggregate and predefined subgroups",
+      "spaCy POS/dependency profile",
+      "word/bigram TF-IDF",
+      "character 3-5 grams",
+      "lemmatized content words",
+      "spaCy named-entity strings",
+      "fixed 12-field presence mask"
+    ],
+    "classifier": "LogisticRegression(C=1, class_weight=balanced, lbfgs, max_iter=1000)",
+    "nested_tuning": false,
+    "uncertainty": "Fold ranges are reported in aggregate metrics; five folds are overlapping/dependent, so no inferential confidence interval is claimed.",
+    "seed": 7,
+    "parameter_selection": "None; fixed C=1 diagnostic, no tuning on Development or Test."
+  },
+  "runtime": {
+    "spacy_model": "en_core_web_trf",
+    "spacy_model_version": "3.8.0",
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0",
+    "spacy": "3.8.15"
+  },
+  "code": {
+    "path": "experiments/algorithm_selection/run_author_channel_diagnostic.py",
+    "sha256": "41724dfd86ce325f9c72b842a2a7baaf5648758d848f71b2ebc029420228e7a4",
+    "execution_base_commit": "66daba53ccaaf5984d7d3dee8431b487fad17da3"
+  },
+  "outputs": {
+    "aggregate": "results/algorithm_selection/EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001.json",
+    "sha256": "36590a6975bf1d393fb5b66175c9f4393a235daf1e761c9e235365f304a1edfe"
+  },
+  "limits": [
+    "Closed-set author identification does not evaluate unseen authors.",
+    "Author and narrative signals are entangled; topic has no independent labels in this corpus.",
+    "Feature-family accuracy is not a causal decomposition or proof of semantic relevance.",
+    "Only nine authors and five dependent folds; estimates are exploratory."
+  ],
+  "test_access": false,
+  "development_access": false,
+  "privacy": "Aggregate fold metrics only; no row-level predictions, text, author IDs, entity strings or labels included."
+}

@@ -44,13 +44,13 @@
 
 | Author | Native Language | Text Language | Narrative | Evidence/Source | Possible Linguistic Influence |
 |---|---|---|---|---|---|
-| ZelenskyyUa | Russian — לאדם המזוהה עם החשבון | 198/200 מועמדים לאנגלית; טקסט צרפתי אחד נבדק בתוכן; יתרה אחת לא הוכרעה | Ukrainian, תווית המאגר | [Reuters דרך Euronews, 11.4.2019](https://www.euronews.com/2019/04/11/comic-actor-zelenskiy-more-likely-to-win-presidential-run-off-says-new-poll); [רשומות המקור](../data/raw/twitter_natural_dataset.csv) | אורך משפט ממוצע 15.42 מילים; אין בסיס לייחסו לרוסית או לאדם עצמו ללא בירור מחבר/מתרגם |
-| BenShapiro | לא נמצא מקור אמין | 115/118 מועמדים לאנגלית; טקסט ספרדי נבדק בתוכן; שתי יתרות לא הוכרעו | Right-wing, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); [מקור מקומי](../data/raw/twitter_natural_dataset.csv) | 15.96 מילים למשפט; 3.11 מילות קישור ל־100 מילים; לא מיוחס לשפת אם |
-| BernieSanders | לא נמצא מקור אמין | 199/200 מועמדים לאנגלית; יתרה אחת לא הוכרעה | Left-wing, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); [מקור מקומי](../data/raw/twitter_natural_dataset.csv) | 12.52 מילים למשפט; 3.36 מילות קישור ל־100 מילים; לא מיוחס לשפת אם |
-| khamenei_ir | לא נמצא מקור אמין | 199/200 מועמדים לאנגלית; טקסט ספרדי נבדק בתוכן | Resistance, תווית המאגר | [יומן חיפוש והסתייגות ממקור ביוגרפי מסיק](../artifacts/research_author_style_language/native_language_registry.json); [מקור מקומי](../data/raw/twitter_natural_dataset.csv) | 20.16 מילים למשפט; ייתכנו ניסוח רשמי/תרגום; אין הכרעה על שפת אם |
-| MariaZakharova | לא נמצא מקור אמין | 197/200 מועמדים לאנגלית; שלוש תחזיות אחרות אינן שפות מאומתות | Russian, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); [מקור מקומי](../data/raw/telegram_natural_dataset.csv) | 10.24 מילים למשפט; שם הערוץ אינו הוכחת חיבור אישי של כל רשומה |
-| CharlieKirk | לא נמצא מקור אמין | 194/200 מועמדים לאנגלית; שש יתרות לא הוכרעו | Right-wing, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); [מקור מקומי](../data/raw/telegram_natural_dataset.csv) | 13.72 מילים למשפט; אין לייחס דפוסים לשפת אם לא מתועדת |
-| HananyaNaftali | לא נמצא מקור אמין | 3/4 מועמדים לאנגלית; יתרה אחת לא הוכרעה | Zionist, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); [מקור מקומי](../data/raw/telegram_natural_dataset.csv) | ארבע רשומות בלבד; אין בסיס לפרופיל אישי יציב |
+| ZelenskyyUa | Russian — לאדם המזוהה עם החשבון | 198/200 מועמדים לאנגלית; טקסט צרפתי אחד נבדק בתוכן; יתרה אחת לא הוכרעה | Ukrainian, תווית המאגר | [Reuters דרך Euronews, 11.4.2019](https://www.euronews.com/2019/04/11/comic-actor-zelenskiy-more-likely-to-win-presidential-run-off-says-new-poll); רשומות המקור (artifact not distributed with public repo) | אורך משפט ממוצע 15.42 מילים; אין בסיס לייחסו לרוסית או לאדם עצמו ללא בירור מחבר/מתרגם |
+| BenShapiro | לא נמצא מקור אמין | 115/118 מועמדים לאנגלית; טקסט ספרדי נבדק בתוכן; שתי יתרות לא הוכרעו | Right-wing, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); מקור מקומי (artifact not distributed with public repo) | 15.96 מילים למשפט; 3.11 מילות קישור ל־100 מילים; לא מיוחס לשפת אם |
+| BernieSanders | לא נמצא מקור אמין | 199/200 מועמדים לאנגלית; יתרה אחת לא הוכרעה | Left-wing, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); מקור מקומי (artifact not distributed with public repo) | 12.52 מילים למשפט; 3.36 מילות קישור ל־100 מילים; לא מיוחס לשפת אם |
+| khamenei_ir | לא נמצא מקור אמין | 199/200 מועמדים לאנגלית; טקסט ספרדי נבדק בתוכן | Resistance, תווית המאגר | [יומן חיפוש והסתייגות ממקור ביוגרפי מסיק](../artifacts/research_author_style_language/native_language_registry.json); מקור מקומי (artifact not distributed with public repo) | 20.16 מילים למשפט; ייתכנו ניסוח רשמי/תרגום; אין הכרעה על שפת אם |
+| MariaZakharova | לא נמצא מקור אמין | 197/200 מועמדים לאנגלית; שלוש תחזיות אחרות אינן שפות מאומתות | Russian, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); מקור מקומי (artifact not distributed with public repo) | 10.24 מילים למשפט; שם הערוץ אינו הוכחת חיבור אישי של כל רשומה |
+| CharlieKirk | לא נמצא מקור אמין | 194/200 מועמדים לאנגלית; שש יתרות לא הוכרעו | Right-wing, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); מקור מקומי (artifact not distributed with public repo) | 13.72 מילים למשפט; אין לייחס דפוסים לשפת אם לא מתועדת |
+| HananyaNaftali | לא נמצא מקור אמין | 3/4 מועמדים לאנגלית; יתרה אחת לא הוכרעה | Zionist, תווית המאגר | [יומן חיפוש](../artifacts/research_author_style_language/native_language_registry.json); מקור מקומי (artifact not distributed with public repo) | ארבע רשומות בלבד; אין בסיס לפרופיל אישי יציב |
 
 שאר 76 מזהי החשבון אינם מסומנים כאן כאנשים או ככותבים יחידים מאומתים. לכל אחד שורה נפרדת בשש העמודות המבוקשות ב[טבלה המלאה](../artifacts/research_author_style_language/author_language_table.md). הדבר מונע, למשל, ייחוס שפת אם יחידה ל־NATO, לאמצעי תקשורת או לחשבון שמפיץ הודעות של גורמים שונים.
 
@@ -72,7 +72,7 @@
 
 **אין אומדן תקף מהנתונים שנמצאו.** יש רק חשבון אחד עם שפת אם מתועדת במרשם, ורק קבוצת שפת אם ידועה אחת. „לא נמצא מקור אמין” הוא מידע חסר, ולא קבוצה לשונית להשוואה. מאתיים פוסטים של אותו חשבון אינם מאתיים כותבים עצמאיים. גם הוספת שפות משוערות לפי לאום הייתה יוצרת משתנה שלא עומד בדרישת המחקר.
 
-כדי להבחין בין תווית מקור לפלט המודל, הורץ מחדש מסווג `best_model_sbert_only.pth` על כל 10,330 הפוסטים האמיתיים, מתוך הטקסטים הנוכחיים וללא שימוש במטמון embeddings ישן. ב־200 הרשומות של `ZelenskyyUa` התקבלו 176 תחזיות Ukrainian, עשר Russian, ושאר 14 התחזיות התחלקו בין קטגוריות אחרות. זו **דוגמה תיאורית** לכך ששפת האם הרוסית המתועדת אינה זהה לתווית Russian של הפרויקט; היא אינה מוכיחה היעדר השפעה לשונית. אלה כוללים טקסטים שהמודל עשוי היה לראות באימון, ולכן אין להציג זאת כתוצאת הכללה חדשה. [תחזיות לפי חשבון](../artifacts/research_author_style_language/predictions_by_account.csv); [תחזיות לכל רשומה](../artifacts/research_author_style_language/text_language_style_predictions.csv).
+כדי להבחין בין תווית מקור לפלט המודל, הורץ מחדש מסווג `best_model_sbert_only.pth` על כל 10,330 הפוסטים האמיתיים, מתוך הטקסטים הנוכחיים וללא שימוש במטמון embeddings ישן. ב־200 הרשומות של `ZelenskyyUa` התקבלו 176 תחזיות Ukrainian, עשר Russian, ושאר 14 התחזיות התחלקו בין קטגוריות אחרות. זו **דוגמה תיאורית** לכך ששפת האם הרוסית המתועדת אינה זהה לתווית Russian של הפרויקט; היא אינה מוכיחה היעדר השפעה לשונית. אלה כוללים טקסטים שהמודל עשוי היה לראות באימון, ולכן אין להציג זאת כתוצאת הכללה חדשה. תחזיות לפי חשבון (artifact not distributed with public repo); תחזיות לכל רשומה (artifact not distributed with public repo).
 
 ## מחקר 2: שינוי עמדה לאורך זמן
 
@@ -124,7 +124,7 @@
 
 ### השוואה כמותית ראשונית של סגנון שפירו
 
-חושבו מדדי פני שטח מגופי הטורים, לאחר הסרת פרסומות, המלצות וביוגרפיה. ציטוטי אחרים שנותרו בתוך הטור נכללים במדידה; פיסוק עשוי להיות גם של העורך. BS3 זמין בציטוטים מקוצרים ולכן **הוחרג מהממוצע של טורים מלאים**. ההשוואה הכמותית היא אפוא שני טורים מוקדמים מול שלושה מאוחרים, ולא שלושה מול שלושה. [כל המדידות, היקף החילוץ והמקורות](../artifacts/research_author_style_language/ben_shapiro_source_metrics.json).
+חושבו מדדי פני שטח מגופי הטורים, לאחר הסרת פרסומות, המלצות וביוגרפיה. ציטוטי אחרים שנותרו בתוך הטור נכללים במדידה; פיסוק עשוי להיות גם של העורך. BS3 זמין בציטוטים מקוצרים ולכן **הוחרג מהממוצע של טורים מלאים**. ההשוואה הכמותית היא אפוא שני טורים מוקדמים מול שלושה מאוחרים, ולא שלושה מול שלושה. כל המדידות, היקף החילוץ והמקורות (artifact not distributed with public repo).
 
 | מדד — ממוצע פשוט בין טורים | מוקדם: BS1, BS2 | מאוחר: BS4, BS5, BS6 |
 |---|---:|---:|
@@ -160,8 +160,8 @@
 
 - [טבלת כל 83 החשבונות](../artifacts/research_author_style_language/author_language_table.md), ו[CSV מלא](../artifacts/research_author_style_language/author_language_evidence.csv).
 - [12 פרסומים למקרי הבוחן — תאריכים, מקורות, נושאים וסטטוס](../artifacts/research_author_style_language/case_study_texts.csv), ו[מרשם מפורט עם קטעים קצרים](../artifacts/research_author_style_language/case_studies.json).
-- [מדדי כתיבה ושפה לכל פוסט](../artifacts/research_author_style_language/text_language_and_style.csv), ו[פלטי המסווג לכל פוסט](../artifacts/research_author_style_language/text_language_style_predictions.csv).
-- [מקורות שפת האם](../artifacts/research_author_style_language/native_language_registry.json), [בדיקות שפה נקודתיות](../artifacts/research_author_style_language/language_content_checks.csv), ו[מדידות הטורים החיצוניים](../artifacts/research_author_style_language/ben_shapiro_source_metrics.json).
+- [מדדי כתיבה ושפה לכל פוסט](../artifacts/research_author_style_language/text_language_and_style.csv), ופלטי המסווג לכל פוסט (artifact not distributed with public repo).
+- [מקורות שפת האם](../artifacts/research_author_style_language/native_language_registry.json), [בדיקות שפה נקודתיות](../artifacts/research_author_style_language/language_content_checks.csv), ומדידות הטורים החיצוניים (artifact not distributed with public repo).
 - [הוראות שחזור ומגבלות החילוץ](../artifacts/research_author_style_language/README.md).
 
 קובצי הנתונים והמודלים המקוריים לא שונו. מזהי הרשומות בתוצרים מציינים מספר **רשומת CSV**, ולא מספר שורה פיזית, משום שטקסט יכול להכיל ירידות שורה. נשמרו hashes של הנתונים ושל המודל כדי לאפשר זיהוי של הגרסה שנבדקה. קישורי פוסטים מקוריים לא הומצאו כאשר המאגר אינו כולל מזהה פוסט.

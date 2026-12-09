@@ -2,7 +2,7 @@
 
 ## הושלם
 
-- [148 תוויות](forms/LABELS_148.csv): כל 105 מקורות Train וכל 43 מקורות Validation, עם Original מלא והצעת תווית שאינה gold.
+- 148 תוויות (artifact not distributed with public repo): כל 105 מקורות Train וכל 43 מקורות Validation, עם Original מלא והצעת תווית שאינה gold.
 - [210 זוגות](forms/PAIRS_210.csv): כל 105 Style וכל 105 Paraphrase, טקסטים מלאים ו-hashes. כל הכרעות האדם ופרטי הסוקר ריקים.
 - [24 חוברות קריאה](forms/INDEX_HE.md): 10 חוברות תוויות ו-14 חוברות זוגות, עד 15 רשומות בכל חוברת. 30 חששות Style קודמים ראשונים, בלי לחשוף הכרעות AI או ציונים.
 - [הנחיות תיוג](LABELING_GUIDE_HE.md), משמעות שדות והסבר טיפול במחלוקות ב-[README](README_HE.md).

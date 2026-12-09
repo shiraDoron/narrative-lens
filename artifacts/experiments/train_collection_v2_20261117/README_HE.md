@@ -9,8 +9,8 @@
 לסוקרים יש למסור רק:
 
 - [מדריך התיוג](ANNOTATION_GUIDE_HE.md).
-- לסוקר א׳: [REVIEWER_A_BLIND.csv](REVIEWER_A_BLIND.csv) וחוברות reviewer_A.
-- לסוקר ב׳: [REVIEWER_B_BLIND.csv](REVIEWER_B_BLIND.csv) וחוברות reviewer_B.
+- לסוקר א׳: REVIEWER_A_BLIND.csv (artifact not distributed with public repo) וחוברות reviewer_A.
+- לסוקר ב׳: REVIEWER_B_BLIND.csv (artifact not distributed with public repo) וחוברות reviewer_B.
 
 כל סוקר ממלא עותק נפרד; אין להחליף תשובות לפני סיום. [טופס הכרעה](ADJUDICATION_TEMPLATE.csv)
 מיועד לסוקר שלישי במקרה של אי־הסכמה. PRIVATE_REVIEW_KEY, CANDIDATES, PRIORITY

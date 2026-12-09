@@ -26,4 +26,4 @@ Start with [RESULTS_HE.md](RESULTS_HE.md), then [the full report](final_research
 
 The final generator is pinned Qwen2.5-3B-Instruct-GGUF Q4_K_M. Earlier 1.5B feasibility outputs are excluded and retained separately. All main comparisons use the exact same source rows within each cohort. Two active narrative labels and AI-proposed text labels mean these F1 values must not be compared directly with the old seven-class pilot.
 
-Human checks remain outstanding: [narrative annotation](human_annotation_blind.csv), [rewrite review](rewrite_human_review.csv), [review guide](ANNOTATION_GUIDE_HE.md). Public bylines verify attribution, not sole unaided composition.
+Human checks remain outstanding: narrative annotation (artifact not distributed with public repo), rewrite review (artifact not distributed with public repo), [review guide](ANNOTATION_GUIDE_HE.md). Public bylines verify attribution, not sole unaided composition.

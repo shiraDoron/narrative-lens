@@ -58,7 +58,7 @@ Stance מקבל בדיוק אותה חלוקה כמו Meaning בכל 210 הרש�
 
 81 הצעות AI חדשות תואמות להצעה הקיימת; 67 הן Unclear; **אין החלפת תווית בינארית ליריבתה**. Unclear אינו “תווית מקור שגויה”, ולא מודדים ממנו שיעור רעש 67/148. Confidence הוא Medium ב-55 ו-Low ב-93, ללא כיול. כל excerpts מופיעים במקור, אך עצם הופעתם אינה הוכחה להצעה.
 
-[LABEL_LINEAGE_148.csv](LABEL_LINEAGE_148.csv) קושר כל ID להצעות label_a/label_b, agreement, provisional eligibility ו-gold_status המקוריים מתוך text_annotations.csv. אלה הצעות טקסטואליות והערכות מערכת, לא אדם ולא תווית gold שנוצרה בייבוא. [LABEL_COMPARISON_148.csv](LABEL_COMPARISON_148.csv) שומר גם את כל שדות ההערכה החדשים ואת היחס להצעה הקיימת.
+LABEL_LINEAGE_148.csv (artifact not distributed with public repo) קושר כל ID להצעות label_a/label_b, agreement, provisional eligibility ו-gold_status המקוריים מתוך text_annotations.csv. אלה הצעות טקסטואליות והערכות מערכת, לא אדם ולא תווית gold שנוצרה בייבוא. LABEL_COMPARISON_148.csv (artifact not distributed with public repo) שומר גם את כל שדות ההערכה החדשים ואת היחס להצעה הקיימת.
 
 המשימה הנוכחית היא **עמדה אידאולוגית/מסגור Left/Right ברמת קטע**, לפי ההגדרות הקיימות, ולא כל שבעת הנרטיבים ההיסטוריים. אין לתייג לפי זהות כותב או אזכור פוליטיקאי. ציטוט/ביקורת על מחנה אינם מספיקים לבדם. האדם צריך לציין עיקרון מארגן וראיה תומכת; Unclear/Mixed/Other נשמרים להכרעת corpus ולא נכפים לבינאריות. הצעות מכונה מסייעות עבודה, אך אינן סוגרות את בעיית תוקף התוויות.
 

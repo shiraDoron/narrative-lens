@@ -5,7 +5,7 @@
 ## החבילה מוכנה, אבל אימות אנושי טרם בוצע
 
 - [HUMAN_VALIDATION_30.md](../chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/HUMAN_VALIDATION_30.md).
-- [HUMAN_VALIDATION_30.csv](../chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/HUMAN_VALIDATION_30.csv).
+- HUMAN_VALIDATION_30.csv (artifact not distributed with public repo).
 
 נבדקו 30 IDs ייחודיים, התאמה מלאה למקורות ולשכתובים השמורים, ושדות ריקים בכל הרשומות. החבילה מציגה רק ID, Original, ChatGPT Style Rewrite וחמשת שדות האדם: meaning, narrative/stance, style, drift, notes. אין author field, guards, scores, v2/v3, review ratings או מסקנות קודמות. אין בה קישורים לדוחות אבחון. זהות או אירועים המופיעים בטקסט המקורי אינם מוסרים/משוכתבים לצורך blinding.
 
@@ -20,7 +20,7 @@
 | v3 blind | כן | V3_BLIND_EXTERNAL_LLM_REVIEW_30_20261102.csv, היסטורי |
 | ChatGPT Style Rewrite | **לא** | רק aggregate שסופק בשיחה: 24 Meaning Yes, ‏16 Drift No וכו׳ |
 
-הספירות המצרפיות מיובאות בנפרד ב־[external_llm_review_aggregate.json](../chatgpt_style_rewrite_30_20261102/review_author_analysis_20261102/external_llm_review_aggregate.json). 16 נקראים **clean according to External LLM Review**, ולא human-validated. לא ידוע אילו IDs הם; אי אפשר לשחזר חפיפות, discrepancies עם guards או per-ID failure notes מתוך סכומי עמודות. [Inventory של קובצי review](review_file_inventory.csv).
+הספירות המצרפיות מיובאות בנפרד ב־external_llm_review_aggregate.json (artifact not distributed with public repo). 16 נקראים **clean according to External LLM Review**, ולא human-validated. לא ידוע אילו IDs הם; אי אפשר לשחזר חפיפות, discrepancies עם guards או per-ID failure notes מתוך סכומי עמודות. Inventory של קובצי review (artifact not distributed with public repo).
 
 חסרים בדיוק: טבלת ChatGPT review עם `id` ו־ratings/notes לכל 30, מודל/סוקר, prompt review, תאריך ו־context/blinding provenance. לא הומצאו ratings ולא הועברו דירוגי v2/v3 לשכתובים החדשים.
 

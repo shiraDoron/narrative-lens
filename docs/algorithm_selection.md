@@ -92,6 +92,31 @@ The report is [the aggregate result](../results/algorithm_selection/EXP-AUTHOR-R
 The nine-author sample and closed-set protocol are diagnostic only; see its
 manifest for the exact feature definitions, input fingerprint and limitations.
 
+### Paired author and narrative channel diagnostic
+
+`EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001` expands the same shared five
+author-stratified folds to predefined surface groups, POS/dependency rates,
+word and character n-grams, lemmatized content words, entity strings and the
+field-presence mask. It fits a separate author classifier and a separate
+existing-label classifier for each representation and arm. The narrative
+classifier measures whether a feature family predicts the existing binary
+label; it does not identify semantic relevance or isolate topic and stance.
+The active spaCy model is `en_core_web_trf` 3.8.0. The public JSON includes
+aggregate fold scores and paired fold differences only. Folds are dependent,
+so no inferential interval is reported; all text, IDs and predictions remain
+local.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m experiments.algorithm_selection.run_author_channel_diagnostic `
+  --train local\recovered\20261208\converted\train_only.csv `
+  --manifest local\recovered\20261208\converted\train_only.manifest.json `
+  --model en_core_web_trf `
+  --out local\recovered\20261208\author_channel_diagnostic_local.json
+```
+
+Use a fresh local output path for a rerun. Results are in the [aggregate](../results/algorithm_selection/EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001.json) and [manifest](../results/algorithm_selection/EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001.manifest.json).
+
 ## Local LLM pilot
 
 `EXP-LLM-COMBINED-001` uses an already available local Qwen 2.5 0.5B Instruct
