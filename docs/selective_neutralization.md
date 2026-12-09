@@ -803,7 +803,7 @@ canonical facet pass had prior role tags in its context. All reviews and the
 adjudication are AI-only, not human validation. No 96-source efficacy run has
 been performed.
 
-An additional read-only preflight used the 24 eligible author-pair folds,
+An earlier, pre-adjudication read-only preflight used the 24 eligible author-pair folds,
 fitting each vocabulary on its fit authors and inspecting only the held
 feature representations; it did not fit or evaluate a classifier. Thirty
 sources (31.25%) have at least one unknown facet and are fully protected by
@@ -816,6 +816,14 @@ sources where a feature marked Signal is not protected; the experiment's
 feature-level safety check rejects these too. Counts over held folds repeat
 sources, and this feature mapping is not evidence that unprotected text is
 noise or that marked Signal is correct.
+
+After adjudication, an independent repeat using the corrected bundles and
+fit-only vocabularies checked all 2,304 fit/held source views without a
+Signal/protection mismatch. Across held folds, 2,045 of 14,439 present
+source-feature occurrences were unprotected; 58 unique sources had at least
+one such occurrence and 66 had at least one present Signal feature in a held
+fold. These are opportunities for weighting, not observed intervention or
+semantic validation; source-feature occurrences repeat across folds.
 
 The input package for the full Train-only run is now ready for Model 2. It uses
 the adjudicated local role and facet bundles, preserves the original review

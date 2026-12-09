@@ -159,7 +159,9 @@ def test_new_arms_never_use_held_labels() -> None:
     sources, evidence, roles = fixtures()
     fit, held = sources[:8], sources[8:]
     diagnostics = {}
-    first = _partition_predictions(fit, held, evidence, roles, diagnostics=diagnostics)
+    changed_sources = {}
+    first = _partition_predictions(fit, held, evidence, roles, diagnostics=diagnostics,
+                                   changed_sources=changed_sources)
     changed = [
         Source(Pair(s.pair.row_id, s.pair.author,
                     "Left-wing" if s.pair.label == "Right-wing" else "Right-wing",
@@ -178,6 +180,10 @@ def test_new_arms_never_use_held_labels() -> None:
                               "random_combined", "random_carrier"))
     assert "Fixed Template Soft" in first
     assert diagnostics["signal@balanced:0.0:0.5"]["signal_omission_change"] > 0
+    assert len(changed_sources["signal@balanced:0.0:0.5"]) == (
+        diagnostics["signal@balanced:0.0:0.5"]["changed"]
+    )
+    assert changed_sources["carrier@balanced:0.0:0.0"] == set()
     assert diagnostics["carrier@balanced:0.5:0.5"]["carrier_omission_change"] > 0
     carrier = diagnostics["carrier@balanced:0.5:0.5"]
     assert carrier["carrier_floor_protected_features"] > 0
