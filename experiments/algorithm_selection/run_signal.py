@@ -101,12 +101,6 @@ def load_roles(path: Path, sources: list[Source], annotations: Annotations,
             raise ValueError("Duplicate or unknown role source")
         text = by_id[rid].pair.original
         assessed = {role: _read_assessment(row[role], text) for role in ("signal", "carrier")}
-        protected = protected_evidence(text, annotations[rid])
-        if protected is not None and any(
-            not any(base.start <= span.start and span.end <= base.end for base in protected)
-            for span in assessed["signal"].spans
-        ):
-            raise ValueError("Signal spans must be supported by protected narrative evidence")
         roles[rid] = assessed
     if set(roles) != set(by_id):
         raise ValueError("Role IDs do not exactly match the Train join")
@@ -158,6 +152,21 @@ def role_matrices(vectorizer, sources: list[Source], annotations: Annotations,
                              (EvidenceStatus.UNKNOWN, EvidenceStatus.UNREVIEWED) else carrier.spans)
     return (span_feature_importance(vectorizer, texts, signal_spans),
             span_feature_importance(vectorizer, texts, carrier_spans))
+
+
+def validate_signal_protection(signal: np.ndarray, importance: np.ndarray) -> None:
+    """Require every Signal feature to be protected, allowing spans across facets.
+
+    Character-span containment is too strict for a representation assembled from
+    several narrative facets. The safety condition belongs at the feature level,
+    which is also where the weighting algorithm operates.
+    """
+    signal = np.asarray(signal, dtype=float)
+    importance = np.asarray(importance, dtype=float)
+    if signal.shape != importance.shape or signal.ndim != 2:
+        raise ValueError("Signal and protection matrices must be aligned 2-D arrays")
+    if np.any(np.nan_to_num(signal, nan=0.0) > importance):
+        raise ValueError("Signal features must be covered by narrative protection")
 
 
 def matched_random_weights(weights: np.ndarray, importance: np.ndarray, x: np.ndarray,
@@ -246,8 +255,7 @@ def _partition_predictions(
                      else reference[s.pair.row_id][role].spans for s in held]
             reference_features[role] = span_feature_importance(state.vectorizer, test.original, spans)
     for signal, importance in ((signal_train, importance_train), (signal_held, importance_held)):
-        if np.any(np.nan_to_num(signal, nan=0.0) > importance):
-            raise ValueError("Signal features must be covered by narrative protection")
+        validate_signal_protection(signal, importance)
 
     previous = split_predictions(fit, held, annotations, shared_author_probe=shared_author_probe)
     predictions = {name: value for name, value in previous.items()

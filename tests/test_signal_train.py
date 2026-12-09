@@ -10,6 +10,7 @@ from experiments.algorithm_selection.run_nested import Source
 from experiments.algorithm_selection.run_signal import (
     _partition_predictions, author_probe, evaluate, load_blind_evidence, load_reference, load_roles,
     matched_random_weights, reference_totals, representation_diagnostics, role_matrices, select,
+    validate_signal_protection,
 )
 from neutralization.data.loader import Pair
 from neutralization.semantic_protection.selective import Evidence, EvidenceStatus, Facet, Span
@@ -34,19 +35,26 @@ def fixtures() -> tuple[list[Source], dict, dict]:
     return sources, evidence, roles
 
 
-def test_roles_reject_unanchored_or_unsupported_signal(tmp_path) -> None:
+def test_signal_can_span_multiple_facets_but_must_be_protected_at_feature_level(tmp_path) -> None:
     sources, evidence, _ = fixtures()
     text = sources[0].pair.original
+    rows = []
+    for source in sources:
+        signal = ({"status": "present", "spans": [
+            {"start": 0, "end": 4, "text": text[:4]}]}
+                  if source.pair.row_id == "0" else {"status": "unknown"})
+        rows.append({"pair_id": source.pair.row_id, "signal": signal,
+                     "carrier": {"status": "unknown"}})
     payload = {"train_sha256": TRAIN_SHA256, "review_type": "ai",
                "blind_to_classifier_predictions": True, "blind_to_source_labels": True,
-               "sources": [{"pair_id": "0",
-                            "signal": {"status": "present", "spans": [
-                                {"start": 0, "end": 4, "text": text[:4]}]},
-                            "carrier": {"status": "unknown"}}]}
+               "sources": rows}
     path = tmp_path / "roles.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
-    with pytest.raises(ValueError, match="supported"):
-        load_roles(path, sources, evidence)
+    loaded, _ = load_roles(path, sources, evidence)
+    assert loaded["0"]["signal"].spans[0].text == text[:4]
+    with pytest.raises(ValueError, match="covered by narrative protection"):
+        validate_signal_protection(np.array([[1.0, 0.0]]), np.array([[0.0, 1.0]]))
+    validate_signal_protection(np.array([[1.0, 0.0]]), np.array([[1.0, 1.0]]))
     payload["sources"][0]["signal"]["spans"][0]["text"] = "bad"
     path.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="match"):

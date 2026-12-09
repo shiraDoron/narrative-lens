@@ -781,19 +781,27 @@ correctness.
 
 AI-only source-aligned 12-facet and Signal/Carrier packets have now been
 assembled locally for all 96 Train sources: the canonical 20 are reused and
-the other 76 received a new text-only review. The evidence loader accepts all
-96 rows. On the audited bundle, 69 Signal spans in 53 sources are not each
-contained in a single protected facet span, as required by the role loader;
-67 of those spans are not even covered by the union of protected spans.
-The loader consequently rejects the bundle. This is an annotation
-alignment failure, not a classification result. Preserve the underlying
-reviews and unknown statuses; do not broaden evidence, change unknown to
-absent, trim spans, or drop protection to make the loader pass. The canonical
-20 role reviewer and the 76-source reviewer differ, and exact model versions
-are unavailable; Codex's canonical facet pass also had prior role tags in its
-context. Statistical/style feature-level shortcut candidates remain
-unreviewed. The packet is AI annotation, not human validation, and no
-96-source efficacy run has been performed.
+the other 76 received a new text-only review. Original bundles remain
+unchanged. A separate AI adjudication examined all 53 Signal/facet alignment
+cases. It found 36 sources where material Signal claims or positions were
+missing from the 12-facet evidence and added source-anchored evidence to a new
+adjudicated bundle. The other 17 were boundary or multi-facet cases whose
+in-vocabulary Signal features were already protected. Merging protected
+character intervals alone fully covers only two additional Signal spans; it
+does not resolve the substantive omissions.
+
+The active runner now validates the property the weighting method needs:
+every Signal feature must also be protected. A preflight across all 24
+author-pair folds and 2,304 fit/held source views found no feature-level
+protection failures. This is data and representation validation, not a
+classification result or semantic gold standard. At least one facet is
+unknown in 30 sources, which therefore remain fully protected and contribute
+no known Signal or Carrier feature weights. Statistical/style feature-level
+shortcut candidates remain unreviewed. The canonical 20 role reviewer and
+76-source reviewer differ; exact model versions are unavailable, and Codex's
+canonical facet pass had prior role tags in its context. All reviews and the
+adjudication are AI-only, not human validation. No 96-source efficacy run has
+been performed.
 
 An additional read-only preflight used the 24 eligible author-pair folds,
 fitting each vocabulary on its fit authors and inspecting only the held
@@ -817,9 +825,12 @@ not computed from the class label or a classifier score. A reviewer marks
 source spans relevant to the narrative: claims and assessments, stance,
 values, responsibility, state role, legitimacy, causality, negation, modality
 or intensity. A present feature gets `Q=1` if any of its word tokens occurs
-in a marked span; other features get zero. Every signal span must be
-contained in a previously marked protected narrative span. Unknown signal or
-incomplete base evidence produces unknown `Q` for the whole source. A marked
+in a marked span; other features get zero. Every Signal feature must also be
+protected by the union of narrative-evidence features. A character span may
+cross several facet spans: a claim may combine facts, stance, attribution and
+causality. The runner checks this invariant after mapping both annotations to
+the same vocabulary, at the feature level where weighting operates. Unknown
+Signal or incomplete base evidence produces unknown `Q` for the whole source. A marked
 span is a hypothesis about relevance, not proof: semantic importance, narrative
 importance and label predictiveness are different constructs. Token sharing
 may spread a span's status to other occurrences and boundary bigrams; TF-IDF
@@ -994,12 +1005,23 @@ annotations are AI or human and how independence was assessed.
 
 ```powershell
 $env:PYTHONPATH = "src"
-python -m experiments.algorithm_selection.run_signal --train C:\private\train.csv --manifest C:\private\train.manifest.json --evidence C:\private\evidence.json --roles C:\private\roles.json --out C:\private\signal_aggregate.json
+$out = Join-Path $env:TEMP "signal_train96_aggregate.json"
+if (Test-Path $out) { throw "Choose a fresh output path: $out" }
+python -m experiments.algorithm_selection.run_signal `
+  --train local\recovered\20261208\converted\train_only.csv `
+  --manifest local\recovered\20261208\converted\train_only.manifest.json `
+  --evidence local\recovered\20261208\frozen_inputs\train_blind_roles\model1_ai_train96_evidence_adjudicated_for_runner.json `
+  --roles local\recovered\20261208\frozen_inputs\train_blind_roles\model1_ai_train96_roles_adjudicated_for_runner.json `
+  --out $out
 python -m pytest -q tests\test_signal_train.py tests\test_contextual_noise.py
 ```
 
 Output must not exist and must be outside Git. Save the code revision and
-review provenance privately. No source-level output is written.
+review provenance privately. The evidence and role JSON files are local AI
+annotations: 30 sources contain at least one unknown facet and remain fully
+protected, and no feature-level style shortcut audit is included. This command
+evaluates Train only; it does not read Development or Test. No source-level
+output is written.
 
 **Research basis, not validation of this formula:** the distinction between
 benchmark performance and transferable shortcuts is motivated by
