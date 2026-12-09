@@ -92,6 +92,36 @@ The report is [the aggregate result](../results/algorithm_selection/EXP-AUTHOR-R
 The nine-author sample and closed-set protocol are diagnostic only; see its
 manifest for the exact feature definitions, input fingerprint and limitations.
 
+### Blind Few-Shot preservation diagnostic
+
+`EXP-FS-PRESERVATION-TRAIN-PILOT-010` examines the first 10 source IDs from
+the existing frozen, author-balanced `select_train_pilot` selection. The AI
+reviewer first saw only anonymous Original/Few-Shot pairs; author identities,
+narrative labels, model predictions and style metrics were withheld. Only after
+the semantic decisions were saved locally were the paired texts measured with
+the existing 66-feature `style_features` extractor. No classifier was retrained.
+The review is AI-only, not human validation. Private source-level decisions,
+IDs and feature vectors remain under ignored `local/`.
+
+| Evidence | Result |
+|---|---|
+| Semantic risk, 10 pairs | 2 low; 2 low-to-moderate; 3 moderate; 1 moderate-to-high; 2 high. The high-risk cases involved changed conditional scope and a potentially flattened/reassigned irony. |
+| Surface changes, paired means | Character count +32 (320.5 to 352.5); words +3.5 (56.3 to 59.8); words per sentence +1.29; mean word length +0.26; sentence-length SD decreased by 1.01; moving type-token ratio decreased by 0.025. |
+| Direction across pairs | Character count rose in 9/10; word count in 7/10; words per sentence in 6/10; moving type-token ratio fell in 8/10. |
+| Existing author probe, separate 96-source analysis | Author accuracy from style proxies .406?.240, while content TF-IDF accuracy .438?.531 (Original?Few-Shot). |
+
+The juxtaposition is consistent with changed channel balance: surface proxies
+recover author identity less often, while lexical content retains or increases
+author information. The ten-pair review also found examples of stance distance,
+stronger causal attribution, conditional-scope change and irony risk amid
+substantial regularization toward complete third-person prose. It does **not**
+show a stable, causal trade-off between style reduction and preservation. The
+semantic sample is small and AI-reviewed; the style proxies are not style-pure;
+and the author probe is closed-set, not unseen-author generalization.
+
+See the [aggregate](../results/algorithm_selection/EXP-FS-PRESERVATION-TRAIN-PILOT-010.json)
+and [manifest](../results/algorithm_selection/EXP-FS-PRESERVATION-TRAIN-PILOT-010.manifest.json).
+
 ### Paired author and narrative channel diagnostic
 
 `EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001` expands the same shared five

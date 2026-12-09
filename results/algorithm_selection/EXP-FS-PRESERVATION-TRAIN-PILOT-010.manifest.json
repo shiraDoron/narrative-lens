@@ -1,0 +1,69 @@
+{
+  "experiment_id": "EXP-FS-PRESERVATION-TRAIN-PILOT-010",
+  "date": "2026-12-09",
+  "status": "completed_exploratory",
+  "question": "In a frozen author-balanced Train sample, do paired Few-Shot rewrites reduce surface author cues while preserving narrative content?",
+  "scope": "Verified 96-source Train only; 10 author-balanced sources; no Development or Test.",
+  "data": {
+    "train_sources": 96,
+    "reviewed_pairs": 10,
+    "train_sha256": "e3102b9c73d9af25b974f45f15ae8132cdc822f2ca03cd7530d45710230cad4b",
+    "private_sample_packet_sha256": "c78e6c39b29d198577ffd3f4af7abc2429b95c816faf8daf48b9ad56b83a1e4c",
+    "private_blind_review_sha256": "d1a89d14315d259883c9d504baf02ba891d6406f0b2167c19e5d14be7a1385be",
+    "private_source_level_style_sha256": "7b5e68fa3bd926f9708106a958182aefe5f797f2abc1d6451c7a7ff456371aa6"
+  },
+  "sampling": {
+    "implementation": "experiments/selective_neutralization/sampling.py::select_train_pilot",
+    "rule": "First 10 source IDs from the pre-existing deterministic 20-source author-balanced selection, which itself is fixed by SHA-256 ordering over source and author IDs. No text, label, metric, or model outcome is used to select.",
+    "sample_size": 10
+  },
+  "semantic_review": {
+    "reviewer": "AI language model",
+    "type": "Blind paired semantic review before style metrics were calculated",
+    "visible_to_reviewer": "Original/Few-Shot text only, numbered P01-P10",
+    "withheld": "Source IDs, author identities, narrative labels, classifier predictions, style features and prior review decisions",
+    "human_validation": false,
+    "dimensions": [
+      "stance",
+      "claim strength",
+      "attribution",
+      "responsibility",
+      "values",
+      "causality",
+      "significant additions/omissions",
+      "irony",
+      "linguistic homogenization"
+    ]
+  },
+  "style_comparison": {
+    "implementation": "experiments/algorithm_selection/run_author_representation_ablation.py::style_features",
+    "features": 66,
+    "analysis": "Paired descriptive feature deltas only; not a new classifier evaluation. Standardized shift uses feature SD from the 96 Train Original texts, with no labels."
+  },
+  "existing_author_signal_context": {
+    "experiment_id": "EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001",
+    "author_accuracy_style_original": 0.40625,
+    "author_accuracy_style_few_shot": 0.23958333333333334,
+    "author_accuracy_content_original": 0.4375,
+    "author_accuracy_content_few_shot": 0.53125
+  },
+  "code_version": {
+    "commit": "ad665b061bba11f2c57170f5e2fd2c54431f63ca",
+    "sampling_sha256": "586f3ac0f0d5c1f2173eeae4e9a446db77c07f842c3f49b9a6785c9aa5cbe4e0",
+    "feature_extractor_sha256": "2051977a84fa7bb118abb96fca02d633586f2d7a1a864e7a4bee351f4d02c73c"
+  },
+  "outputs": {
+    "aggregate": "results/algorithm_selection/EXP-FS-PRESERVATION-TRAIN-PILOT-010.json",
+    "manifest": "results/algorithm_selection/EXP-FS-PRESERVATION-TRAIN-PILOT-010.manifest.json",
+    "private": "local/recovered/20261208/fewshot_preservation_diagnostic_10_ai_blind_review.json; local/recovered/20261208/fewshot_preservation_diagnostic_10_style_private.json"
+  },
+  "limitations": [
+    "AI-only semantic review; no human adjudication.",
+    "Only 10 paired sources and nine-author Train corpus; not a prevalence estimate.",
+    "The 66 surface features are proxies and not style-pure.",
+    "Author-identification accuracies are from a separate 96-source closed-set diagnostic and do not measure unseen-author generalization.",
+    "Association between stylistic shifts and semantic risk is descriptive only; no causal claim."
+  ],
+  "test_access": false,
+  "development_access": false
+}

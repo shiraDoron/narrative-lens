@@ -1,0 +1,68 @@
+{
+  "experiment_id": "EXP-FS-PRESERVATION-TRAIN-PILOT-010",
+  "review": "AI semantic review only; style comparison performed only after blind audit was frozen locally.",
+  "sample_size": 10,
+  "selection": "First 10 of frozen author-balanced select_train_pilot selection from verified 96-source Train.",
+  "feature_extractor": "Existing run_author_representation_ablation.style_features: 66 surface proxies; descriptive paired deltas, no classifier retraining.",
+  "paired_feature_means": {
+    "original_characters": 320.5,
+    "few_shot_characters": 352.5,
+    "mean_characters_delta": 32.0,
+    "original_words": 56.3,
+    "few_shot_words": 59.8,
+    "mean_words_delta": 3.5,
+    "original_words_per_sentence": 16.81333333333333,
+    "few_shot_words_per_sentence": 18.098333333333336,
+    "mean_words_per_sentence_delta": 1.2850000000000006,
+    "original_mean_word_length": 4.545895226607151,
+    "few_shot_mean_word_length": 4.808377007631522,
+    "mean_word_length_delta": 0.26248178102437186,
+    "original_sentence_length_sd": 6.797298514534697,
+    "few_shot_sentence_length_sd": 5.787647781357636,
+    "mean_sentence_length_sd_delta": -1.009650733177061,
+    "original_moving_ttr": 0.8937324787763383,
+    "few_shot_moving_ttr": 0.8689986268004957,
+    "mean_moving_ttr_delta": -0.024733851975842814,
+    "mean_absolute_function_word_rate_delta": 0.46442090897063093,
+    "function_word_features_with_nonzero_mean_delta": 41,
+    "features_with_mean_absolute_delta_gt_0": 54,
+    "characters_increased_pairs": 9,
+    "words_increased_pairs": 7,
+    "words_per_sentence_increased_pairs": 6,
+    "moving_ttr_decreased_pairs": 8,
+    "features_with_nonzero_mean_delta": 54,
+    "mean_abs_standardized_feature_shift_low_risk": 0.316,
+    "mean_abs_standardized_feature_shift_low_to_moderate_risk": 0.404,
+    "mean_abs_standardized_feature_shift_moderate_risk": 0.461,
+    "mean_abs_standardized_feature_shift_moderate_to_high_risk": 0.421,
+    "mean_abs_standardized_feature_shift_high_risk": 0.466
+  },
+  "author_signal_context": {
+    "style_proxy_author_accuracy_original": 0.406,
+    "style_proxy_author_accuracy_few_shot": 0.24,
+    "content_tfidf_author_accuracy_original": 0.438,
+    "content_tfidf_author_accuracy_few_shot": 0.531,
+    "source": "EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001; same 96 Train sources, 5 author-stratified closed-set folds; aggregate baseline only."
+  },
+  "cross_case_summary": {
+    "narrative_risk_counts": {
+      "low": 2,
+      "low_to_moderate": 2,
+      "moderate": 3,
+      "moderate_to_high": 1,
+      "high": 2
+    },
+    "material_or_high_risk_types": [
+      "conditional logic / scope",
+      "irony and stance interpretation"
+    ],
+    "caution": "Small AI-only sample. Risk strata describe semantic judgment, not human adjudication."
+  },
+  "limits": [
+    "The 66 features are proxies, not pure style measurements.",
+    "No author classifier was retrained on this 10-source sample.",
+    "The existing 96-source author accuracies are closed-set and do not prove that reduced surface-style information causes better or worse unseen-author generalization.",
+    "AI review is not human validation."
+  ],
+  "tradeoff_interpretation": "No causal trade-off is identified. In the 10-pair AI audit, stylistic change occurred in all pairs and narrative risk varied; the high-risk cases also showed sizable style-feature shifts, but the groups are too small and judgmental for an association claim. On the separate 96-source closed-set diagnostic, author accuracy fell for the 66 style proxies (.406 to .240) while content-TFIDF author accuracy rose (.438 to .531). This supports a channel redistribution hypothesis, not evidence that style removal itself causes narrative damage or improves unseen-author generalization."
+}
