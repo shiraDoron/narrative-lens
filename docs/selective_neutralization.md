@@ -871,7 +871,7 @@ closed-set probe; mask AUC is mean field-recovery AUC on held authors.
 | Combined | .501 | .623 | .487 | .506 | .255 | .427 | .394 |
 | Random Combined | .510 | .635 | .485 | .516 | .254 | .438 | .400 |
 | Carrier | .513 | .624 | .491 | .517 | .255 | .438 | .397 |
-| Random Carrier | .522 | .641 | .502 | .526 | .254 | .448 | .405 |
+| Random Carrier | .522 | .642 | .502 | .527 | .253 | .448 | .405 |
 | Few-Shot | .583 | .649 | .547 | .585 | .250 | — | — |
 | Fixed Template Soft | .541 | .711 | .593 | .543 | .245 | — | — |
 
