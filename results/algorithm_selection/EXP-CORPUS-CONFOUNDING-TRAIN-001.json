@@ -1,0 +1,112 @@
+{
+  "experiment_id": "EXP-CORPUS-CONFOUNDING-TRAIN-001",
+  "scope": "96 verified Train sources only; no Development or Test",
+  "authors": 9,
+  "source_count": 96,
+  "closed_folds": 5,
+  "held_author_folds": 24,
+  "majority_author_baseline": 0.17708333333333334,
+  "majority_narrative_baseline": 0.5208333333333334,
+  "classifier": "LogisticRegression(C=1, class_weight=balanced, seed=7); no parameter tuning",
+  "closed_protocol": "five shared author-stratified source folds, with known authors in fit and held",
+  "held_author_protocol": "24 shared author-pair folds; both narrative labels in every held fold",
+  "representation_protocol": "66 standardized surface proxies; stopword-filtered word/bigram TF-IDF; full word/bigram TF-IDF; one-hot AI topic; word/bigram TF-IDF of AI Signal spans. Vocabulary, IDF and scaling are fitted only on each fit fold.",
+  "topic_review": "single AI reviewer, blind to label and author fields; not human validation",
+  "topic_known_sources": 91,
+  "signal_status_counts": {
+    "present": 96
+  },
+  "signal_nonempty_sources": 96,
+  "signal_mean_fraction_of_original_characters": 0.417548001436221,
+  "author_groups_with_both_labels": 1,
+  "author_label_cramers_v": 0.948591633400022,
+  "topic_label_cramers_v_known_only": 0.5748341411737949,
+  "topic_author_cramers_v_known_only": 0.5593684247215814,
+  "original_word_tfidf_cosine": {
+    "same_author_same_label": {
+      "pairs": 522,
+      "mean": 0.09529909661293468,
+      "median": 0.08722733412886512
+    },
+    "different_author_different_label": {
+      "pairs": 2276,
+      "mean": 0.07176720384328887,
+      "median": 0.0655185245715294
+    },
+    "different_author_same_label": {
+      "pairs": 1738,
+      "mean": 0.07232137892261696,
+      "median": 0.06568710049897873
+    },
+    "same_author_different_label": {
+      "pairs": 24,
+      "mean": 0.08273657225927852,
+      "median": 0.07476979065135216
+    }
+  },
+  "metrics": {
+    "Style proxies|Original": {
+      "closed_author_mean_accuracy": 0.40631578947368413,
+      "closed_narrative_mean_accuracy": 0.6668421052631579,
+      "held_author_mean_macro_f1": 0.4783414464625239,
+      "held_author_mean_within_fold_auc": 0.5516853733465786
+    },
+    "Content words|Original": {
+      "closed_author_mean_accuracy": 0.45789473684210524,
+      "closed_narrative_mean_accuracy": 0.7721052631578947,
+      "held_author_mean_macro_f1": 0.5937378879246685,
+      "held_author_mean_within_fold_auc": 0.647137505262372
+    },
+    "Full text|Original": {
+      "closed_author_mean_accuracy": 0.4378947368421052,
+      "closed_narrative_mean_accuracy": 0.7710526315789473,
+      "held_author_mean_macro_f1": 0.4968486806064694,
+      "held_author_mean_within_fold_auc": 0.653702408687623
+    },
+    "AI topic|Original": {
+      "closed_author_mean_accuracy": 0.3026315789473684,
+      "closed_narrative_mean_accuracy": 0.7094736842105263,
+      "held_author_mean_macro_f1": 0.5605211940120343,
+      "held_author_mean_within_fold_auc": 0.6971096381925319
+    },
+    "AI Signal spans|Original": {
+      "closed_author_mean_accuracy": 0.1568421052631579,
+      "closed_narrative_mean_accuracy": 0.46789473684210525,
+      "held_author_mean_macro_f1": 0.4931299524620307,
+      "held_author_mean_within_fold_auc": 0.5774207035662704
+    },
+    "Style proxies|Few-Shot": {
+      "closed_author_mean_accuracy": 0.24,
+      "closed_narrative_mean_accuracy": 0.55,
+      "held_author_mean_macro_f1": 0.4992317939243312,
+      "held_author_mean_within_fold_auc": 0.5468528549564089
+    },
+    "Content words|Few-Shot": {
+      "closed_author_mean_accuracy": 0.5636842105263158,
+      "closed_narrative_mean_accuracy": 0.7615789473684211,
+      "held_author_mean_macro_f1": 0.5446495792134208,
+      "held_author_mean_within_fold_auc": 0.6532560280715385
+    },
+    "Full text|Few-Shot": {
+      "closed_author_mean_accuracy": 0.5321052631578947,
+      "closed_narrative_mean_accuracy": 0.74,
+      "held_author_mean_macro_f1": 0.5092809369040773,
+      "held_author_mean_within_fold_auc": 0.6241859828230245
+    }
+  },
+  "input_sha256": {
+    "train": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+    "topics_private": "7494f1d8c33a6c42d3ac3e6ef2a40bd7ff44f454d2ae034c6f42a5620594253f",
+    "evidence_private": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a",
+    "roles_private": "570803eb0194c7f1ab455ec7e101fd694275e81eae0df6b818f68e05cf3b6e4c",
+    "execution_code": "524939d10910a37bac429096aca09ef97c65da23adacf5e1759bc3a4e2e8410f"
+  },
+  "limitations": [
+    "Exploratory fixed-C probes, not causal disentanglement or human-validated ground truth.",
+    "AI topics are a single coarse subjective primary subject; unknown is an all-zero vector.",
+    "The topic taxonomy was refined after seeing the blind corpus, so it is exploratory and transductive.",
+    "Topic and Signal annotations refer to Original only; no Few-Shot topic or Signal probe is claimed.",
+    "Content and style proxies overlap with topic, stance and author; lexical cosine is not semantic similarity.",
+    "All pairs and overlapping author-held-out folds are dependent; only nine authors are available."
+  ]
+}

@@ -147,6 +147,114 @@ python -m experiments.algorithm_selection.run_author_channel_diagnostic `
 
 Use a fresh local output path for a rerun. Results are in the [aggregate](../results/algorithm_selection/EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001.json) and [manifest](../results/algorithm_selection/EXP-AUTHOR-CHANNEL-DIAGNOSTIC-TRAIN-001.manifest.json).
 
+### Corpus confounding: matched Train probes
+
+`EXP-CORPUS-CONFOUNDING-TRAIN-001` is an exploratory diagnostic of the same
+96 verified Train originals and their Few-Shot rewrites. Nine author groups
+are available, but only one has both existing binary labels. Author–label
+Cramér's V is **.949** (uncorrected, descriptive); this design cannot cleanly
+identify author, stance and narrative effects separately.
+
+One AI reviewer assigned a broad primary topic to each shuffled Original while
+the author metadata and narrative labels were withheld. Ninety-one have a
+topic and five are Unknown; the reviewer recorded source-anchored phrases.
+The taxonomy was refined after seeing the blind corpus. Text can itself reveal
+political affiliation or author cues, and the subjective labels are neither
+independently validated topics nor human annotations. On the 91 known-topic
+sources, uncorrected Cramér's V is .575 for topic–label and .559 for
+topic–author. Sparse cells, many topic categories, small sample and author–label
+confounding can inflate or explain these associations; they are not independent
+effects or significance tests.
+
+The following fixed-`C=1`, balanced logistic probes use identical source folds:
+five author-stratified closed-set folds for author and narrative accuracy, and
+24 held-author-pair folds for mean within-fold narrative AUC and mean fold
+Macro-F1. Vectorizers, IDF and scalers are fitted within each fit partition.
+Topic is a one-hot AI judgment; Unknown is all-zero. Signal uses the union of
+the existing blind AI Signal spans, available for all 96 originals and
+averaging 41.8% of original characters. These spans are not independently
+verified evidence and need not capture all narrative information. They were not
+re-annotated on Few-Shot; topic and Signal results therefore apply only to
+Original. Style comprises 66 surface proxies, content is word/bigram TF-IDF
+after English stopword removal, and full text uses word/bigram TF-IDF without
+that removal. None is a pure semantic factor. The topic taxonomy was developed
+on the full blind corpus, so this arm is transductive, not a fully independent
+future-topic benchmark. No hyperparameters were selected on the held folds.
+
+| Representation | Text | Known-author accuracy | Known-author narrative accuracy | Held-author narrative Macro-F1 | Held-author mean-fold AUC |
+|---|---|---:|---:|---:|---:|
+| Style proxies | Original | .406 | .667 | .478 | .552 |
+| Style proxies | Few-Shot | .240 | .550 | .499 | .547 |
+| Content words | Original | .458 | .772 | .594 | .647 |
+| Content words | Few-Shot | .564 | .762 | .545 | .653 |
+| Full text | Original | .438 | .771 | .497 | .654 |
+| Full text | Few-Shot | .532 | .740 | .509 | .624 |
+| AI topic | Original | .303 | .709 | .561 | .697 |
+| AI Signal spans | Original | .157 | .468 | .493 | .577 |
+
+Known-author majority accuracy is .177 and narrative majority accuracy is .521
+over all 96 sources; these are global descriptive baselines, not fold-fitted
+classifiers. Closed-set author identification is not a measure of identifying
+a new author. Few-Shot reduces recoverability through these particular style
+proxies while lexical/full-text author recoverability rises. This does not
+establish that overall author dependence increased, that a narrative model
+actually used author features, or that rewrites preserved meaning. The apparent
+topic AUC advantage is exploratory, depends on held-source AI annotation and
+the transductive taxonomy, and is not evidence that topic alone generalizes
+better. Probe scores and previous studies with different models are not
+interchangeable.
+
+Word/bigram TF-IDF cosine, fit descriptively on all Train originals (not used
+for prediction), averages .072 for 1,738 different-author/same-label pairs
+and .083 for 24 same-author/different-label pairs. The latter all come from the
+single mixed-label author; repeated texts make pair observations dependent.
+The comparison is lexical, not a semantic similarity or causal estimate, and
+has unequal groups, authors and topics.
+
+**A discriminating future design.** Without changing the frozen split or
+opening unapproved data, plan a corpus with several authors per narrative,
+multiple independently observed narratives per author where feasible, and
+shared topics across both authors and narratives. Obtain independent blinded
+human topic and narrative reviews with explicit uncertain/multiple labels;
+don't derive narrative from byline or force unclear cases into binary classes.
+Group by author, article and near-duplicate family before assigning disjoint
+authors; hold topics out separately when the sample permits. On a
+pre-specified crossed, topic-matched corpus, compare Original, Few-Shot and a
+matched no-op/paraphrase control using the same model and author-held-out
+folds, alongside known-author probes and blinded human meaning-preservation
+review. Improvement on the crossed set but not the current confounded set
+would support a data-structure explanation; failure on both remains compatible
+with algorithm or other dataset limitations. This is a future proposal, not a
+new claim about the existing frozen holdout.
+
+The existing public inventory reports 429 unique collected excerpts and 19
+authors, with no completed human source-label verification at its audit date.
+Those counts do not guarantee the necessary crossed cells, distribution rights
+or usable labels. The 429-source inventory and external-author pool are
+planning inputs only here; no non-Train texts were used in this analysis and
+no split assignments were changed.
+
+Reproduce the numeric probes only if the private, frozen Train inputs, the
+original AI topic judgments and the blind AI Signal roles are available:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m experiments.algorithm_selection.run_corpus_confounding `
+  --train local\recovered\20261208\converted\train_only.csv `
+  --manifest local\recovered\20261208\converted\train_only.manifest.json `
+  --topics local\recovered\20261208\corpus_confounds\blind_topics_original_ai.json `
+  --evidence local\recovered\20261208\frozen_inputs\train_blind_roles\model1_ai_train96_evidence_adjudicated_for_runner.json `
+  --roles local\recovered\20261208\frozen_inputs\train_blind_roles\model1_ai_train96_roles_adjudicated_for_runner.json `
+  --out local\recovered\20261208\corpus_confounds\fresh_aggregate.json
+```
+
+The output path must not already exist. Topic judgments and their source
+anchors remain local; the [aggregate](../results/algorithm_selection/EXP-CORPUS-CONFOUNDING-TRAIN-001.json)
+contains no source-level predictions or identifiers. A different AI reviewer
+or re-annotation is not an exact reproduction. The recorded run used Python
+3.11.9, NumPy 2.2.5, SciPy 1.17.1 and scikit-learn 1.9.0; the aggregate records
+the input and execution-code SHA-256 fingerprints.
+
 ## Local LLM pilot
 
 `EXP-LLM-COMBINED-001` uses an already available local Qwen 2.5 0.5B Instruct
