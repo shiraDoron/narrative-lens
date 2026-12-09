@@ -1,0 +1,59 @@
+{
+  "experiment_id": "EXP-SIGNAL-FAILURE-DIAGNOSTIC-TRAIN-001",
+  "status": "completed_exploratory_negative_diagnostic",
+  "execution_base_commit": "be04f3adce3470968b7e3b794643f1c01132d585",
+  "parent_experiment": "EXP-SIGNAL-TRAIN-001",
+  "code": {
+    "path": "experiments/algorithm_selection/diagnose_signal_failure.py",
+    "sha256": "5306d6ce28531afbdd6a10e1a4ae28aed49c357df562748c452d68b44937289e"
+  },
+  "aggregate": {
+    "path": "results/selective_neutralization/EXP-SIGNAL-FAILURE-DIAGNOSTIC-TRAIN-001.json",
+    "sha256": "7afb282563271a20baeb7d905cb5df73ec00192b1be283e85a13b1cf4bfeb7f4"
+  },
+  "private_outputs": {
+    "path": "local/recovered/20261209/signal_failure_diagnostic_final_private.json",
+    "gitignored": true,
+    "contains": "source IDs, labels, per-source predictions, fold details and feature terms; checksum intentionally local only"
+  },
+  "data": {
+    "split": "Train only; no Development or Test access",
+    "sources": 96,
+    "outer_folds": 24,
+    "train_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+    "evidence_sha256": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a",
+    "roles_sha256": "570803eb0194c7f1ab455ec7e101fd694275e81eae0df6b818f68e05cf3b6e4c"
+  },
+  "design": {
+    "noise_components": [
+      "author_cond",
+      "pair",
+      "unstable",
+      "error",
+      "structure"
+    ],
+    "noise_component_weights": "equal (balanced component setting)",
+    "fixed_strengths": "maximum existing grid strength: alpha=1 and/or beta=1; no tuning or parameter selection",
+    "classifier": "same balanced LogisticRegression C=1 liblinear from run_signal, seed 7",
+    "normalization": "row L2 normalization applied to both fit and held matrices; separate raw and normalized baselines",
+    "matched_random": "existing matched_random_weights, seed 7 fit and seed 8 held; preserves signed changes within existing protection strata",
+    "oracle": "Held-label-aware feature masks based on exact signed contribution to a fit-only original linear model; no refit; unavailable at inference and not a generalization estimate."
+  },
+  "software": {
+    "python": "3.11.9"
+  },
+  "reproduction": "python -m experiments.algorithm_selection.diagnose_signal_failure --train local/recovered/20261208/converted/train_only.csv --manifest local/recovered/20261208/converted/train_only.manifest.json --evidence local/recovered/20261208/frozen_inputs/train_blind_roles/model1_ai_train96_evidence_adjudicated_for_runner.json --roles local/recovered/20261208/frozen_inputs/train_blind_roles/model1_ai_train96_roles_adjudicated_for_runner.json --aggregate local/recovered/20261209/replay_aggregate.json --private local/recovered/20261209/replay_private.json",
+  "checks": [
+    "pytest -q tests/test_signal_failure_diagnostic.py",
+    "ruff check experiments/algorithm_selection/diagnose_signal_failure.py tests/test_signal_failure_diagnostic.py"
+  ],
+  "limits": [
+    "Fixed maximum strengths are a mechanics diagnostic and are not the nested-selected EXP-SIGNAL operating point.",
+    "N and Q use AI annotations and are not independently validated; no human reference feature audit exists.",
+    "Held-label oracle uses information unavailable at inference and is an optimistic diagnostic only.",
+    "Feature contributions explain a fitted linear model, not causal feature effects or semantic necessity.",
+    "Only nine authors and 24 overlapping author-pair folds; folds are dependent.",
+    "Fixed-strength comparisons are diagnostic, not selected operating points.",
+    "Private source-level evidence is not included in this public record."
+  ]
+}

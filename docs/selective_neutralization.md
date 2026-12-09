@@ -966,6 +966,142 @@ author count and label/author confounding limit generalization. These results
 do not establish that the formula helps unseen authors or reduces author
 information, nor that it is better than matched random reweighting.
 
+#### Why the four formula arms failed: EXP-SIGNAL-FAILURE-DIAGNOSTIC-TRAIN-001
+
+This Train-only diagnostic reuses the same 96 sources and 24 overlapping
+leave-pair-of-authors-out folds. It does not open Development or Test, change
+the frozen success rule, or propose a replacement formula. The detailed
+aggregate is in
+[`EXP-SIGNAL-FAILURE-DIAGNOSTIC-TRAIN-001.json`](../results/selective_neutralization/EXP-SIGNAL-FAILURE-DIAGNOSTIC-TRAIN-001.json);
+source-level predictions, terms and fold details remain in ignored `local/`.
+
+**The N score did not rank features by held-label usefulness in this probe.**
+Across folds its mean AUC for ranking eligible unprotected vocabulary features
+whose average contribution across at least two held appearances opposed the
+true labels versus features with nonnegative average contribution was .400
+(chance is .500; fold 10th--90th percentile range .200--.613); mean Spearman
+correlation with the harmful-contribution indicator was -.196. Component AUCs
+ranged from .436 (`author_cond`) to .482 (`error`).
+These are associations to one fitted linear model's margins, not semantic
+ground truth or causal feature effects. A feature may support a narrative
+without helping this classifier, and vice versa.
+
+The overall N mean was .212 (10th--90th percentile .088--.404); for
+unprotected features, the effective N mean was .341 (.122--.567). Among
+known-Q held occurrences, 44.7% were marked Q=1; about 33.5% of held
+occurrences had unknown Q and therefore were not changed by the Signal rule.
+
+The components were only partly redundant (mean within-fold correlations:
+`author_cond`/`error` .431, `author_cond`/`unstable` .343,
+`pair`/`unstable` -.112). Their numeric scales were not comparable, however:
+the four rank-based components each averaged .501, while raw normalized
+structure MI averaged .0218. An equal-weight mean therefore did not give
+structure equal practical influence. This is a scale/design asymmetry in the
+implemented “balanced” setting; it may weaken that component, but does not
+explain the other components' weak or inverse relation to the margin probe.
+Pair ranks were very stable across folds (mean Spearman .952; top-100 Jaccard
+.735) yet still had weak harmful-feature discrimination (AUC .455). Stability
+alone did not mean the ranking was useful for this task.
+
+**Q also did not separate helpful from harmful terms for this classifier.**
+Of held term occurrences with known Q status, 4,288 were marked Q=1 and 5,311
+Q=0; 4,840 more were unknown and left unchanged. Positive true-label margin
+contributions occurred for 50.8% of Q=1 and 50.3% of Q=0 occurrences. Thus
+the AI spans may represent narrative relevance, but in this data they did not
+identify terms aligned with the linear classifier's held-label margin. This
+cannot establish that Q annotations are semantically wrong; no independent
+human reference was available. Among the most highly ranked N and Q terms,
+roughly 88% and 77% respectively consisted entirely of English stopwords.
+Stopwords are not inherently noise: negation, attribution, modality and
+discourse carriers often use them. The result instead flags that span-to-token
+mapping and the vocabulary-level scoring may be capturing many function-word
+features rather than isolating narrative evidence.
+
+Looking directly at changed occurrences under the frozen original model,
+Noise attenuated 1,078 positive-margin (helpful) contributions and 967
+negative-margin (harmful) contributions. Signal amplified 2,180 helpful and
+2,108 harmful contributions. These counts are over repeated held-fold
+occurrences, not independent terms. They are consistent with weak placement:
+N attenuation slightly favored removing helpful contributions, while Q
+amplified both directions almost evenly. The corresponding matched random
+changes affected the same number of occurrences and produced different
+classifications; this supports concern about where the formula places changes,
+not proof that random selection is intrinsically superior.
+
+With maximum existing strengths fixed (alpha and/or beta = 1), outcomes varied
+with refitting and normalization; no setting consistently recovered the
+desired effect. This is a mechanics comparison, not the nested-selected
+operating point:
+
+| Fixed-strength arm | Raw, refit Macro-F1 / mean-fold AUC | Raw, frozen classifier Macro-F1 / mean-fold AUC | Raw matched random, refit Macro-F1 / mean-fold AUC |
+| --- | ---: | ---: | ---: |
+| Original | .480 / .652 | .480 / .652 | — |
+| Noise | .486 / .626 | .489 / .635 | .489 / .631 |
+| Signal | .476 / .639 | .504 / .642 | .501 / .624 |
+| Combined | .509 / .620 | .483 / .628 | .525 / .608 |
+| Carrier | .519 / .627 | .483 / .632 | .516 / .627 |
+
+Original raw and L2-normalized results were identical because the baseline
+TF-IDF rows were already L2-normalized. After term reweighting, an extra row
+normalization changed the effective intervention and produced mixed results;
+it did not rescue an arm. Refit also had mixed effects: it raised Macro-F1 for
+Combined and Carrier in this fixed-strength probe while lowering their
+mean-fold AUC. This shows that both the classifier fit and normalization
+change the measured outcome, but does not isolate a causal mechanism. The
+main nested run and this fixed-strength diagnostic answer different questions
+and should not be pooled.
+
+For L2-normalized reweighted rows, refit/frozen-classifier mean-fold AUCs were
+Noise .630/.638, Signal .647/.651, Combined .629/.635 and Carrier .635/.641;
+the corresponding Macro-F1 pairs were .464/.489, .495/.485, .506/.476 and
+.497/.476. This mixed pattern confirms that renormalization can change both
+the relative feature perturbation and the model outcome. In the nested run,
+the selector also frequently chose a no-op component (Noise beta was zero in
+all folds; Signal alpha in all folds; Combined beta in 13/24 and Carrier beta
+in 11/24). The selection was performed inside Train, but these zero choices
+are evidence that the tested objective often found no useful strength for
+those components in this small corpus; they do not by themselves identify why.
+
+The protection rules were also narrower than “preserve every Carrier feature”:
+the evidence mask protects mapped narrative evidence, while the explicit
+Carrier floor operates only in the Carrier arm. In the selected primary run,
+Noise and Combined still attenuated 312 and 287 AI-marked Carrier occurrences;
+the Carrier floor changed 306 occurrences and shifted probabilities by only
+.00183 on average versus its same-parameter unconstrained refit. These are
+mechanical changes, not estimates of semantic harm. They show why evidence
+protection and a separate Carrier constraint should not be treated as
+equivalent safeguards.
+
+The matched random controls preserve the intervention magnitude and eligible
+feature strata while changing where the change is applied. In the primary
+nested run each formula arm had lower mean-fold AUC than its matched random
+control, while pooled AUC and Macro-F1 comparisons were not uniformly in the
+same direction. The fixed-strength table is similarly mixed across metrics.
+The evidence therefore points to weak *placement* of N/Q relative to this
+classifier, rather than proving that random weights are generally better.
+Possible contributors include AI-only evidence, feature-token mapping,
+incommensurate component scales, normalization, refitting, and the small,
+author-confounded corpus; this design does not identify one as the cause.
+
+**A label-aware Oracle indicates classifier headroom, not usable generalization.**
+As an intentionally optimistic upper diagnostic, the true held label was used
+to amplify present features whose fit-only linear-model contribution pointed
+toward that label and attenuate opposing features. Frozen-classifier Signal
+Oracle reached Macro-F1 .917 and mean-fold AUC .985; Combined reached .927 and
+.991. Because the true held label directly determined the weighting, this is
+near-tautological and impossible at inference. It only shows that label-
+directed changes can move this linear model; it does not show that N/Q can
+discover the correct direction for an unseen author.
+
+Overall, the diagnosis does not establish whether the main defect is the
+formula, annotation quality, classifier, or corpus. It does show that the
+current N and Q rankings fail to align with a classifier-margin diagnostic,
+that the nominally equal N components use mismatched scales, and that
+refitting/normalization materially alter effects. With nine authors, one
+seed, overlapping folds and AI-only roles, the evidence supports a negative
+result for the frozen method and a set of plausible failure mechanisms, not
+a causal attribution. No new formula was developed.
+
 **Noise** is the existing `N_ij` above: a fit-derived combination of author
 association, rewrite sensitivity, instability, error contribution and mask
 association, multiplied by `d_j(1-P_ij)`. **Signal**, denoted `Q_ij` to
