@@ -84,7 +84,14 @@ def signal_noise_weights(
     beta: float,
     carrier: NDArray | None = None,
 ) -> NDArray:
-    """Combine attenuation and enhancement; unknown signal/carrier leaves weights unchanged."""
+    """Return document-by-feature weights: 1 - alpha * noise + beta * signal.
+
+    Noise and signal have matching 2-D shapes and values in [0, 1]; NaN
+    denotes unknown signal. Alpha and beta are strengths in [0, 1]. If
+    supplied, carrier is binary or NaN and shares the same shape. A known
+    carrier imposes a minimum weight of 1; unknown signal or carrier leaves
+    the weight unchanged. Without a carrier argument, no carrier floor applies.
+    """
     noise = np.asarray(noise, dtype=float)
     signal = np.asarray(signal, dtype=float)
     if noise.ndim != 2 or noise.shape != signal.shape:
@@ -112,7 +119,14 @@ def contextual_noise(
     importance: NDArray,
     weights: Mapping[str, float],
 ) -> NDArray:
-    """Combine fit-derived signals with per-document importance; unknown importance abstains."""
+    """Return contextual noise for each document and feature.
+
+    Each named component and reliability are fit-derived feature vectors in
+    [0, 1]. Nonnegative component weights must have a positive sum.
+    Importance is a document-by-feature matrix in [0, 1], or NaN for unknown.
+    The result is reliability * weighted_mean(components) * (1 - importance);
+    unknown importance is treated as fully protected.
+    """
     if set(components) != set(COMPONENTS) or set(weights) != set(COMPONENTS):
         raise ValueError("Supply every named noise component and weight")
     coeff = np.asarray([weights[name] for name in COMPONENTS], dtype=float)

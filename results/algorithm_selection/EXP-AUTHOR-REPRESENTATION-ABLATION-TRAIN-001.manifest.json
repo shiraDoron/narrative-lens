@@ -1,0 +1,19 @@
+{
+  "experiment_id": "EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001",
+  "date": "2026-12-09",
+  "status": "completed_exploratory",
+  "scope": "Frozen 96-source Train only; no Development or Test",
+  "data": { "sources": 96, "authors": 9, "sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712" },
+  "protocol": {
+    "folds": "5 shared StratifiedKFold splits by author; all nine identities in fit and held sets",
+    "classifier": "LogisticRegression C=1, class_weight=balanced, lbfgs; identical in all arms",
+    "feature_families": ["66 surface proxies", "fit-fold word/bigram TF-IDF", "12-field presence mask", "row-normalized concatenation"],
+    "parameter_selection": "No tuning; fixed diagnostic configuration",
+    "row_level_outputs": "Not retained in public result; aggregate only"
+  },
+  "code": { "path": "experiments/algorithm_selection/run_author_representation_ablation.py", "sha256": "2051977a84fa7bb118abb96fca02d633586f2d7a1a864e7a4bee351f4d02c73c", "execution_base_commit": "0e3a4c483e5b3db40304f402f9d3dd5093824219" },
+  "outputs": { "aggregate": "results/algorithm_selection/EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001.json", "sha256": "ae595d9957ad037ec85a41a21714c2a9028aad4f9f92da8ab7af5a2552f4847e" },
+  "limits": ["Closed-set author recovery, not unseen-author generalization", "Only nine authors; feature blocks are not style/content pure", "The historical style-only implementation is not exactly recoverable", "Associations do not establish causal author information"],
+  "test_access": false,
+  "development_access": false
+}

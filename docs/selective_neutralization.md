@@ -817,6 +817,39 @@ feature-level safety check rejects these too. Counts over held folds repeat
 sources, and this feature mapping is not evidence that unprotected text is
 noise or that marked Signal is correct.
 
+The input package for the full Train-only run is now ready for Model 2. It uses
+the adjudicated local role and facet bundles, preserves the original review
+files, and is bound to the verified Train CSV SHA-256
+`08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712`.
+`run_signal` preflight loaded all 96 source IDs and both annotation bundles,
+then checked Signal-feature inclusion in protected features for 2,304
+fit/held source views across the 24 LPAO folds: zero failures. This check
+establishes schema and feature-mask compatibility only. Thirty sources remain
+fully protected because at least one facet is unknown; do not interpret their
+passing loader status as confident semantic annotation. The bundles and data
+remain local and are not part of Git.
+
+From the repository root, Model 2 can run the complete Train-only nested
+classification using a fresh aggregate path outside the repository:
+
+```powershell
+$env:PYTHONPATH = "src"
+$out = Join-Path $env:TEMP "signal_train96_aggregate.json"
+if (Test-Path $out) { throw "Choose a fresh output path: $out" }
+python -m experiments.algorithm_selection.run_signal `
+  --train local\recovered\20261208\converted\train_only.csv `
+  --manifest local\recovered\20261208\converted\train_only.manifest.json `
+  --evidence local\recovered\20261208\frozen_inputs\train_blind_roles\model1_ai_train96_evidence_adjudicated_for_runner.json `
+  --roles local\recovered\20261208\frozen_inputs\train_blind_roles\model1_ai_train96_roles_adjudicated_for_runner.json `
+  --out $out
+```
+
+The bundle uses the runner's versioned source/facet/role schema, keyed by the
+frozen `pair_id`; span offsets are validated against each exact source text.
+Source/facet/role checksums and the Train fingerprint are recorded in the
+local package. No Dev or Test input is read by this command. The full
+classification experiment has not yet run.
+
 **Noise** is the existing `N_ij` above: a fit-derived combination of author
 association, rewrite sensitivity, instability, error contribution and mask
 association, multiplied by `d_j(1-P_ij)`. **Signal**, denoted `Q_ij` to

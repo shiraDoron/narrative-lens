@@ -1,0 +1,108 @@
+{
+  "experiment_id": "EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001",
+  "scope": "Frozen 96-source Train only; no Development or Test",
+  "n": 96,
+  "author_groups": 9,
+  "majority_author_accuracy": 0.17708333333333334,
+  "folds": 5,
+  "fold_protocol": "One shared StratifiedKFold partition by author identity for every representation; each known author occurs in each fit and held partition.",
+  "classifier": "LogisticRegression(C=1, class_weight=balanced, lbfgs, max_iter=1000)",
+  "content_features": "Fold-fitted word/bigram TF-IDF; sublinear_tf; min_df=2.",
+  "style_features": "66 explicit surface proxies (length, sentence statistics, punctuation/case, lexical diversity, contractions and function-word rates); fold-fitted StandardScaler.",
+  "structure_features": "12 fixed-template field-presence indicators; constant across Original/Few-Shot arms.",
+  "combined_features": "Row-L2-normalized style, content and structure blocks concatenated with equal block status; no hyperparameter selection.",
+  "metrics": {
+    "Style proxies|Original": {
+      "n": 96,
+      "accuracy": 0.40625,
+      "balanced_accuracy": 0.38746767937944404,
+      "macro_f1": 0.3786947257535493,
+      "mean_fold_accuracy": 0.40631578947368413,
+      "std_fold_accuracy": 0.13615210656425283
+    },
+    "Content TF-IDF|Original": {
+      "n": 96,
+      "accuracy": 0.4375,
+      "balanced_accuracy": 0.3771997972978365,
+      "macro_f1": 0.3637743501004595,
+      "mean_fold_accuracy": 0.4378947368421052,
+      "std_fold_accuracy": 0.050262468995003445
+    },
+    "Style + Content + Structure|Original": {
+      "n": 96,
+      "accuracy": 0.4375,
+      "balanced_accuracy": 0.3910170620954935,
+      "macro_f1": 0.3837941701700998,
+      "mean_fold_accuracy": 0.43842105263157893,
+      "std_fold_accuracy": 0.15850321352597538
+    },
+    "Style proxies|Few-Shot": {
+      "n": 96,
+      "accuracy": 0.23958333333333334,
+      "balanced_accuracy": 0.21546551669100691,
+      "macro_f1": 0.20835369896750972,
+      "mean_fold_accuracy": 0.24,
+      "std_fold_accuracy": 0.10351174542264859
+    },
+    "Content TF-IDF|Few-Shot": {
+      "n": 96,
+      "accuracy": 0.53125,
+      "balanced_accuracy": 0.46214287709385743,
+      "macro_f1": 0.44822703027571176,
+      "mean_fold_accuracy": 0.5321052631578947,
+      "std_fold_accuracy": 0.10540122524215968
+    },
+    "Style + Content + Structure|Few-Shot": {
+      "n": 96,
+      "accuracy": 0.34375,
+      "balanced_accuracy": 0.3021012393561413,
+      "macro_f1": 0.29852185518852187,
+      "mean_fold_accuracy": 0.3431578947368421,
+      "std_fold_accuracy": 0.15391475138049887
+    },
+    "Structure mask|Shared": {
+      "n": 96,
+      "accuracy": 0.08333333333333333,
+      "balanced_accuracy": 0.09759700176366842,
+      "macro_f1": 0.06590819808211112,
+      "mean_fold_accuracy": 0.08421052631578947,
+      "std_fold_accuracy": 0.06000923289995462
+    }
+  },
+  "fold_sizes": [
+    {
+      "fold": 1,
+      "fit_sources": 76,
+      "held_sources": 20
+    },
+    {
+      "fold": 2,
+      "fit_sources": 77,
+      "held_sources": 19
+    },
+    {
+      "fold": 3,
+      "fit_sources": 77,
+      "held_sources": 19
+    },
+    {
+      "fold": 4,
+      "fit_sources": 77,
+      "held_sources": 19
+    },
+    {
+      "fold": 5,
+      "fit_sources": 77,
+      "held_sources": 19
+    }
+  ],
+  "limitations": [
+    "Closed-set author recovery is not unseen-author generalization.",
+    "Style proxies can encode topic, stance, entities, responsibility and discourse; they are not style-pure.",
+    "The structure block is the historical fixed-template mask, not an independently inferred author signal.",
+    "Only nine author groups are available; folds and repeated texts are not independent author samples.",
+    "This diagnostic does not establish that any reduction in author accuracy is causal or desirable."
+  ],
+  "train_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+  "code_sha256": "2051977a84fa7bb118abb96fca02d633586f2d7a1a864e7a4bee351f4d02c73c"
+}

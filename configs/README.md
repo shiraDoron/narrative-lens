@@ -10,7 +10,7 @@ what was hardcoded previously in config.py / the function signatures). Passing `
 changes which *values* populate those same, already-existing flags; the flags themselves and the
 underlying training/evaluation/splitting code are untouched.
 
-- `default.yaml`: the CURRENT recommended/documented configuration - mirrors the existing
+- `default.yaml`: the historical pipeline's documented configuration - mirrors the existing
   hardcoded defaults in `narrative_lens/config.py` and `narrative_lens/train_topics.py`. Passing
   `--config configs/default.yaml` to train.py is a no-op (same values you'd get without it) - it
   exists so every run can point at an explicit, versioned config file for the metadata record

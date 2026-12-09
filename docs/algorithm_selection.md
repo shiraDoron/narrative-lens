@@ -52,6 +52,46 @@ unseen-author generalization. The explicit mask is directly observed, so its
 perfect reconstruction score is tautological; only the separate content-only
 mask probe tests whether the presence pattern can be inferred from content.
 
+### Controlled author-recovery feature-family comparison
+
+`EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001` compares author recovery from
+66 explicit surface proxies, word/bigram TF-IDF content, the 12-field mask,
+and a row-normalized concatenation of all three blocks. It uses the verified
+96-source Train join and one shared five-fold split stratified by author, so
+all nine known authors occur in each fit and held partition. Every arm uses
+the same balanced Logistic Regression (`C=1`); TF-IDF and the style scaler are
+fit separately inside each fold. The script writes only aggregate metrics.
+This protocol differs from the earlier 47.9%/52.1% author probe, which used
+folds stratified by narrative label and full-text TF-IDF. The historical
+35.4%/20.0% result used a style-only 66-feature family; its archived runner
+dependency and exact classifier implementation are unavailable, so it is not
+an exact replication. None of these author-ID scores isolates style from
+topic, stance, entities or narrative content.
+
+On a controlled comparison with one shared five-fold author-stratified split,
+66 surface proxies identify authors at 40.6% for Original and 24.0% for
+Few-Shot, while content TF-IDF reaches 43.8% and 53.1%, respectively. The
+style+content+structure block reaches 43.8% and 34.4%; the shared structure
+mask alone reaches 8.3%, below the 17.7% majority baseline. Thus Few-Shot
+reduces recoverability through these style proxies while author identity
+remains recoverable (and is higher) through lexical content. This is
+consistent with remaining content cues, but does not prove that Few-Shot
+caused a style-only change: the proxies are not pure, and topic, stance,
+entities and narrative can identify authors. The 96-source, nine-author
+closed-set diagnostic is small and is not unseen-author generalization.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m experiments.algorithm_selection.run_author_representation_ablation `
+  --train local\recovered\20261208\converted\train_only.csv `
+  --manifest local\recovered\20261208\converted\train_only.manifest.json `
+  --out local\recovered\20261208\author_representation_ablation_reproduction.json
+```
+
+The report is [the aggregate result](../results/algorithm_selection/EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001.json).
+The nine-author sample and closed-set protocol are diagnostic only; see its
+manifest for the exact feature definitions, input fingerprint and limitations.
+
 ## Local LLM pilot
 
 `EXP-LLM-COMBINED-001` uses an already available local Qwen 2.5 0.5B Instruct
