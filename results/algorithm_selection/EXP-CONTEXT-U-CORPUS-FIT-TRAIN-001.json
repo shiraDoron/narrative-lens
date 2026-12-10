@@ -1,0 +1,218 @@
+{
+  "experiment_id": "EXP-CONTEXT-U-CORPUS-FIT-TRAIN-001",
+  "scope": "verified Train only; no classifier trained; no Development or Test opened",
+  "n_sources": 96,
+  "n_authors": 9,
+  "annotation_provenance": {
+    "evidence_review": "AI",
+    "signal_carrier_review": "AI",
+    "topic_review": "AI",
+    "narrative_labels": "existing frozen labels; not independent human validation"
+  },
+  "conversion_assessment": {
+    "source_id_alignment": "all 96 pair_id values match across verified Train and the three annotation artifacts",
+    "losslessly_preservable": [
+      "12 source-level Evidence facet states and exact spans",
+      "source-level Signal and Carrier states/spans",
+      "existing AI Topic values",
+      "existing frozen narrative labels with their distinct provenance"
+    ],
+    "cannot_be_converted_to_complete_context_u_v1": [
+      "The existing evidence bundle has no atomic evidence-unit IDs or evidence-unit types.",
+      "No six-field U signature exists; unknown is the only non-invented value for each missing U field.",
+      "Current source-level facet and role annotations do not preserve a per-unit relation between U, Evidence, Signal and Carrier."
+    ],
+    "article_family_ids_available": false,
+    "article_repetition_claim_supported": false,
+    "note": "A source-level transfer is possible, but asserting evidence-unit structure or article independence would add unsupported information."
+  },
+  "existing_annotation_state_counts": {
+    "evidence_facets": {
+      "facts": {
+        "present": 96
+      },
+      "stance": {
+        "present": 94,
+        "absent": 2
+      },
+      "entities": {
+        "present": 96
+      },
+      "attribution": {
+        "present": 70,
+        "absent": 26
+      },
+      "values": {
+        "absent": 25,
+        "present": 71
+      },
+      "responsibility": {
+        "present": 87,
+        "absent": 9
+      },
+      "causality": {
+        "present": 75,
+        "absent": 14,
+        "unknown": 7
+      },
+      "numbers": {
+        "absent": 43,
+        "present": 52,
+        "unknown": 1
+      },
+      "negation": {
+        "absent": 45,
+        "present": 50,
+        "unknown": 1
+      },
+      "modality": {
+        "present": 74,
+        "absent": 19,
+        "unknown": 3
+      },
+      "intensity": {
+        "present": 93,
+        "absent": 2,
+        "unknown": 1
+      },
+      "irony": {
+        "present": 42,
+        "unknown": 23,
+        "absent": 31
+      }
+    },
+    "signal_carrier_and_noise": {
+      "signal": {
+        "present": 96
+      },
+      "carrier": {
+        "present": 96
+      },
+      "removable_text_noise": {
+        "absent": 96
+      },
+      "statistical_feature_level_shortcut_candidates": {
+        "unreviewed": 96
+      }
+    },
+    "topic_unknown_sources": 5
+  },
+  "field_availability": {
+    "domain": {
+      "derivable_from_topic_proxy": 91,
+      "unknown_topic": 5,
+      "unmapped_topic": 0,
+      "independent_U_annotation": 0,
+      "note": "Topic-to-domain coarsening is deterministic from AI Topic, so U is redundant given T."
+    },
+    "event_type": {
+      "independent_annotations": 0,
+      "requires_review": true
+    },
+    "relation": {
+      "independent_annotations": 0,
+      "requires_review": true,
+      "note": "Facet presence does not recover relation type, direction or scope."
+    },
+    "participant_pattern": {
+      "independent_annotations": 0,
+      "requires_review": true
+    },
+    "target_type": {
+      "independent_annotations": 0,
+      "requires_review": true
+    },
+    "scope": {
+      "independent_annotations": 0,
+      "requires_review": true
+    }
+  },
+  "signature_comparison": {
+    "full_context_u": {
+      "computable": false,
+      "reason": "None of the six U fields was independently annotated as a U signature."
+    },
+    "all_six_unknown": {
+      "distinct_signatures": 1,
+      "singleton_signatures": 0,
+      "ut_cells": {
+        "n_ut_cells": 13,
+        "singleton_ut_cells": 1,
+        "ut_cells_with_multiple_authors": 9,
+        "ut_cells_with_both_narrative_labels": 8,
+        "ut_cells_meeting_5_author_2_distinct_source_floor": 0
+      }
+    },
+    "domain_only_topic_derived_proxy": {
+      "distinct_signatures": 8,
+      "singleton_signatures": 1,
+      "ut_cells": {
+        "n_ut_cells": 13,
+        "singleton_ut_cells": 1,
+        "ut_cells_with_multiple_authors": 9,
+        "ut_cells_with_both_narrative_labels": 8,
+        "ut_cells_meeting_5_author_2_distinct_source_floor": 0
+      }
+    },
+    "evidence_facet_status_profile_not_U": {
+      "distinct_signatures": 60,
+      "singleton_signatures": 45,
+      "sources_in_singleton_signatures": 45,
+      "ut_cells_after_topic_conditioning": {
+        "n_ut_cells": 89,
+        "singleton_ut_cells": 86,
+        "ut_cells_with_multiple_authors": 3,
+        "ut_cells_with_both_narrative_labels": 1,
+        "ut_cells_meeting_5_author_2_distinct_source_floor": 0
+      }
+    },
+    "full_anchored_evidence_payload_not_U": {
+      "distinct_signatures": 96,
+      "singleton_signatures": 96,
+      "ut_cells_after_topic_conditioning": {
+        "n_ut_cells": 96,
+        "singleton_ut_cells": 96,
+        "ut_cells_with_multiple_authors": 0,
+        "ut_cells_with_both_narrative_labels": 0,
+        "ut_cells_meeting_5_author_2_distinct_source_floor": 0
+      },
+      "note": "Fingerprint includes source-anchored spans; it is a cardinality stress test, not a proposed U code."
+    }
+  },
+  "topic_narrative_support": {
+    "distinct_topics_including_unknown": 13,
+    "occupied_topic_narrative_cells": 21,
+    "topic_cells_with_both_narrative_labels": 8,
+    "both_label_topics_with_at_least_two_authors_per_label": 6,
+    "occupied_topic_narrative_cells_with_multiple_authors": 15
+  },
+  "author_label_confounding": {
+    "n_authors": 9,
+    "authors_with_both_frozen_labels": 1,
+    "sources_from_mixed_label_authors": 10,
+    "cramers_v_author_by_label": 0.948592,
+    "empirical_mutual_information_author_label_bits": 0.897607,
+    "interpretation": "Descriptive association in this small Train sample; not causal and not a human-label validity measure."
+  },
+  "conditional_information_assessment": {
+    "meaningful_estimate_now": false,
+    "reasons": [
+      "Full U is missing; the Topic-derived domain proxy adds no information once T is conditioned on.",
+      "Only one author contributes both frozen narrative labels, so author and label are strongly confounded.",
+      "The 12-facet status profile has many singleton signatures; exact anchored evidence is unique for every source.",
+      "Any conditional-information estimate using those signatures would be sparse and strongly estimator-dependent."
+    ]
+  },
+  "bounded_pilot": {
+    "possible": true,
+    "allowed_claim": "Train-only coverage and sensitivity diagnostic using U=domain proxy; equivalent to conditioning on Topic, not a test of full context-u-v1.",
+    "not_supported": "No confirmatory conditional-information claim or held-author generalization result.",
+    "remaining_annotation_need": "Independent U review of event_type, relation, participant_pattern, target_type and scope, plus adjudication of domain, all blind to labels and authors."
+  },
+  "limits": [
+    "All Evidence, Topic and Signal/Carrier judgments counted here are AI annotations, not human validation.",
+    "Existing narrative labels are treated as frozen labels only; no label was changed.",
+    "The topic-to-domain map is a deterministic diagnostic crosswalk, not an independent U annotation.",
+    "Only aggregate counts are returned; source text, IDs, author identities and row-level results are not serialized."
+  ]
+}

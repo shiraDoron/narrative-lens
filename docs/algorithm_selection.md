@@ -498,7 +498,29 @@ python -m neutralization.data.corpus_schema `
   --coverage-out local/prospective/ut_coverage.json
 ```
 
-The converter does not create or infer missing annotations and is not the frozen `run_signal.py` loader. Signal, Carrier and textual-noise decisions are preserved per evidence unit and span; their overlap is allowed. `absent`, `unknown` and `unreviewed` remain distinct. The audit reports sparse `(U,T)` cells, author/article support, annotation-profile diversity and singleton-signature rates. A high singleton rate flags a potentially over-fine `U`; the audit is descriptive, thresholds are design warnings rather than power calculations, and status-profile diversity is not a semantic similarity measure. The converter must first be run on synthetic workbooks; no real-data output is currently available or authorized.
+The converter does not create or infer missing annotations and is not the frozen `run_signal.py` loader. Signal, Carrier and textual-noise decisions are preserved per evidence unit and span; their overlap is allowed. `absent`, `unknown` and `unreviewed` remain distinct. The audit reports sparse `(U,T)` cells, author/article support, annotation-profile diversity and singleton-signature rates. A high singleton rate flags a potentially over-fine `U`; the audit is descriptive, thresholds are design warnings rather than power calculations, and status-profile diversity is not a semantic similarity measure. The converter was exercised only on synthetic workbooks. It has not been run on prospective-corpus materials; candidate rights and the sealed overlap registry remain unresolved.
+
+#### Frozen Train compatibility audit
+
+`EXP-CONTEXT-U-CORPUS-FIT-TRAIN-001` checks the existing Train-only annotations without fitting a classifier. The frozen Train CSV, AI Evidence, AI Signal/Carrier and AI Topic artifacts all match the same 96 `pair_id`s and exact Train hash; all 96 Evidence/Signal/Carrier spans pass source-quote/offset validation. The audit opens no Development or Test file. Evidence, Topic and Signal/Carrier are AI annotations; the binary narrative labels are the existing frozen labels, not independent human validation.
+
+The AI role review marked Signal and Carrier present for all 96 sources, removable text noise absent for all 96, and statistical feature-level shortcut candidates unreviewed for all 96. This means the annotation does not establish an absence of statistical shortcuts; that channel was not reviewed.
+
+The existing source-level facet states/spans and Signal/Carrier states/spans can be carried over without changing their annotations. A complete conversion to the new evidence-unit schema is not possible without adding unsupported structure: the runner bundle has no atomic evidence-unit IDs or types, no U signature, and no per-unit link among U, facets, Signal and Carrier. The verified Train export also has no article-family ID, so repeated sources cannot be counted as independent articles.
+
+| Candidate signature | Distinct signatures / singleton signatures | `(U,T)` cells | Multi-author cells | Cells with both frozen labels | Interpretation |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Full `context-u-v1` | Not computable | — | — | — | None of its six fields is present as an independent U annotation. |
+| Six fields explicitly `unknown` | 1 / 0 | 13 | 9 | 8 | Honest missingness encoding, but it contributes no context information; cells reduce to Topic cells. |
+| `domain` only, coarsened from AI Topic | 8 / 1 | 13 | 9 | 8 | 91 topics map to a broad domain and 5 remain unknown. Since domain is a deterministic function of `T`, conditioning on it alongside `T` adds no information. |
+| Evidence facet-status profile (not U) | 60 / 45 | 89 | 3 | 1 | Retains only the 12 present/absent/unknown states plus Signal/Carrier status; 45 profiles occur once. |
+| Full anchored Evidence payload (not U) | 96 / 96 | 96 | 0 | 0 | Exact spans make every source distinct; this is a high-cardinality stress test, not a proposed context signature. |
+
+There are 13 Topic categories including Unknown, 21 occupied Topic–narrative cells, and 8 Topic categories with both frozen labels. Six of those eight have at least two authors represented under each label. However, only 1 of 9 authors contributes both labels (10 sources); Author–label Cramér's V is .9486. The 13 domain-proxy `(U,T)` cells include just 9 cells with multiple authors, and none reaches even the weaker floor of 5 authors with 2 distinct sources per author. Article-family independence is not established by this source-count diagnostic.
+
+Reducing a real six-field U signature to `domain` would discard event type, relation type/direction, participant pattern, target type and scope, and would collapse within-domain distinctions. Setting all six fields to `unknown` discards all six context dimensions. The Evidence-status profile is a different object: it discards the actual proposition, participant roles, relation direction and wording while retaining only whether facets were marked. The exact anchored-E signature preserves more detail but yields no repeated contexts. None of these alternatives is a valid substitute for independently reviewed U.
+
+**Conclusion:** the current corpus supports a coverage-only sensitivity pilot with the Topic-derived domain proxy, but that is equivalent to conditioning on Topic and does not test `context-u-v1`. A meaningful conditional-information estimate is not supported: full U is absent, the domain proxy is redundant with T, author and narrative are strongly confounded, and the available Evidence-status profiles are sparse. Before a bounded U-based pilot, independently review `event_type`, `relation`, `participant_pattern`, `target_type` and `scope` for all Train sources and adjudicate `domain` in a blind pass; keep all six fields independent of Topic labels, narrative labels and author identity. The exact aggregate and audit runner are [here](../results/algorithm_selection/EXP-CONTEXT-U-CORPUS-FIT-TRAIN-001.json) and [here](../experiments/algorithm_selection/audit_context_u_corpus_fit.py).
 
 #### Coverage targets without forced labels
 

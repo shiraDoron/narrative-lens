@@ -1,0 +1,25 @@
+{
+  "experiment_id": "EXP-CONTEXT-U-CORPUS-FIT-TRAIN-001",
+  "date": "2026-12-10",
+  "question": "Can existing Train annotations support context-u-v1 without changing labels or inventing missing information?",
+  "dataset": "verified frozen Train only; 96 sources; 9 authors; no Development or Test read",
+  "input_validation": "Train CSV hash matched its local manifest; exact 96 source IDs matched Evidence, roles and Topic; source-anchored Evidence and role spans were checked against Original text. Private input hashes are omitted.",
+  "annotation_provenance": "Evidence, Topic and Signal/Carrier are existing AI annotations; narrative labels are frozen dataset labels, not independent human validation.",
+  "u_codebook_version": "context-u-v1",
+  "method": "Aggregate coverage and cardinality diagnostics: all-unknown U, Topic-derived domain proxy, Evidence status profiles and anchored Evidence fingerprints. No classifier trained.",
+  "parameter_selection": "None",
+  "metrics": "Aggregate counts and descriptive author-label association in linked JSON; no row-level outputs.",
+  "conclusion": "Full U cannot be computed. A domain-only proxy duplicates Topic; there is no meaningful conditional-information estimate under current annotation coverage and author-label structure.",
+  "limits": [
+    "AI annotation only",
+    "one mixed-label author among nine",
+    "no article-family IDs in the verified Train export",
+    "source-level evidence bundle has no atomic evidence-unit IDs/types",
+    "high-cardinality evidence profiles"
+  ],
+  "code": "experiments/algorithm_selection/audit_context_u_corpus_fit.py",
+  "code_sha256": "c4548c9acd31da1492e3afabebc954833ecf20334286d5a319ecd939ff5ba5e8",
+  "aggregate_result": "results/algorithm_selection/EXP-CONTEXT-U-CORPUS-FIT-TRAIN-001.json",
+  "aggregate_result_sha256": "e45aa26a92e73dc686958b6424b7c9fa572e984892bc8afef74a35e91be8a9df",
+  "reproduction": "$env:PYTHONPATH=\"src\"; python experiments/algorithm_selection/audit_context_u_corpus_fit.py"
+}
