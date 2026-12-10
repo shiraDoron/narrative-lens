@@ -338,31 +338,181 @@ label cannot isolate topic from author. A topic-associated feature is **not
 automatically noise** and may contain essential narrative evidence. The
 weighting formula was not modified.
 
-**Practical future corpus target, not a change to the frozen splits:** seek
-20–30 independently attributed authors across at least four shared topics and
-two narrative labels. As an initial feasibility target, aim for at least five
-training authors and two distinct prospective held-out authors per
-topic–label cell, with at least three distinct source articles per author/cell:
-four topics × two labels × seven authors × three articles gives 168
-article-level observations before losses or duplicate checks. The same author
-may contribute to multiple cells; do not manufacture a second narrative for an
-author who does not actually express it. Existing totals of 429 excerpts and
-19 authors do not establish these cells, rights, or human label quality. Audit
-coverage using authorized Train and inventory metadata only; recruit additional
-appropriately licensed authors if necessary. Do not move any existing frozen
-source or use the existing Test set.
+### Prospective cross-classified corpus plan
 
-Before outcome analysis, define a policy-subject taxonomy with multi-topic and
-Unknown options and separate it from stance/ideology. Have at least two human
-reviewers label topic and narrative independently, without bylines, author IDs,
-provisional labels or classifier outputs; retain uncertainty and adjudicate
-disagreements separately. Text may still reveal identity or stance. Measure
-agreement without equating agreement with truth, review reuse rights, and group
-by author, article and near-duplicate family before assigning any **new,
-separately authorized** prospective evaluation. Predefine author-held-out,
-topic-held-out and jointly held-out contrasts and matched Original/Few-Shot
-comparisons; use only sufficiently populated cells. No non-Train pool is
-opened or reassigned by this plan.
+This is a prospective design. It does not change the frozen 96-source Train,
+43-source Development or existing Test split. The current Train diagnostic has
+nine author groups, only one author with both existing narrative labels, and
+a descriptive author-label Cramer's V of .949. The broader 429-excerpt
+inventory has 19 authors; its documented audit reports no human source-label
+verification. These data do not yet separate author, topic, style and narrative.
+The topic-label and topic-author associations previously reported are exploratory
+and came from AI topic annotations, not independent human ground truth.
+
+#### Topic taxonomy to freeze before annotation
+
+Proposed codebook: `topic-taxonomy-v1.0`, dated 2026-12-10. The taxonomy is
+set before collecting labels for this cohort. Freeze the file in the study
+protocol before reviewers start; a later revision gets a new version.
+
+Use one topic for the main subject and up to two secondary topics. Topic means
+the policy area, event or object discussed. It does not mean the writer's
+position, the narrative label, the source's identity or the side mentioned.
+Annotators select the subject of the central claim or requested action. They
+do not infer a topic from a byline, channel, platform or political label.
+
+| Code | Topic family | Include | Do not use this code for |
+| --- | --- | --- | --- |
+| T1 | Elections and political participation | Elections, campaigns, candidates, parties, voting and participation rules | General government action with no election focus |
+| T2 | Governance and public institutions | Government administration, institutional decisions, public-sector powers and governance processes | A substantive policy area that fits T3-T8 |
+| T3 | Armed conflict, security and foreign relations | War, military or intelligence activity, terrorism, defense, diplomacy and international relations | Domestic elections or general rights claims without a security focus |
+| T4 | Economy, work and public finance | Employment, labor, business, trade, prices, taxation, budgets and economic policy | A general social-policy dispute with no economic subject |
+| T5 | Law, rights and justice | Courts, legislation, civil liberties, human rights, criminal justice and legal process | A value or political stance that is not itself a legal subject |
+| T6 | Health, education and social services | Health care, public health, schools, universities, welfare and social-service delivery | A budget or labor question whose main subject is economic policy |
+| T7 | Environment, science and technology | Climate, environment, scientific research, digital systems and technology policy | A political argument that only mentions a technical tool in passing |
+| T8 | Society, culture and identity | Religion, cultural practice, demographic groups, social norms and identity | The writer's political position standing alone |
+| T9 | Other specific subject | A clear subject outside T1-T8; name it in the note | Missing or unreadable evidence |
+| T10 | Equally multi-topic | Two or more subjects are equally central and no primary subject is defensible | A text with one clear primary and secondary subjects |
+| T11 | Unknown or insufficient text | The text does not support a reliable subject decision | A merely unfamiliar but identifiable topic |
+
+Freeze this taxonomy and examples before the next annotation batch. Record any
+later change as a new codebook version. Do not split or merge categories after
+seeing narrative-class metrics. A topic-only classifier is a diagnostic, not a
+replacement for the text label.
+
+#### Separate annotation protocols
+
+**Topic pass.** Two human reviewers independently label only exact Original
+text. Each receives a random topic-specific ID, not a source ID. The packet
+omits author, publication, platform, date where it can identify the source,
+existing narrative labels, prior AI topic proposals, rewrites and predictions.
+The reviewer records primary topic, up to two secondary topics, confidence,
+one short verbatim evidence quote, and a brief reason. If T10 is selected,
+record the competing topics and why neither is primary. If T11 is selected,
+record the uncertainty. Do not browse the text to identify its author.
+
+**Narrative pass.** Use a separate packet with independently randomized IDs.
+It contains no topic labels or topic decisions, author metadata, source labels,
+model output or rewritten versions. Apply the frozen two-class codebook
+(`narrative-label-v1.0`, dated 2026-12-10; Left-wing and Right-wing for this
+study) to expressed framing in the text.
+Record status as clear, mixed/ambiguous, neutral/no clear framing, or
+insufficient text. For a clear or mixed decision, record the primary and, when
+mixed, secondary narrative, the speaker whose position is expressed, a short
+verbatim evidence quote, confidence and rationale. A quoted position alone is
+not attributed to the author unless the text adopts or endorses it. Topic,
+entities, source reputation and writing style alone are not evidence of a
+narrative. Do not force neutral or unclear texts into either class.
+
+Use different reviewer pools for topic and narrative when practical. If the
+same people must do both, separate the tasks, randomize IDs independently, and
+withhold completed sheets from the other pass. Two reviewers label every item;
+a third reviewer adjudicates disagreements without seeing classifier results.
+Retain both original judgments, uncertainty and the adjudicated record. The
+adjudication does not erase disagreement or turn an AI review into human
+validation. Do not treat unmarked secondary topics or narrative evidence as
+negative evidence.
+
+The paired blank workbooks are [topic review](templates/topic_annotation_blind.xlsx)
+and [narrative review](templates/narrative_annotation_blind.xlsx). Send reviewers
+only the workbook for their task. Add text and random IDs only in a local,
+access-controlled copy. Keep the ID mapping and filled workbooks out of Git.
+
+#### Coverage targets without forced labels
+
+Recruit or retain 20-30 authors with verified authorship and reuse rights. Use
+at least four shared topic families and the two existing narrative labels.
+Build coverage from naturally occurring text; never require an author to
+express both labels or relabel an author to fill a cell. The same author may
+contribute to several topics and labels only when the texts support them.
+
+| Topic by narrative cell | Minimum for an author-disjoint comparison | Preferred target |
+| --- | --- | --- |
+| Each of at least 8 topic-label cells | 5 future-cohort training authors and 2 prospective held-out authors, with at least 2 distinct articles per author in that cell | 3 distinct articles per author in the cell |
+| Across the whole cohort | At least 10 authors contribute in 2 or more topic families | At least 15 authors contribute in 2 or more topic families |
+| Within-author narrative change by topic | Attempt only if at least 8 authors have 2 or more topics with at least 2 articles in each observed author-topic group and naturally different narrative outcomes across topics | At least 12 such authors, spanning 3 or more topics each |
+
+The first row implies 112 article-level items at its lower bound and 168 at the
+preferred target if every cell reaches its author and article minimum. Authors
+may recur across cells, but the Train and prospective held-out author sets must
+remain globally disjoint. These are feasibility thresholds, not quotas for
+individual writers. If a cell is sparse, report it as unsupported and narrow
+the claim; do not fill it with fabricated, weak or source-derived labels.
+
+Collect several times more candidate items than the target to allow rights,
+authorship, duplicate and label-quality exclusions. Sample by neutral topic and
+source/time strata before narrative labels are known. Log collection rules,
+source/article families, date ranges and exclusions. Group exact duplicates,
+near-duplicates and multiple excerpts from one article before splitting. Keep
+all texts from an author in one author-held-out partition. A separate topic-held-
+out evaluation must also ensure both labels occur in the held topic and that
+its authorship overlap is reported.
+
+#### Use of the 429-text inventory and external authors
+
+Treat the 429 excerpts and the external-author pool as candidate reservoirs,
+not as prevalidated training data. First check source permission, author
+attribution, article linkage, date, text integrity and prior annotation
+exposure. Existing machine-proposed labels are sampling clues only. Human
+reviewers must re-label topic and narrative from the text without seeing those
+proposals. Exclude synthetic text from the human-authored corpus unless a
+separate synthetic control is explicitly registered.
+
+Do not move, relabel or reassign any source in the frozen Train, Development
+or Test split. Build a separate prospective corpus version from items whose
+split membership, rights and provenance are cleared. Do not read Test text,
+labels, predictions or derived features. Before intake, a data custodian may
+apply an already approved exact/near-duplicate and author-overlap exclusion
+filter against the sealed split registry, returning only candidate-level
+include/exclude flags and aggregate counts. If that privacy-preserving check
+is unavailable, do not use candidates whose overlap status cannot be established.
+The annotation team does not receive the Test registry or exclusion reasons.
+
+Use external authors to fill topic and author-coverage gaps, not to supply a
+preassigned narrative class. Recruit across the same predeclared topic and time
+strata as the 429 inventory. Verify authorship and reuse rights independently.
+Keep any future prospective evaluation authors out of training, codebook
+revision and threshold selection. This proposal does not create or open a new
+Test set and does not alter the existing one.
+
+#### Detecting authors whose narrative varies by topic
+
+This question is answerable only after independent topic and narrative
+annotation, and only for authors with repeated articles across topics. For
+eligible authors, report the topic-by-narrative counts and uncertainty for each
+author-topic group. A practical exploratory model is
+`logit P(Right-wing) = topic + author random intercept + author-by-topic random
+intercept`, with partial pooling. Compare it with a topic-only model using
+held-out authors and an author-cluster bootstrap. Report how many authors had
+sufficient repeated observations and how many showed a credible within-author
+change; do not turn a few sparse cells into a general rule.
+
+This retrospective profile can characterize known authors. It cannot identify
+an unseen author's future stance before seeing text. In the unseen-author
+evaluation, never use author identity or prior author-label history as an input.
+Use a topic feature only if a topic predictor trained on Train, or metadata
+available at deployment, supplies it; human topic labels are for stratification
+and diagnostic upper bounds, not a free inference-time feature. Report the
+human-topic and deployable-topic conditions separately.
+
+#### Corpus quality gates
+
+| Dimension | Report | Minimum interpretation rule |
+| --- | --- | --- |
+| Provenance and rights | Verified author, article/source linkage, license or permission, prior exposure and split-overlap checks | Every included item has clear rights and a known split status; unresolved items stay out |
+| Duplicate control | Exact hashes, near-duplicate clusters and article clusters | No cluster crosses an evaluation boundary |
+| Coverage | Distinct authors and articles in every topic-label cell, before and after exclusions | All claimed cells meet the minimum above; otherwise limit the scope |
+| Crossedness | Authors with multiple topics; authors with naturally different narratives across topics; author-label and topic-label contingency tables | Report sparse cells and Cramer's V with uncertainty; no single association statistic is treated as proof of separability |
+| Annotation reliability | Raw agreement and Krippendorff's alpha for primary topic and narrative status; class-wise agreement, confusion matrices and adjudication rates | Target alpha at least .80; .67-.79 permits exploratory use with caution; below .67 requires codebook revision and a new blinded reliability batch |
+| Uncertainty and exclusions | Unknown, neutral, mixed, low-confidence, adjudicated and excluded rates by topic and class | Keep these categories visible; do not convert them to a binary label to improve balance |
+| Model evaluability | Author-held-out, topic-held-out and joint author-topic-held-out fold support; both classes in each scored fold | Score only supported folds and report macro-F1, balanced accuracy, mean within-fold AUC, calibration and per-cell counts |
+
+The reliability cutoffs are project decision rules, not universal truths. High
+agreement does not establish label validity. A corpus is suitable for the
+separation question only if provenance, rights, duplicate control, cell support
+and author-disjoint evaluation all pass. If the within-author variation target
+fails, the corpus can still support broader author-held-out classification,
+but not the claim that a typical author changes narrative across topics.
 
 Reproduce the numeric analysis only with the private, frozen Train, topic and
 self-audit inputs:
