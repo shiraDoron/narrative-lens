@@ -1,0 +1,1862 @@
+{
+  "experiment_id": "EXP-CMI-SYNTH-001",
+  "sizes": [
+    96,
+    384,
+    1536,
+    6144
+  ],
+  "seeds": [
+    20261210,
+    20261239
+  ],
+  "repetitions": 30,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.5"
+  },
+  "unit": "bits",
+  "scenarios": {
+    "style": {
+      "target_evidence_bits": 1.0,
+      "target_annotation_bits": {
+        "correct": 1.0,
+        "missing": 1.0,
+        "incorrect": 1.0
+      },
+      "interventions": {
+        "original": {
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "conditional_author_bits": 1.0,
+          "unconditional_author_bits": 1.0,
+          "narrative_bayes_accuracy": 1.0
+        },
+        "protected": {
+          "weights": [
+            1.5,
+            0.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.0,
+          "narrative_bayes_accuracy": 1.0
+        },
+        "mislabelled": {
+          "weights": [
+            1.0,
+            0.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.0,
+          "narrative_bayes_accuracy": 1.0
+        },
+        "positive_attenuation": {
+          "weights": [
+            1.0,
+            0.5
+          ],
+          "conditional_author_bits": 1.0,
+          "unconditional_author_bits": 1.0,
+          "narrative_bayes_accuracy": 1.0
+        },
+        "unknown": {
+          "weights": [
+            1.5,
+            1.0
+          ],
+          "conditional_author_bits": 1.0,
+          "unconditional_author_bits": 1.0,
+          "narrative_bayes_accuracy": 1.0
+        }
+      },
+      "estimates": {
+        "96": {
+          "correct_full": {
+            "mean_bits": 0.9716107814344018,
+            "bias_bits": -0.028389218565598173,
+            "rmse_bits": 0.056911114870545,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9272771812607221,
+            "p95_bits": 1.0696875334946505,
+            "mean_baseline_logloss_bits": 1.0316353904594633,
+            "mean_augmented_logloss_bits": 0.06002460902506139
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": -1.0,
+            "rmse_bits": 1.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 1.0316353904594633,
+            "mean_augmented_logloss_bits": 1.0316353904594633
+          },
+          "missing_full": {
+            "mean_bits": 0.9088201014386491,
+            "bias_bits": -0.09117989856135089,
+            "rmse_bits": 0.10884113364857355,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.8439954694737055,
+            "p95_bits": 0.966015556887026,
+            "mean_baseline_logloss_bits": 1.0311965308918534,
+            "mean_augmented_logloss_bits": 0.12237642945320434
+          },
+          "missing_weak": {
+            "mean_bits": -0.027883679877590585,
+            "bias_bits": -1.0278836798775906,
+            "rmse_bits": 1.0286638998128386,
+            "negative_fraction": 0.8333333333333334,
+            "p05_bits": -0.10944250902761025,
+            "p95_bits": 0.013271733473154187,
+            "mean_baseline_logloss_bits": 1.0311965308918534,
+            "mean_augmented_logloss_bits": 1.059080210769444
+          },
+          "incorrect_full": {
+            "mean_bits": 0.8986985643721344,
+            "bias_bits": -0.10130143562786564,
+            "rmse_bits": 0.10991706904489665,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.8315039856402842,
+            "p95_bits": 0.9620261030256563,
+            "mean_baseline_logloss_bits": 1.0301911668358048,
+            "mean_augmented_logloss_bits": 0.13149260246367028
+          },
+          "incorrect_weak": {
+            "mean_bits": -0.05191466170308382,
+            "bias_bits": -1.051914661703084,
+            "rmse_bits": 1.0533333002748841,
+            "negative_fraction": 0.8666666666666667,
+            "p05_bits": -0.17424005829591843,
+            "p95_bits": 0.007051275241113658,
+            "mean_baseline_logloss_bits": 1.0301911668358048,
+            "mean_augmented_logloss_bits": 1.0821058285388885
+          }
+        },
+        "384": {
+          "correct_full": {
+            "mean_bits": 0.9891100271610634,
+            "bias_bits": -0.010889972838936557,
+            "rmse_bits": 0.015003433045827845,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9761654499655511,
+            "p95_bits": 1.004443203359026,
+            "mean_baseline_logloss_bits": 1.0041059843622366,
+            "mean_augmented_logloss_bits": 0.01499595720117357
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": -1.0,
+            "rmse_bits": 1.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 1.0041059843622366,
+            "mean_augmented_logloss_bits": 1.0041059843622366
+          },
+          "missing_full": {
+            "mean_bits": 0.9774690416819389,
+            "bias_bits": -0.022530958318061067,
+            "rmse_bits": 0.024960385883237023,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9606715822097744,
+            "p95_bits": 0.9932305712673875,
+            "mean_baseline_logloss_bits": 1.0076831040398642,
+            "mean_augmented_logloss_bits": 0.030214062357925276
+          },
+          "missing_weak": {
+            "mean_bits": -0.0034176003185755607,
+            "bias_bits": -1.0034176003185755,
+            "rmse_bits": 1.0034373222996802,
+            "negative_fraction": 0.7333333333333333,
+            "p05_bits": -0.016240372497214238,
+            "p95_bits": 0.0027334799733197707,
+            "mean_baseline_logloss_bits": 1.0076831040398642,
+            "mean_augmented_logloss_bits": 1.0111007043584397
+          },
+          "incorrect_full": {
+            "mean_bits": 0.9757714241393828,
+            "bias_bits": -0.02422857586061722,
+            "rmse_bits": 0.026624172262627685,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9615689729498138,
+            "p95_bits": 0.9959804313424822,
+            "mean_baseline_logloss_bits": 1.0061898915142315,
+            "mean_augmented_logloss_bits": 0.030418467374848514
+          },
+          "incorrect_weak": {
+            "mean_bits": -0.007710587600594106,
+            "bias_bits": -1.007710587600594,
+            "rmse_bits": 1.0077863378545404,
+            "negative_fraction": 0.6333333333333333,
+            "p05_bits": -0.03508320242466737,
+            "p95_bits": 0.004121565171132421,
+            "mean_baseline_logloss_bits": 1.0061898915142315,
+            "mean_augmented_logloss_bits": 1.0139004791148254
+          }
+        },
+        "1536": {
+          "correct_full": {
+            "mean_bits": 0.9985958616490831,
+            "bias_bits": -0.0014041383509169059,
+            "rmse_bits": 0.0039019396509528317,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9947901734756589,
+            "p95_bits": 1.0059013054548596,
+            "mean_baseline_logloss_bits": 1.0023563541320806,
+            "mean_augmented_logloss_bits": 0.003760492482997603
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": -1.0,
+            "rmse_bits": 1.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 1.0023563541320806,
+            "mean_augmented_logloss_bits": 1.0023563541320806
+          },
+          "missing_full": {
+            "mean_bits": 0.9957324583648368,
+            "bias_bits": -0.004267541635163186,
+            "rmse_bits": 0.005203376578826485,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9913295056958078,
+            "p95_bits": 1.000734374353521,
+            "mean_baseline_logloss_bits": 1.00326043032768,
+            "mean_augmented_logloss_bits": 0.007527971962843323
+          },
+          "missing_weak": {
+            "mean_bits": -0.0006943818192144957,
+            "bias_bits": -1.0006943818192144,
+            "rmse_bits": 1.0006960570400387,
+            "negative_fraction": 0.7,
+            "p05_bits": -0.004739012719523728,
+            "p95_bits": 0.001139733947308528,
+            "mean_baseline_logloss_bits": 1.00326043032768,
+            "mean_augmented_logloss_bits": 1.0039548121468949
+          },
+          "incorrect_full": {
+            "mean_bits": 0.9946524041973289,
+            "bias_bits": -0.005347595802671079,
+            "rmse_bits": 0.006067196234780844,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9914606949228124,
+            "p95_bits": 0.9995805641344128,
+            "mean_baseline_logloss_bits": 1.0021697208407665,
+            "mean_augmented_logloss_bits": 0.007517316643437791
+          },
+          "incorrect_weak": {
+            "mean_bits": -0.001346387449259767,
+            "bias_bits": -1.0013463874492599,
+            "rmse_bits": 1.001349892075301,
+            "negative_fraction": 0.6666666666666666,
+            "p05_bits": -0.006758934757243661,
+            "p95_bits": 0.0014049719481439456,
+            "mean_baseline_logloss_bits": 1.0021697208407665,
+            "mean_augmented_logloss_bits": 1.0035161082900266
+          }
+        },
+        "6144": {
+          "correct_full": {
+            "mean_bits": 0.9994747510335119,
+            "bias_bits": -0.0005252489664880899,
+            "rmse_bits": 0.0008997629762632875,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9988431061592983,
+            "p95_bits": 1.00070684019829,
+            "mean_baseline_logloss_bits": 1.0004139185299905,
+            "mean_augmented_logloss_bits": 0.0009391674964785321
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": -1.0,
+            "rmse_bits": 1.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 1.0004139185299905,
+            "mean_augmented_logloss_bits": 1.0004139185299905
+          },
+          "missing_full": {
+            "mean_bits": 0.998723178703088,
+            "bias_bits": -0.0012768212969119785,
+            "rmse_bits": 0.0015617592836990723,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9975759813722633,
+            "p95_bits": 0.9999568841611723,
+            "mean_baseline_logloss_bits": 1.0006017615970906,
+            "mean_augmented_logloss_bits": 0.0018785828940025677
+          },
+          "missing_weak": {
+            "mean_bits": -0.00013600531773677222,
+            "bias_bits": -1.0001360053177368,
+            "rmse_bits": 1.0001360863880977,
+            "negative_fraction": 0.6333333333333333,
+            "p05_bits": -0.0009374941595109653,
+            "p95_bits": 0.00026879605214273904,
+            "mean_baseline_logloss_bits": 1.0006017615970906,
+            "mean_augmented_logloss_bits": 1.0007377669148272
+          },
+          "incorrect_full": {
+            "mean_bits": 0.9985677111413209,
+            "bias_bits": -0.001432288858679076,
+            "rmse_bits": 0.00169344747867733,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9975865291273617,
+            "p95_bits": 0.9998239768752433,
+            "mean_baseline_logloss_bits": 1.0004472922364984,
+            "mean_augmented_logloss_bits": 0.0018795810951776671
+          },
+          "incorrect_weak": {
+            "mean_bits": -0.0003568774810441192,
+            "bias_bits": -1.000356877481044,
+            "rmse_bits": 1.000357160815001,
+            "negative_fraction": 0.7,
+            "p05_bits": -0.0020890236420917363,
+            "p95_bits": 0.0004843354024059441,
+            "mean_baseline_logloss_bits": 1.0004472922364984,
+            "mean_augmented_logloss_bits": 1.0008041697175425
+          }
+        }
+      }
+    },
+    "legitimate": {
+      "target_evidence_bits": 0.0,
+      "target_annotation_bits": {
+        "correct": 0.0,
+        "missing": 0.13903595255631884,
+        "incorrect": 0.18245336283713193
+      },
+      "interventions": {
+        "original": {
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.2780719051126377,
+          "narrative_bayes_accuracy": 1.0000000000000004
+        },
+        "protected": {
+          "weights": [
+            1.5,
+            1.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.2780719051126377,
+          "narrative_bayes_accuracy": 1.0000000000000004
+        },
+        "mislabelled": {
+          "weights": [
+            0.0,
+            1.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.0,
+          "narrative_bayes_accuracy": 0.5000000000000002
+        },
+        "positive_attenuation": {
+          "weights": [
+            0.5,
+            1.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.2780719051126377,
+          "narrative_bayes_accuracy": 1.0000000000000004
+        },
+        "unknown": {
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.2780719051126377,
+          "narrative_bayes_accuracy": 1.0000000000000004
+        }
+      },
+      "estimates": {
+        "96": {
+          "correct_full": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.7622698738666199,
+            "mean_augmented_logloss_bits": 0.7622698738666199
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.7622698738666199,
+            "mean_augmented_logloss_bits": 0.7622698738666199
+          },
+          "missing_full": {
+            "mean_bits": 0.12723396902053788,
+            "bias_bits": -0.011801983535780963,
+            "rmse_bits": 0.10350996848440318,
+            "negative_fraction": 0.03333333333333333,
+            "p05_bits": 0.0352914297109569,
+            "p95_bits": 0.2688977503350873,
+            "mean_baseline_logloss_bits": 0.9169174232451124,
+            "mean_augmented_logloss_bits": 0.7896834542245745
+          },
+          "missing_weak": {
+            "mean_bits": 0.12723396902053788,
+            "bias_bits": -0.011801983535780963,
+            "rmse_bits": 0.10350996848440318,
+            "negative_fraction": 0.03333333333333333,
+            "p05_bits": 0.0352914297109569,
+            "p95_bits": 0.2688977503350873,
+            "mean_baseline_logloss_bits": 0.9169174232451124,
+            "mean_augmented_logloss_bits": 0.7896834542245745
+          },
+          "incorrect_full": {
+            "mean_bits": 0.16515035667781885,
+            "bias_bits": -0.017303006159313072,
+            "rmse_bits": 0.09043847363587704,
+            "negative_fraction": 0.03333333333333333,
+            "p05_bits": 0.061061569427227125,
+            "p95_bits": 0.32575912678613256,
+            "mean_baseline_logloss_bits": 0.9629057721573134,
+            "mean_augmented_logloss_bits": 0.7977554154794946
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.16515035667781885,
+            "bias_bits": -0.017303006159313072,
+            "rmse_bits": 0.09043847363587704,
+            "negative_fraction": 0.03333333333333333,
+            "p05_bits": 0.061061569427227125,
+            "p95_bits": 0.32575912678613256,
+            "mean_baseline_logloss_bits": 0.9629057721573134,
+            "mean_augmented_logloss_bits": 0.7977554154794946
+          }
+        },
+        "384": {
+          "correct_full": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.735427691461162,
+            "mean_augmented_logloss_bits": 0.735427691461162
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.735427691461162,
+            "mean_augmented_logloss_bits": 0.735427691461162
+          },
+          "missing_full": {
+            "mean_bits": 0.12830962078337782,
+            "bias_bits": -0.010726331772941022,
+            "rmse_bits": 0.02665665286869938,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.08278296723412212,
+            "p95_bits": 0.16462025721220166,
+            "mean_baseline_logloss_bits": 0.8676991806570343,
+            "mean_augmented_logloss_bits": 0.7393895598736562
+          },
+          "missing_weak": {
+            "mean_bits": 0.12830962078337782,
+            "bias_bits": -0.010726331772941022,
+            "rmse_bits": 0.02665665286869938,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.08278296723412212,
+            "p95_bits": 0.16462025721220166,
+            "mean_baseline_logloss_bits": 0.8676991806570343,
+            "mean_augmented_logloss_bits": 0.7393895598736562
+          },
+          "incorrect_full": {
+            "mean_bits": 0.16616648738232148,
+            "bias_bits": -0.016286875454810446,
+            "rmse_bits": 0.03609282126594684,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.12052550965120977,
+            "p95_bits": 0.2150614934122124,
+            "mean_baseline_logloss_bits": 0.9112127651744174,
+            "mean_augmented_logloss_bits": 0.7450462777920961
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.16616648738232148,
+            "bias_bits": -0.016286875454810446,
+            "rmse_bits": 0.03609282126594684,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.12052550965120977,
+            "p95_bits": 0.2150614934122124,
+            "mean_baseline_logloss_bits": 0.9112127651744174,
+            "mean_augmented_logloss_bits": 0.7450462777920961
+          }
+        },
+        "1536": {
+          "correct_full": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.7309937370895717,
+            "mean_augmented_logloss_bits": 0.7309937370895717
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.7309937370895717,
+            "mean_augmented_logloss_bits": 0.7309937370895717
+          },
+          "missing_full": {
+            "mean_bits": 0.13343640672252186,
+            "bias_bits": -0.005599545833796987,
+            "rmse_bits": 0.01729448488270876,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.10623293449475227,
+            "p95_bits": 0.16001807238871918,
+            "mean_baseline_logloss_bits": 0.865983001001992,
+            "mean_augmented_logloss_bits": 0.7325465942794703
+          },
+          "missing_weak": {
+            "mean_bits": 0.13343640672252186,
+            "bias_bits": -0.005599545833796987,
+            "rmse_bits": 0.01729448488270876,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.10623293449475227,
+            "p95_bits": 0.16001807238871918,
+            "mean_baseline_logloss_bits": 0.865983001001992,
+            "mean_augmented_logloss_bits": 0.7325465942794703
+          },
+          "incorrect_full": {
+            "mean_bits": 0.1741051778239589,
+            "bias_bits": -0.008348185013173026,
+            "rmse_bits": 0.016982718252125484,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.1429805525332129,
+            "p95_bits": 0.1928200810914535,
+            "mean_baseline_logloss_bits": 0.906537685116063,
+            "mean_augmented_logloss_bits": 0.732432507292104
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.1741051778239589,
+            "bias_bits": -0.008348185013173026,
+            "rmse_bits": 0.016982718252125484,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.1429805525332129,
+            "p95_bits": 0.1928200810914535,
+            "mean_baseline_logloss_bits": 0.906537685116063,
+            "mean_augmented_logloss_bits": 0.732432507292104
+          }
+        },
+        "6144": {
+          "correct_full": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.7228994173858081,
+            "mean_augmented_logloss_bits": 0.7228994173858081
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.7228994173858081,
+            "mean_augmented_logloss_bits": 0.7228994173858081
+          },
+          "missing_full": {
+            "mean_bits": 0.13698949057365342,
+            "bias_bits": -0.0020464619826654207,
+            "rmse_bits": 0.008238455296887487,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.12553553328055514,
+            "p95_bits": 0.149207534345531,
+            "mean_baseline_logloss_bits": 0.8602790101825325,
+            "mean_augmented_logloss_bits": 0.7232895196088791
+          },
+          "missing_weak": {
+            "mean_bits": 0.13698949057365342,
+            "bias_bits": -0.0020464619826654207,
+            "rmse_bits": 0.008238455296887487,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.12553553328055514,
+            "p95_bits": 0.149207534345531,
+            "mean_baseline_logloss_bits": 0.8602790101825325,
+            "mean_augmented_logloss_bits": 0.7232895196088791
+          },
+          "incorrect_full": {
+            "mean_bits": 0.18235258843604304,
+            "bias_bits": -0.00010077440108888225,
+            "rmse_bits": 0.005445936897638607,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.17460158363783196,
+            "p95_bits": 0.1890120638238221,
+            "mean_baseline_logloss_bits": 0.9055727374344967,
+            "mean_augmented_logloss_bits": 0.7232201489984535
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.18235258843604304,
+            "bias_bits": -0.00010077440108888225,
+            "rmse_bits": 0.005445936897638607,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.17460158363783196,
+            "p95_bits": 0.1890120638238221,
+            "mean_baseline_logloss_bits": 0.9055727374344967,
+            "mean_augmented_logloss_bits": 0.7232201489984535
+          }
+        }
+      }
+    },
+    "mixed": {
+      "target_evidence_bits": 1.0,
+      "target_annotation_bits": {
+        "correct": 1.0,
+        "missing": 0.75,
+        "incorrect": 0.639035952556319
+      },
+      "interventions": {
+        "original": {
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "conditional_author_bits": 1.0,
+          "unconditional_author_bits": 0.5,
+          "narrative_bayes_accuracy": 0.75
+        },
+        "protected": {
+          "weights": [
+            1.5,
+            1.0
+          ],
+          "conditional_author_bits": 1.0,
+          "unconditional_author_bits": 0.5,
+          "narrative_bayes_accuracy": 0.75
+        },
+        "mislabelled": {
+          "weights": [
+            0.0,
+            1.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.0,
+          "narrative_bayes_accuracy": 0.5
+        },
+        "positive_attenuation": {
+          "weights": [
+            0.5,
+            1.0
+          ],
+          "conditional_author_bits": 1.0,
+          "unconditional_author_bits": 0.5,
+          "narrative_bayes_accuracy": 0.75
+        },
+        "unknown": {
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "conditional_author_bits": 1.0,
+          "unconditional_author_bits": 0.5,
+          "narrative_bayes_accuracy": 0.75
+        }
+      },
+      "estimates": {
+        "96": {
+          "correct_full": {
+            "mean_bits": 0.9716107814344018,
+            "bias_bits": -0.028389218565598173,
+            "rmse_bits": 0.056911114870545,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9272771812607221,
+            "p95_bits": 1.0696875334946505,
+            "mean_baseline_logloss_bits": 1.0316353904594633,
+            "mean_augmented_logloss_bits": 0.06002460902506139
+          },
+          "correct_weak": {
+            "mean_bits": 0.9716107814344018,
+            "bias_bits": -0.028389218565598173,
+            "rmse_bits": 0.056911114870545,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9272771812607221,
+            "p95_bits": 1.0696875334946505,
+            "mean_baseline_logloss_bits": 1.0316353904594633,
+            "mean_augmented_logloss_bits": 0.06002460902506139
+          },
+          "missing_full": {
+            "mean_bits": 0.673466998398775,
+            "bias_bits": -0.076533001601225,
+            "rmse_bits": 0.09392630254820952,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5984647963130751,
+            "p95_bits": 0.7668515727535686,
+            "mean_baseline_logloss_bits": 1.0311965308918534,
+            "mean_augmented_logloss_bits": 0.3577295324930787
+          },
+          "missing_weak": {
+            "mean_bits": 0.673466998398775,
+            "bias_bits": -0.076533001601225,
+            "rmse_bits": 0.09392630254820952,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5984647963130751,
+            "p95_bits": 0.7668515727535686,
+            "mean_baseline_logloss_bits": 1.0311965308918534,
+            "mean_augmented_logloss_bits": 0.3577295324930787
+          },
+          "incorrect_full": {
+            "mean_bits": 0.5713945427670573,
+            "bias_bits": -0.0676414097892617,
+            "rmse_bits": 0.09893764063632338,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.4345895862672145,
+            "p95_bits": 0.6682467786771815,
+            "mean_baseline_logloss_bits": 1.0301911668358048,
+            "mean_augmented_logloss_bits": 0.45879662406874755
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.5713945427670573,
+            "bias_bits": -0.0676414097892617,
+            "rmse_bits": 0.09893764063632338,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.4345895862672145,
+            "p95_bits": 0.6682467786771815,
+            "mean_baseline_logloss_bits": 1.0301911668358048,
+            "mean_augmented_logloss_bits": 0.45879662406874755
+          }
+        },
+        "384": {
+          "correct_full": {
+            "mean_bits": 0.9891100271610634,
+            "bias_bits": -0.010889972838936557,
+            "rmse_bits": 0.015003433045827845,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9761654499655511,
+            "p95_bits": 1.004443203359026,
+            "mean_baseline_logloss_bits": 1.0041059843622366,
+            "mean_augmented_logloss_bits": 0.01499595720117357
+          },
+          "correct_weak": {
+            "mean_bits": 0.9891100271610634,
+            "bias_bits": -0.010889972838936557,
+            "rmse_bits": 0.015003433045827845,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9761654499655511,
+            "p95_bits": 1.004443203359026,
+            "mean_baseline_logloss_bits": 1.0041059843622366,
+            "mean_augmented_logloss_bits": 0.01499595720117357
+          },
+          "missing_full": {
+            "mean_bits": 0.734526323675993,
+            "bias_bits": -0.01547367632400698,
+            "rmse_bits": 0.02943161468515967,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.6882289618224781,
+            "p95_bits": 0.7712413707662352,
+            "mean_baseline_logloss_bits": 1.0076831040398642,
+            "mean_augmented_logloss_bits": 0.27315678036387114
+          },
+          "missing_weak": {
+            "mean_bits": 0.734526323675993,
+            "bias_bits": -0.01547367632400698,
+            "rmse_bits": 0.02943161468515967,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.6882289618224781,
+            "p95_bits": 0.7712413707662352,
+            "mean_baseline_logloss_bits": 1.0076831040398642,
+            "mean_augmented_logloss_bits": 0.27315678036387114
+          },
+          "incorrect_full": {
+            "mean_bits": 0.6275557724865577,
+            "bias_bits": -0.011480180069761259,
+            "rmse_bits": 0.03826866790143233,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5777621996865097,
+            "p95_bits": 0.6868630817575607,
+            "mean_baseline_logloss_bits": 1.0061898915142315,
+            "mean_augmented_logloss_bits": 0.3786341190276738
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.6275557724865577,
+            "bias_bits": -0.011480180069761259,
+            "rmse_bits": 0.03826866790143233,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5777621996865097,
+            "p95_bits": 0.6868630817575607,
+            "mean_baseline_logloss_bits": 1.0061898915142315,
+            "mean_augmented_logloss_bits": 0.3786341190276738
+          }
+        },
+        "1536": {
+          "correct_full": {
+            "mean_bits": 0.9985958616490831,
+            "bias_bits": -0.0014041383509169059,
+            "rmse_bits": 0.0039019396509528317,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9947901734756589,
+            "p95_bits": 1.0059013054548596,
+            "mean_baseline_logloss_bits": 1.0023563541320806,
+            "mean_augmented_logloss_bits": 0.003760492482997603
+          },
+          "correct_weak": {
+            "mean_bits": 0.9985958616490831,
+            "bias_bits": -0.0014041383509169059,
+            "rmse_bits": 0.0039019396509528317,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9947901734756589,
+            "p95_bits": 1.0059013054548596,
+            "mean_baseline_logloss_bits": 1.0023563541320806,
+            "mean_augmented_logloss_bits": 0.003760492482997603
+          },
+          "missing_full": {
+            "mean_bits": 0.7439602923473856,
+            "bias_bits": -0.006039707652614412,
+            "rmse_bits": 0.01371730844090934,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.7255698576226925,
+            "p95_bits": 0.7587447511703179,
+            "mean_baseline_logloss_bits": 1.00326043032768,
+            "mean_augmented_logloss_bits": 0.2593001379802946
+          },
+          "missing_weak": {
+            "mean_bits": 0.7439602923473856,
+            "bias_bits": -0.006039707652614412,
+            "rmse_bits": 0.01371730844090934,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.7255698576226925,
+            "p95_bits": 0.7587447511703179,
+            "mean_baseline_logloss_bits": 1.00326043032768,
+            "mean_augmented_logloss_bits": 0.2593001379802946
+          },
+          "incorrect_full": {
+            "mean_bits": 0.6330530619431972,
+            "bias_bits": -0.0059828906131217385,
+            "rmse_bits": 0.019861178837941845,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5988131001229626,
+            "p95_bits": 0.6630065928497723,
+            "mean_baseline_logloss_bits": 1.0021697208407665,
+            "mean_augmented_logloss_bits": 0.36911665889756945
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.6330530619431972,
+            "bias_bits": -0.0059828906131217385,
+            "rmse_bits": 0.019861178837941845,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5988131001229626,
+            "p95_bits": 0.6630065928497723,
+            "mean_baseline_logloss_bits": 1.0021697208407665,
+            "mean_augmented_logloss_bits": 0.36911665889756945
+          }
+        },
+        "6144": {
+          "correct_full": {
+            "mean_bits": 0.9994747510335119,
+            "bias_bits": -0.0005252489664880899,
+            "rmse_bits": 0.0008997629762632875,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9988431061592983,
+            "p95_bits": 1.00070684019829,
+            "mean_baseline_logloss_bits": 1.0004139185299905,
+            "mean_augmented_logloss_bits": 0.0009391674964785321
+          },
+          "correct_weak": {
+            "mean_bits": 0.9994747510335119,
+            "bias_bits": -0.0005252489664880899,
+            "rmse_bits": 0.0008997629762632875,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.9988431061592983,
+            "p95_bits": 1.00070684019829,
+            "mean_baseline_logloss_bits": 1.0004139185299905,
+            "mean_augmented_logloss_bits": 0.0009391674964785321
+          },
+          "missing_full": {
+            "mean_bits": 0.7493255100910992,
+            "bias_bits": -0.0006744899089008438,
+            "rmse_bits": 0.00483044573051618,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.741916912133967,
+            "p95_bits": 0.7560908045649235,
+            "mean_baseline_logloss_bits": 1.0006017615970906,
+            "mean_augmented_logloss_bits": 0.2512762515059916
+          },
+          "missing_weak": {
+            "mean_bits": 0.7493255100910992,
+            "bias_bits": -0.0006744899089008438,
+            "rmse_bits": 0.00483044573051618,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.741916912133967,
+            "p95_bits": 0.7560908045649235,
+            "mean_baseline_logloss_bits": 1.0006017615970906,
+            "mean_augmented_logloss_bits": 0.2512762515059916
+          },
+          "incorrect_full": {
+            "mean_bits": 0.6403595395499563,
+            "bias_bits": 0.0013235869936373268,
+            "rmse_bits": 0.00821153043855423,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.6283171068990405,
+            "p95_bits": 0.6514014132515694,
+            "mean_baseline_logloss_bits": 1.0004472922364984,
+            "mean_augmented_logloss_bits": 0.36008775268654214
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.6403595395499563,
+            "bias_bits": 0.0013235869936373268,
+            "rmse_bits": 0.00821153043855423,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.6283171068990405,
+            "p95_bits": 0.6514014132515694,
+            "mean_baseline_logloss_bits": 1.0004472922364984,
+            "mean_augmented_logloss_bits": 0.36008775268654214
+          }
+        }
+      }
+    },
+    "topic": {
+      "target_evidence_bits": 0.0,
+      "target_annotation_bits": {
+        "correct": 0.0,
+        "missing": 0.0912266814185657,
+        "incorrect": 0.12075672296640019
+      },
+      "interventions": {
+        "original": {
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.4605252679497694,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        },
+        "protected": {
+          "weights": [
+            1.5,
+            1.5
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.4605252679497694,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        },
+        "mislabelled": {
+          "weights": [
+            1.0,
+            0.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.27807190511263785,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        },
+        "positive_attenuation": {
+          "weights": [
+            1.0,
+            0.5
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.4605252679497694,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        },
+        "unknown": {
+          "weights": [
+            1.5,
+            1.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.4605252679497694,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        }
+      },
+      "estimates": {
+        "96": {
+          "correct_full": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.6089410408689804,
+            "mean_augmented_logloss_bits": 0.6089410408689804
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.6089410408689804,
+            "mean_augmented_logloss_bits": 0.6089410408689804
+          },
+          "missing_full": {
+            "mean_bits": 0.07260672509434378,
+            "bias_bits": -0.01861995632422192,
+            "rmse_bits": 0.09620638573317827,
+            "negative_fraction": 0.16666666666666666,
+            "p05_bits": -0.038168451861929034,
+            "p95_bits": 0.2135948511108661,
+            "mean_baseline_logloss_bits": 0.704985195973425,
+            "mean_augmented_logloss_bits": 0.6323784708790812
+          },
+          "missing_weak": {
+            "mean_bits": 0.07260672509434378,
+            "bias_bits": -0.01861995632422192,
+            "rmse_bits": 0.09620638573317827,
+            "negative_fraction": 0.16666666666666666,
+            "p05_bits": -0.038168451861929034,
+            "p95_bits": 0.2135948511108661,
+            "mean_baseline_logloss_bits": 0.704985195973425,
+            "mean_augmented_logloss_bits": 0.6323784708790812
+          },
+          "incorrect_full": {
+            "mean_bits": 0.0839829412207642,
+            "bias_bits": -0.03677378174563599,
+            "rmse_bits": 0.0857609993120428,
+            "negative_fraction": 0.03333333333333333,
+            "p05_bits": 0.007089310043220361,
+            "p95_bits": 0.21799677728604355,
+            "mean_baseline_logloss_bits": 0.7275197838949211,
+            "mean_augmented_logloss_bits": 0.643536842674157
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.0839829412207642,
+            "bias_bits": -0.03677378174563599,
+            "rmse_bits": 0.0857609993120428,
+            "negative_fraction": 0.03333333333333333,
+            "p05_bits": 0.007089310043220361,
+            "p95_bits": 0.21799677728604355,
+            "mean_baseline_logloss_bits": 0.7275197838949211,
+            "mean_augmented_logloss_bits": 0.643536842674157
+          }
+        },
+        "384": {
+          "correct_full": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.5520165314177057,
+            "mean_augmented_logloss_bits": 0.5520165314177057
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.5520165314177057,
+            "mean_augmented_logloss_bits": 0.5520165314177057
+          },
+          "missing_full": {
+            "mean_bits": 0.08024426901006847,
+            "bias_bits": -0.010982412408497233,
+            "rmse_bits": 0.028258718186134957,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.04007283064416632,
+            "p95_bits": 0.11866404729331567,
+            "mean_baseline_logloss_bits": 0.6420763640081133,
+            "mean_augmented_logloss_bits": 0.5618320949980447
+          },
+          "missing_weak": {
+            "mean_bits": 0.08024426901006847,
+            "bias_bits": -0.010982412408497233,
+            "rmse_bits": 0.028258718186134957,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.04007283064416632,
+            "p95_bits": 0.11866404729331567,
+            "mean_baseline_logloss_bits": 0.6420763640081133,
+            "mean_augmented_logloss_bits": 0.5618320949980447
+          },
+          "incorrect_full": {
+            "mean_bits": 0.09548286363449782,
+            "bias_bits": -0.025273859331902376,
+            "rmse_bits": 0.041117441687682534,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.04269331900124618,
+            "p95_bits": 0.1451819053620171,
+            "mean_baseline_logloss_bits": 0.6566686052371902,
+            "mean_augmented_logloss_bits": 0.5611857416026924
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.09548286363449782,
+            "bias_bits": -0.025273859331902376,
+            "rmse_bits": 0.041117441687682534,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.04269331900124618,
+            "p95_bits": 0.1451819053620171,
+            "mean_baseline_logloss_bits": 0.6566686052371902,
+            "mean_augmented_logloss_bits": 0.5611857416026924
+          }
+        },
+        "1536": {
+          "correct_full": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.5490492988935465,
+            "mean_augmented_logloss_bits": 0.5490492988935465
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.5490492988935465,
+            "mean_augmented_logloss_bits": 0.5490492988935465
+          },
+          "missing_full": {
+            "mean_bits": 0.08665397608101559,
+            "bias_bits": -0.004572705337550109,
+            "rmse_bits": 0.012670458961809078,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0680920914010773,
+            "p95_bits": 0.1062235451581113,
+            "mean_baseline_logloss_bits": 0.6392286618447616,
+            "mean_augmented_logloss_bits": 0.552574685763746
+          },
+          "missing_weak": {
+            "mean_bits": 0.08665397608101559,
+            "bias_bits": -0.004572705337550109,
+            "rmse_bits": 0.012670458961809078,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0680920914010773,
+            "p95_bits": 0.1062235451581113,
+            "mean_baseline_logloss_bits": 0.6392286618447616,
+            "mean_augmented_logloss_bits": 0.552574685763746
+          },
+          "incorrect_full": {
+            "mean_bits": 0.11134602951333109,
+            "bias_bits": -0.009410693453069108,
+            "rmse_bits": 0.017190457233252528,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.08900395684677127,
+            "p95_bits": 0.13138744009905698,
+            "mean_baseline_logloss_bits": 0.663469077912217,
+            "mean_augmented_logloss_bits": 0.5521230483988859
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.11134602951333109,
+            "bias_bits": -0.009410693453069108,
+            "rmse_bits": 0.017190457233252528,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.08900395684677127,
+            "p95_bits": 0.13138744009905698,
+            "mean_baseline_logloss_bits": 0.663469077912217,
+            "mean_augmented_logloss_bits": 0.5521230483988859
+          }
+        },
+        "6144": {
+          "correct_full": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.5405627405177277,
+            "mean_augmented_logloss_bits": 0.5405627405177277
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": 0.0,
+            "rmse_bits": 0.0,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.5405627405177277,
+            "mean_augmented_logloss_bits": 0.5405627405177277
+          },
+          "missing_full": {
+            "mean_bits": 0.08954948571789462,
+            "bias_bits": -0.001677195700671083,
+            "rmse_bits": 0.005847689585737806,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.08061895994640739,
+            "p95_bits": 0.09734526324011694,
+            "mean_baseline_logloss_bits": 0.6309185335419508,
+            "mean_augmented_logloss_bits": 0.5413690478240561
+          },
+          "missing_weak": {
+            "mean_bits": 0.08954948571789462,
+            "bias_bits": -0.001677195700671083,
+            "rmse_bits": 0.005847689585737806,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.08061895994640739,
+            "p95_bits": 0.09734526324011694,
+            "mean_baseline_logloss_bits": 0.6309185335419508,
+            "mean_augmented_logloss_bits": 0.5413690478240561
+          },
+          "incorrect_full": {
+            "mean_bits": 0.11949461288056398,
+            "bias_bits": -0.00126211008583621,
+            "rmse_bits": 0.0073370357988022964,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.10849350498813917,
+            "p95_bits": 0.13141214146098953,
+            "mean_baseline_logloss_bits": 0.6606080468999136,
+            "mean_augmented_logloss_bits": 0.5411134340193496
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.11949461288056398,
+            "bias_bits": -0.00126211008583621,
+            "rmse_bits": 0.0073370357988022964,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.10849350498813917,
+            "p95_bits": 0.13141214146098953,
+            "mean_baseline_logloss_bits": 0.6606080468999136,
+            "mean_augmented_logloss_bits": 0.5411134340193496
+          }
+        }
+      }
+    },
+    "carrier": {
+      "target_evidence_bits": 0.2780719051126379,
+      "target_annotation_bits": {
+        "correct": 0.2780719051126379,
+        "missing": 0.2780719051126378,
+        "incorrect": 0.2780719051126375
+      },
+      "interventions": {
+        "original": {
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "conditional_author_bits": 0.2780719051126379,
+          "unconditional_author_bits": 0.2780719051126379,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        },
+        "protected": {
+          "weights": [
+            1.5,
+            1.0
+          ],
+          "conditional_author_bits": 0.2780719051126379,
+          "unconditional_author_bits": 0.2780719051126379,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        },
+        "mislabelled": {
+          "weights": [
+            1.0,
+            0.0
+          ],
+          "conditional_author_bits": 0.2780719051126379,
+          "unconditional_author_bits": 0.0,
+          "narrative_bayes_accuracy": 0.5000000000000001
+        },
+        "positive_attenuation": {
+          "weights": [
+            1.0,
+            0.5
+          ],
+          "conditional_author_bits": 0.2780719051126379,
+          "unconditional_author_bits": 0.2780719051126379,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        },
+        "unknown": {
+          "weights": [
+            1.5,
+            1.0
+          ],
+          "conditional_author_bits": 0.2780719051126379,
+          "unconditional_author_bits": 0.2780719051126379,
+          "narrative_bayes_accuracy": 1.0000000000000002
+        }
+      },
+      "estimates": {
+        "96": {
+          "correct_full": {
+            "mean_bits": 0.23771805048668232,
+            "bias_bits": -0.04035385462595559,
+            "rmse_bits": 0.09494089767757175,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.1099771258365332,
+            "p95_bits": 0.3891962705726132,
+            "mean_baseline_logloss_bits": 1.020408262305101,
+            "mean_augmented_logloss_bits": 0.7826902118184184
+          },
+          "correct_weak": {
+            "mean_bits": 0.23771805048668232,
+            "bias_bits": -0.04035385462595559,
+            "rmse_bits": 0.09494089767757175,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.1099771258365332,
+            "p95_bits": 0.3891962705726132,
+            "mean_baseline_logloss_bits": 1.020408262305101,
+            "mean_augmented_logloss_bits": 0.7826902118184184
+          },
+          "missing_full": {
+            "mean_bits": 0.238437027463242,
+            "bias_bits": -0.0396348776493958,
+            "rmse_bits": 0.11305308414844202,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.11283602802602219,
+            "p95_bits": 0.40494768718067664,
+            "mean_baseline_logloss_bits": 1.043883717925573,
+            "mean_augmented_logloss_bits": 0.8054466904623311
+          },
+          "missing_weak": {
+            "mean_bits": 0.10420099078103212,
+            "bias_bits": -0.17387091433160567,
+            "rmse_bits": 0.18860563207367684,
+            "negative_fraction": 0.13333333333333333,
+            "p05_bits": -0.009359313713380502,
+            "p95_bits": 0.204229896495084,
+            "mean_baseline_logloss_bits": 1.043883717925573,
+            "mean_augmented_logloss_bits": 0.9396827271445408
+          },
+          "incorrect_full": {
+            "mean_bits": 0.18692467827068154,
+            "bias_bits": -0.09114722684195598,
+            "rmse_bits": 0.13881113793093244,
+            "negative_fraction": 0.03333333333333333,
+            "p05_bits": 0.04270306434900039,
+            "p95_bits": 0.38647015944148105,
+            "mean_baseline_logloss_bits": 1.0221232545928245,
+            "mean_augmented_logloss_bits": 0.8351985763221428
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.03109698768883923,
+            "bias_bits": -0.2469749174237983,
+            "rmse_bits": 0.26103094277670547,
+            "negative_fraction": 0.23333333333333334,
+            "p05_bits": -0.15710479682096953,
+            "p95_bits": 0.14729437945781404,
+            "mean_baseline_logloss_bits": 1.0221232545928245,
+            "mean_augmented_logloss_bits": 0.9910262669039851
+          }
+        },
+        "384": {
+          "correct_full": {
+            "mean_bits": 0.2622466608563106,
+            "bias_bits": -0.01582524425632731,
+            "rmse_bits": 0.03620376625329881,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.1980451130237349,
+            "p95_bits": 0.2995811165354143,
+            "mean_baseline_logloss_bits": 1.002984862687416,
+            "mean_augmented_logloss_bits": 0.7407382018311055
+          },
+          "correct_weak": {
+            "mean_bits": 0.2622466608563106,
+            "bias_bits": -0.01582524425632731,
+            "rmse_bits": 0.03620376625329881,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.1980451130237349,
+            "p95_bits": 0.2995811165354143,
+            "mean_baseline_logloss_bits": 1.002984862687416,
+            "mean_augmented_logloss_bits": 0.7407382018311055
+          },
+          "missing_full": {
+            "mean_bits": 0.25199716822469337,
+            "bias_bits": -0.026074736887944427,
+            "rmse_bits": 0.043693518947775574,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.19360410289448082,
+            "p95_bits": 0.29871984154448694,
+            "mean_baseline_logloss_bits": 1.0066701917584753,
+            "mean_augmented_logloss_bits": 0.7546730235337819
+          },
+          "missing_weak": {
+            "mean_bits": 0.12477836428698577,
+            "bias_bits": -0.15329354082565202,
+            "rmse_bits": 0.15726347008461036,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.05835961196522213,
+            "p95_bits": 0.1792023005578105,
+            "mean_baseline_logloss_bits": 1.0066701917584753,
+            "mean_augmented_logloss_bits": 0.8818918274714896
+          },
+          "incorrect_full": {
+            "mean_bits": 0.2443657534116816,
+            "bias_bits": -0.03370615170095592,
+            "rmse_bits": 0.04984441805489884,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.1793389371525085,
+            "p95_bits": 0.2877229742509912,
+            "mean_baseline_logloss_bits": 1.0035291440923813,
+            "mean_augmented_logloss_bits": 0.7591633906806996
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.0872929295929982,
+            "bias_bits": -0.19077897551963932,
+            "rmse_bits": 0.1922522117293402,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.045139706933854065,
+            "p95_bits": 0.12149878913387317,
+            "mean_baseline_logloss_bits": 1.0035291440923813,
+            "mean_augmented_logloss_bits": 0.9162362144993831
+          }
+        },
+        "1536": {
+          "correct_full": {
+            "mean_bits": 0.26895004520593097,
+            "bias_bits": -0.009121859906706942,
+            "rmse_bits": 0.022501374754819926,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.2332528750883243,
+            "p95_bits": 0.2985644079074397,
+            "mean_baseline_logloss_bits": 1.001686144007322,
+            "mean_augmented_logloss_bits": 0.732736098801391
+          },
+          "correct_weak": {
+            "mean_bits": 0.26895004520593097,
+            "bias_bits": -0.009121859906706942,
+            "rmse_bits": 0.022501374754819926,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.2332528750883243,
+            "p95_bits": 0.2985644079074397,
+            "mean_baseline_logloss_bits": 1.001686144007322,
+            "mean_augmented_logloss_bits": 0.732736098801391
+          },
+          "missing_full": {
+            "mean_bits": 0.26565948944897627,
+            "bias_bits": -0.012412415663661525,
+            "rmse_bits": 0.025375750086848423,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.22793385166704963,
+            "p95_bits": 0.2955964512757759,
+            "mean_baseline_logloss_bits": 1.0027960878842597,
+            "mean_augmented_logloss_bits": 0.7371365984352837
+          },
+          "missing_weak": {
+            "mean_bits": 0.1337797923199468,
+            "bias_bits": -0.144292112792691,
+            "rmse_bits": 0.14491184113646816,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.11325292180364577,
+            "p95_bits": 0.15340807216576263,
+            "mean_baseline_logloss_bits": 1.0027960878842597,
+            "mean_augmented_logloss_bits": 0.8690162955643129
+          },
+          "incorrect_full": {
+            "mean_bits": 0.2668012460873885,
+            "bias_bits": -0.011270659025249041,
+            "rmse_bits": 0.02492784334051853,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.23152023022882198,
+            "p95_bits": 0.3022458144138134,
+            "mean_baseline_logloss_bits": 1.0021368365859928,
+            "mean_augmented_logloss_bits": 0.7353355904986044
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.09438469398349643,
+            "bias_bits": -0.1836872111291411,
+            "rmse_bits": 0.184258140521652,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0748853841596431,
+            "p95_bits": 0.1227336181816215,
+            "mean_baseline_logloss_bits": 1.0021368365859928,
+            "mean_augmented_logloss_bits": 0.9077521426024966
+          }
+        },
+        "6144": {
+          "correct_full": {
+            "mean_bits": 0.2770615811465935,
+            "bias_bits": -0.0010103239660443908,
+            "rmse_bits": 0.00958733171169349,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.261954681927118,
+            "p95_bits": 0.29318461651717315,
+            "mean_baseline_logloss_bits": 1.0005105553826579,
+            "mean_augmented_logloss_bits": 0.7234489742360647
+          },
+          "correct_weak": {
+            "mean_bits": 0.2770615811465935,
+            "bias_bits": -0.0010103239660443908,
+            "rmse_bits": 0.00958733171169349,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.261954681927118,
+            "p95_bits": 0.29318461651717315,
+            "mean_baseline_logloss_bits": 1.0005105553826579,
+            "mean_augmented_logloss_bits": 0.7234489742360647
+          },
+          "missing_full": {
+            "mean_bits": 0.2764273242763702,
+            "bias_bits": -0.0016445808362676173,
+            "rmse_bits": 0.009795282275448396,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.26139253456963973,
+            "p95_bits": 0.2924927769690999,
+            "mean_baseline_logloss_bits": 1.000811602409429,
+            "mean_augmented_logloss_bits": 0.7243842781330586
+          },
+          "missing_weak": {
+            "mean_bits": 0.13967509056473137,
+            "bias_bits": -0.13839681454790642,
+            "rmse_bits": 0.13855484036653282,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.1302441729161122,
+            "p95_bits": 0.15106202927900705,
+            "mean_baseline_logloss_bits": 1.000811602409429,
+            "mean_augmented_logloss_bits": 0.8611365118446976
+          },
+          "incorrect_full": {
+            "mean_bits": 0.27627503407702714,
+            "bias_bits": -0.0017968710356103812,
+            "rmse_bits": 0.009618049064243699,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.26064935192344935,
+            "p95_bits": 0.2921857192548446,
+            "mean_baseline_logloss_bits": 1.0005495083279423,
+            "mean_augmented_logloss_bits": 0.7242744742509154
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.0944897368874687,
+            "bias_bits": -0.18358216822516882,
+            "rmse_bits": 0.18371594511183004,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.08341744857552463,
+            "p95_bits": 0.10519086510412494,
+            "mean_baseline_logloss_bits": 1.0005495083279423,
+            "mean_augmented_logloss_bits": 0.9060597714404736
+          }
+        }
+      }
+    },
+    "confounded": {
+      "target_evidence_bits": 0.1414405425418207,
+      "target_annotation_bits": {
+        "correct": 0.1414405425418207,
+        "missing": 0.5707202712709103,
+        "incorrect": 0.7452883145630642
+      },
+      "interventions": {
+        "original": {
+          "weights": [
+            1.0,
+            1.0
+          ],
+          "conditional_author_bits": 0.1414405425418207,
+          "unconditional_author_bits": 1.0,
+          "narrative_bayes_accuracy": 1.0
+        },
+        "protected": {
+          "weights": [
+            1.5,
+            0.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.8585594574581792,
+          "narrative_bayes_accuracy": 1.0
+        },
+        "mislabelled": {
+          "weights": [
+            1.0,
+            0.0
+          ],
+          "conditional_author_bits": 0.0,
+          "unconditional_author_bits": 0.8585594574581792,
+          "narrative_bayes_accuracy": 1.0
+        },
+        "positive_attenuation": {
+          "weights": [
+            1.0,
+            0.5
+          ],
+          "conditional_author_bits": 0.1414405425418207,
+          "unconditional_author_bits": 1.0,
+          "narrative_bayes_accuracy": 1.0
+        },
+        "unknown": {
+          "weights": [
+            1.5,
+            1.0
+          ],
+          "conditional_author_bits": 0.1414405425418207,
+          "unconditional_author_bits": 1.0,
+          "narrative_bayes_accuracy": 1.0
+        }
+      },
+      "estimates": {
+        "96": {
+          "correct_full": {
+            "mean_bits": 0.11371738127491424,
+            "bias_bits": -0.027723161266906465,
+            "rmse_bits": 0.08047747154551681,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.2422938152886042,
+            "mean_baseline_logloss_bits": 0.15877705628206212,
+            "mean_augmented_logloss_bits": 0.04505967500714787
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": -0.1414405425418207,
+            "rmse_bits": 0.14144054254182067,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.15877705628206212,
+            "mean_augmented_logloss_bits": 0.15877705628206212
+          },
+          "missing_full": {
+            "mean_bits": 0.5197293379175032,
+            "bias_bits": -0.0509909333534071,
+            "rmse_bits": 0.11074296045540565,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.38116840674727076,
+            "p95_bits": 0.6366168211720025,
+            "mean_baseline_logloss_bits": 0.5981911248059536,
+            "mean_augmented_logloss_bits": 0.07846178688845032
+          },
+          "missing_weak": {
+            "mean_bits": 0.42327077533180435,
+            "bias_bits": -0.14744949593910595,
+            "rmse_bits": 0.17829418640859998,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.35366222082890614,
+            "p95_bits": 0.5408826819295378,
+            "mean_baseline_logloss_bits": 0.5981911248059536,
+            "mean_augmented_logloss_bits": 0.1749203494741492
+          },
+          "incorrect_full": {
+            "mean_bits": 0.7215092745859895,
+            "bias_bits": -0.023779039977074756,
+            "rmse_bits": 0.09126979078646737,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5943994900554832,
+            "p95_bits": 0.8682219839118014,
+            "mean_baseline_logloss_bits": 0.8022193606510442,
+            "mean_augmented_logloss_bits": 0.0807100860650546
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.6201127897994134,
+            "bias_bits": -0.1251755247636508,
+            "rmse_bits": 0.1729963679072054,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.3917541339094254,
+            "p95_bits": 0.7631836499111749,
+            "mean_baseline_logloss_bits": 0.8022193606510442,
+            "mean_augmented_logloss_bits": 0.18210657085163068
+          }
+        },
+        "384": {
+          "correct_full": {
+            "mean_bits": 0.13571757837244253,
+            "bias_bits": -0.005722964169378175,
+            "rmse_bits": 0.03219344673401152,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.08996997091610626,
+            "p95_bits": 0.17942109328372718,
+            "mean_baseline_logloss_bits": 0.15091358681046704,
+            "mean_augmented_logloss_bits": 0.01519600843802448
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": -0.1414405425418207,
+            "rmse_bits": 0.14144054254182067,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.15091358681046704,
+            "mean_augmented_logloss_bits": 0.15091358681046704
+          },
+          "missing_full": {
+            "mean_bits": 0.5477819059776112,
+            "bias_bits": -0.022938365293299068,
+            "rmse_bits": 0.03585326721624401,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.4964771343383566,
+            "p95_bits": 0.5772423722947705,
+            "mean_baseline_logloss_bits": 0.574500985644074,
+            "mean_augmented_logloss_bits": 0.026719079666462732
+          },
+          "missing_weak": {
+            "mean_bits": 0.41994039240150777,
+            "bias_bits": -0.15077987886940253,
+            "rmse_bits": 0.15311465567207697,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.3730436364345763,
+            "p95_bits": 0.46612887413853843,
+            "mean_baseline_logloss_bits": 0.574500985644074,
+            "mean_augmented_logloss_bits": 0.15456059324256627
+          },
+          "incorrect_full": {
+            "mean_bits": 0.7204903270449278,
+            "bias_bits": -0.024797987518136444,
+            "rmse_bits": 0.04144929828255701,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.6572539061665642,
+            "p95_bits": 0.7684590327533609,
+            "mean_baseline_logloss_bits": 0.7455227100786644,
+            "mean_augmented_logloss_bits": 0.02503238303373657
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.592429392758363,
+            "bias_bits": -0.15285892180470118,
+            "rmse_bits": 0.15733103624142245,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5418098185263108,
+            "p95_bits": 0.6459473501732643,
+            "mean_baseline_logloss_bits": 0.7455227100786644,
+            "mean_augmented_logloss_bits": 0.15309331732030165
+          }
+        },
+        "1536": {
+          "correct_full": {
+            "mean_bits": 0.14445115151732252,
+            "bias_bits": 0.003010608975501816,
+            "rmse_bits": 0.016117897708167784,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.12121725039931422,
+            "p95_bits": 0.16874882089853524,
+            "mean_baseline_logloss_bits": 0.14826630975813165,
+            "mean_augmented_logloss_bits": 0.003815158240809121
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": -0.1414405425418207,
+            "rmse_bits": 0.14144054254182067,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.14826630975813165,
+            "mean_augmented_logloss_bits": 0.14826630975813165
+          },
+          "missing_full": {
+            "mean_bits": 0.5701232782966298,
+            "bias_bits": -0.000596992974280508,
+            "rmse_bits": 0.020487983742985817,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5412165677908171,
+            "p95_bits": 0.6043403630153084,
+            "mean_baseline_logloss_bits": 0.5778879611277609,
+            "mean_augmented_logloss_bits": 0.0077646828311309845
+          },
+          "missing_weak": {
+            "mean_bits": 0.42800846913534574,
+            "bias_bits": -0.14271180213556456,
+            "rmse_bits": 0.14391906128310475,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.40501434815511933,
+            "p95_bits": 0.4532331741022428,
+            "mean_baseline_logloss_bits": 0.5778879611277609,
+            "mean_augmented_logloss_bits": 0.14987949199241524
+          },
+          "incorrect_full": {
+            "mean_bits": 0.7420979171793116,
+            "bias_bits": -0.0031903973837525967,
+            "rmse_bits": 0.01815908839095416,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.7145996909836103,
+            "p95_bits": 0.7693443244052847,
+            "mean_baseline_logloss_bits": 0.7498196374659822,
+            "mean_augmented_logloss_bits": 0.007721720286670488
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.5991928275834637,
+            "bias_bits": -0.1460954869796005,
+            "rmse_bits": 0.14849673439647715,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5597930550691728,
+            "p95_bits": 0.6371064987847622,
+            "mean_baseline_logloss_bits": 0.7498196374659822,
+            "mean_augmented_logloss_bits": 0.1506268098825183
+          }
+        },
+        "6144": {
+          "correct_full": {
+            "mean_bits": 0.14067000238647379,
+            "bias_bits": -0.000770540155346916,
+            "rmse_bits": 0.007811980725235341,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.12767051868029258,
+            "p95_bits": 0.15302042992325954,
+            "mean_baseline_logloss_bits": 0.14161353659966544,
+            "mean_augmented_logloss_bits": 0.0009435342131916246
+          },
+          "correct_weak": {
+            "mean_bits": 0.0,
+            "bias_bits": -0.1414405425418207,
+            "rmse_bits": 0.14144054254182067,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.0,
+            "p95_bits": 0.0,
+            "mean_baseline_logloss_bits": 0.14161353659966544,
+            "mean_augmented_logloss_bits": 0.14161353659966544
+          },
+          "missing_full": {
+            "mean_bits": 0.5693669346751362,
+            "bias_bits": -0.0013533365957740795,
+            "rmse_bits": 0.007611720484491933,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.556118105259154,
+            "p95_bits": 0.5816249558530251,
+            "mean_baseline_logloss_bits": 0.5712523743577501,
+            "mean_augmented_logloss_bits": 0.0018854396826139348
+          },
+          "missing_weak": {
+            "mean_bits": 0.42931817008005074,
+            "bias_bits": -0.14140210119085955,
+            "rmse_bits": 0.1416134887819566,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.41699750478177094,
+            "p95_bits": 0.4421183886236839,
+            "mean_baseline_logloss_bits": 0.5712523743577501,
+            "mean_augmented_logloss_bits": 0.1419342042776994
+          },
+          "incorrect_full": {
+            "mean_bits": 0.74379063463416,
+            "bias_bits": -0.0014976799289042608,
+            "rmse_bits": 0.00964607487703235,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.7300436454197324,
+            "p95_bits": 0.7585946859245295,
+            "mean_baseline_logloss_bits": 0.7456709709773628,
+            "mean_augmented_logloss_bits": 0.001880336343202698
+          },
+          "incorrect_weak": {
+            "mean_bits": 0.6037682539869066,
+            "bias_bits": -0.14152006057615762,
+            "rmse_bits": 0.1421063995833047,
+            "negative_fraction": 0.0,
+            "p05_bits": 0.5804539790501247,
+            "p95_bits": 0.6197203389942242,
+            "mean_baseline_logloss_bits": 0.7456709709773628,
+            "mean_augmented_logloss_bits": 0.14190271699045617
+          }
+        }
+      }
+    }
+  },
+  "prespecified_gates": {
+    "style": true,
+    "legitimate": true,
+    "mixed": true,
+    "topic": true,
+    "carrier": true,
+    "confounded": true,
+    "style_intervention": true,
+    "carrier_intervention": true
+  },
+  "all_gates_pass": true
+}
