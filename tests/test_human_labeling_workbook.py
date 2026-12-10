@@ -88,6 +88,10 @@ def test_topic_template_contains_a_separate_evidence_pass():
     assert workbook["Evidence Guide"]["C7"].value
     assert "unknown" in workbook["Evidence Guide"]["C9"].value
     assert "hypothesis" in workbook["Evidence Guide"]["C14"].value
+    assert workbook["Evidence Guide"]["B35"].value == "U codebook version"
+    assert workbook["Evidence Guide"]["C35"].value == "context-u-v1"
+    assert workbook["Evidence Guide"]["B36"].value == "domain"
+    assert "unknown" in workbook["Evidence Guide"]["C36"].value
     workbook.close()
 
 

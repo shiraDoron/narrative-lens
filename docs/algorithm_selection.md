@@ -469,16 +469,36 @@ were fully reviewed; otherwise keep `unknown` or `unreviewed`. The current
 [`run_signal.py`](../experiments/algorithm_selection/run_signal.py) loader is
 bound to the verified frozen Train join and is not a loader for a prospective
 corpus. Do not pass new-corpus annotations to it or change the frozen data.
-There is no Excel-to-runner converter for the prospective corpus yet.
+A local converter now joins the three passes using only the private crosswalk. It validates annotation states, anchored spans, source-text equality, IDs, and author/article disjointness across Train, Development and evaluation; it refuses a Test split. It is an input-preparation tool for prospective data only, not a loader for `run_signal.py` and not a route for modifying the frozen corpus.
 
 The annotation inputs are split across the three blind passes: `E`, `U` and
 Signal/Carrier in Evidence; `T` in Topic; `Y` in Narrative. The private
 provenance ledger supplies `A`, article family, frozen split/overlap status and
 rights evidence after the blind passes. Versioned feature code produces `Z`.
-Thus the templates now capture the required annotation fields, but a frozen
-`U` codebook, the private author/article/provenance crosswalk, rights clearance
-and a prospective-corpus converter remain prerequisites to an actual
-computation. They must not be inferred from the blind workbook.
+Thus the templates capture the required annotation fields. The initial
+`context-u-v1` codebook and local converter are implemented; the private
+author/article/provenance crosswalk, rights clearance and real-data validation
+remain prerequisites to computation. They must not be inferred from the blind
+workbook.
+
+#### Initial context codebook and local annotation conversion
+
+`U` is represented by six independent categorical fields: `domain` (broad subject area), `event_type` (decision/action/condition/outcome and related proposition types), `relation` (causal, attribution, contrast, etc.), `participant_pattern` (abstract roles without names), `target_type` (coarse target class), and `scope` (interpersonal through international). `other` captures a supported value outside the listed categories; `unknown` records missing or unresolved context. `new` is reserved for an adjudicated codebook extension using training-author material before any held-author evaluation, followed by a version increment. Evaluation authors cannot define or extend `U`. No field uses narrative labels, author identity, source identity, or classifier output. Evidence `E` remains the full anchored spans/facets and is not replaced by the coarse `U`. The six-value signature JSON and meanings are in the existing Evidence Guide sheet.
+
+The converter is `neutralization.data.corpus_schema` in `src/neutralization/data/corpus_schema.py`. It joins independently blinded Topic, Narrative and Evidence workbooks through a private local crosswalk; validates all 12 facets and their four states, Signal/Carrier/Noise states, quote offsets, identical Original text, IDs and author/article split separation; then emits the prospective schema plus input and content fingerprints. It refuses unknown split names, including `Test`, and writes private output only under a `local/` path. Example invocation (replace local paths with the custodian-approved files):
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m neutralization.data.corpus_schema `
+  --topic local/prospective/topic_review.xlsx `
+  --narrative local/prospective/narrative_review.xlsx `
+  --evidence local/prospective/evidence_review.xlsx `
+  --crosswalk local/prospective/private_crosswalk.json `
+  --out local/prospective/validated_annotations.json `
+  --coverage-out local/prospective/ut_coverage.json
+```
+
+The converter does not create or infer missing annotations and is not the frozen `run_signal.py` loader. Signal, Carrier and textual-noise decisions are preserved per evidence unit and span; their overlap is allowed. `absent`, `unknown` and `unreviewed` remain distinct. The audit reports sparse `(U,T)` cells, author/article support, annotation-profile diversity and singleton-signature rates. A high singleton rate flags a potentially over-fine `U`; the audit is descriptive, thresholds are design warnings rather than power calculations, and status-profile diversity is not a semantic similarity measure. The converter must first be run on synthetic workbooks; no real-data output is currently available or authorized.
 
 #### Coverage targets without forced labels
 
