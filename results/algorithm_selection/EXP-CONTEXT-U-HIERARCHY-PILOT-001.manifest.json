@@ -29,5 +29,7 @@
     "The results are development diagnostics, not independent validation or algorithm performance."
   ],
   "reproduction": "python experiments/algorithm_selection/compare_context_u_hierarchies.py --annotations local/context_u_pilot_20261210/ai_decisions_adjudicated.json --crosswalk local/context_u_pilot_20261210/private_source_key.json --out local/context_u_pilot_20261210/hierarchy_aggregate_reproduced.json",
-  "privacy": "Only aggregate counts and semantic mapping rules are committed; group memberships, source text, per-unit decisions, author keys and qualitative rows remain local."
+  "privacy": "Only aggregate counts and semantic mapping rules are committed; group memberships, source text, per-unit decisions, author keys and qualitative rows remain local.",
+  "analysis_commit": "bc999fd2efde1310f4a5a82094da27740cfd9cf0",
+  "code_commit": "bc999fd2efde1310f4a5a82094da27740cfd9cf0"
 }
