@@ -1,0 +1,960 @@
+{
+  "experiment_id": "EXP-INFO-CHANNEL-SYNTH-001",
+  "base_experiment": "EXP-CMI-SYNTH-001",
+  "method": "exact finite population probabilities; no sampling",
+  "unit": "bits",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.5"
+  },
+  "scenarios": {
+    "style": {
+      "original": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 2.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "positive_scale": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 2.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "delete_second": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "project_first": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "delete_first": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 0.5,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "mask_second": {
+        "author_conditional_bits": 0.5,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.75,
+        "author_oracle_threshold_accuracy": 0.75
+      },
+      "quantize_original": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 2.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "quantize_scaled": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "flip_second": {
+        "author_conditional_bits": 0.27807190511263785,
+        "author_marginal_bits": 0.27807190511263785,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.278071905112638,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.8,
+        "author_oracle_threshold_accuracy": 0.8
+      },
+      "random_delete_one": {
+        "author_conditional_bits": 0.40563906222956636,
+        "author_marginal_bits": 0.3443609377704336,
+        "narrative_information_bits": 0.3443609377704336,
+        "input_information_bits": 0.75,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.75,
+        "author_oracle_threshold_accuracy": 0.75
+      },
+      "adaptive_positive": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 2.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "weight_quant_protected": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "weight_quant_unknown": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 2.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "weight_quant_bad_carrier": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "constant": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 0.0,
+        "narrative_bayes_accuracy": 0.5,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "ib_signal": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "ib_candidate_objectives": {
+        "0.5": {
+          "original": 1.5,
+          "constant": 0.0,
+          "ib_signal": 0.5
+        },
+        "2.0": {
+          "original": 0.0,
+          "constant": 0.0,
+          "ib_signal": -1.0
+        }
+      },
+      "existing_weights": {
+        "weight_quant_protected": 0.19999999999999996,
+        "weight_quant_unknown": 1.0,
+        "weight_quant_bad_carrier": 0.19999999999999996
+      }
+    },
+    "legitimate": {
+      "original": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "positive_scale": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "delete_second": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "project_first": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "delete_first": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 0.0,
+        "narrative_bayes_accuracy": 0.5000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "mask_second": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126376,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "quantize_original": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "quantize_scaled": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "flip_second": {
+        "author_conditional_bits": -6.085938624263665e-32,
+        "author_marginal_bits": 0.27807190511263824,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001
+      },
+      "random_delete_one": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.091305030437158,
+        "narrative_information_bits": 0.3112781244591331,
+        "input_information_bits": 0.3112781244591331,
+        "narrative_bayes_accuracy": 0.7500000000000003,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "adaptive_positive": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "weight_quant_protected": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "weight_quant_unknown": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "weight_quant_bad_carrier": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.2780719051126377,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000004,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "constant": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 0.0,
+        "narrative_bayes_accuracy": 0.5000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000002,
+        "author_oracle_threshold_accuracy": 0.5000000000000002
+      },
+      "existing_weights": {
+        "weight_quant_protected": 0.19999999999999996,
+        "weight_quant_unknown": 1.0,
+        "weight_quant_bad_carrier": 0.19999999999999996
+      }
+    },
+    "mixed": {
+      "original": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "positive_scale": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "delete_second": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "project_first": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "delete_first": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 0.0,
+        "narrative_bayes_accuracy": 0.5,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "mask_second": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "quantize_original": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "quantize_scaled": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "flip_second": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "random_delete_one": {
+        "author_conditional_bits": 0.40563906222956636,
+        "author_marginal_bits": 0.1431558784658321,
+        "narrative_information_bits": 0.1431558784658321,
+        "input_information_bits": 0.5487949406953987,
+        "narrative_bayes_accuracy": 0.625,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "adaptive_positive": {
+        "author_conditional_bits": 0.5,
+        "author_marginal_bits": 0.3112781244591328,
+        "narrative_information_bits": 0.3112781244591328,
+        "input_information_bits": 0.8112781244591329,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "weight_quant_protected": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "weight_quant_unknown": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "weight_quant_bad_carrier": {
+        "author_conditional_bits": 1.0,
+        "author_marginal_bits": 0.5,
+        "narrative_information_bits": 0.5,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.75,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "constant": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 0.0,
+        "narrative_bayes_accuracy": 0.5,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "existing_weights": {
+        "weight_quant_protected": 0.19999999999999996,
+        "weight_quant_unknown": 1.0,
+        "weight_quant_bad_carrier": 0.19999999999999996
+      }
+    },
+    "topic": {
+      "original": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.4605252679497694,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.904381457724494,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000003,
+        "author_oracle_threshold_accuracy": 0.8000000000000003
+      },
+      "positive_scale": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.4605252679497694,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.904381457724494,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.8000000000000003
+      },
+      "delete_second": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.27807190511263785,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001
+      },
+      "project_first": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.27807190511263785,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001
+      },
+      "delete_first": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.27807190511263785,
+        "narrative_information_bits": 0.095618542275506,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 0.6800000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000003,
+        "author_oracle_threshold_accuracy": 0.8000000000000003
+      },
+      "mask_second": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.36929858653120345,
+        "narrative_information_bits": 1.0000000000000004,
+        "input_information_bits": 1.4521907288622475,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.6500000000000002,
+        "author_oracle_threshold_accuracy": 0.6500000000000002
+      },
+      "quantize_original": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.4605252679497694,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.904381457724494,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000003,
+        "author_oracle_threshold_accuracy": 0.8000000000000003
+      },
+      "quantize_scaled": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.27807190511263785,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001
+      },
+      "flip_second": {
+        "author_conditional_bits": 2.1783300225941447e-16,
+        "author_marginal_bits": 0.33976854498336934,
+        "narrative_information_bits": 1.0000000000000007,
+        "input_information_bits": 1.2441500027078636,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.6800000000000002,
+        "author_oracle_threshold_accuracy": 0.6800000000000002
+      },
+      "random_delete_one": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.27807190511263763,
+        "narrative_information_bits": 0.45674985824859365,
+        "input_information_bits": 0.8400000000000003,
+        "narrative_bayes_accuracy": 0.8400000000000003,
+        "author_fixed_threshold_accuracy": 0.6500000000000002,
+        "author_oracle_threshold_accuracy": 0.6500000000000002
+      },
+      "adaptive_positive": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.4605252679497694,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.904381457724494,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000003,
+        "author_oracle_threshold_accuracy": 0.8000000000000003
+      },
+      "weight_quant_protected": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.27807190511263785,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001
+      },
+      "weight_quant_unknown": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.4605252679497694,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.904381457724494,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000003,
+        "author_oracle_threshold_accuracy": 0.8000000000000003
+      },
+      "weight_quant_bad_carrier": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.27807190511263785,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001
+      },
+      "constant": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 0.0,
+        "narrative_bayes_accuracy": 0.5000000000000001,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001
+      },
+      "existing_weights": {
+        "weight_quant_protected": 0.19999999999999996,
+        "weight_quant_unknown": 1.0,
+        "weight_quant_bad_carrier": 0.19999999999999996
+      }
+    },
+    "carrier": {
+      "original": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.2780719051126379,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 2.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000002,
+        "author_oracle_threshold_accuracy": 0.8000000000000002,
+        "carrier_bayes_accuracy": 1.0000000000000002
+      },
+      "positive_scale": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.2780719051126379,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 2.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.8000000000000002,
+        "carrier_bayes_accuracy": 1.0000000000000002
+      },
+      "delete_second": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 0.5000000000000001,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001,
+        "carrier_bayes_accuracy": 0.5000000000000001
+      },
+      "project_first": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 0.5000000000000001,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001,
+        "carrier_bayes_accuracy": 0.5000000000000001
+      },
+      "delete_first": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.2780719051126379,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 0.5000000000000001,
+        "author_fixed_threshold_accuracy": 0.8000000000000002,
+        "author_oracle_threshold_accuracy": 0.8000000000000002,
+        "carrier_bayes_accuracy": 1.0000000000000002
+      },
+      "mask_second": {
+        "author_conditional_bits": 0.2780719051126378,
+        "author_marginal_bits": 0.13903595255631856,
+        "narrative_information_bits": 0.49999999999999983,
+        "input_information_bits": 1.5,
+        "narrative_bayes_accuracy": 0.7500000000000001,
+        "author_fixed_threshold_accuracy": 0.6500000000000001,
+        "author_oracle_threshold_accuracy": 0.6500000000000001,
+        "carrier_bayes_accuracy": 0.7500000000000001
+      },
+      "quantize_original": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.2780719051126379,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 2.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000002,
+        "author_oracle_threshold_accuracy": 0.8000000000000002,
+        "carrier_bayes_accuracy": 1.0000000000000002
+      },
+      "quantize_scaled": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 0.5000000000000001,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001,
+        "carrier_bayes_accuracy": 0.5000000000000001
+      },
+      "flip_second": {
+        "author_conditional_bits": 0.2780719051126375,
+        "author_marginal_bits": 0.0956185422755062,
+        "narrative_information_bits": 0.2780719051126379,
+        "input_information_bits": 1.2780719051126381,
+        "narrative_bayes_accuracy": 0.8000000000000002,
+        "author_fixed_threshold_accuracy": 0.6800000000000002,
+        "author_oracle_threshold_accuracy": 0.6800000000000002,
+        "carrier_bayes_accuracy": 0.8000000000000002
+      },
+      "random_delete_one": {
+        "author_conditional_bits": 0.2085539288344784,
+        "author_marginal_bits": 0.10248394859041352,
+        "narrative_information_bits": -3.203426503814919e-16,
+        "input_information_bits": 0.75,
+        "narrative_bayes_accuracy": 0.5000000000000001,
+        "author_fixed_threshold_accuracy": 0.6500000000000001,
+        "author_oracle_threshold_accuracy": 0.6500000000000001,
+        "carrier_bayes_accuracy": 0.7500000000000002
+      },
+      "adaptive_positive": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.2780719051126379,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 2.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000002,
+        "author_oracle_threshold_accuracy": 0.8000000000000002,
+        "carrier_bayes_accuracy": 1.0000000000000002
+      },
+      "weight_quant_protected": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.2780719051126379,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 2.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000002,
+        "author_oracle_threshold_accuracy": 0.8000000000000002,
+        "carrier_bayes_accuracy": 1.0000000000000002
+      },
+      "weight_quant_unknown": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.2780719051126379,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 2.0000000000000004,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.8000000000000002,
+        "author_oracle_threshold_accuracy": 0.8000000000000002,
+        "carrier_bayes_accuracy": 1.0000000000000002
+      },
+      "weight_quant_bad_carrier": {
+        "author_conditional_bits": 0.2780719051126379,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 0.5000000000000001,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001,
+        "carrier_bayes_accuracy": 0.5000000000000001
+      },
+      "constant": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 0.0,
+        "narrative_bayes_accuracy": 0.5000000000000001,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001,
+        "carrier_bayes_accuracy": 0.5000000000000001
+      },
+      "ib_signal": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 1.0000000000000002,
+        "input_information_bits": 1.0000000000000002,
+        "narrative_bayes_accuracy": 1.0000000000000002,
+        "author_fixed_threshold_accuracy": 0.5000000000000001,
+        "author_oracle_threshold_accuracy": 0.5000000000000001,
+        "carrier_bayes_accuracy": 0.5000000000000001
+      },
+      "ib_candidate_objectives": {
+        "0.5": {
+          "original": 1.5000000000000004,
+          "constant": 0.0,
+          "ib_signal": 0.5000000000000001
+        },
+        "2.0": {
+          "original": 0.0,
+          "constant": 0.0,
+          "ib_signal": -1.0000000000000002
+        }
+      },
+      "existing_weights": {
+        "weight_quant_protected": 1.0,
+        "weight_quant_unknown": 1.0,
+        "weight_quant_bad_carrier": 0.19999999999999996
+      }
+    },
+    "confounded": {
+      "original": {
+        "author_conditional_bits": 0.1414405425418207,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.1414405425418206,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "positive_scale": {
+        "author_conditional_bits": 0.1414405425418207,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.1414405425418206,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "delete_second": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.8585594574581792,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "project_first": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.8585594574581792,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "delete_first": {
+        "author_conditional_bits": 0.1414405425418207,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 0.8585594574581792,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 0.98,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "mask_second": {
+        "author_conditional_bits": 0.07072027127091035,
+        "author_marginal_bits": 0.9292797287290897,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.07072027127091,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.75,
+        "author_oracle_threshold_accuracy": 0.75
+      },
+      "quantize_original": {
+        "author_conditional_bits": 0.1414405425418207,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.1414405425418206,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "quantize_scaled": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.8585594574581792,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "flip_second": {
+        "author_conditional_bits": 0.02336021967570187,
+        "author_marginal_bits": 0.8819196771338814,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0233602196757021,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.8,
+        "author_oracle_threshold_accuracy": 0.8
+      },
+      "random_delete_one": {
+        "author_conditional_bits": 0.0657567035834108,
+        "author_marginal_bits": 0.9242432964165892,
+        "narrative_information_bits": 0.9242432964165892,
+        "input_information_bits": 0.99,
+        "narrative_bayes_accuracy": 0.99,
+        "author_fixed_threshold_accuracy": 0.75,
+        "author_oracle_threshold_accuracy": 0.75
+      },
+      "adaptive_positive": {
+        "author_conditional_bits": 0.1414405425418207,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.1414405425418206,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "weight_quant_protected": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.8585594574581792,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "weight_quant_unknown": {
+        "author_conditional_bits": 0.1414405425418207,
+        "author_marginal_bits": 1.0,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.1414405425418206,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 1.0,
+        "author_oracle_threshold_accuracy": 1.0
+      },
+      "weight_quant_bad_carrier": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.8585594574581792,
+        "narrative_information_bits": 1.0,
+        "input_information_bits": 1.0,
+        "narrative_bayes_accuracy": 1.0,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "constant": {
+        "author_conditional_bits": 0.0,
+        "author_marginal_bits": 0.0,
+        "narrative_information_bits": 0.0,
+        "input_information_bits": 0.0,
+        "narrative_bayes_accuracy": 0.5,
+        "author_fixed_threshold_accuracy": 0.5,
+        "author_oracle_threshold_accuracy": 0.5
+      },
+      "existing_weights": {
+        "weight_quant_protected": 0.19999999999999996,
+        "weight_quant_unknown": 1.0,
+        "weight_quant_bad_carrier": 0.19999999999999996
+      }
+    }
+  },
+  "external_context": {
+    "original": {
+      "author_conditional_bits": 0.0,
+      "author_marginal_bits": 0.0,
+      "narrative_information_bits": 1.0,
+      "input_information_bits": 1.0,
+      "narrative_bayes_accuracy": 1.0,
+      "author_fixed_threshold_accuracy": 0.5,
+      "author_oracle_threshold_accuracy": 0.5
+    },
+    "external_weight": {
+      "author_conditional_bits": 1.0,
+      "author_marginal_bits": 1.0,
+      "narrative_information_bits": 1.0,
+      "input_information_bits": 1.0,
+      "narrative_bayes_accuracy": 1.0,
+      "author_fixed_threshold_accuracy": 0.5,
+      "author_oracle_threshold_accuracy": 1.0
+    }
+  },
+  "prespecified_gates": {
+    "style_scale_invariant": true,
+    "style_data_processing": true,
+    "legitimate_scale_invariant": true,
+    "legitimate_data_processing": true,
+    "mixed_scale_invariant": true,
+    "mixed_data_processing": true,
+    "topic_scale_invariant": true,
+    "topic_data_processing": true,
+    "carrier_scale_invariant": true,
+    "carrier_data_processing": true,
+    "confounded_scale_invariant": true,
+    "confounded_data_processing": true,
+    "style_weight_quant_preserves_narrative": true,
+    "style_fixed_probe_vs_information": true,
+    "carrier_floor_and_bad_label": true
+  },
+  "all_gates_pass": true
+}
