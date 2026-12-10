@@ -1,0 +1,29 @@
+{
+  "experiment_id": "EXP-CONTEXT-U-ANNOTATION-PILOT-020",
+  "date": "2026-12-10",
+  "question": "Can blind evidence-unit annotation produce reusable context-u-v1 signatures and sufficient U,T coverage in a prespecified 20-source Train pilot?",
+  "dataset": "Verified frozen Train; 96-source source-keyed sampler; 20 selected sources and 9 authors; no Development or Test access.",
+  "data_version": "Frozen Train snapshot verified by local manifest and exact selected pair_id and Original-text hash matching; exact private fingerprints remain local.",
+  "selection_protocol": "First 20 source IDs selected by experiments/selective_neutralization/sampling.py::select_train_pilot using only pair_id and author before source text was opened.",
+  "annotation_provenance": "Blind AI semantic annotation from Original text only. Reviewer identity, prompt build and per-record decisions remain local. Runtime did not expose an exact model build. This is not human validation.",
+  "codebook_version": "context-u-v1",
+  "method": "29 evidence units manually annotated for exact evidence spans, six categorical U fields, Signal, Carrier, textual Noise candidate and uncertainty. Existing Topic and frozen narrative labels were joined only after decisions were saved for aggregate coverage.",
+  "parameter_selection": "None. Pilot expansion thresholds were fixed before annotation: at least 3 recurrent signatures across distinct sources, at least 2 recurrent signatures across authors, singleton-unit fraction no greater than 0.70; no codebook changes.",
+  "metrics": "Exact-span/schema validation; known U fields; full-signature recurrence; singleton-unit fraction; distinct-source, distinct-author and narrative variation within U,T cells.",
+  "result": "Span match 100%; 0 validation errors after 8 separate codebook fallback mappings; 28 signatures, 27 singleton signatures, 93.1% singleton units; 0 cross-source recurrent signatures; 28 occupied U,T cells, all single-source; expansion gate failed.",
+  "limitations": [
+    "AI annotation only; no human adjudication.",
+    "Only 20 sources and 29 units; units are nested within sources.",
+    "The full U signature is high-cardinality in this pilot.",
+    "Existing Topic annotations are AI-generated and frozen narrative labels are not independent human validation.",
+    "No article-family independence was established.",
+    "No conditional mutual-information estimate, inferential test or classifier result is supported.",
+    "The exact runtime model build and private content fingerprints are retained locally, not published."
+  ],
+  "code": "experiments/selective_neutralization/sampling.py",
+  "code_sha256": "586f3ac0f0d5c1f2173eeae4e9a446db77c07f842c3f49b9a6785c9aa5cbe4e0",
+  "code_commit": "8d82959",
+  "aggregate_result": "results/algorithm_selection/EXP-CONTEXT-U-ANNOTATION-PILOT-020.json",
+  "reproduction": "Apply experiments/selective_neutralization/sampling.py::select_train_pilot to the 96 verified Train (pair_id, author) pairs; the selection protocol is deterministic. Semantic judgments are AI-produced and not deterministically reproducible. Private protocol, original/adjudicated decisions, workbook and checksums remain local.",
+  "privacy": "No text, source ID, author ID, row-level annotation, frozen narrative value, or private checksum is committed."
+}

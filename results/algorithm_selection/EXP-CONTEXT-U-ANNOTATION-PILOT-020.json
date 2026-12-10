@@ -1,0 +1,70 @@
+{
+  "experiment_id": "EXP-CONTEXT-U-ANNOTATION-PILOT-020",
+  "annotation_type": "AI annotation; not human validated",
+  "scope": {
+    "split": "verified Train only",
+    "sources": 20,
+    "authors": 9,
+    "evidence_units": 29,
+    "development_or_test_access": false
+  },
+  "selection": {
+    "rule": "First 20 source IDs from the frozen author-balanced SHA-256 sampler",
+    "selection_fields": ["pair_id", "author"],
+    "selected_ids_match_frozen_rule": true,
+    "text_hashes_match_verified_train": true
+  },
+  "annotation": {
+    "codebook": "context-u-v1",
+    "blind_to_author_identity": true,
+    "blind_to_frozen_narrative_labels": true,
+    "blind_to_topic_labels_during_annotation": true,
+    "blind_to_classifier_predictions": true,
+    "blind_to_rewrites": true,
+    "exact_evidence_and_role_span_match_rate": 1.0,
+    "schema_errors_after_separate_fallback_mapping": 0,
+    "u_values_known": 168,
+    "u_values_unknown": 6,
+    "u_units_with_at_least_four_known_fields": 29,
+    "signal_present_units": 28,
+    "signal_unknown_units": 1,
+    "carrier_present_units": 29,
+    "textual_noise_absent_units": 29,
+    "statistical_feature_noise_reviewed": false,
+    "schema_fallbacks": {
+      "count": 8,
+      "mapping": "Seven unsupported society_culture domain values and one unsupported condition relation value were mapped to the defined other code in a separate adjudicated copy. Original AI decisions and rationales were preserved. No codebook extension or evidence-span change was made."
+    }
+  },
+  "coverage": {
+    "full_u_signatures": 28,
+    "singleton_signatures": 27,
+    "singleton_units": 27,
+    "singleton_unit_fraction": 0.9310344828,
+    "signatures_repeated_across_distinct_sources": 0,
+    "signatures_repeated_across_distinct_authors": 0,
+    "occupied_u_t_cells": 28,
+    "u_t_cells_with_multiple_sources": 0,
+    "u_t_cells_with_multiple_authors": 0,
+    "u_t_cells_with_both_frozen_narrative_labels": 0,
+    "topic_basis": "Existing AI Train topic annotation joined only after evidence decisions were saved",
+    "narrative_basis": "Existing frozen Train labels joined only after evidence decisions were saved"
+  },
+  "predeclared_expansion_gate": {
+    "passed": false,
+    "requirements": {
+      "recurrent_signatures_across_distinct_sources_minimum": 3,
+      "recurrent_signatures_across_authors_minimum": 2,
+      "singleton_unit_fraction_maximum": 0.7
+    },
+    "outcome": "No expansion to the remaining 76 sources. The signature recurrence counts are 0 and the singleton-unit fraction is 0.9310."
+  },
+  "interpretation": {
+    "conditional_mutual_information": "Not meaningfully estimable: all observed U,T cells are single-source and none contains multiple authors or both narrative labels.",
+    "semantic_convergence": "Not established across sources. The only repeated signature occurs twice within one source.",
+    "semantic_collisions": "No material within-source conflict was apparent in the one repeated profile, but cross-source collision review is unsupported because there are no repeated cross-source signatures.",
+    "claim_limit": "Descriptive AI pilot only; no human validation, classifier training, Development, or Test evaluation."
+  },
+  "private_artifacts": "Raw decisions, source text, crosswalk, model input, blind workbook and fingerprints remain under ignored local/context_u_pilot_20261210/.",
+  "public_result_contains_row_level_data": false
+}

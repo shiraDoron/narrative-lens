@@ -522,6 +522,25 @@ Reducing a real six-field U signature to `domain` would discard event type, rela
 
 **Conclusion:** the current corpus supports a coverage-only sensitivity pilot with the Topic-derived domain proxy, but that is equivalent to conditioning on Topic and does not test `context-u-v1`. A meaningful conditional-information estimate is not supported: full U is absent, the domain proxy is redundant with T, author and narrative are strongly confounded, and the available Evidence-status profiles are sparse. Before a bounded U-based pilot, independently review `event_type`, `relation`, `participant_pattern`, `target_type` and `scope` for all Train sources and adjudicate `domain` in a blind pass; keep all six fields independent of Topic labels, narrative labels and author identity. The exact aggregate and audit runner are [here](../results/algorithm_selection/EXP-CONTEXT-U-CORPUS-FIT-TRAIN-001.json) and [here](../experiments/algorithm_selection/audit_context_u_corpus_fit.py).
 
+#### Blind AI evidence-unit pilot
+
+`EXP-CONTEXT-U-ANNOTATION-PILOT-020` applies the frozen source-keyed sampler to the verified 96-source Train set before opening text. The selected 20 sources cover 9 authors. A blind AI pass produced 29 anchored evidence units, each with the six `context-u-v1` fields, Signal and Carrier status/spans, a textual-noise judgment, and uncertainty where needed. The decisions were made from Original text alone; author identity, frozen narrative labels, topic labels, rewrites and predictions were not part of the annotation packet. The exact model build is not exposed by the runtime. Existing AI Topic labels and frozen narrative labels were joined only after the decisions were saved, for aggregate coverage diagnostics.
+
+All 29 evidence and role spans match their exact Original text and offsets. All units have at least four known U fields; 168 of 174 U values are known and 6 are `unknown`. Signal is present for 28 units and unknown for one context-poor quotation; Carrier is present for all 29. Textual Noise is absent for all 29 reviewed units. Statistical/style-feature noise remains unreviewed and is not implied absent. Eight schema-only adjudications are kept separately from the original decisions: seven unsupported `society_culture` domain values and one `condition` relation value use the codebook's defined `other` category, while their rationales remain unchanged. No codebook value was added and no evidence span was changed.
+
+| Pilot diagnostic | Result | Interpretation |
+|---|---:|---|
+| Sources / authors / evidence units | 20 / 9 / 29 | Prespecified Train pilot only |
+| Distinct full U signatures / singleton signatures | 28 / 27 | 27 of 29 units (93.1%) have a signature seen once |
+| Signatures recurring across sources / authors | 0 / 0 | The lone repeated signature occurs twice within one source |
+| Occupied `(U,T)` cells | 28 | No cell spans multiple sources or authors |
+| Cells containing both frozen narrative labels | 0 | No within-cell narrative contrast in this sample |
+| Span and schema validation | 100%; 0 schema errors after separate fallback mapping | Technical validity does not establish semantic validity |
+
+The predeclared expansion gate failed: it required at least three signatures recurring across distinct sources, at least two recurring signatures spanning authors, and no more than 70% singleton units. This pilot misses the first two counts entirely and has 93.1% singleton units. The one within-source repeated signature groups two related allegations, but it does not show that different authors express a shared context signature; cross-source semantic convergence therefore remains untested. We stopped after the 20-source pilot and did not annotate the remaining 76 sources.
+
+The high cardinality makes `(U,T)` coverage unsuitable for a conditional mutual-information estimate. Every observed cell is single-source, so author and narrative variation within context cannot be separated. This is a descriptive pilot with AI annotations, not a human audit or a test of the algorithm. The blind human workbook has only opaque IDs, Original text and empty response fields; decisions, source keys and row-level input remain under ignored `local/context_u_pilot_20261210/`. The public aggregate and manifest are [here](../results/algorithm_selection/EXP-CONTEXT-U-ANNOTATION-PILOT-020.json) and [here](../results/algorithm_selection/EXP-CONTEXT-U-ANNOTATION-PILOT-020.manifest.json).
+
 #### Coverage targets without forced labels
 
 Recruit or retain 20-30 authors with verified authorship and reuse rights. Use
