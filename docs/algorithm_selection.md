@@ -475,6 +475,29 @@ Keep any future prospective evaluation authors out of training, codebook
 revision and threshold selection. This proposal does not create or open a new
 Test set and does not alter the existing one.
 
+#### Source-channel rights check (2026-12-10)
+
+The 429-source historical inventory and the external-author pool are not
+currently cleared for intake: the former has mixed historical split roles and
+no human source-label verification, and the latter has no accessible local
+permission ledger or screened item package. Do not infer permission from a
+public URL or from an author's public profile.
+
+| Candidate channel | Verified source terms | Research fit and remaining gate | Current disposition |
+|---|---|---|---|
+| GovInfo Congressional Record | GovInfo describes it as the official record and states that republication is unrestricted except for copyrighted articles. It contains both spoken and inserted/appended material. [GovInfo scope and reuse notice](https://www.govinfo.gov/help/crec); [GPO public-domain and copyright policy](https://www.govinfo.gov/about/policies). | Promising for attributed original remarks, but keep it as a separate speech genre unless matched to comparable speech data. Exclude or separately clear copyrighted articles, inserted third-party prose and other marked material item by item. Metadata/author and topic search can identify candidates; it cannot establish their narrative label. | Candidate source only. No source text imported or labeled before custodian overlap screening. |
+| The Conversation | Its republishing rules specify Creative Commons Attribution-NoDerivatives, require author/institution and outlet credit, and prohibit edits absent author approval. [Republishing guidelines](https://theconversation.com/us/republishing-guidelines); [CC BY-ND 4.0 deed](https://creativecommons.org/licenses/by-nd/4.0/). | Redistribution of unchanged text is permitted with attribution, but the planned blind packet suppresses author identity and the future study may transform text for modeling. Obtain rights review or explicit permission for these uses before copying full texts. Do not treat “free to read” as sufficient permission. | Not approved for an anonymized full-text packet or training at this stage. |
+
+No candidate text can be promoted from metadata to the development corpus until a
+custodian runs exact/near-duplicate and author-overlap checks against the sealed
+split registry and returns candidate-level eligibility flags plus aggregate
+counts only. The check must not expose Test text, labels, predictions, identities
+or reasons to the annotation team. No such executable service or custodian result
+was available in this workspace on 2026-12-10. Therefore no new source text was
+downloaded, copied to workbooks, or AI-labeled in this acquisition attempt; this
+avoids accidental use of an item reserved for future evaluation. The existing
+Train pilot remains the only source-level material used.
+
 #### Detecting authors whose narrative varies by topic
 
 This question is answerable only after independent topic and narrative
