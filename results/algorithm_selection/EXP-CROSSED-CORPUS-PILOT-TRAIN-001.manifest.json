@@ -1,0 +1,43 @@
+{
+  "experiment_id": "EXP-CROSSED-CORPUS-PILOT-TRAIN-001",
+  "date": "2026-12-10",
+  "status": "completed exploratory annotation/coverage pilot; human review pending",
+  "code_version": {
+    "base_commit": "2d5fd01",
+    "dedicated_runner": "none; sample selection is specified deterministically in the report; annotation was performed in-session by an AI model"
+  },
+  "data_version": "frozen, verified 96-source Train input only; local file and manifest hashes are under ignored local/corpus_pilot_20261210/manifest.json",
+  "sample": {
+    "size": 30,
+    "selection": "first 30 IDs ranked by SHA256(\"corpus-pilot-20261210-v1|\" + pair_id)",
+    "features_used_for_selection": "pair_id only"
+  },
+  "configuration": {
+    "representations": [
+      "Original only"
+    ],
+    "passes": [
+      "topic annotation",
+      "narrative annotation"
+    ],
+    "blind_fields": [
+      "author metadata",
+      "archived narrative label",
+      "rewrites",
+      "classifier predictions"
+    ],
+    "test_access": "none"
+  },
+  "model": {
+    "annotator": "ChatGPT Codex, GPT-6 family",
+    "exact_build": "not exposed by runtime"
+  },
+  "results": "results/algorithm_selection/EXP-CROSSED-CORPUS-PILOT-TRAIN-001.json",
+  "private_artifacts": "source text, blind key, decisions and filled-text human review packets are ignored under local/corpus_pilot_20261210/ and checksum listed there",
+  "limitations": [
+    "single AI reviewer",
+    "no human reliability statistics yet",
+    "sparse crossed cells",
+    "429/external-source permissions and split overlap not verified"
+  ]
+}

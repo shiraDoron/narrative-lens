@@ -532,6 +532,75 @@ The output path must be fresh. The private judgments remain local; the
 contains no individual judgments, texts, authors, identifiers or predictions.
 The run used Python 3.11.9, NumPy 2.2.5, SciPy 1.17.1 and scikit-learn 1.9.0.
 
+## Crossed-corpus feasibility pilot
+
+`EXP-CROSSED-CORPUS-PILOT-TRAIN-001` is a 30-source annotation pilot drawn
+only from the hash-verified, frozen 96-source Train input. Before reading any
+text, the sample was selected by taking the first 30 `pair_id` values under
+`SHA256("corpus-pilot-20261210-v1|" + pair_id)`. Author, archived label and
+text were not used for selection. No Development or Test data were opened.
+
+One AI annotator (ChatGPT Codex, GPT-6 family; exact deployment build was not
+exposed) reviewed anonymous Original text in two separate passes: topic first,
+then narrative. Author fields, archived narrative labels, rewrites and model
+predictions were withheld. Text itself can still reveal identity or political
+cues. This is AI annotation, not human validation. Two separate human-blind
+workbooks with the excerpts and blank decision fields are kept under ignored
+`local/corpus_pilot_20261210/`; AI decisions and the post-annotation join are
+separate local files. The workbooks must not be committed or redistributed
+without rights review.
+
+| Pilot result | Observed coverage |
+|---|---:|
+| Sources / authors | 30 / 9 |
+| Primary topics under the predeclared taxonomy | 7 categories; T1 9, T2 6, T4 9, T8 3, T3/T9/T10 one each |
+| AI narrative judgment | 27 clear and 3 uncertain (one returned Unknown); labels: 12 Left-wing, 17 Right-wing, 1 Unknown |
+| Topics with both clear AI narratives | 3: T1, T2 and T4 |
+| Authors with clear AI judgments in both narrative classes across sampled topics | 2 of 9 |
+
+The pilot demonstrates candidate same-topic/different-narrative examples in
+three broad topics, but does not meet the design threshold of four shared
+topics or the author and article support required within each cell. Two
+authors have different AI narrative judgments across their observed topics;
+one of these patterns includes a disagreement with the archived source label.
+This is a useful human-review target, not evidence that the author reliably
+changes narrative by topic: sparse observations, single-reviewer uncertainty,
+event and genre effects, and the provisional source labels remain competing
+explanations. Among 27 clear judgments, 26 matched the archived source label
+after the blind decisions were frozen. That descriptive alignment is not a
+validity or accuracy estimate.
+
+The existing 96-source audit provides a broader but non-equivalent signal:
+its earlier single-review AI topic pass used 13 coarse categories, eight of
+which contained both archived narrative labels; only one of the nine authors
+has both archived labels, while eight have multiple AI-assigned topics. Those
+topic annotations use a different taxonomy and are not independent human
+measurements. The 96-source corpus therefore remains strongly confounded and
+cannot establish that topic, author and narrative are separable.
+
+The public inventory records 429 excerpts by 19 authors, but its audit found
+no human source-label verification and its historical materials include
+mixed split roles. The whole inventory is not a cleared development set. No
+local evidence was found that the external-author pool has a permission ledger
+or a physically separated, novel-author package. Do not inspect or ingest
+either pool until a custodian checks rights, bylines, prior exposure and
+duplicates, and returns only candidate eligibility/counts against the sealed
+split registry. Keep future evaluation authors disjoint from model fitting;
+do not open Test or alter current assignments.
+
+With nine current Train authors, reaching the lower target of 20 authors
+requires at least 11 more rights-cleared authors if those nine are retained
+for a separate prospective training cohort. More may be needed after
+eligibility filtering and to support all eight topic-label cells. The planned
+minimum cell design implies 112 article-level observations across cells
+(five training authors and two author-disjoint prospective holdout authors,
+at least two texts per author-cell); these are natural-coverage requirements,
+not instructions to elicit or assign a stance. The pilot itself is workflow
+feasibility evidence only.
+
+The aggregate and limitations are recorded in the
+[pilot result](../results/algorithm_selection/EXP-CROSSED-CORPUS-PILOT-TRAIN-001.json).
+
 ## Local LLM pilot
 
 `EXP-LLM-COMBINED-001` uses an already available local Qwen 2.5 0.5B Instruct

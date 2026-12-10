@@ -4236,3 +4236,8 @@ EXP-SIGNAL-REPAIR-TRAIN-001,random_signal_only,matched_train_96,nested_lpao_repa
 EXP-SIGNAL-REPAIR-TRAIN-001,random_signal_only,matched_train_96,nested_lpao_repair_seed_19,mean_probability_per_source,pooled_auc,0.48,results/selective_neutralization/EXP-SIGNAL-REPAIR-TRAIN-001.json
 EXP-SIGNAL-REPAIR-TRAIN-001,random_signal_only,matched_train_96,nested_lpao_repair_seed_19,mean_probability_per_source,balanced_accuracy,0.5273913043478261,results/selective_neutralization/EXP-SIGNAL-REPAIR-TRAIN-001.json
 EXP-SIGNAL-REPAIR-TRAIN-001,random_signal_only,matched_train_96,nested_lpao_repair_seed_19,mean_probability_per_source,brier,0.2546472945648161,results/selective_neutralization/EXP-SIGNAL-REPAIR-TRAIN-001.json
+EXP-CROSSED-CORPUS-PILOT-TRAIN-001,ai_blind_topic_narrative,frozen_train96,id_hash_sample_n30,descriptive_coverage,source_count,30,results/algorithm_selection/EXP-CROSSED-CORPUS-PILOT-TRAIN-001.json
+EXP-CROSSED-CORPUS-PILOT-TRAIN-001,ai_blind_topic_narrative,frozen_train96,id_hash_sample_n30,descriptive_coverage,author_count,9,results/algorithm_selection/EXP-CROSSED-CORPUS-PILOT-TRAIN-001.json
+EXP-CROSSED-CORPUS-PILOT-TRAIN-001,ai_blind_topic_narrative,frozen_train96,id_hash_sample_n30,descriptive_coverage,primary_topic_count,7,results/algorithm_selection/EXP-CROSSED-CORPUS-PILOT-TRAIN-001.json
+EXP-CROSSED-CORPUS-PILOT-TRAIN-001,ai_blind_topic_narrative,frozen_train96,id_hash_sample_n30,descriptive_coverage,topic_cells_with_both_ai_narratives,3,results/algorithm_selection/EXP-CROSSED-CORPUS-PILOT-TRAIN-001.json
+EXP-CROSSED-CORPUS-PILOT-TRAIN-001,ai_blind_topic_narrative,frozen_train96,id_hash_sample_n30,descriptive_coverage,author_groups_with_multiple_ai_narratives,2,results/algorithm_selection/EXP-CROSSED-CORPUS-PILOT-TRAIN-001.json

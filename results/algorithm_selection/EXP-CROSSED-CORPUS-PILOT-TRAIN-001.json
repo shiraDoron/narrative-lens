@@ -1,0 +1,92 @@
+{
+  "experiment_id": "EXP-CROSSED-CORPUS-PILOT-TRAIN-001",
+  "status": "exploratory descriptive pilot; no model fitting",
+  "code_commit": "2d5fd01",
+  "data_version": "frozen verified 96-source Train input (local-only; SHA-256 recorded only in local manifest)",
+  "selection": {
+    "n": 30,
+    "rule": "rank pair_id by SHA256(\"corpus-pilot-20261210-v1|\" + pair_id); take first 30. No author, label or text used in selection.",
+    "split": "Train only; manifest and exact file hash verified before reading text."
+  },
+  "annotation": {
+    "type": "AI annotation, not human validation",
+    "annotator": "ChatGPT Codex, GPT-6 family; exact deployment build unavailable",
+    "passes": "Topic first, then narrative in a separate prompt/pass; both used anonymous original excerpts only. Author fields, archived narrative labels, rewrites and predictions were hidden during judgments.",
+    "human_review": "pending; separate blind topic and narrative workbooks prepared locally"
+  },
+  "pilot_coverage": {
+    "sources": 30,
+    "authors": 9,
+    "primary_topic_categories": 7,
+    "topic_source_counts": {
+      "T1": 9,
+      "T2": 6,
+      "T3": 1,
+      "T4": 9,
+      "T8": 3,
+      "T9": 1,
+      "T10": 1
+    },
+    "ai_narrative_labels": {
+      "Left-wing": 12,
+      "Right-wing": 17,
+      "Unknown": 1
+    },
+    "narrative_status": {
+      "clear": 27,
+      "uncertain": 3
+    },
+    "topic_by_ai_narrative": {
+      "T1|Left-wing": 3,
+      "T1|Right-wing": 6,
+      "T10|Left-wing": 1,
+      "T2|Left-wing": 5,
+      "T2|Right-wing": 1,
+      "T3|Right-wing": 1,
+      "T4|Left-wing": 1,
+      "T4|Right-wing": 8,
+      "T8|Left-wing": 2,
+      "T8|Unknown": 1,
+      "T9|Right-wing": 1
+    },
+    "topics_with_both_clear_ai_narratives": 3,
+    "authors_with_multiple_clear_ai_narrative_labels": 2,
+    "authors_with_multiple_primary_topics": 6,
+    "clear_ai_decisions_matching_archived_source_label": {
+      "matching": 26,
+      "compared": 27,
+      "interpretation": "post-annotation descriptive alignment only; archived labels are provisional and this is not validation"
+    }
+  },
+  "existing_96_source_coverage": {
+    "source": "previous blind AI topic review matched exactly to the verified Train file hash",
+    "authors": 9,
+    "topic_categories": 13,
+    "authors_with_multiple_archived_narrative_labels": 1,
+    "authors_with_multiple_ai_topics": 8,
+    "topic_categories_with_both_archived_narrative_labels": 8,
+    "limitations": "Existing single-review AI topics use a broader, different taxonomy; all narrative labels remain provisional. This is not a replacement for the new taxonomy or double human annotation."
+  },
+  "feasibility_against_plan": {
+    "pilot_goal": "sampling/annotation workflow pilot; not an adequately powered crossed corpus",
+    "target_authors": "20-30; pilot has 9",
+    "target_shared_topics": "at least 4; pilot has 3 topic categories with both clear AI narratives",
+    "target_cell_support": "each of 8 topic-label cells >=5 training and >=2 author-disjoint prospective holdout authors, >=2 items per author-cell; pilot does not meet this",
+    "within_author_variation": "2 authors show different clear AI narrative judgments across observed topics in this 30-source pilot; exploratory only, sparse items, single AI reviewer, one class mismatch with archived source label; cannot establish stable author-by-topic change"
+  },
+  "source_pool_status": {
+    "verified_available_now": "96 Train sources only",
+    "429_inventory": "public audit reports 429 excerpts/19 authors but no human source-label verification; the source inventory includes mixed historical roles and is not cleared as an intact development pool. Do not inspect/use until a custodian filters using the approved split key and clears provenance/rights.",
+    "external_authors": "candidate pool is mentioned in docs, but no permission ledger or physically Train-only/novel-author package is available locally; not currently eligible.",
+    "additional_authors_needed": "At least 11 additional rights-cleared authors beyond the 9 current Train authors to reach 20, assuming all 9 are retained in a separate prospective training cohort; any reserved author-disjoint evaluation cohort and cell-level shortages require more. The 429 inventory nominally contains 19 authors, but those counts are not proof they are eligible or non-overlapping."
+  },
+  "privacy": "No source-level text, source ID, author identity, or row-level annotation is included in this aggregate. Individual records and workbooks remain under ignored local/.",
+  "limitations": [
+    "single AI annotator; no human agreement statistics",
+    "pilot sample is an ID-only deterministic sample and not class/topic-balanced",
+    "topic codebook is fixed before this pilot but single broad annotation can be wrong",
+    "the existing 96-source corpus has severe author-label confounding; topic associations do not establish separability",
+    "narrative may vary within author due event, genre or quotation; a single excerpt cannot identify a stable author profile",
+    "rights and split overlap for 429/external candidates remain unresolved"
+  ]
+}
