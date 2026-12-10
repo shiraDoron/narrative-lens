@@ -439,6 +439,12 @@ remain globally disjoint. These are feasibility thresholds, not quotas for
 individual writers. If a cell is sparse, report it as unsupported and narrow
 the claim; do not fill it with fabricated, weak or source-derived labels.
 
+The [computational planning requirements](theoretical_foundations_he.md#דרישות-להעברה-לתכנון-הקורפוס-של-מודל-1)
+add repeated, independently reviewed semantic contexts across authors and
+within-author article splits for conditional author probes. These requirements
+do not establish that the existing coverage targets are statistically
+sufficient, and do not authorize opening Test or changing frozen splits.
+
 Collect several times more candidate items than the target to allow rights,
 authorship, duplicate and label-quality exclusions. Sample by neutral topic and
 source/time strata before narrative labels are known. Log collection rules,
