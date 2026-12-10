@@ -55,6 +55,43 @@ only needed for the original data-collection scripts. See `pyproject.toml` for t
 dependency declaration and [`configs/README.md`](../configs/README.md) for the YAML config
 philosophy.
 
+## Reproduce the Train-only score-repair comparison
+
+`EXP-SIGNAL-REPAIR-TRAIN-001` requires the approved private Train CSV and
+manifest, AI evidence and AI role files; a public clone alone cannot reproduce
+it. The runner checks the Train fingerprint, source IDs, spans and frozen
+protocol. It does not open Development or Test. The recorded execution used
+Python 3.11.9, NumPy 2.2.5, SciPy 1.17.1 and scikit-learn 1.9.0. Other versions
+may differ. See the [design and success rule](selective_neutralization.md#prespecified-repair-comparison-exp-signal-repair-train-001)
+before running. From the repository root in PowerShell, with authorized inputs:
+
+```powershell
+$env:PYTHONPATH = "src"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+$base = "local\recovered\20261208"
+$lock = "local\signal_repair_protocol_lock.txt"
+# Create a fresh local protocol lock; Python's x mode refuses to overwrite it.
+python -c "from pathlib import Path; from experiments.algorithm_selection.run_signal_repair import protocol_text; Path(r'$lock').open('x', encoding='utf-8').write(protocol_text(Path('docs/selective_neutralization.md')))"
+if ($LASTEXITCODE -ne 0) { throw "Protocol lock creation failed" }
+foreach ($seed in @(7, 19)) {
+    $out = Join-Path $env:TEMP "signal_repair_seed_$seed.json"
+    if (Test-Path $out) { throw "Choose a fresh output path: $out" }
+    python -m experiments.algorithm_selection.run_signal_repair `
+        --train "$base\converted\train_only.csv" `
+        --manifest "$base\converted\train_only.manifest.json" `
+        --evidence "$base\frozen_inputs\train_blind_roles\model1_ai_train96_evidence_adjudicated_for_runner.json" `
+        --roles "$base\frozen_inputs\train_blind_roles\model1_ai_train96_roles_adjudicated_for_runner.json" `
+        --protocol $lock --seed $seed --out $out
+    if ($LASTEXITCODE -ne 0) { throw "Experiment failed for seed $seed" }
+}
+```
+
+The two outputs are aggregates; inspect them for privacy before publication.
+Never commit the inputs, annotations, source-level data or predictions.
+The lock must match the prespecified section exactly. Results are exploratory;
+AI evidence is not human validation.
+
 ## Historical CLI commands — training, holdouts and data collection
 
 These are archival examples, not safe verification commands. In particular,

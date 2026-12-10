@@ -966,6 +966,86 @@ author count and label/author confounding limit generalization. These results
 do not establish that the formula helps unseen authors or reduces author
 information, nor that it is better than matched random reweighting.
 
+#### Prespecified repair comparison: EXP-SIGNAL-REPAIR-TRAIN-001
+
+This is a new exploratory comparison of the existing linear weighting
+equation, not a replacement of prior experiments or their success gate.
+Before running its outer evaluation, freeze the protocol below and record
+the protocol and executable fingerprints in the aggregate. Use only the
+verified 96 Train sources and the existing 24 author-pair folds. Seeds 7
+(primary, matching the prior comparison) and 19 (sensitivity) change model
+and random-control seeds, not author partitions.
+
+The original carrier-constrained arm retains its prior candidate grid:
+balanced or one of five component vertices and `alpha,beta` in
+`{0, .5, 1}`. Each correction also selects `alpha,beta` from that grid,
+using balanced coefficients unless otherwise stated. Include noise-only
+and signal-only ablations, and matched random reweighting for every
+intervention. All candidates use the same fixed-C classifier and author
+folds. Select each arm on inner author-pair folds by pooled Macro-F1, lower
+Brier, then smaller `alpha+beta`; remaining ties follow candidate order.
+Random controls inherit the corresponding selected configuration and
+permute signed changes within the existing protection and carrier strata.
+
+The correction arms are:
+
+1. **Rank:** replace every fit-partition component by its average-tie
+   feature rank divided by vocabulary size. Four components are already
+   ranked; this newly ranks the structural MI component.
+2. **Min–max:** map each component to `(v-min(v))/(max(v)-min(v))`
+   across the fit vocabulary; a constant component maps to zero and is
+   counted as non-discriminating.
+3. **No structure:** remove only the structural component from the
+   balanced mean.
+4. **Learned noise:** retain the original scales but estimate nonnegative
+   component weights on each fit partition. For each feature with at
+   least two unprotected occurrences, average the negative gold-label
+   margin contribution from the existing leave-one-fit-author-out models.
+   For each component let `r` be the Spearman correlation with that
+   fit-only harm proxy, or zero when undefined. Set
+   `w_k = (.05 + max(r_k, 0))/sum_l(.05 + max(r_l, 0))`.
+   The positive prior makes undefined or nonpositive correlations
+   explicitly revert to a balanced prior; their frequency is reported.
+   This is association with a model-specific proxy, not semantic noise
+   ground truth. V3 still shares the fit vocabulary and IDF with its
+   internal held authors as documented above.
+5. **Fractional Signal:** retain the original noise and protection, but
+   use the fraction of a feature's unigram/bigram tokens marked by the
+   supplied Signal spans as `Q`. This is a lexical coverage heuristic,
+   not a probability, strength of meaning or reviewer confidence.
+6. **Combined correction:** use ranked components, the learned nonnegative
+   weights and fractional Signal together.
+
+Every arm retains the original binary `P` for noise protection and the
+Carrier floor. Thus a marked protected feature cannot be attenuated even
+when fractional `Q<1`. Unknown Signal, Carrier or required facet evidence
+retains the original abstention behavior; no unreviewed content is declared
+noise. Fractional `Q` is assessed only as a model-facing representation
+change. The AI spans contain no calibrated confidence or independently
+verified evidence-strength labels, so those quantities cannot be learned or
+validated here.
+
+Report fit-component min/max/mean/variance and effective weighted
+contribution on present unprotected held feature occurrences. Report
+candidate choices and actual intervention counts, together with Macro-F1,
+balanced accuracy, pooled-source AUC, mean within-fold AUC and Brier.
+As a post-selection diagnostic, compute the AUC of each fit-derived `N`
+ranking against mean negative gold-label margin contribution on held
+unprotected features with at least two occurrences, using the same
+definition as the prior .400 diagnostic. Report the association of binary
+and fractional `Q` with held model-margin usefulness separately; neither
+is a measure of semantic importance. Outer labels may be used for these
+reports only, never for fitting or choosing a score, strength or method.
+
+Preserve the existing decision rule: pooled Macro-F1 and mean-fold AUC must
+both exceed Original and the matched control, balanced accuracy must not
+fall below Original, and the intervention must be nonzero. The independent
+evidence and multifacet-preservation requirements below remain mandatory;
+they are unavailable without an independent review, so a numeric screen
+alone is not success. Report seed 7 separately and seed 19 as sensitivity,
+without selecting a winner by outer results. Nine authors and overlapping
+folds prevent a robust causal or significance claim.
+
 #### Why the four formula arms failed: EXP-SIGNAL-FAILURE-DIAGNOSTIC-TRAIN-001
 
 This Train-only diagnostic reuses the same 96 sources and 24 overlapping
@@ -1337,6 +1417,150 @@ None of these sources establishes our proposed weights, carrier definition,
 protection quality, or benefit on this corpus. The carrier analogy and bounded
 linear form are hypotheses motivated by the supervisor and the existing
 implementation, not a result borrowed from those papers.
+
+### Score-repair results: EXP-SIGNAL-REPAIR-TRAIN-001
+
+The [frozen protocol](#prespecified-repair-comparison-exp-signal-repair-train-001)
+was locked before the completed outer runs. The
+[aggregate](../results/selective_neutralization/EXP-SIGNAL-REPAIR-TRAIN-001.json)
+contains both seeds, selections, controls and diagnostic summaries; input
+annotations and individual predictions remain local. The verified Train
+sample and 24 author-pair folds are unchanged. The new runner reproduces
+the previous Original **and the selected Carrier arm exactly** at seed 7.
+Only the latter is the “existing” formula below; the noise-only and
+signal-only ablations in this new protocol also retain the Carrier floor.
+
+| Arm, seed 7 | Macro-F1 | Mean-fold AUC | Pooled AUC | Balanced accuracy | Brier |
+|---|---:|---:|---:|---:|---:|
+| Original | .480 | .652 | .499 | .485 | .253 |
+| Existing formula | .513 | .624 | .491 | .517 | .255 |
+| Random, existing | .522 | .642 | .502 | .527 | .253 |
+| Rank | .492 | .629 | .488 | .496 | .255 |
+| Random, rank | .501 | .637 | .499 | .506 | .253 |
+| Min–Max | .492 | .631 | .490 | .496 | .255 |
+| Random, Min–Max | .489 | .642 | .501 | .495 | .253 |
+| No structure | .492 | .629 | .488 | .496 | .255 |
+| Random, no structure | .501 | .637 | .498 | .506 | .253 |
+| Learned noise weights | .492 | .634 | .486 | .496 | .254 |
+| Random, learned | .489 | .637 | .496 | .495 | .254 |
+| Fractional Signal | .492 | .629 | .491 | .496 | .254 |
+| Random, fractional Signal | .501 | .637 | .500 | .506 | .253 |
+| Combined correction | .492 | .627 | .488 | .496 | .254 |
+| Random, combined correction | .501 | .636 | .496 | .506 | .254 |
+| Noise only | .477 | .641 | .489 | .484 | .254 |
+| Random, Noise only | .480 | .646 | .490 | .485 | .254 |
+| Signal only | .483 | .642 | .490 | .486 | .254 |
+| Random, Signal only | .513 | .648 | .503 | .517 | .253 |
+
+F1, pooled AUC, balanced accuracy and Brier use one mean probability per
+source; the fold AUC averages 24 within-fold AUCs. Every intervention's
+mean-fold AUC is below Original. None passes the fixed numerical gate;
+the full gate is additionally unavailable without independent evidence
+and multifacet preservation review. An F1 increase alone is not success.
+The combined correction does not beat either isolated intervention on
+both F1 and mean-fold AUC. Selected settings differ across arms: the
+existing arm searches 54 candidates and the correction arms nine each,
+while isolated arms search three; unequal search breadth limits comparison.
+
+All intervention selections and intervention metrics were identical to full
+displayed precision across seeds 7 and 19; the matched random controls varied.
+For example, the learned-weight control moved from F1/AUC `.489/.637` to
+`.471/.628`; the rank control moved from `.501/.637` to `.483/.629`.
+This is sensitivity to two particular random seeds, not evidence of stability
+over all seeds or a confidence interval. The fixed primary seed remains 7;
+the second seed does not select a winner.
+
+#### Scale and score quality
+
+The table gives the mean across outer fits of vocabulary-level component
+statistics. The four originally ranked components already average about .501.
+The structural component originally has a much smaller scale; Min–Max and
+rank affect it differently.
+
+| Fit component | Mean minimum | Mean maximum | Mean | Mean variance |
+|---|---:|---:|---:|---:|
+| `author_cond`, raw | .0031 | 1.000 | .5007 | .0833 |
+| `pair`, raw | .1662 | 1.000 | .5007 | .0786 |
+| `unstable`, raw | .1866 | .9764 | .5007 | .0743 |
+| `error`, raw | .2248 | 1.000 | .5007 | .0757 |
+| `structure`, raw | .0058 | .2468 | .0219 | .00118 |
+| `structure`, Min–Max | 0 | 1 | .0680 | .01999 |
+| `structure`, rank | .0091 | .9998 | .5007 | .08331 |
+
+No outer-fit component was constant and no outer-fit harm correlation was
+undefined. On held unprotected feature occurrences, the mean structural
+contribution to the *noise score before applying alpha* rose from `.0049`
+with balanced raw components to `.0172` with Min–Max and `.1059` with rank.
+The corresponding four other contributions for balanced raw were
+`.0896/.1147/.0637/.1168` (`author_cond/pair/unstable/error`); rank leaves
+these four unchanged. Rank thus equalizes their scale more closely, not
+their semantic importance. It did not improve classification.
+
+The original **balanced** N score reproduced the previously reported
+held-margin-harm AUC `.400`. Rank scored `.404`, Min–Max `.399`, no
+structure `.402`, learned weights `.430`, and the combined correction
+`.426`. Thus fit-only learning moved this particular proxy upward by
+`.030`, but it remains below `.5` and did not improve held-author
+classification. The historical existing arm's inner-selected component
+choices yield `.510` on the same held diagnostic; this is a different
+scoring family, not the fixed balanced `.400` reference. The diagnostic
+scores every fold's selected component vector even where `alpha=0`, so
+it does not imply that the score affected the representation in every fold. Comparisons are
+exploratory across dependent folds, and a model-margin proxy is not a
+ground-truth label of stylistic noise.
+
+On known protected feature occurrences, the held model-usefulness AUC of
+binary Signal was `.51023`; fractional lexical coverage was `.50995`.
+Neither establishes semantic importance, and the fractional rule did not
+improve the diagnostic. This input has no independently calibrated
+evidence-intensity or confidence scores: testing those versions of
+continuous `Q` remains blocked. Binary protection was never relaxed.
+
+#### What changed
+
+Percentages below are over the 14,439 present held document-feature-fold
+occurrences; Carrier counts are occurrences, not distinct sources.
+“Sources changed” counts each of the 96 sources once if it changed in
+at least one held fold.
+
+| Arm | Weakened % | Strengthened % | Unchanged % | Sources changed | Carrier floor changes |
+|---|---:|---:|---:|---:|---:|
+| Existing | 8.2 | 16.0 | 75.8 | 64 | 306 |
+| Rank | 5.0 | 14.2 | 80.8 | 64 | 189 |
+| Min–Max | 4.6 | 14.2 | 81.2 | 64 | 177 |
+| No structure | 5.0 | 14.2 | 80.8 | 64 | 189 |
+| Learned | 6.4 | 11.9 | 81.7 | 61 | 240 |
+| Fractional Signal | 4.8 | 12.7 | 82.5 | 61 | 166 |
+| Combined correction | 5.7 | 12.7 | 81.6 | 61 | 218 |
+| Noise only | 5.5 | 0 | 94.5 | 52 | 201 |
+| Signal only | 0 | 14.2 | 85.8 | 57 | 0 |
+
+All 30 sources fully protected due to unknown facets remained unchanged;
+zero protected feature occurrences were attenuated in any arm. These are
+checks against the supplied AI annotations, not human verification.
+Carrier changed the numerical representation, but this experiment does
+not establish added predictive or semantic value from the floor. The
+matched control preserves the signed changes within the existing strata,
+not necessarily TF-IDF-weighted magnitude or narrative meaning.
+
+At seed 7, no-change was selected for 13/24 Noise-only and 12/24
+Signal-only outer folds. The learned arm selected no change/noise
+only/signal only/both in 7/7/3/7 folds. Choices are not independent
+observations and do not establish an overall preference. For the existing
+arm, the sum of held representation distances fell from `133.304` to
+`63.413` after row L2 normalization; normalization reduced the distance in
+272 of 510 source-fold occurrences. Across those 510 occurrences the sum
+of absolute probability shifts was `3.980` without refitting and `6.959`
+after refitting. These measurements show changed model behavior, not proof
+that coefficients undo or preserve the intervention.
+
+For the learned arm, five pooled sources were corrected and four broken
+relative to Original. Its within-fold AUC was higher in 2 folds, lower in
+14 and tied in 8; these overlapping folds are not independent trials.
+Only nine authors, strong author/label confounding, AI-only evidence and
+multiple tested variants preclude a robust significance or causal claim.
+The experiment provides no independent evidence of narrative preservation
+and no evidence that the repair improves unseen-author generalization.
 
 ### Synthetic calibration and ablation: EXP-CTX-SYNTH-001
 
