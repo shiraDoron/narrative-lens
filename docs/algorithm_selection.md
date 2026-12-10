@@ -498,11 +498,70 @@ No candidate text can be promoted from metadata to the development corpus until 
 custodian runs exact/near-duplicate and author-overlap checks against the sealed
 split registry and returns candidate-level eligibility flags plus aggregate
 counts only. The check must not expose Test text, labels, predictions, identities
-or reasons to the annotation team. No such executable service or custodian result
-was available in this workspace on 2026-12-10. Therefore no new source text was
-downloaded, copied to workbooks, or AI-labeled in this acquisition attempt; this
-avoids accidental use of an item reserved for future evaluation. The existing
-Train pilot remains the only source-level material used.
+or reasons to the annotation team. A local, custodian-run prototype is now at
+[`src/neutralization/candidate_screening.py`](../src/neutralization/candidate_screening.py),
+with synthetic-only coverage in
+[`tests/test_candidate_screening.py`](../tests/test_candidate_screening.py).
+It accepts random opaque candidate IDs, a rights-cleared metadata manifest,
+candidate text files, and a keyed registry of source, author, article, exact-text
+and shingle fingerprints. It checks Train, Development and Test internally but
+returns only eligible candidate IDs and aggregate counts; it emits no per-item
+reason, split, identity, or text. Rights must already be documented as cleared
+for local storage, blind human review, AI annotation and research analysis.
+This gate checks the attested status and evidence reference; it is not a legal
+rights adjudicator.
+
+**The real-data gate remains blocked.** No approved, complete three-split
+fingerprint registry or custodian authorization was found in the available
+manifests. Historical split files and mixed archives were not opened. Existing
+whole-file checksums and Train-only manifests cannot establish Test overlap.
+Before real use, the data custodian must supply, outside Git and under access
+control:
+
+1. `local/custodian/sealed_split_fingerprints.json` — one row per frozen source
+   with HMAC-SHA256 fields `source_hmac`, `author_hmac`, `article_hmac`,
+   `exact_text_hmac`, and `shingle_hmacs`, plus the internal split label. It must
+   cover the complete frozen Train, Development and Test inventories, and use
+   the exact normalization/fingerprint versions enforced by the code. The
+   candidate `source_key` must use the same stable source identifier convention.
+2. `local/custodian/sealed_split_fingerprints.manifest.json` — schema and
+   normalization versions, registry SHA-256, key ID, key check, all three split
+   coverage counts under `record_counts`, the screening-only purpose, a
+   nonempty `authorization_ref`, and the identity of the authorized custodian.
+   The custodian must attest that the registry is complete and was produced
+   under an approved protocol. If this registry does not
+   already exist, explicit authorization from the data owner is required to
+   create it; this prototype must not be used to inspect Test to build one.
+3. `local/custodian/fingerprint.key` — a secret random key of at least 32 bytes,
+   held only by the custodian. Never commit or send it to the annotation team.
+4. For each candidate, a separate rights record with source/license evidence
+   and explicit clearance for the four uses above. A source URL or “publicly
+   accessible” status alone is insufficient.
+
+The collector must assign each candidate a random 128-bit lowercase hex ID and
+keep the ID-to-source crosswalk outside the screening output. `source_key` is a
+stable canonical source identifier; `article_url` is separately normalized for
+article overlap. The gate returns only the eligible opaque IDs and batch-level
+counts. “Not released” deliberately combines rights, overlap, malformed and
+insufficient-text cases so no row-level rejection reason is disclosed.
+
+After those prerequisites are approved and verified, the custodian can run:
+
+```powershell
+python -m neutralization.candidate_screening `
+  --metadata local/candidates/metadata.json `
+  --text-dir local/candidates/text `
+  --registry local/custodian/sealed_split_fingerprints.json `
+  --registry-manifest local/custodian/sealed_split_fingerprints.manifest.json `
+  --key-file local/custodian/fingerprint.key `
+  --out local/custodian/eligibility.json
+```
+
+`eligibility.json` is the only result to share with the collection team. The
+prototype does not generate the sealed registry, verify source-license claims,
+or decide split membership; a failed or withheld candidate is simply absent
+from the eligible-ID list. No real candidate text was screened in this task,
+and the existing Train pilot remains the only source-level material used.
 
 #### Detecting authors whose narrative varies by topic
 
