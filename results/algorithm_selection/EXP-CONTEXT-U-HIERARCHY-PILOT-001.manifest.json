@@ -1,0 +1,33 @@
+{
+  "experiment_id": "EXP-CONTEXT-U-HIERARCHY-PILOT-001",
+  "date": "2026-12-10",
+  "question": "Can semantic parent levels reduce context-signature sparsity without merging materially different evidence?",
+  "dataset": "Same 20-source, 29-unit AI annotation pilot from verified Train; no new annotation and no Development/Test access.",
+  "data_version": "Private EXP-CONTEXT-U-ANNOTATION-PILOT-020 adjudicated copy; source and author crosswalk retained locally; no private checksum published.",
+  "method": "Compare exact six-field U, a semantically mapped intermediate parent hierarchy and a reduced three-axis hierarchy. Count source and author support after grouping; manually review every repeated group using its anchored evidence. No narrative or Topic label enters grouping or semantic decisions.",
+  "hierarchy_version": "semantic-context-hierarchy-v1, mappings fixed in code before support metrics were computed",
+  "intermediate_mapping": {
+    "domain": "governance/law_rights to public institutions; remaining named domains retained as separate parents except media_information to media_communication",
+    "event_type": "decision/proposal to policy_intervention; action/interaction to occurrence; condition/outcome to state_or_result; allegation/evaluation to assertion_or_assessment",
+    "participant_pattern": "actor_to_group/institution_to_public to agent_to_collective; policy_to_outcome/event_to_cause to cause_or_policy_to_result",
+    "target_type": "person/group/institution to social_entity; policy/claim to proposition_or_intervention; resource/place to material_or_place",
+    "relation_and_scope": "exact"
+  },
+  "reduced_mapping": "Domain parent, event parent and exact relation; participant pattern, target type and scope omitted.",
+  "unknown_policy": "Any unit with other, unknown or new in its six U fields remains a separate unclustered singleton at parent levels. This prevents catch-all or missing codes from being treated as shared meaning.",
+  "selection_or_tuning": "None. Mappings are semantic/codebook based, not selected from labels, classifier results or support thresholds.",
+  "code": "experiments/algorithm_selection/compare_context_u_hierarchies.py",
+  "code_sha256": "ec3991bf6d338ca0516dc08475ce2cca02ddd470e5ec1550a87696b4e8933e90",
+  "input_data_commit": "3dcf87c",
+  "result": "Full: 28 groups, 27 singleton units, no cross-source groups. Intermediate: 26 groups, 23 singleton units, 2 cross-source and cross-author groups. Reduced: 24 groups, 20 singleton units, 4 cross-source groups, 3 cross-author groups. Thirteen units remain unclustered at parent levels. Cross-source groups are broad-context neighbors, not validated semantic equivalents.",
+  "limitations": [
+    "Only 20 sources, 9 authors and 29 nested AI-annotated evidence units.",
+    "The hierarchy has not been independently human validated.",
+    "The largest group contains only two authors; no level provides population support.",
+    "Other/unknown codes are heterogeneous or unresolved; they remain singleton.",
+    "No embedding similarity, clustering, soft kernel estimator, CMI or classifier was run.",
+    "The results are development diagnostics, not independent validation or algorithm performance."
+  ],
+  "reproduction": "python experiments/algorithm_selection/compare_context_u_hierarchies.py --annotations local/context_u_pilot_20261210/ai_decisions_adjudicated.json --crosswalk local/context_u_pilot_20261210/private_source_key.json --out local/context_u_pilot_20261210/hierarchy_aggregate_reproduced.json",
+  "privacy": "Only aggregate counts and semantic mapping rules are committed; group memberships, source text, per-unit decisions, author keys and qualitative rows remain local."
+}

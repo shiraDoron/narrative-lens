@@ -1,0 +1,82 @@
+{
+  "experiment_id": "EXP-CONTEXT-U-HIERARCHY-PILOT-001",
+  "annotation_status": "AI semantic review only; not human validated",
+  "scope": {
+    "sources": 20,
+    "authors": 9,
+    "evidence_units": 29,
+    "source_status": "Existing verified Train development pilot",
+    "labels_or_predictions_used_to_define_hierarchy": false,
+    "development_or_test_access": false
+  },
+  "hierarchy": {
+    "U_full": {
+      "definition": "Exact equality on the six context-u-v1 fields.",
+      "groups": 28,
+      "singleton_units": 27,
+      "singleton_unit_fraction": 0.931034,
+      "clusterable_units_without_other_unknown_new": 16,
+      "clusterable_groups": 15,
+      "clusterable_singleton_units": 14,
+      "clusterable_singleton_fraction": 0.875,
+      "multi_unit_groups": 1,
+      "multi_source_groups": 0,
+      "multi_author_groups": 0,
+      "groups_by_source_count": {"1": 28},
+      "groups_by_author_count": {"1": 28}
+    },
+    "U_intermediate": {
+      "definition": "Domain/event parents, exact relation and scope, participant and target parents; other/unknown/new values remain unclustered.",
+      "groups": 26,
+      "singleton_units": 23,
+      "singleton_unit_fraction": 0.793103,
+      "clusterable_units": 16,
+      "unclustered_units": 13,
+      "clusterable_groups": 13,
+      "clusterable_singleton_units": 10,
+      "clusterable_singleton_fraction": 0.625,
+      "multi_unit_groups": 3,
+      "multi_source_groups": 2,
+      "multi_author_groups": 2,
+      "maximum_authors_per_group": 2,
+      "groups_by_source_count": {"1": 24, "2": 2},
+      "groups_by_author_count": {"1": 24, "2": 2}
+    },
+    "U_reduced": {
+      "definition": "Domain parent, event parent and exact relation; participant pattern, target and scope dropped; other/unknown/new values remain unclustered.",
+      "groups": 24,
+      "singleton_units": 20,
+      "singleton_unit_fraction": 0.689655,
+      "clusterable_units": 16,
+      "unclustered_units": 13,
+      "clusterable_groups": 11,
+      "clusterable_singleton_units": 7,
+      "clusterable_singleton_fraction": 0.4375,
+      "multi_unit_groups": 4,
+      "multi_source_groups": 4,
+      "multi_author_groups": 3,
+      "maximum_authors_per_group": 2,
+      "groups_by_source_count": {"1": 20, "2": 4},
+      "groups_by_author_count": {"1": 21, "2": 3}
+    }
+  },
+  "semantic_review": {
+    "cross_source_groups_are_paraphrases_of_same_proposition": false,
+    "observed_relationship": "Groups share broad context frames but retain materially different mechanisms, propositions, targets, actors or settings.",
+    "most_concerning_reduced_merge": "A broad evaluation of party truthfulness groups with specific allegations about endorsement of violent or conspiratorial content.",
+    "directional_relation_codes_preserved": true,
+    "opposite_relation_codes_merged": false,
+    "other_is_a_semantic_class": false
+  },
+  "alternative_conditioning": {
+    "semantic_embedding_or_clustering_run": false,
+    "soft_kernel_conditioning_run": false,
+    "reason": "The 29 nested units contain too few repeated cross-author contexts and no independent pairwise human-similarity judgments to validate a distance, cluster threshold or bandwidth.",
+    "conditional_mutual_information_estimated": false,
+    "classifier_trained": false
+  },
+  "interpretation": "Intermediate U creates two cross-author broad-context groups but does not establish proposition-level equivalence. Reduced U increases apparent support by merging material context distinctions. Keep U_full and Evidence at the leaves; use parent levels only for descriptive sensitivity reporting until an independent, larger, human-reviewed corpus supports them.",
+  "development_only": true,
+  "expansion_to_remaining_76": false,
+  "public_result_contains_row_level_data": false
+}
