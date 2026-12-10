@@ -28,6 +28,11 @@ preservation reviewer.
 
 ## Exploratory contextual feature weighting
 
+For the separately proposed formal research problem, including conditional
+author dependence and semantic preservation constraints, see the
+[theoretical foundations](theoretical_foundations_he.md). That proposal is not
+implemented here and does not change this experiment's formulas or protocol.
+
 This is a representation-level prototype, not a text rewrite or a validated
 noise detector. It extends the existing Feature Noise V3 statistics rather than
 replacing the frozen selective-edit pilot. For feature `j` and document `i`,
