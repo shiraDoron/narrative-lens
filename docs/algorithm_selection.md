@@ -391,6 +391,40 @@ one short verbatim evidence quote, and a brief reason. If T10 is selected,
 record the competing topics and why neither is primary. If T11 is selected,
 record the uncertainty. Do not browse the text to identify its author.
 
+**Evidence pass.** This is a third, independent packet with its own random IDs.
+Reviewers see only exact Original text and the evidence codebook. They do not
+see author or source metadata, Topic decisions or taxonomy, Narrative decisions,
+model predictions, or rewrites. Annotate atomic evidence units with exact
+source spans and zero-based Unicode-code-point offsets. Record a controlled
+unit type and an evidence-context signature `U` built from the claim/event
+context and relation, not an author name or narrative label. Add a short neutral
+context summary so an adjudicator can reconcile equivalent codes without
+seeing Topic or Narrative decisions. Freeze the signature codebook from the
+training-author portion before evaluating held-out authors; unmatched contexts
+remain `NEW/UNKNOWN` and are not merged by guesswork.
+
+For each source, assess all 12 facets required by the current evidence runner:
+facts, stance, entities, attribution, values, responsibility, causality,
+numbers, negation, modality, intensity and irony. Use `present`, `absent`,
+`unknown` or `unreviewed` separately. A present facet requires one or more exact
+anchored spans; absent has no span; unknown means reviewed but unresolved;
+unreviewed means no assessment was made. Do not turn an unmarked span into
+negative evidence. On each evidence span, Signal and Carrier may overlap and
+receive the same four-state assessment. Record a possible text-level noise
+candidate only as a hypothesis with a rationale; it is not confirmed noise
+without a reviewed contrast that preserves topic and evidence. Statistical
+style proxies such as sentence length and function-word rates are computed in a
+separate feature channel from Original text. They are not span labels and are
+not declared noise merely because they predict author.
+
+`U` is a deliberately coarsened context key for support checks, not a claim that
+two full evidence structures are semantically identical. It records recurring
+claim/event context and relation while the full evidence spans and facets remain
+in `E`. Freeze it before held-out evaluation. A coarse signature can leave
+author information in `Z`; a fine signature can make every `(U,T)` cell unique
+and make conditional information unestimable. Report both coverage and the
+share of texts with unknown facets/signatures.
+
 **Narrative pass.** Use a separate packet with independently randomized IDs.
 It contains no topic labels or topic decisions, author metadata, source labels,
 model output or rewritten versions. Apply the frozen two-class codebook
@@ -413,10 +447,38 @@ adjudication does not erase disagreement or turn an AI review into human
 validation. Do not treat unmarked secondary topics or narrative evidence as
 negative evidence.
 
-The paired blank workbooks are [topic review](templates/topic_annotation_blind.xlsx)
-and [narrative review](templates/narrative_annotation_blind.xlsx). Send reviewers
-only the workbook for their task. Add text and random IDs only in a local,
-access-controlled copy. Keep the ID mapping and filled workbooks out of Git.
+The topic and evidence tabs are in the [topic review template](templates/topic_annotation_blind.xlsx).
+The [narrative review template](templates/narrative_annotation_blind.xlsx)
+remains a separate task. These are master templates, not participant packets:
+make an access-controlled task copy before sending it out. The Evidence copy
+must contain only Evidence Guide and Evidence, not the Topic review sheet or
+taxonomy. The Topic copy contains its Guide, Review and hidden Lists sheet, but
+neither Evidence sheet. Use
+independent random IDs for all three passes. Keep source/author/article IDs and
+the cross-pass mapping in a separate local provenance ledger. Do not put author
+IDs in blind workbooks.
+Keep filled workbooks and the key out of Git.
+
+The evidence table is a human-entry schema, not a runner input file. A local
+converter must group rows by the private source crosswalk and facet. For a
+present facet it collects all anchored spans; absent, unknown and unreviewed
+must have no spans, and duplicate rows for the same source/facet must agree on
+status. Signal and Carrier spans are collected separately from their role
+columns. An empty role is `absent` only when the source and its relevant spans
+were fully reviewed; otherwise keep `unknown` or `unreviewed`. The current
+[`run_signal.py`](../experiments/algorithm_selection/run_signal.py) loader is
+bound to the verified frozen Train join and is not a loader for a prospective
+corpus. Do not pass new-corpus annotations to it or change the frozen data.
+There is no Excel-to-runner converter for the prospective corpus yet.
+
+The annotation inputs are split across the three blind passes: `E`, `U` and
+Signal/Carrier in Evidence; `T` in Topic; `Y` in Narrative. The private
+provenance ledger supplies `A`, article family, frozen split/overlap status and
+rights evidence after the blind passes. Versioned feature code produces `Z`.
+Thus the templates now capture the required annotation fields, but a frozen
+`U` codebook, the private author/article/provenance crosswalk, rights clearance
+and a prospective-corpus converter remain prerequisites to an actual
+computation. They must not be inferred from the blind workbook.
 
 #### Coverage targets without forced labels
 
@@ -440,10 +502,27 @@ individual writers. If a cell is sparse, report it as unsupported and narrow
 the claim; do not fill it with fabricated, weak or source-derived labels.
 
 The [computational planning requirements](theoretical_foundations_he.md#דרישות-להעברה-לתכנון-הקורפוס-של-מודל-1)
-add repeated, independently reviewed semantic contexts across authors and
-within-author article splits for conditional author probes. These requirements
-do not establish that the existing coverage targets are statistically
-sufficient, and do not authorize opening Test or changing frozen splits.
+require repeated, independently reviewed `(U,T)` contexts across authors.
+For a context reported as supported, target at least five training authors and
+two independent articles per author, plus two author-disjoint evaluation
+authors and two articles per author in the same context. These are cell-level
+feasibility floors, not a total sample guarantee or a quota for forcing rare
+contexts. Preserve distinct evidence contexts within the same topic, and seek
+natural overlap of the same context across authors and both narrative labels
+where it occurs. If either form of overlap is absent, mark the corresponding
+comparison unsupported. Do not balance by relabeling or fabricate matched
+pairs. Keep the full evidence structure `E` and context key `U` distinct in
+analysis; report sparsity and uncertainty.
+
+There are two different split protocols. For narrative generalization, all
+articles by an author stay on one side of the train/evaluation boundary. The
+conditional author-information probe is a separate diagnostic inside the
+training-author cohort: it holds out article families while the same author
+classes occur in fit and evaluation. It measures recognition of known authors,
+not performance on an unseen author. Never use the author-held-out evaluation
+authors to fit that probe or choose representations. These design floors do not
+establish statistical power, and do not authorize opening Test or changing any
+frozen split.
 
 Collect several times more candidate items than the target to allow rights,
 authorship, duplicate and label-quality exclusions. Sample by neutral topic and
@@ -515,6 +594,9 @@ rights adjudicator.
 fingerprint registry or custodian authorization was found in the available
 manifests. Historical split files and mixed archives were not opened. Existing
 whole-file checksums and Train-only manifests cannot establish Test overlap.
+In the current workspace, `local/custodian/` is absent and no candidate-specific
+rights ledger or evidence package is available. The screening code therefore
+has not been run on real candidates.
 Before real use, the data custodian must supply, outside Git and under access
 control:
 
