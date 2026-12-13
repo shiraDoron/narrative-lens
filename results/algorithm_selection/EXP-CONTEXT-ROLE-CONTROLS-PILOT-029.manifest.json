@@ -25,7 +25,7 @@
   "rights": "Per-item reuse and derivative-use permissions are absent from the pilot package. Source excerpts, variants, workbook, pair key and row-level AI review remain local.",
   "code": "experiments/algorithm_selection/build_controlled_role_pairs.py",
   "code_sha256": "72a334fbf913a7aa7bc3c50e34908a518eb3b082727d1f25193a591fa3487765",
-  "code_commit": "pending first result commit; updated in metadata follow-up commit",
+  "code_commit": "8deac3b81f6a502bc5b269d4c9275ef7cd5364f2",
   "aggregate_result": "results/algorithm_selection/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029.json",
   "aggregate_result_sha256": "2d7c2c9fbe2ea1ba56b2ee4a600d33aa0fede905dc1839f51311b191f8a89333",
   "reproduction": "python experiments/algorithm_selection/build_controlled_role_pairs.py --annotations local/context_u_pilot_20261210/ai_decisions_adjudicated.json --plan local/context_u_pilot_20261210/controlled_pairs_20261210/variant_plan.json --self-review local/context_u_pilot_20261210/controlled_pairs_20261210/ai_self_review.json --feature-review local/context_u_pilot_20261210/controlled_pairs_20261210/feature_role_review.json --out-dir local/context_u_pilot_20261210/controlled_pairs_20261210/output",
