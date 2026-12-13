@@ -573,6 +573,35 @@ Semantic similarity or clustering could connect paraphrased contexts that differ
 
 The pilot supports keeping the full evidence and six-field U at the leaf, with the intermediate parents shown only as a descriptive sensitivity view. The reduced representation creates more overlap but loses material context; it is not selected for downstream conditioning. No expansion, classifier training, Development access or Test access occurred. All 29-unit semantic decisions remain local and AI-only. Aggregate metrics, mappings and code are [here](../results/algorithm_selection/EXP-CONTEXT-U-HIERARCHY-PILOT-001.json), [here](../results/algorithm_selection/EXP-CONTEXT-U-HIERARCHY-PILOT-001.manifest.json), and [here](../experiments/algorithm_selection/compare_context_u_hierarchies.py).
 
+#### Controlled role perturbation pilot
+
+`EXP-CONTEXT-ROLE-CONTROLS-PILOT-029` reuses the 20-source, 29-unit Train pilot to examine whether style cues can be changed independently from narrative meaning. It creates 29 synthetic source-anchored pairs: 8 target style change with narrative preservation, 7 target narrative change with style held close, 7 target a meaning-bearing Carrier change, and 7 change style and narrative together. These are controlled stimuli, not original publications or factual corrections.
+
+The feature review found three practical groups:
+
+| Feature group | Examples | Interpretation |
+|---|---|---|
+| Surface-form cues | Contractions, sentence segmentation, punctuation, dialect spelling and lexical repetition | Useful style proxies, but not automatically meaning-free. Dialect spelling can characterize a speaker; punctuation can change quotation scope; sentence length and repetition can shape emphasis. |
+| Narrative content | Actors, propositions, stance, values, event details, numbers, attribution, negation, certainty and causal claims | These directly state or qualify the narrative and must remain protected unless a counterfactual change is intended. |
+| Context-sensitive cues | Metaphor, irony, rhetorical questions, quantifiers, evaluative labels, quoted language and contrastive structure | Their function depends on context. A metaphor may be decorative in one passage and carry the author’s evaluation in another. Negation, a quoted label or a causal connective can determine who is asserting what and with what force. |
+
+The AI-only feature inventory marked surface-form, narrative-content and Carrier cues in all 29 selected evidence units; it marked an explicitly overlapping or context-sensitive cue in 28. The units were selected as narrative evidence, so these counts describe this pilot’s review and do not estimate prevalence in the corpus. No lexical span was designated Noise solely because it looked stylistic.
+
+The edits were screened by the same AI that drafted them. This is self-review, not independent blind review. Seven of eight style-targeted pairs passed the AI screen; the eighth contains a replacement-character encoding artifact and is excluded from clean comparisons. Seven narrative-targeted pairs passed. Six of seven Carrier-targeted pairs passed; one added an agent and motive not established by the source. Seven joint-change pairs passed. Passing this screen does not establish semantic preservation.
+
+| Intervention | Pairs | AI self-screen | Pairs changing raw form counts | Pairs changing lexical or normalized proxies |
+|---|---:|---:|---:|---:|
+| Style target | 8 | 7 pass; 1 encoding exclusion | 8 | 8 |
+| Narrative target | 7 | 7 pass | 3 | 5 |
+| Carrier target | 7 | 6 pass; 1 unintended drift | 6 | 7 |
+| Style and narrative together | 7 | 7 pass | 7 | 7 |
+
+Raw form counts cover sentence count, function-word count, punctuation count and contractions. Lexical/normalized proxies cover token count, mean sentence length, function-word share, type-token ratio and punctuation per token. The narrative-only edits had median change zero on each proxy, yet several individual pairs changed raw counts or normalized/lexical measures. This shows that common author-style statistics can move when the narrative word changes, even when the sentence frame is held constant. It does not show that a classifier uses those differences or that the edits preserve meaning.
+
+Before using these pairs to evaluate a Noise/Signal/Carrier detector, the protocol requires at least six rights-cleared pairs per condition after human review, two independent reviewers, at least 0.80 agreement on intended and critical preservation decisions, and no unresolved critical drift. The blind workbook is prepared locally with randomized A/B order and without intervention classes, source IDs, AI decisions or predictions. It has not been reviewed by people. Rights and derivative-use permissions are not recorded per source, so the workbook and all row-level source-derived material remain local and must not be distributed until that review is complete. The aggregate, code and this description contain no source text or row-level decisions.
+
+This pilot is suitable for organizing a future human audit, not for estimating detector accuracy. No classifier was trained, no Development or Test data was accessed, and no U signature work was extended. The [aggregate result](../results/algorithm_selection/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029.json), [manifest](../results/algorithm_selection/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029.manifest.json) and [local packet builder](../experiments/algorithm_selection/build_controlled_role_pairs.py) record the design and reproduction limits.
+
 #### Coverage targets without forced labels
 
 Recruit or retain 20-30 authors with verified authorship and reuse rights. Use

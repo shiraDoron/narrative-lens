@@ -1,0 +1,149 @@
+{
+  "experiment_id": "EXP-CONTEXT-ROLE-CONTROLS-PILOT-029",
+  "annotation_status": "AI self-review only; not independent or human validated",
+  "source_count": 20,
+  "unit_count": 29,
+  "synthetic_pair_count": 29,
+  "condition_counts": {
+    "carrier_only": {
+      "n": 7,
+      "ai_self_review_gate": {
+        "pass": 6,
+        "fail_unintended_drift": 1
+      },
+      "pairs_with_any_raw_form_count_change": 6,
+      "pairs_with_any_lexical_or_normalized_rate_change": 7,
+      "median_surface_delta": {
+        "token_count": -1.0,
+        "sentence_count": 0.0,
+        "mean_tokens_per_sentence": -4.0,
+        "function_word_count": 0.0,
+        "function_word_share": 0.0205,
+        "type_token_ratio": 0.0,
+        "punctuation_count": -1.0,
+        "punctuation_per_token": -0.0279,
+        "contraction_count": 0.0
+      }
+    },
+    "joint_style_narrative": {
+      "n": 7,
+      "ai_self_review_gate": {
+        "pass": 7
+      },
+      "pairs_with_any_raw_form_count_change": 7,
+      "pairs_with_any_lexical_or_normalized_rate_change": 7,
+      "median_surface_delta": {
+        "token_count": -22.0,
+        "sentence_count": 0.0,
+        "mean_tokens_per_sentence": -2.0,
+        "function_word_count": -11.0,
+        "function_word_share": -0.0811,
+        "type_token_ratio": 0.0095,
+        "punctuation_count": -3.0,
+        "punctuation_per_token": -0.0686,
+        "contraction_count": 0.0
+      }
+    },
+    "narrative_only": {
+      "n": 7,
+      "ai_self_review_gate": {
+        "pass": 7
+      },
+      "pairs_with_any_raw_form_count_change": 3,
+      "pairs_with_any_lexical_or_normalized_rate_change": 5,
+      "median_surface_delta": {
+        "token_count": 0.0,
+        "sentence_count": 0.0,
+        "mean_tokens_per_sentence": 0.0,
+        "function_word_count": 0.0,
+        "function_word_share": 0.0,
+        "type_token_ratio": 0.0,
+        "punctuation_count": 0.0,
+        "punctuation_per_token": 0.0,
+        "contraction_count": 0.0
+      }
+    },
+    "style_only": {
+      "n": 8,
+      "ai_self_review_gate": {
+        "excluded_integrity": 1,
+        "pass": 7
+      },
+      "pairs_with_any_raw_form_count_change": 8,
+      "pairs_with_any_lexical_or_normalized_rate_change": 8,
+      "median_surface_delta": {
+        "token_count": 1.0,
+        "sentence_count": 0.0,
+        "mean_tokens_per_sentence": -1.5,
+        "function_word_count": 0.5,
+        "function_word_share": -0.0014,
+        "type_token_ratio": 0.0036,
+        "punctuation_count": -0.5,
+        "punctuation_per_token": -0.0272,
+        "contraction_count": -1.0
+      }
+    }
+  },
+  "surface_proxies": [
+    "token_count",
+    "sentence_count",
+    "mean_tokens_per_sentence",
+    "function_word_count",
+    "function_word_share",
+    "type_token_ratio",
+    "punctuation_count",
+    "punctuation_per_token",
+    "contraction_count"
+  ],
+  "source_encoding_artifact_pairs_excluded_from_clean_gate": 1,
+  "human_validation_complete": false,
+  "classifier_trained": false,
+  "development_or_test_access": false,
+  "rights_status": "Per-item redistribution/derivative-use rights are not recorded; source excerpts and variants remain local.",
+  "interpretation": "A small set of synthetic, source-anchored perturbations for independent human review. AI self-review is not validation. Surface proxies describe form only; they do not establish narrative preservation or identify Noise, Signal, or Carrier reliably.",
+  "ai_feature_role_counts": {
+    "units_with_surface_form_cues": 29,
+    "units_with_narrative_content_cues": 29,
+    "units_with_carrier_cues": 29,
+    "units_with_hybrid_or_context_sensitive_cues": 28,
+    "unit_count": 29,
+    "interpretation": "Overlapping AI-coded presence counts; not human labels and not prevalence estimates."
+  },
+  "question": "Can controlled edits distinguish surface style cues from narrative meaning and meaning-bearing Carrier on this pilot?",
+  "design": {
+    "style_only": 8,
+    "narrative_only": 7,
+    "carrier_only": 7,
+    "style_and_narrative_together": 7,
+    "one_pair_per_evidence_unit": true
+  },
+  "ai_self_review_screen": {
+    "style_only": "7 pass; 1 excluded from clean comparisons due a source encoding artifact",
+    "narrative_only": "7 pass",
+    "carrier_only": "6 pass; 1 failed because it added an agent and motive beyond the source",
+    "style_and_narrative_together": "7 pass",
+    "interpretation": "Same AI agent authored and screened variants; not independent and not blind to the edit class."
+  },
+  "human_review_packet": {
+    "created": true,
+    "reviewed": false,
+    "status": "Pending independent human review and item-level rights clearance",
+    "shows_intervention_class": false,
+    "shows_ai_review": false,
+    "shows_source_author_or_source_id": false
+  },
+  "success_gate": {
+    "minimum_clean_pairs_per_condition_after_human_review": 6,
+    "independent_human_reviewers": 2,
+    "minimum_agreement": 0.8,
+    "unresolved_critical_drift_allowed": 0,
+    "current_gate_met": false,
+    "reason": "No human review completed; per-item source reuse and derivative-use rights are not recorded."
+  },
+  "evaluation_readiness": {
+    "candidate_for_future_human_audit": true,
+    "validates_noise_signal_carrier_detector": false,
+    "classifier_or_detector_trained": false
+  },
+  "reproduction_scope": "The committed script reproduces these aggregate counts only when the ignored local annotation bundle, private edit plan and private AI self-review are available. No row-level source or pair text is committed."
+}

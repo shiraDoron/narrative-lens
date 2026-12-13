@@ -1,0 +1,42 @@
+{
+  "experiment_id": "EXP-CONTEXT-ROLE-CONTROLS-PILOT-029",
+  "date": "2026-12-13",
+  "question": "Can controlled edits distinguish surface style cues from narrative meaning and meaning-bearing Carrier on this pilot?",
+  "dataset": "Existing verified Train development pilot; 20 sources and 29 AI-annotated evidence units; no Development or Test access.",
+  "data_version": "Private EXP-CONTEXT-U-ANNOTATION-PILOT-020 bundle; exact source fingerprints remain local.",
+  "design": {
+    "style_only": 8,
+    "narrative_only": 7,
+    "carrier_only": 7,
+    "style_and_narrative_together": 7,
+    "one_pair_per_evidence_unit": true
+  },
+  "method": "One synthetic edited version per evidence unit. Original/variant A/B order randomized in a blind local workbook. Text-level proxies are descriptive only.",
+  "annotation_provenance": "Same AI agent drafted and reviewed the variants. Review is neither independent nor blind to edit class. Exact runtime build unavailable.",
+  "human_review": "Blind workbook prepared but not completed; no human annotations included.",
+  "success_gate": {
+    "minimum_clean_pairs_per_condition_after_human_review": 6,
+    "independent_human_reviewers": 2,
+    "minimum_agreement": 0.8,
+    "unresolved_critical_drift_allowed": 0,
+    "current_gate_met": false,
+    "reason": "No human review completed; per-item source reuse and derivative-use rights are not recorded."
+  },
+  "rights": "Per-item reuse and derivative-use permissions are absent from the pilot package. Source excerpts, variants, workbook, pair key and row-level AI review remain local.",
+  "code": "experiments/algorithm_selection/build_controlled_role_pairs.py",
+  "code_sha256": "72a334fbf913a7aa7bc3c50e34908a518eb3b082727d1f25193a591fa3487765",
+  "code_commit": "pending first result commit; updated in metadata follow-up commit",
+  "aggregate_result": "results/algorithm_selection/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029.json",
+  "aggregate_result_sha256": "2d7c2c9fbe2ea1ba56b2ee4a600d33aa0fede905dc1839f51311b191f8a89333",
+  "reproduction": "python experiments/algorithm_selection/build_controlled_role_pairs.py --annotations local/context_u_pilot_20261210/ai_decisions_adjudicated.json --plan local/context_u_pilot_20261210/controlled_pairs_20261210/variant_plan.json --self-review local/context_u_pilot_20261210/controlled_pairs_20261210/ai_self_review.json --feature-review local/context_u_pilot_20261210/controlled_pairs_20261210/feature_role_review.json --out-dir local/context_u_pilot_20261210/controlled_pairs_20261210/output",
+  "privacy": "No source text, source ID, author key, row-level annotation, pair membership, or private hash is committed.",
+  "limitations": [
+    "Synthetic perturbations, not source corrections.",
+    "AI self-review only; no independent/human semantic validation.",
+    "One source excerpt has a replacement-character encoding artifact.",
+    "One Carrier edit adds an unsupported agent and motive.",
+    "Surface statistics can change when narrative content changes; no proxy isolates style perfectly.",
+    "Per-item rights for human distribution/derivative use are unclear.",
+    "No classifier was trained; Development and Test were not opened."
+  ]
+}
