@@ -104,6 +104,148 @@ fail and pairs alone need not identify a safe separation; nonlinear mixing can
 make the direction depend on context. The precise protocol and outcomes will be
 added below after execution, without rewriting this rule.
 
+### Mathematical comparison and identification
+
+The following comparisons are a **retrospective literature review**, not
+historical sources of the weighting formula or proof that these assumptions hold
+for language. Only the linear paired-direction projection was implemented here.
+
+| Approach | Identification, inputs and limitations |
+|---|---|
+| [Subspace projection](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/) | For a **known** orthonormal basis `U`, the Euclidean projection `UUᵀ` and residual `I−UUᵀ` are unique, although the basis itself is not. A style subspace must first be identified; orthogonal projection loses any protected component in that subspace. PCA removes variance, not necessarily style. |
+| Orthogonal decomposition | For a fixed inner product and specified subspace, `z=UUᵀz+(I−UUᵀ)z` is unique. This is geometry, not an assertion that narrative and style are independent or even separable; a different metric or subspace changes the decomposition. Non-orthogonal direct-sum (oblique) projections require additional identified complementary subspaces. |
+| [John et al. (2019), content–style disentanglement](https://arxiv.org/abs/1808.04339) | Reconstruction, label and adversarial objectives encourage latent separation using style labels and a bag-of-words content proxy. Latent parts are not uniquely identified by these objectives alone; in this study sentiment may itself carry narrative. Model-specific adversary failure does not certify no information. |
+| [Khosla et al. (2020), supervised contrastive loss, Eq. 2](https://ar5iv.labs.arxiv.org/html/2004.11362#S3.E2) | Pulls same-label positives together relative to other batch items, with a temperature parameter. It needs reliable positive/negative relations and sufficient diversity; same narrative label does not guarantee identical evidence or Carrier. This is not a unique decomposition, and the paper's image results do not prove text preservation. |
+| [Hyvärinen & Oja (2000), ICA review](https://www.cs.helsinki.fi/u/ahyvarin/papers/ICA.shtml) | In the square invertible **linear** mixture of mutually independent sources, at most one Gaussian source gives identification up to scale and permutation under the model assumptions. It needs enough observations and non-Gaussian independent sources; correlation, shared effects or nonlinear mixing can break the result, and ICA cannot name a component as narrative without external evidence. [Nonlinear ICA](https://arxiv.org/abs/1805.08651) has identification results only under extra auxiliary-variable and distributional assumptions. |
+
+[Locatello et al. (2019)](https://proceedings.mlr.press/v97/locatello19a.html)
+show a nonidentifiability limitation for unsupervised disentanglement without
+suitable inductive biases. Their theorem does not prove that our pairs are
+uninformative: it explains why a claimed semantic decomposition needs explicit
+assumptions and supervision. [Kaushik et al. (2020)](https://arxiv.org/abs/1909.12434)
+use human label-changing edits; our style-preserving pairs require a separate
+validation and are not automatically clean causal interventions.
+
+For illustration, let `Δ_s=M_s δs` for clean linear style-only changes and
+let `D` stack these row differences. If sampled `δs` span all style directions,
+then `rowspan(D)=colspan(M_s)`; one leading singular vector in our experiment
+estimates only a **rank-one** direction, with unique axis up to sign when the
+top singular value is distinct. This is a sufficient idealized condition, not
+an assumption of independence between style and narrative. Narrative/Carrier
+pair differences can diagnose overlap, but interpreting differences requires
+preservation checks and repeated coverage. If `colspan(M_s)` intersects a
+protected change space, removing the whole overlap also removes represented
+protected change unless redundant protected information is available elsewhere.
+When `Δ_s` is contaminated by `M_e δe+M_c δc`, or when nonlinear derivatives
+vary with context, its leading direction is not generally pure style.
+Absolute sensitivities or pooled magnitudes alone do not identify orientation.
+If the same observed coordinate equals `s+e+c`, the observed sum and its
+paired responses need not identify the original components. These are
+algebraic statements under the examples' assumptions, not causal findings
+about the corpus.
+
+### Results of EXP-PAIR-SUBSPACE-SYNTH-001
+
+The frozen protocol above was committed as `b186e9c` **before** the runner was
+executed. All data are synthetic; no text, Development or Test was used. The
+five-seed means below are descriptive; no confidence intervals or claims about
+real authors or narrative preservation follow. `S/E/C` denotes synthetic
+style/narrative/Carrier R²; `L` is Ridge and `T` is ExtraTrees. Negative R² is
+possible under author shift and means worse than predicting the held-set mean,
+not negative information. AUC is held-synthetic-author narrative AUC after
+refitting; `Energy` is the normalized squared change. `Oracle` knows the
+generator's direct style axis and is **not deployable**. The formula uses
+fit-only synthetic pair proxies, including heuristic `.2` role cutoffs, and
+`α=β=.5`; it does not reproduce historical N/Q estimators or validate them.
+In particular, its nonzero energy includes Signal amplification, not necessarily
+noise removal. Full per-seed numbers, frozen-decoder shifts and gates are in
+the [aggregate JSON](../results/selective_neutralization/EXP-PAIR-SUBSPACE-SYNTH-001.json).
+The first three latent coordinates have no measurement noise in the clean
+linear generator; the small noise is confined to the other two coordinates and
+is shared within a synthetic pair. Thus near-perfect original Signal/Carrier
+recovery and clean pair directions are intentionally favourable assumptions,
+not realistic estimates. All synthetic proxy roles are known; Unknown behavior
+is inherited from the formula implementation but not exercised in this study.
+
+| Scenario | Arm | L: S / E / C | T: S / E / C | AUC | Energy |
+|---|---|---|---|---:|---:|
+| Separate | Original | 1.000 / 1.000 / 1.000 | .829 / .906 / .917 | 1.000 | .000 |
+| | Weights | 1.000 / 1.000 / 1.000 | .829 / .906 / .917 | 1.000 | .234 |
+| | PCA | .422 / .870 / .568 | .290 / .806 / .538 | .957 | .338 |
+| | Paired | −.525 / 1.000 / 1.000 | −.567 / .985 / .987 | 1.000 | .499 |
+| | Random | 1.000 / .995 / .996 | .823 / .905 / .910 | .999 | .152 |
+| | Oracle | −.525 / 1.000 / 1.000 | −.567 / .985 / .987 | 1.000 | .499 |
+| Correlated | Original | 1.000 / 1.000 / 1.000 | .857 / .913 / .932 | 1.000 | .000 |
+| | Weights | 1.000 / 1.000 / 1.000 | .857 / .913 / .932 | 1.000 | .236 |
+| | PCA | −.299 / −.424 / .962 | −.360 / −.445 / .955 | .562 | .734 |
+| | Paired | .660 / 1.000 / 1.000 | .542 / .942 / .973 | 1.000 | .424 |
+| | Random | 1.000 / .996 / .997 | .850 / .903 / .923 | .998 | .149 |
+| | Oracle | .660 / 1.000 / 1.000 | .542 / .942 / .973 | 1.000 | .424 |
+| Overlap | Original | .464 / .106 / 1.000 | .370 / .128 / .963 | .790 | .000 |
+| | Weights | .464 / .105 / 1.000 | .370 / .128 / .963 | .790 | .243 |
+| | PCA | −.514 / .000 / .985 | −.553 / −.052 / .982 | .530 | .760 |
+| | Paired | −.523 / −.005 / 1.000 | −.557 / −.060 / .997 | .496 | .763 |
+| | Random | .464 / .106 / .999 | .365 / .132 / .968 | .789 | .156 |
+| | Oracle | −.523 / −.005 / 1.000 | −.557 / −.060 / .997 | .496 | .763 |
+| Nonlinear | Original | 1.000 / 1.000 / 1.000 | .717 / .847 / .838 | .999 | .000 |
+| | Weights | 1.000 / 1.000 / 1.000 | .717 / .847 / .838 | .999 | .219 |
+| | PCA | .743 / .935 / .843 | .614 / .851 / .796 | .986 | .114 |
+| | Paired | .724 / 1.000 / 1.000 | .816 / .904 / .862 | .999 | .296 |
+| | Random | .781 / .829 / .524 | .679 / .851 / .749 | .939 | .239 |
+| | Oracle | −1.881 / 1.000 / 1.000 | −.563 / .804 / .873 | 1.000 | .219 |
+| Imperfect pairs | Original | 1.000 / 1.000 / 1.000 | .829 / .906 / .917 | 1.000 | .000 |
+| | Weights | 1.000 / 1.000 / 1.000 | .829 / .906 / .917 | 1.000 | .233 |
+| | PCA | .422 / .870 / .568 | .290 / .806 / .538 | .957 | .338 |
+| | Paired | .349 / .386 / .711 | .264 / .394 / .706 | .857 | .393 |
+| | Random | 1.000 / .995 / .996 | .823 / .905 / .910 | .999 | .152 |
+| | Oracle | −.525 / 1.000 / 1.000 | −.567 / .985 / .987 | 1.000 | .499 |
+| Nonidentifiable | Original | .165 / .215 / .068 | .126 / .170 / .024 | .756 | .000 |
+| | Weights | .165 / .215 / .068 | .126 / .170 / .024 | .757 | .249 |
+| | PCA | −.517 / −.003 / −.003 | −.565 / −.075 / −.079 | .509 | .999 |
+| | Paired | −.519 / −.004 / −.003 | −.563 / −.072 / −.056 | .498 | .999 |
+| | Random | .166 / .215 / .070 | .129 / .171 / .027 | .756 | .160 |
+| | Oracle | −.519 / −.004 / −.003 | −.563 / −.072 / −.056 | .498 | .999 |
+
+The prespecified paired method passes all six gates for **separate** and
+**correlated** only. The correlated condition retains substantial recoverable
+style through its correlation with preserved narrative: Ridge style R² `.660`.
+In **overlap**, the Signal and narrative-AUC gates fail. **Imperfect pairs**
+fail Signal, Carrier and AUC gates. **Nonlinear** fails style-reduction and
+random-control gates: ExtraTrees style R² rises `.717→.816`. In the
+**nonidentifiable** case, Signal, Carrier and AUC fail even for the oracle
+linear projection. A model-probe decrease is not an estimate of true mutual
+information, and the frozen Original decoder's prediction shifts do not prove
+semantic preservation. The random baseline removes the same rank but has
+markedly different energy; superiority cannot be attributed to pairing at
+matched distortion. Refitted linear and tree probes do not establish that no
+other decoder can recover a factor. Correlated style is evaluated marginally,
+not conditionally on narrative, and R² depends on the shifted held population.
+
+The result supports further **synthetic** investigation of controlled pairs
+only when style directions and protected information can be distinguished and
+independently checked. It does not justify applying the projection to text.
+Before real-data consideration, require rights-cleared valid pairs, independent
+human review, held-author coverage, explicit uncertainty and abstention, and
+adequately matched intervention controls. No learned threshold or original
+formula parameter was changed.
+
+To reproduce with existing dependencies, from the repository root in PowerShell:
+
+```powershell
+$env:PYTHONPATH = "src"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+python -m experiments.selective_neutralization.paired_subspace_synthetic --out "$env:TEMP\paired_subspace_fresh.json"
+```
+
+Choose a fresh output name; the runner refuses overwriting. In the verified
+environment a second run produced the same SHA-256 as the committed aggregate.
+The [runner](../experiments/selective_neutralization/paired_subspace_synthetic.py)
+and [focused tests](../tests/test_paired_subspace_synthetic.py) read no corpus.
+Validation: 29 targeted paired-subspace, contextual-formula and
+information-channel tests passed; Ruff passed for the new runner and tests.
+
 ## Exploratory contextual feature weighting
 
 For the separately proposed formal research problem, including conditional

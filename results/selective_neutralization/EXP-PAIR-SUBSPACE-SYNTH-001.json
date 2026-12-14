@@ -1,0 +1,4167 @@
+{
+  "experiment_id": "EXP-PAIR-SUBSPACE-SYNTH-001",
+  "protocol_commit": "b186e9c4db4a678df7621f4b1b3390f5c1f9e529",
+  "data_scope": "synthetic numerical data only; no real corpus or Test",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "sklearn": "1.9.0"
+  },
+  "seeds": [
+    7,
+    19,
+    31,
+    43,
+    59
+  ],
+  "records": [
+    {
+      "scenario": "separate",
+      "seed": 7,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999974361896647,
+              "signal": 0.9999984545424745,
+              "carrier": 0.9999983922693637
+            },
+            "trees": {
+              "style": 0.8250610079454346,
+              "signal": 0.9475343884653729,
+              "carrier": 0.9259386667921634
+            }
+          },
+          "narrative_auc": 0.9998371689101172,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999977657047475,
+              "signal": 0.9999996965535722,
+              "carrier": 0.9999890751820141
+            },
+            "trees": {
+              "style": 0.8250610079454346,
+              "signal": 0.9475343884653729,
+              "carrier": 0.9259386667921634
+            }
+          },
+          "narrative_auc": 0.9998643074250977,
+          "frozen_signal_shift": 0.24928432840159861,
+          "frozen_carrier_shift": 0.09882035743039558,
+          "relative_energy": 0.18984921995185144
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999813717067982,
+              "signal": 0.3847235511708772,
+              "carrier": 0.6663499253442544
+            },
+            "trees": {
+              "style": 0.911775850432543,
+              "signal": 0.288381901611347,
+              "carrier": 0.6232981207987642
+            }
+          },
+          "narrative_auc": 0.7931231003039514,
+          "frozen_signal_shift": 0.6138921436734874,
+          "frozen_carrier_shift": 0.3330609632717465,
+          "relative_energy": 0.246788697771204
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.3660866704880801,
+              "signal": 0.99999846049737,
+              "carrier": 0.9999984006415106
+            },
+            "trees": {
+              "style": -0.4385348916066416,
+              "signal": 0.9907185942643717,
+              "carrier": 0.9963846178513459
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 4.022634465127255e-10,
+          "frozen_carrier_shift": 8.966114848233514e-10,
+          "relative_energy": 0.4884588368577664
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9989888311790962,
+              "signal": 0.9999522025006445,
+              "carrier": 0.9988681447156786
+            },
+            "trees": {
+              "style": 0.821161481218883,
+              "signal": 0.9582272458791001,
+              "carrier": 0.9599122689777883
+            }
+          },
+          "narrative_auc": 0.9998371689101172,
+          "frozen_signal_shift": 0.006266375152502941,
+          "frozen_carrier_shift": 0.1465836381014836,
+          "relative_energy": 0.18562724758607302
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.3660866704880805,
+              "signal": 0.99999846049737,
+              "carrier": 0.9999984006415106
+            },
+            "trees": {
+              "style": -0.4385348916066416,
+              "signal": 0.9907185942643717,
+              "carrier": 0.9963846178513459
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 4.02263446512731e-10,
+          "frozen_carrier_shift": 8.966114848116686e-10,
+          "relative_energy": 0.48845883685776625
+        }
+      }
+    },
+    {
+      "scenario": "separate",
+      "seed": 19,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999917139392244,
+              "signal": 0.9999979196083291,
+              "carrier": 0.999998276501892
+            },
+            "trees": {
+              "style": 0.4964438236469948,
+              "signal": 0.7885216017120426,
+              "carrier": 0.8332393475063397
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.999998356299621,
+              "signal": 0.9999995877579347,
+              "carrier": 0.9999996590504315
+            },
+            "trees": {
+              "style": 0.4964438236469948,
+              "signal": 0.7885216017120426,
+              "carrier": 0.8332393475063397
+            }
+          },
+          "narrative_auc": 0.9998910675381263,
+          "frozen_signal_shift": 0.25020624829926763,
+          "frozen_carrier_shift": 0.24964940787025303,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.9973548203390856,
+              "signal": 0.9683509742003726,
+              "carrier": -0.004618026467601233
+            },
+            "trees": {
+              "style": 0.646425720791455,
+              "signal": 0.7969051924279431,
+              "carrier": -0.06917253580843097
+            }
+          },
+          "narrative_auc": 0.9915849673202614,
+          "frozen_signal_shift": 0.031139698073135977,
+          "frozen_carrier_shift": 0.9900030373597005,
+          "relative_energy": 0.19872045231104948
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -1.6976189676489906,
+              "signal": 0.9999979513766514,
+              "carrier": 0.9999982904372664
+            },
+            "trees": {
+              "style": -1.726663825014827,
+              "signal": 0.9789918938935785,
+              "carrier": 0.9850802355411014
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 5.210721738754888e-09,
+          "frozen_carrier_shift": 4.450778583270574e-09,
+          "relative_energy": 0.6016020662652003
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999671816154894,
+              "signal": 0.999978904455452,
+              "carrier": 0.9997883838334338
+            },
+            "trees": {
+              "style": 0.48614482746921894,
+              "signal": 0.85798053534754,
+              "carrier": 0.8264517687344128
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.001270118859273745,
+          "frozen_carrier_shift": 0.013048666985048403,
+          "relative_energy": 0.03136419949556514
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -1.6976189676489906,
+              "signal": 0.9999979513766514,
+              "carrier": 0.9999982904372664
+            },
+            "trees": {
+              "style": -1.726663825014827,
+              "signal": 0.9789918938935785,
+              "carrier": 0.9850802355411014
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 5.210721738768682e-09,
+          "frozen_carrier_shift": 4.450778583260154e-09,
+          "relative_energy": 0.6016020662652006
+        }
+      }
+    },
+    {
+      "scenario": "separate",
+      "seed": 31,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999990830107903,
+              "signal": 0.9999983650097916,
+              "carrier": 0.9999983952173329
+            },
+            "trees": {
+              "style": 0.9700738402165381,
+              "signal": 0.957642054012035,
+              "carrier": 0.9538594398111888
+            }
+          },
+          "narrative_auc": 0.9999726327312535,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999955999656652,
+              "signal": 0.999997991077086,
+              "carrier": 0.9999973462346622
+            },
+            "trees": {
+              "style": 0.9700738402165381,
+              "signal": 0.957642054012035,
+              "carrier": 0.9538594398111888
+            }
+          },
+          "narrative_auc": 0.9999726327312535,
+          "frozen_signal_shift": 0.24379283608981006,
+          "frozen_carrier_shift": 0.23870916541652903,
+          "relative_energy": 0.2450724428155095
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.1085210744963303,
+              "signal": 0.9977934086684126,
+              "carrier": 0.9852966611610875
+            },
+            "trees": {
+              "style": -0.20043138267411664,
+              "signal": 0.9848090459074437,
+              "carrier": 0.9643073161950024
+            }
+          },
+          "narrative_auc": 0.9989874110563766,
+          "frozen_signal_shift": 0.0019795433251420494,
+          "frozen_carrier_shift": 0.013234652912355354,
+          "relative_energy": 0.35862977728189754
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.15440879673146513,
+              "signal": 0.9999983649054525,
+              "carrier": 0.9999984104204891
+            },
+            "trees": {
+              "style": -0.21829190718244895,
+              "signal": 0.9868517635860744,
+              "carrier": 0.9807666584918496
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 2.749446208556709e-10,
+          "frozen_carrier_shift": 1.7811737890427238e-09,
+          "relative_energy": 0.3645038470301496
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9997517984337209,
+              "signal": 0.9997876878334525,
+              "carrier": 0.9999967275011504
+            },
+            "trees": {
+              "style": 0.972370741308196,
+              "signal": 0.959863215948336,
+              "carrier": 0.9570844307526404
+            }
+          },
+          "narrative_auc": 0.9999178981937603,
+          "frozen_signal_shift": 0.014365826774026614,
+          "frozen_carrier_shift": 0.00015875586832619053,
+          "relative_energy": 0.060864519990749086
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.15440879673146557,
+              "signal": 0.9999983649054525,
+              "carrier": 0.9999984104204891
+            },
+            "trees": {
+              "style": -0.21829190718244895,
+              "signal": 0.9868517635860744,
+              "carrier": 0.9807666584918496
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 2.749446208502401e-10,
+          "frozen_carrier_shift": 1.7811737890413207e-09,
+          "relative_energy": 0.36450384703015015
+        }
+      }
+    },
+    {
+      "scenario": "separate",
+      "seed": 43,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999988483410125,
+              "signal": 0.9999982306583034,
+              "carrier": 0.9999982281879004
+            },
+            "trees": {
+              "style": 0.9699208714006539,
+              "signal": 0.9418981768035931,
+              "carrier": 0.9386261314110157
+            }
+          },
+          "narrative_auc": 0.9999183517948997,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999283617221183,
+              "signal": 0.9999942512036898,
+              "carrier": 0.9999953349235975
+            },
+            "trees": {
+              "style": 0.9699208714006539,
+              "signal": 0.9418981768035931,
+              "carrier": 0.9386261314110157
+            }
+          },
+          "narrative_auc": 0.9999727839316332,
+          "frozen_signal_shift": 0.2435573866954973,
+          "frozen_carrier_shift": 0.24758419146668434,
+          "relative_energy": 0.23325867342444243
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.3763440821367281,
+              "signal": 0.9999744741894999,
+              "carrier": 0.9786533490928535
+            },
+            "trees": {
+              "style": -0.4268045125762032,
+              "signal": 0.983673890229807,
+              "carrier": 0.957773261724149
+            }
+          },
+          "narrative_auc": 0.9999455678632665,
+          "frozen_signal_shift": 2.068440090821661e-05,
+          "frozen_carrier_shift": 0.018649104882144593,
+          "relative_energy": 0.47972287022581295
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.3968184715917791,
+              "signal": 0.9999982307107,
+              "carrier": 0.999998237053832
+            },
+            "trees": {
+              "style": -0.4257173943450192,
+              "signal": 0.9830028964486387,
+              "carrier": 0.981368753541005
+            }
+          },
+          "narrative_auc": 0.9999727839316332,
+          "frozen_signal_shift": 1.0688348031067179e-11,
+          "frozen_carrier_shift": 3.27200592345061e-09,
+          "relative_energy": 0.48125572403258826
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999937298137469,
+              "signal": 0.9754938996135224,
+              "carrier": 0.9851123631715294
+            },
+            "trees": {
+              "style": 0.9860994976119737,
+              "signal": 0.8127234112625797,
+              "carrier": 0.8891481410140443
+            }
+          },
+          "narrative_auc": 0.993195982908309,
+          "frozen_signal_shift": 0.4975734532952872,
+          "frozen_carrier_shift": 0.30186031715831835,
+          "relative_energy": 0.2275881810038519
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.3968184715917793,
+              "signal": 0.9999982307107,
+              "carrier": 0.999998237053832
+            },
+            "trees": {
+              "style": -0.4257173943450192,
+              "signal": 0.9830028964486387,
+              "carrier": 0.981368753541005
+            }
+          },
+          "narrative_auc": 0.9999727839316332,
+          "frozen_signal_shift": 1.0688348031389424e-11,
+          "frozen_carrier_shift": 3.2720059234267584e-09,
+          "relative_energy": 0.4812557240325887
+        }
+      }
+    },
+    {
+      "scenario": "separate",
+      "seed": 59,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999980689390205,
+              "signal": 0.9999979765370384,
+              "carrier": 0.9999979477830709
+            },
+            "trees": {
+              "style": 0.8846712281934768,
+              "signal": 0.896831606492145,
+              "carrier": 0.9311448840358492
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999996171179719,
+              "signal": 0.9999995995779966,
+              "carrier": 0.999999594009555
+            },
+            "trees": {
+              "style": 0.8846712281934768,
+              "signal": 0.896831606492145,
+              "carrier": 0.9311448840358492
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.25054990241174024,
+          "frozen_carrier_shift": 0.24977067592293736,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.5990107699909804,
+              "signal": 0.9977259229008977,
+              "carrier": 0.21537760037852094
+            },
+            "trees": {
+              "style": 0.5171819378501352,
+              "signal": 0.9773731163440496,
+              "carrier": 0.21547152573755024
+            }
+          },
+          "narrative_auc": 0.9991587060356056,
+          "frozen_signal_shift": 0.0022699208517248564,
+          "frozen_carrier_shift": 0.7849556562238073,
+          "relative_energy": 0.4064588102396055
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.00863765699457586,
+              "signal": 0.9999979765260022,
+              "carrier": 0.9999980551057637
+            },
+            "trees": {
+              "style": -0.02346524663993277,
+              "signal": 0.9838584095194867,
+              "carrier": 0.9894045159114166
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 2.7968529378596345e-11,
+          "frozen_carrier_shift": 5.139798557410103e-08,
+          "relative_energy": 0.5595170783631959
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.999092819857512,
+              "signal": 0.9999953632293045,
+              "carrier": 0.9984368836252109
+            },
+            "trees": {
+              "style": 0.8477673256501022,
+              "signal": 0.9369932798139821,
+              "carrier": 0.9166732693303266
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0004900375436508527,
+          "frozen_carrier_shift": 0.28203148513083226,
+          "relative_energy": 0.2549355736225875
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.008637656994576082,
+              "signal": 0.9999979765260022,
+              "carrier": 0.9999980551057637
+            },
+            "trees": {
+              "style": -0.02346524663993277,
+              "signal": 0.9838584095194867,
+              "carrier": 0.9894045159114166
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 2.796852937692462e-11,
+          "frozen_carrier_shift": 5.139798557412911e-08,
+          "relative_energy": 0.5595170783631961
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "seed": 7,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999962963113422,
+              "signal": 0.9999973050171246,
+              "carrier": 0.9999983922730147
+            },
+            "trees": {
+              "style": 0.8941910414497077,
+              "signal": 0.9324046135426705,
+              "carrier": 0.9349566431103539
+            }
+          },
+          "narrative_auc": 0.9993582589285714,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.999997232178888,
+              "signal": 0.9999994723376427,
+              "carrier": 0.9999886905322666
+            },
+            "trees": {
+              "style": 0.8941910414497077,
+              "signal": 0.9324046135426705,
+              "carrier": 0.9349566431103539
+            }
+          },
+          "narrative_auc": 0.9996930803571429,
+          "frozen_signal_shift": 0.2583902858825045,
+          "frozen_carrier_shift": 0.10153594565408289,
+          "relative_energy": 0.19823409674009285
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.17079995723125196,
+              "signal": -0.2877083772372093,
+              "carrier": 0.9908560169132625
+            },
+            "trees": {
+              "style": -0.2605001333613097,
+              "signal": -0.3368160637846258,
+              "carrier": 0.9863947669157909
+            }
+          },
+          "narrative_auc": 0.5337611607142858,
+          "frozen_signal_shift": 1.0340564972158,
+          "frozen_carrier_shift": 0.0073668675368143135,
+          "relative_energy": 0.7458514124444084
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.6998130585671912,
+              "signal": 0.9999977947387102,
+              "carrier": 0.999998391485505
+            },
+            "trees": {
+              "style": 0.5868384325904026,
+              "signal": 0.9420245515933279,
+              "carrier": 0.9915611970208646
+            }
+          },
+          "narrative_auc": 0.9999720982142858,
+          "frozen_signal_shift": 8.314855050408206e-06,
+          "frozen_carrier_shift": 5.924780869882736e-10,
+          "relative_energy": 0.4150230288136851
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9990107091727476,
+              "signal": 0.9999686963442005,
+              "carrier": 0.9988862075677352
+            },
+            "trees": {
+              "style": 0.881043036426435,
+              "signal": 0.9308476029103442,
+              "carrier": 0.9597229350647413
+            }
+          },
+          "narrative_auc": 0.9992745535714286,
+          "frozen_signal_shift": 0.00306548212583938,
+          "frozen_carrier_shift": 0.11704570286813432,
+          "relative_energy": 0.12595133845436285
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": 0.6998130585671913,
+              "signal": 0.9999977947387102,
+              "carrier": 0.999998391485505
+            },
+            "trees": {
+              "style": 0.5868384325904026,
+              "signal": 0.9420245515933279,
+              "carrier": 0.9915611970208646
+            }
+          },
+          "narrative_auc": 0.9999720982142858,
+          "frozen_signal_shift": 8.314855050408021e-06,
+          "frozen_carrier_shift": 5.924780869839598e-10,
+          "relative_energy": 0.4150230288136853
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "seed": 19,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999909198560858,
+              "signal": 0.9999962432304901,
+              "carrier": 0.9999982764658061
+            },
+            "trees": {
+              "style": 0.5245902084658133,
+              "signal": 0.7542487026533558,
+              "carrier": 0.8644079441139667
+            }
+          },
+          "narrative_auc": 0.9998110355253212,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999981960036831,
+              "signal": 0.9999992520700095,
+              "carrier": 0.9999996590472426
+            },
+            "trees": {
+              "style": 0.5245902084658133,
+              "signal": 0.7542487026533558,
+              "carrier": 0.8644079441139667
+            }
+          },
+          "narrative_auc": 0.9999244142101286,
+          "frozen_signal_shift": 0.3887836681886709,
+          "frozen_carrier_shift": 0.24964940364294375,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -1.1557299928394964,
+              "signal": -1.6173471744565218,
+              "carrier": 0.9262384016956946
+            },
+            "trees": {
+              "style": -1.2508751758241878,
+              "signal": -1.5637351284820094,
+              "carrier": 0.9189230179362113
+            }
+          },
+          "narrative_auc": 0.5137188208616781,
+          "frozen_signal_shift": 1.6939876566647625,
+          "frozen_carrier_shift": 0.04779290844063314,
+          "relative_energy": 0.8029069577542166
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.47564168646812455,
+              "signal": 0.9999936414772632,
+              "carrier": 0.9999982774364992
+            },
+            "trees": {
+              "style": 0.11692825645370275,
+              "signal": 0.8297370831977837,
+              "carrier": 0.9496149688179982
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 1.8449727163115192e-05,
+          "frozen_carrier_shift": 4.5751319803195776e-11,
+          "relative_energy": 0.4702561654498673
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999645559785351,
+              "signal": 0.9999844334465079,
+              "carrier": 0.9997879026947897
+            },
+            "trees": {
+              "style": 0.5246147125989613,
+              "signal": 0.7449663559718813,
+              "carrier": 0.8278136150547892
+            }
+          },
+          "narrative_auc": 0.999848828420257,
+          "frozen_signal_shift": 0.0012654289669996174,
+          "frozen_carrier_shift": 0.01953064874400688,
+          "relative_energy": 0.036694340750926
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": 0.47564168646812444,
+              "signal": 0.9999936414772632,
+              "carrier": 0.9999982774364992
+            },
+            "trees": {
+              "style": 0.11692825645370275,
+              "signal": 0.8297370831977837,
+              "carrier": 0.9496149688179982
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 1.8449727163114952e-05,
+          "frozen_carrier_shift": 4.575131980331375e-11,
+          "relative_energy": 0.47025616544986754
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "seed": 31,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999964763964924,
+              "signal": 0.999995921864723,
+              "carrier": 0.9999983952091742
+            },
+            "trees": {
+              "style": 0.9707051829094696,
+              "signal": 0.9658043880884316,
+              "carrier": 0.9651297985488357
+            }
+          },
+          "narrative_auc": 0.9993176669668933,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999954084786584,
+              "signal": 0.9999975816359211,
+              "carrier": 0.9999973525402465
+            },
+            "trees": {
+              "style": 0.9707051829094696,
+              "signal": 0.9658043880884316,
+              "carrier": 0.9651297985488357
+            }
+          },
+          "narrative_auc": 0.9996724801441088,
+          "frozen_signal_shift": 0.23713914476331005,
+          "frozen_carrier_shift": 0.2385412971282202,
+          "relative_energy": 0.24293137491446842
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.07165961841830093,
+              "signal": 0.045903897147404615,
+              "carrier": 0.9964444382502595
+            },
+            "trees": {
+              "style": -0.09918162152787091,
+              "signal": -0.0040196618763284064,
+              "carrier": 0.988529185837119
+            }
+          },
+          "narrative_auc": 0.638800185594585,
+          "frozen_signal_shift": 0.8664792508006879,
+          "frozen_carrier_shift": 0.0032447972833558082,
+          "relative_energy": 0.6309317588012652
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.6529285788103887,
+              "signal": 0.9999989354102251,
+              "carrier": 0.9999983967377835
+            },
+            "trees": {
+              "style": 0.6178717382160428,
+              "signal": 0.9881339647953608,
+              "carrier": 0.977173523517032
+            }
+          },
+          "narrative_auc": 0.9999727066786758,
+          "frozen_signal_shift": 8.346292685701035e-06,
+          "frozen_carrier_shift": 1.4887388176305818e-09,
+          "relative_energy": 0.35194087543966285
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9997454140666915,
+              "signal": 0.9998062763340565,
+              "carrier": 0.9999967184735958
+            },
+            "trees": {
+              "style": 0.974795945951857,
+              "signal": 0.9652838757506574,
+              "carrier": 0.9685560035458161
+            }
+          },
+          "narrative_auc": 0.9993449602882175,
+          "frozen_signal_shift": 0.024222916099006578,
+          "frozen_carrier_shift": 0.00029438940349029515,
+          "relative_energy": 0.10897878942174488
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": 0.6529285788103889,
+              "signal": 0.9999989354102251,
+              "carrier": 0.9999983967377835
+            },
+            "trees": {
+              "style": 0.6178717382160428,
+              "signal": 0.9881339647953608,
+              "carrier": 0.977173523517032
+            }
+          },
+          "narrative_auc": 0.9999727066786758,
+          "frozen_signal_shift": 8.346292685700294e-06,
+          "frozen_carrier_shift": 1.4887388176289574e-09,
+          "relative_energy": 0.3519408754396634
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "seed": 43,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999966570375441,
+              "signal": 0.9999961406728645,
+              "carrier": 0.9999982281846871
+            },
+            "trees": {
+              "style": 0.982887807539402,
+              "signal": 0.9751789477180572,
+              "carrier": 0.9552769347806008
+            }
+          },
+          "narrative_auc": 0.999527172788794,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999282714086325,
+              "signal": 0.9999949211720565,
+              "carrier": 0.9999953570256411
+            },
+            "trees": {
+              "style": 0.982887807539402,
+              "signal": 0.9751789477180572,
+              "carrier": 0.9552769347806008
+            }
+          },
+          "narrative_auc": 0.9997044829929963,
+          "frozen_signal_shift": 0.32234336892504356,
+          "frozen_carrier_shift": 0.2464561069244396,
+          "relative_energy": 0.24023000431145042
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.2787115941092646,
+              "signal": -0.22855329932108215,
+              "carrier": 0.9936357490957859
+            },
+            "trees": {
+              "style": -0.3318659301597049,
+              "signal": -0.29010906890169763,
+              "carrier": 0.9873850513633083
+            }
+          },
+          "narrative_auc": 0.5854191908744347,
+          "frozen_signal_shift": 1.0820594533088563,
+          "frozen_carrier_shift": 0.0056177208756468455,
+          "relative_energy": 0.7370187585276569
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.683304758797646,
+              "signal": 0.9999986482461467,
+              "carrier": 0.999998226430258
+            },
+            "trees": {
+              "style": 0.6524176671154076,
+              "signal": 0.9885750673500013,
+              "carrier": 0.9816437829432018
+            }
+          },
+          "narrative_auc": 0.9999704482992996,
+          "frozen_signal_shift": 1.1640421846496312e-05,
+          "frozen_carrier_shift": 6.047432141413154e-10,
+          "relative_energy": 0.42637067734342965
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999917649057192,
+              "signal": 0.9813879833942997,
+              "carrier": 0.9857552063677562
+            },
+            "trees": {
+              "style": 0.989565118554217,
+              "signal": 0.9140495355116862,
+              "carrier": 0.922895691734455
+            }
+          },
+          "narrative_auc": 0.9909571795856852,
+          "frozen_signal_shift": 0.5334740172231772,
+          "frozen_carrier_shift": 0.4101494082125899,
+          "relative_energy": 0.27395725368168133
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": 0.683304758797646,
+              "signal": 0.9999986482461467,
+              "carrier": 0.999998226430258
+            },
+            "trees": {
+              "style": 0.6524176671154076,
+              "signal": 0.9885750673500013,
+              "carrier": 0.9816437829432018
+            }
+          },
+          "narrative_auc": 0.9999704482992996,
+          "frozen_signal_shift": 1.1640421846496401e-05,
+          "frozen_carrier_shift": 6.047432141412385e-10,
+          "relative_energy": 0.42637067734342965
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "seed": 59,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999967599846615,
+              "signal": 0.9999973401792367,
+              "carrier": 0.9999979477950406
+            },
+            "trees": {
+              "style": 0.9106849793721888,
+              "signal": 0.9382857490869208,
+              "carrier": 0.9401088773277625
+            }
+          },
+          "narrative_auc": 0.9997829802240729,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999993556764207,
+              "signal": 0.9999994707084011,
+              "carrier": 0.9999995940106441
+            },
+            "trees": {
+              "style": 0.9106849793721888,
+              "signal": 0.9382857490869208,
+              "carrier": 0.9401088773277625
+            }
+          },
+          "narrative_auc": 0.9998372351680547,
+          "frozen_signal_shift": 0.24968225003113553,
+          "frozen_carrier_shift": 0.2497706793107191,
+          "relative_energy": 0.25000000000000006
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.18374459718191283,
+              "signal": -0.03282931870931027,
+              "carrier": 0.9003359097624624
+            },
+            "trees": {
+              "style": 0.1407375272320639,
+              "signal": -0.03266933400080729,
+              "carrier": 0.895359674590302
+            }
+          },
+          "narrative_auc": 0.5392941431787972,
+          "frozen_signal_shift": 1.0305146540077283,
+          "frozen_carrier_shift": 0.09958470979619653,
+          "relative_energy": 0.7553884262242871
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.7860847023205454,
+              "signal": 0.9999980421914968,
+              "carrier": 0.9999979973787528
+            },
+            "trees": {
+              "style": 0.733590770984804,
+              "signal": 0.9610905564200457,
+              "carrier": 0.9628560391165482
+            }
+          },
+          "narrative_auc": 0.9997829802240729,
+          "frozen_signal_shift": 1.2687207650369329e-05,
+          "frozen_carrier_shift": 4.734512322591313e-08,
+          "relative_energy": 0.4567006414464957
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9991016238551508,
+              "signal": 0.9999960272141312,
+              "carrier": 0.9984555326486136
+            },
+            "trees": {
+              "style": 0.8776020567990607,
+              "signal": 0.9581215170089927,
+              "carrier": 0.9345678623936704
+            }
+          },
+          "narrative_auc": 0.9997829802240729,
+          "frozen_signal_shift": 0.00018126549246542606,
+          "frozen_carrier_shift": 0.2704041500418901,
+          "relative_energy": 0.19951274600439756
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": 0.7860847023205455,
+              "signal": 0.9999980421914968,
+              "carrier": 0.9999979973787528
+            },
+            "trees": {
+              "style": 0.733590770984804,
+              "signal": 0.9610905564200457,
+              "carrier": 0.9628560391165482
+            }
+          },
+          "narrative_auc": 0.9997829802240729,
+          "frozen_signal_shift": 1.268720765036867e-05,
+          "frozen_carrier_shift": 4.7345123225945894e-08,
+          "relative_energy": 0.45670064144649586
+        }
+      }
+    },
+    {
+      "scenario": "overlap",
+      "seed": 7,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.5278813098577726,
+              "signal": 0.20785042480043048,
+              "carrier": 0.999998391459903
+            },
+            "trees": {
+              "style": 0.39852108272746145,
+              "signal": 0.19719531003034219,
+              "carrier": 0.983890712821043
+            }
+          },
+          "narrative_auc": 0.8226769431176726,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.5279941101003809,
+              "signal": 0.20750242281668763,
+              "carrier": 0.9999949074815252
+            },
+            "trees": {
+              "style": 0.39852108272746145,
+              "signal": 0.19719531003034219,
+              "carrier": 0.983890712821043
+            }
+          },
+          "narrative_auc": 0.8235182370820668,
+          "frozen_signal_shift": 0.21101545254519047,
+          "frozen_carrier_shift": 0.22237630093067098,
+          "relative_energy": 0.24673154056085134
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.357207113382658,
+              "signal": -0.0007299662526545347,
+              "carrier": 0.9928757120151119
+            },
+            "trees": {
+              "style": -0.3935455651932822,
+              "signal": -0.05296243090577191,
+              "carrier": 0.9923574576187589
+            }
+          },
+          "narrative_auc": 0.5235019539730786,
+          "frozen_signal_shift": 0.8472034796624011,
+          "frozen_carrier_shift": 0.00619778433127859,
+          "relative_energy": 0.7739685715574373
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.3642460419925948,
+              "signal": -0.007547160997116276,
+              "carrier": 0.9999984079128379
+            },
+            "trees": {
+              "style": -0.4332134313398539,
+              "signal": -0.09892297961151963,
+              "carrier": 0.9996727657031214
+            }
+          },
+          "narrative_auc": 0.4745983499782892,
+          "frozen_signal_shift": 0.8534867773174324,
+          "frozen_carrier_shift": 2.1989189989424212e-09,
+          "relative_energy": 0.7787016721551641
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.5285460322820432,
+              "signal": 0.20750895768180344,
+              "carrier": 0.9989816936259593
+            },
+            "trees": {
+              "style": 0.3878960579339251,
+              "signal": 0.19969789925925896,
+              "carrier": 0.9898942875269399
+            }
+          },
+          "narrative_auc": 0.8212114633087277,
+          "frozen_signal_shift": 0.0051837349988772515,
+          "frozen_carrier_shift": 0.23191526531845616,
+          "relative_energy": 0.27178502540165533
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.36424604199259436,
+              "signal": -0.007547160997116276,
+              "carrier": 0.9999984079128379
+            },
+            "trees": {
+              "style": -0.4332134313398539,
+              "signal": -0.09892297961151963,
+              "carrier": 0.9996727657031214
+            }
+          },
+          "narrative_auc": 0.4745983499782892,
+          "frozen_signal_shift": 0.8534867773174329,
+          "frozen_carrier_shift": 2.1989189989519764e-09,
+          "relative_energy": 0.7787016721551642
+        }
+      }
+    },
+    {
+      "scenario": "overlap",
+      "seed": 19,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.11086437922645986,
+              "signal": -0.5343348609816401,
+              "carrier": 0.999998280377888
+            },
+            "trees": {
+              "style": -0.10521907204084435,
+              "signal": -0.3622164829551815,
+              "carrier": 0.9058755887921301
+            }
+          },
+          "narrative_auc": 0.7926198257080611,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.11078259914256494,
+              "signal": -0.5363951053236391,
+              "carrier": 0.9999996598218365
+            },
+            "trees": {
+              "style": -0.10521907204084435,
+              "signal": -0.3622164829551815,
+              "carrier": 0.9058755887921301
+            }
+          },
+          "narrative_auc": 0.7928376906318082,
+          "frozen_signal_shift": 0.3214199579423583,
+          "frozen_carrier_shift": 0.2496498731217687,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -1.6802082652409824,
+              "signal": -0.0027436177517032867,
+              "carrier": 0.9765081439398352
+            },
+            "trees": {
+              "style": -1.7419986785048143,
+              "signal": -0.04563419500307919,
+              "carrier": 0.9731552109800665
+            }
+          },
+          "narrative_auc": 0.5349400871459695,
+          "frozen_signal_shift": 1.2706863929331491,
+          "frozen_carrier_shift": 0.016561489239954767,
+          "relative_energy": 0.8130382522803543
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -1.6925153872469645,
+              "signal": -0.003906382136070086,
+              "carrier": 0.999998287719546
+            },
+            "trees": {
+              "style": -1.7642850000338899,
+              "signal": -0.036593606705084936,
+              "carrier": 0.9967368417690382
+            }
+          },
+          "narrative_auc": 0.5052015250544662,
+          "frozen_signal_shift": 1.2833948181995523,
+          "frozen_carrier_shift": 4.290601302080699e-09,
+          "relative_energy": 0.815551705311125
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.11366459053792966,
+              "signal": -0.5322305237439593,
+              "carrier": 0.9998005897597337
+            },
+            "trees": {
+              "style": -0.11008513165298939,
+              "signal": -0.3715676590474395,
+              "carrier": 0.9090946116430754
+            }
+          },
+          "narrative_auc": 0.7923474945533768,
+          "frozen_signal_shift": 0.0020880822093204275,
+          "frozen_carrier_shift": 0.014221865834285155,
+          "relative_energy": 0.032488467430626604
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -1.6925153872469654,
+              "signal": -0.003906382136070086,
+              "carrier": 0.999998287719546
+            },
+            "trees": {
+              "style": -1.7642850000338899,
+              "signal": -0.036593606705084936,
+              "carrier": 0.9967368417690382
+            }
+          },
+          "narrative_auc": 0.5052015250544662,
+          "frozen_signal_shift": 1.2833948181995527,
+          "frozen_carrier_shift": 4.2906013020748465e-09,
+          "relative_energy": 0.8155517053111253
+        }
+      }
+    },
+    {
+      "scenario": "overlap",
+      "seed": 31,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.5024362852930879,
+              "signal": 0.4490585800652058,
+              "carrier": 0.9999983983495098
+            },
+            "trees": {
+              "style": 0.4572012582382662,
+              "signal": 0.3927321750300389,
+              "carrier": 0.9793770036719908
+            }
+          },
+          "narrative_auc": 0.8080186097427478,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.5024171080623814,
+              "signal": 0.44905670588444524,
+              "carrier": 0.99999072821647
+            },
+            "trees": {
+              "style": 0.4572012582382662,
+              "signal": 0.3927321750300389,
+              "carrier": 0.9793770036719908
+            }
+          },
+          "narrative_auc": 0.8081554460864806,
+          "frozen_signal_shift": 0.09406668964077036,
+          "frozen_carrier_shift": 0.14420077397122052,
+          "relative_energy": 0.22992920115655918
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.1400468747057806,
+              "signal": 0.0008270463357350488,
+              "carrier": 0.9972687478337205
+            },
+            "trees": {
+              "style": -0.18458604749705065,
+              "signal": -0.07781410347147855,
+              "carrier": 0.9930772798153606
+            }
+          },
+          "narrative_auc": 0.5091954022988506,
+          "frozen_signal_shift": 0.3700751785901774,
+          "frozen_carrier_shift": 0.0026029517580352314,
+          "relative_energy": 0.6878809685971251
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.1550133282219439,
+              "signal": -0.004940048578304879,
+              "carrier": 0.9999984108148879
+            },
+            "trees": {
+              "style": -0.12839741007488747,
+              "signal": -0.059998679304172464,
+              "carrier": 0.9963227769222771
+            }
+          },
+          "narrative_auc": 0.49310344827586206,
+          "frozen_signal_shift": 0.37278531978960805,
+          "frozen_carrier_shift": 1.2940584402514251e-09,
+          "relative_energy": 0.6912292083806455
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.502411188280004,
+              "signal": 0.4492150377736287,
+              "carrier": 0.9999974676740576
+            },
+            "trees": {
+              "style": 0.4566753573699124,
+              "signal": 0.3981206160365225,
+              "carrier": 0.9790853295623926
+            }
+          },
+          "narrative_auc": 0.8079912424740011,
+          "frozen_signal_shift": 0.017514683531578038,
+          "frozen_carrier_shift": 0.00017747850816603105,
+          "relative_energy": 0.06695770837512703
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.15501332822194458,
+              "signal": -0.004940048578305101,
+              "carrier": 0.9999984108148879
+            },
+            "trees": {
+              "style": -0.12839741007488747,
+              "signal": -0.059998679304172464,
+              "carrier": 0.9963227769222771
+            }
+          },
+          "narrative_auc": 0.49310344827586206,
+          "frozen_signal_shift": 0.3727853197896087,
+          "frozen_carrier_shift": 1.2940584402561233e-09,
+          "relative_energy": 0.6912292083806467
+        }
+      }
+    },
+    {
+      "scenario": "overlap",
+      "seed": 43,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.5188399287782285,
+              "signal": 0.3257194679281541,
+              "carrier": 0.9999982261482891
+            },
+            "trees": {
+              "style": 0.48149918620183096,
+              "signal": 0.2819925665689612,
+              "carrier": 0.9847687290713825
+            }
+          },
+          "narrative_auc": 0.7883678523800453,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.5191726661659593,
+              "signal": 0.32607309592967537,
+              "carrier": 0.9999970632716413
+            },
+            "trees": {
+              "style": 0.48149918620183096,
+              "signal": 0.2819925665689612,
+              "carrier": 0.9847687290713825
+            }
+          },
+          "narrative_auc": 0.7883406363116785,
+          "frozen_signal_shift": 0.12561516582508017,
+          "frozen_carrier_shift": 0.16939826983921746,
+          "relative_energy": 0.2368046558104124
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.39101988345860694,
+              "signal": 0.005926123300666553,
+              "carrier": 0.9947372106835776
+            },
+            "trees": {
+              "style": -0.4384285167875006,
+              "signal": -0.02780294867562394,
+              "carrier": 0.9907844337806156
+            }
+          },
+          "narrative_auc": 0.536347059303813,
+          "frozen_signal_shift": 0.4438925509926261,
+          "frozen_carrier_shift": 0.004861242575875546,
+          "relative_energy": 0.761450492623072
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.39680017276493795,
+              "signal": -0.0014960367370508987,
+              "carrier": 0.9999982423613606
+            },
+            "trees": {
+              "style": -0.4265066053055928,
+              "signal": -0.01945013686104513,
+              "carrier": 0.9965391520775553
+            }
+          },
+          "narrative_auc": 0.48746700051710534,
+          "frozen_signal_shift": 0.44617798419522564,
+          "frozen_carrier_shift": 3.0736504424098347e-09,
+          "relative_energy": 0.7637313401027829
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.5187939612176201,
+              "signal": 0.3256642741381306,
+              "carrier": 0.9999726058633871
+            },
+            "trees": {
+              "style": 0.48458491661660175,
+              "signal": 0.28932121877938033,
+              "carrier": 0.984401532345406
+            }
+          },
+          "narrative_auc": 0.7883406363116783,
+          "frozen_signal_shift": 0.001594584182474312,
+          "frozen_carrier_shift": 0.09812552533293989,
+          "relative_energy": 0.07380976884296597
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.3968001727649384,
+              "signal": -0.0014960367370513428,
+              "carrier": 0.9999982423613606
+            },
+            "trees": {
+              "style": -0.4265066053055928,
+              "signal": -0.01945013686104513,
+              "carrier": 0.9965391520775553
+            }
+          },
+          "narrative_auc": 0.48746700051710534,
+          "frozen_signal_shift": 0.4461779841952258,
+          "frozen_carrier_shift": 3.073650442416346e-09,
+          "relative_energy": 0.7637313401027831
+        }
+      }
+    },
+    {
+      "scenario": "overlap",
+      "seed": 59,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.6593017735605384,
+              "signal": 0.08106676367759846,
+              "carrier": 0.9999980133375704
+            },
+            "trees": {
+              "style": 0.6173542624960037,
+              "signal": 0.12809358324769138,
+              "carrier": 0.9587680815664722
+            }
+          },
+          "narrative_auc": 0.7367021276595744,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.6593157399870708,
+              "signal": 0.08045666167544996,
+              "carrier": 0.9999996069632355
+            },
+            "trees": {
+              "style": 0.6173542624960037,
+              "signal": 0.12809358324769138,
+              "carrier": 0.9587680815664722
+            }
+          },
+          "narrative_auc": 0.7371092053842814,
+          "frozen_signal_shift": 0.22701343716527955,
+          "frozen_carrier_shift": 0.24977646432596284,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.0018245071664708679,
+              "signal": -0.0018116861109636062,
+              "carrier": 0.9623795116176543
+            },
+            "trees": {
+              "style": -0.00820956980745291,
+              "signal": -0.05508631559754629,
+              "carrier": 0.9591435764135932
+            }
+          },
+          "narrative_auc": 0.5441543638732088,
+          "frozen_signal_shift": 0.8644987746379713,
+          "frozen_carrier_shift": 0.03747939916893984,
+          "relative_energy": 0.7619574799981754
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.008647083356927432,
+              "signal": -0.007697813831669453,
+              "carrier": 0.9999980547231019
+            },
+            "trees": {
+              "style": -0.030433702688061226,
+              "signal": -0.084066139707486,
+              "carrier": 0.9981113371157896
+            }
+          },
+          "narrative_auc": 0.5202181936604429,
+          "frozen_signal_shift": 0.9041277430780625,
+          "frozen_carrier_shift": 1.9107596658011495e-08,
+          "relative_energy": 0.7677494371592557
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.6588574228455369,
+              "signal": 0.08125578129159339,
+              "carrier": 0.9984521074391012
+            },
+            "trees": {
+              "style": 0.6047293784124548,
+              "signal": 0.1445255036962496,
+              "carrier": 0.9764593408317401
+            }
+          },
+          "narrative_auc": 0.7360779418150238,
+          "frozen_signal_shift": 0.1815994037279642,
+          "frozen_carrier_shift": 0.3699313697444015,
+          "relative_energy": 0.3342902421255429
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.008647083356927432,
+              "signal": -0.007697813831669453,
+              "carrier": 0.9999980547231019
+            },
+            "trees": {
+              "style": -0.030433702688061226,
+              "signal": -0.084066139707486,
+              "carrier": 0.9981113371157896
+            }
+          },
+          "narrative_auc": 0.5202181936604429,
+          "frozen_signal_shift": 0.9041277430780628,
+          "frozen_carrier_shift": 1.9107596658031447e-08,
+          "relative_energy": 0.7677494371592561
+        }
+      }
+    },
+    {
+      "scenario": "nonlinear",
+      "seed": 7,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.999986491958274,
+              "signal": 0.999996015445178,
+              "carrier": 0.9999983356544938
+            },
+            "trees": {
+              "style": 0.8489556942374903,
+              "signal": 0.8200757202235622,
+              "carrier": 0.9444090419088665
+            }
+          },
+          "narrative_auc": 0.9999728614850196,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999967890908927,
+              "signal": 0.9999992107987815,
+              "carrier": 0.9999987824957418
+            },
+            "trees": {
+              "style": 0.8489556942374903,
+              "signal": 0.8200757202235622,
+              "carrier": 0.9444090419088665
+            }
+          },
+          "narrative_auc": 0.9999728614850196,
+          "frozen_signal_shift": 0.24914545244434527,
+          "frozen_carrier_shift": 0.09260329952790863,
+          "relative_energy": 0.22267460541495285
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.7833282796481357,
+              "signal": 0.9895962581375661,
+              "carrier": 0.9999026401979841
+            },
+            "trees": {
+              "style": 0.6220743010323795,
+              "signal": 0.802806994799702,
+              "carrier": 0.9409832360279309
+            }
+          },
+          "narrative_auc": 0.994870820668693,
+          "frozen_signal_shift": 0.013982348354616704,
+          "frozen_carrier_shift": 0.00012835439894499223,
+          "relative_energy": 0.1638518985628855
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.7723437553846885,
+              "signal": 0.9999960844869514,
+              "carrier": 0.9999983781271395
+            },
+            "trees": {
+              "style": 0.8134232567530668,
+              "signal": 0.9032551771991454,
+              "carrier": 0.9083324740748806
+            }
+          },
+          "narrative_auc": 0.9998914459400782,
+          "frozen_signal_shift": 2.722706790846078e-09,
+          "frozen_carrier_shift": 3.6988599581727895e-09,
+          "relative_energy": 0.27159617908977407
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.38741848638256693,
+              "signal": 0.9711021114249799,
+              "carrier": 0.31538203569283707
+            },
+            "trees": {
+              "style": 0.5572857477071174,
+              "signal": 0.9347437177651314,
+              "carrier": 0.7295896344309146
+            }
+          },
+          "narrative_auc": 0.9971504559270516,
+          "frozen_signal_shift": 0.024381686629986885,
+          "frozen_carrier_shift": 0.5767004309032635,
+          "relative_energy": 0.33471220734979046
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -1.35386077941514,
+              "signal": 0.9999960151166641,
+              "carrier": 0.9999983946779404
+            },
+            "trees": {
+              "style": -0.4209250758669183,
+              "signal": 0.8614631627267741,
+              "carrier": 0.9473328090123205
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 1.123749300882715e-13,
+          "frozen_carrier_shift": 8.587800886593316e-09,
+          "relative_energy": 0.2242726068787828
+        }
+      }
+    },
+    {
+      "scenario": "nonlinear",
+      "seed": 19,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9998756478458202,
+              "signal": 0.9999859178999255,
+              "carrier": 0.9999982755982159
+            },
+            "trees": {
+              "style": 0.034753411911449095,
+              "signal": 0.7277366603834772,
+              "carrier": 0.6077388322229147
+            }
+          },
+          "narrative_auc": 0.9933278867102397,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999375961576739,
+              "signal": 0.9999957520488569,
+              "carrier": 0.9999790436141189
+            },
+            "trees": {
+              "style": 0.034753411911449095,
+              "signal": 0.7277366603834772,
+              "carrier": 0.6077388322229147
+            }
+          },
+          "narrative_auc": 0.9952886710239651,
+          "frozen_signal_shift": 0.23952525989403206,
+          "frozen_carrier_shift": 0.515604454906875,
+          "relative_energy": 0.12271962693593076
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.954498661348031,
+              "signal": 0.695164685909011,
+              "carrier": 0.999860139155917
+            },
+            "trees": {
+              "style": 0.10519215238684276,
+              "signal": 0.7615918289356572,
+              "carrier": 0.5481404386390631
+            }
+          },
+          "narrative_auc": 0.9395424836601308,
+          "frozen_signal_shift": 0.30475777606947907,
+          "frozen_carrier_shift": 0.00013538787296764085,
+          "relative_energy": 0.05586397140903537
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.10771287367271776,
+              "signal": 0.9999859249512073,
+              "carrier": 0.9999982633068929
+            },
+            "trees": {
+              "style": 0.5011256690904429,
+              "signal": 0.7813543097779411,
+              "carrier": 0.6641989446142441
+            }
+          },
+          "narrative_auc": 0.9937363834422659,
+          "frozen_signal_shift": 2.4101563917990044e-10,
+          "frozen_carrier_shift": 6.366041121084418e-10,
+          "relative_energy": 0.255573040651692
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.868093122258489,
+              "signal": 0.9194180500203779,
+              "carrier": 0.14767199872037062
+            },
+            "trees": {
+              "style": 0.17916514756816837,
+              "signal": 0.700553893120877,
+              "carrier": 0.5421877710929659
+            }
+          },
+          "narrative_auc": 0.9924019607843138,
+          "frozen_signal_shift": 0.0365828420763544,
+          "frozen_carrier_shift": 0.39006028148895394,
+          "relative_energy": 0.34244643723004375
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -6.501106928100907,
+              "signal": 0.9999857463730014,
+              "carrier": 0.9999982851084901
+            },
+            "trees": {
+              "style": -2.9624935618055708,
+              "signal": 0.5331962269027913,
+              "carrier": 0.7457673355174523
+            }
+          },
+          "narrative_auc": 0.9992647058823529,
+          "frozen_signal_shift": 7.176617550987495e-08,
+          "frozen_carrier_shift": 4.621828384684603e-09,
+          "relative_energy": 0.2197140125986687
+        }
+      }
+    },
+    {
+      "scenario": "nonlinear",
+      "seed": 31,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999980951070853,
+              "signal": 0.9999979536410936,
+              "carrier": 0.9999984143219857
+            },
+            "trees": {
+              "style": 0.9781514567155898,
+              "signal": 0.9520262542405572,
+              "carrier": 0.9173938363765665
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999996230706174,
+              "signal": 0.9999995950985251,
+              "carrier": 0.9999996863390892
+            },
+            "trees": {
+              "style": 0.9781514567155898,
+              "signal": 0.9520262542405572,
+              "carrier": 0.9173938363765665
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.2501140350156791,
+          "frozen_carrier_shift": 0.24937219661768348,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.6279393293729387,
+              "signal": 0.9999784340414989,
+              "carrier": 0.9991529851744997
+            },
+            "trees": {
+              "style": 0.8496523842926511,
+              "signal": 0.95115570508573,
+              "carrier": 0.9190272074764424
+            }
+          },
+          "narrative_auc": 0.9999726327312535,
+          "frozen_signal_shift": 1.792546844957882e-05,
+          "frozen_carrier_shift": 0.0007825430605078222,
+          "relative_energy": 0.133329538960669
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.9691907701252575,
+              "signal": 0.9999979558523128,
+              "carrier": 0.999998418221881
+            },
+            "trees": {
+              "style": 0.9760537925172446,
+              "signal": 0.9624286652364984,
+              "carrier": 0.9342135710517465
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 3.1671145409417597e-10,
+          "frozen_carrier_shift": 2.2269179774245318e-10,
+          "relative_energy": 0.17713499081538586
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.902213313136609,
+              "signal": 0.9165435848723971,
+              "carrier": 0.9991653648143977
+            },
+            "trees": {
+              "style": 0.9463359850162203,
+              "signal": 0.9600572145477567,
+              "carrier": 0.9439677372278247
+            }
+          },
+          "narrative_auc": 0.9821291735084838,
+          "frozen_signal_shift": 0.0938783903821189,
+          "frozen_carrier_shift": 0.0009490703176444396,
+          "relative_energy": 0.2410441095473358
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.476881538342532,
+              "signal": 0.9999979553211263,
+              "carrier": 0.9999984373494537
+            },
+            "trees": {
+              "style": 0.5241487128537056,
+              "signal": 0.9621536461278687,
+              "carrier": 0.9260252547804109
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 4.3429947577254335e-10,
+          "frozen_carrier_shift": 2.9513794081906403e-09,
+          "relative_energy": 0.22050077534248905
+        }
+      }
+    },
+    {
+      "scenario": "nonlinear",
+      "seed": 43,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.999997832929049,
+              "signal": 0.9999981626643981,
+              "carrier": 0.9999982173706705
+            },
+            "trees": {
+              "style": 0.9639307406192383,
+              "signal": 0.9304945248068768,
+              "carrier": 0.9174915376609466
+            }
+          },
+          "narrative_auc": 0.999891135726533,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999995712862011,
+              "signal": 0.9999996365200623,
+              "carrier": 0.9999996473522056
+            },
+            "trees": {
+              "style": 0.9639307406192383,
+              "signal": 0.9304945248068768,
+              "carrier": 0.9174915376609466
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.24932441352542692,
+          "frozen_carrier_shift": 0.25016193885773214,
+          "relative_energy": 0.25000000000000006
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.7309100277831955,
+              "signal": 0.9995203404662034,
+              "carrier": 0.9933322628844093
+            },
+            "trees": {
+              "style": 0.8560312999171857,
+              "signal": 0.9265144368704757,
+              "carrier": 0.9097479234395944
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.00040663513144031645,
+          "frozen_carrier_shift": 0.0056925258218709866,
+          "relative_energy": 0.07715251816599838
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.9875678657712507,
+              "signal": 0.9999981849879472,
+              "carrier": 0.999998235063301
+            },
+            "trees": {
+              "style": 0.9460643671112203,
+              "signal": 0.9465571212254325,
+              "carrier": 0.9232468813131601
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 5.385698637363863e-09,
+          "frozen_carrier_shift": 8.955053090570166e-09,
+          "relative_energy": 0.2932537397013553
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9998756491960545,
+              "signal": 0.341019706169275,
+              "carrier": 0.600280558456167
+            },
+            "trees": {
+              "style": 0.9868071114813229,
+              "signal": 0.841804731592322,
+              "carrier": 0.7589288367039053
+            }
+          },
+          "narrative_auc": 0.7229132079579783,
+          "frozen_signal_shift": 0.6665857402079247,
+          "frozen_carrier_shift": 0.4047496637383674,
+          "relative_energy": 0.14934774984773228
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -1.0601476898092455,
+              "signal": 0.9999981696225039,
+              "carrier": 0.9999982138309325
+            },
+            "trees": {
+              "style": -0.1667980195518206,
+              "signal": 0.9106731346946562,
+              "carrier": 0.9325902998378626
+            }
+          },
+          "narrative_auc": 0.9999727839316332,
+          "frozen_signal_shift": 7.09606019840486e-10,
+          "frozen_carrier_shift": 1.0747100657451968e-09,
+          "relative_energy": 0.23562217303612554
+        }
+      }
+    },
+    {
+      "scenario": "nonlinear",
+      "seed": 59,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.99999807909229,
+              "signal": 0.9999979552976109,
+              "carrier": 0.9999978604432767
+            },
+            "trees": {
+              "style": 0.7600486927001119,
+              "signal": 0.8056671922366567,
+              "carrier": 0.8041942728827435
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999996199665298,
+              "signal": 0.999999595444453,
+              "carrier": 0.9999995766442518
+            },
+            "trees": {
+              "style": 0.7600486927001119,
+              "signal": 0.8056671922366567,
+              "carrier": 0.8041942728827435
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.25056010870858997,
+          "frozen_carrier_shift": 0.24976555236549672,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.6202423442893428,
+              "signal": 0.9895212085987711,
+              "carrier": 0.22155926380545665
+            },
+            "trees": {
+              "style": 0.6376140629739265,
+              "signal": 0.810944125355695,
+              "carrier": 0.6620640807229881
+            }
+          },
+          "narrative_auc": 0.996987624837169,
+          "frozen_signal_shift": 0.010508638342529072,
+          "frozen_carrier_shift": 0.7820474763590406,
+          "relative_energy": 0.13815406922881548
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.9977917594639798,
+              "signal": 0.9999979429664712,
+              "carrier": 0.999997927555724
+            },
+            "trees": {
+              "style": 0.8428301396354801,
+              "signal": 0.9278167507416045,
+              "carrier": 0.8787630402360079
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 6.619981732203708e-09,
+          "frozen_carrier_shift": 4.995826796347945e-08,
+          "relative_energy": 0.4847421248838655
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.7449629712091852,
+              "signal": 0.9992164996697542,
+              "carrier": 0.5562661616999149
+            },
+            "trees": {
+              "style": 0.7273674698551091,
+              "signal": 0.8167072586360744,
+              "carrier": 0.7705843399212907
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0007068879884945781,
+          "frozen_carrier_shift": 0.4051897927059926,
+          "relative_energy": 0.1267892478068053
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.010536405531403892,
+              "signal": 0.9999979546009139,
+              "carrier": 0.9999979773494356
+            },
+            "trees": {
+              "style": 0.20974122862394118,
+              "signal": 0.7518379377619091,
+              "carrier": 0.8126272979576074
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 6.835865679260662e-11,
+          "frozen_carrier_shift": 5.3134993288354705e-08,
+          "relative_energy": 0.19392405735037294
+        }
+      }
+    },
+    {
+      "scenario": "imperfect",
+      "seed": 7,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999974361896647,
+              "signal": 0.9999984545424745,
+              "carrier": 0.9999983922693637
+            },
+            "trees": {
+              "style": 0.8250610079454346,
+              "signal": 0.9475343884653729,
+              "carrier": 0.9259386667921634
+            }
+          },
+          "narrative_auc": 0.9998371689101172,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999977657047475,
+              "signal": 0.9999996965535722,
+              "carrier": 0.9999890751820141
+            },
+            "trees": {
+              "style": 0.8250610079454346,
+              "signal": 0.9475343884653729,
+              "carrier": 0.9259386667921634
+            }
+          },
+          "narrative_auc": 0.9998643074250977,
+          "frozen_signal_shift": 0.24928432840159861,
+          "frozen_carrier_shift": 0.09882035743039558,
+          "relative_energy": 0.18984921995185144
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999813717067982,
+              "signal": 0.3847235511708772,
+              "carrier": 0.6663499253442544
+            },
+            "trees": {
+              "style": 0.911775850432543,
+              "signal": 0.288381901611347,
+              "carrier": 0.6232981207987642
+            }
+          },
+          "narrative_auc": 0.7931231003039514,
+          "frozen_signal_shift": 0.6138921436734874,
+          "frozen_carrier_shift": 0.3330609632717465,
+          "relative_energy": 0.246788697771204
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.4038286431338235,
+              "signal": 0.4377183809441034,
+              "carrier": 0.7131404742521492
+            },
+            "trees": {
+              "style": 0.309293745304392,
+              "signal": 0.4247433343781487,
+              "carrier": 0.7201272611785461
+            }
+          },
+          "narrative_auc": 0.8471287451150673,
+          "frozen_signal_shift": 0.44961730656023086,
+          "frozen_carrier_shift": 0.22961806943310784,
+          "relative_energy": 0.3956069455619347
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9989888311790962,
+              "signal": 0.9999522025006445,
+              "carrier": 0.9988681447156786
+            },
+            "trees": {
+              "style": 0.821161481218883,
+              "signal": 0.9582272458791001,
+              "carrier": 0.9599122689777883
+            }
+          },
+          "narrative_auc": 0.9998371689101172,
+          "frozen_signal_shift": 0.006266375152502941,
+          "frozen_carrier_shift": 0.1465836381014836,
+          "relative_energy": 0.18562724758607302
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.3660866704880805,
+              "signal": 0.99999846049737,
+              "carrier": 0.9999984006415106
+            },
+            "trees": {
+              "style": -0.4385348916066416,
+              "signal": 0.9907185942643717,
+              "carrier": 0.9963846178513459
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 4.02263446512731e-10,
+          "frozen_carrier_shift": 8.966114848116686e-10,
+          "relative_energy": 0.48845883685776625
+        }
+      }
+    },
+    {
+      "scenario": "imperfect",
+      "seed": 19,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999917139392244,
+              "signal": 0.9999979196083291,
+              "carrier": 0.999998276501892
+            },
+            "trees": {
+              "style": 0.4964438236469948,
+              "signal": 0.7885216017120426,
+              "carrier": 0.8332393475063397
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.999998356299621,
+              "signal": 0.9999995877579347,
+              "carrier": 0.9999996590504315
+            },
+            "trees": {
+              "style": 0.4964438236469948,
+              "signal": 0.7885216017120426,
+              "carrier": 0.8332393475063397
+            }
+          },
+          "narrative_auc": 0.9998910675381263,
+          "frozen_signal_shift": 0.25020624829926763,
+          "frozen_carrier_shift": 0.24964940787025303,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.9973548203390856,
+              "signal": 0.9683509742003726,
+              "carrier": -0.004618026467601233
+            },
+            "trees": {
+              "style": 0.646425720791455,
+              "signal": 0.7969051924279431,
+              "carrier": -0.06917253580843097
+            }
+          },
+          "narrative_auc": 0.9915849673202614,
+          "frozen_signal_shift": 0.031139698073135977,
+          "frozen_carrier_shift": 0.9900030373597005,
+          "relative_energy": 0.19872045231104948
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.15960958940244008,
+              "signal": -0.1243348885979334,
+              "carrier": 0.4727818228213434
+            },
+            "trees": {
+              "style": -0.3280490332745456,
+              "signal": 0.03129849315103295,
+              "carrier": 0.5253015726223961
+            }
+          },
+          "narrative_auc": 0.839161220043573,
+          "frozen_signal_shift": 0.6704929281702595,
+          "frozen_carrier_shift": 0.31467093277302044,
+          "relative_energy": 0.4411036692856862
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999671816154894,
+              "signal": 0.999978904455452,
+              "carrier": 0.9997883838334338
+            },
+            "trees": {
+              "style": 0.48614482746921894,
+              "signal": 0.85798053534754,
+              "carrier": 0.8264517687344128
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.001270118859273745,
+          "frozen_carrier_shift": 0.013048666985048403,
+          "relative_energy": 0.03136419949556514
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -1.6976189676489906,
+              "signal": 0.9999979513766514,
+              "carrier": 0.9999982904372664
+            },
+            "trees": {
+              "style": -1.726663825014827,
+              "signal": 0.9789918938935785,
+              "carrier": 0.9850802355411014
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 5.210721738768682e-09,
+          "frozen_carrier_shift": 4.450778583260154e-09,
+          "relative_energy": 0.6016020662652006
+        }
+      }
+    },
+    {
+      "scenario": "imperfect",
+      "seed": 31,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999990830107903,
+              "signal": 0.9999983650097916,
+              "carrier": 0.9999983952173329
+            },
+            "trees": {
+              "style": 0.9700738402165381,
+              "signal": 0.957642054012035,
+              "carrier": 0.9538594398111888
+            }
+          },
+          "narrative_auc": 0.9999726327312535,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999966215759839,
+              "signal": 0.999998387757898,
+              "carrier": 0.9999979497605209
+            },
+            "trees": {
+              "style": 0.9700738402165381,
+              "signal": 0.957642054012035,
+              "carrier": 0.9538594398111888
+            }
+          },
+          "narrative_auc": 0.9999726327312535,
+          "frozen_signal_shift": 0.24432709546793283,
+          "frozen_carrier_shift": 0.2396009810891242,
+          "relative_energy": 0.2448617479833582
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.1085210744963303,
+              "signal": 0.9977934086684126,
+              "carrier": 0.9852966611610875
+            },
+            "trees": {
+              "style": -0.20043138267411664,
+              "signal": 0.9848090459074437,
+              "carrier": 0.9643073161950024
+            }
+          },
+          "narrative_auc": 0.9989874110563766,
+          "frozen_signal_shift": 0.0019795433251420494,
+          "frozen_carrier_shift": 0.013234652912355354,
+          "relative_energy": 0.35862977728189754
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.45955731833856206,
+              "signal": 0.6632959684169214,
+              "carrier": 0.8466674976169546
+            },
+            "trees": {
+              "style": 0.4109341051398976,
+              "signal": 0.6210981587920524,
+              "carrier": 0.8092393459232793
+            }
+          },
+          "narrative_auc": 0.8967159277504105,
+          "frozen_signal_shift": 0.31825080018407315,
+          "frozen_carrier_shift": 0.14506083755737356,
+          "relative_energy": 0.32942430086314256
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9997517984337209,
+              "signal": 0.9997876878334525,
+              "carrier": 0.9999967275011504
+            },
+            "trees": {
+              "style": 0.972370741308196,
+              "signal": 0.959863215948336,
+              "carrier": 0.9570844307526404
+            }
+          },
+          "narrative_auc": 0.9999178981937603,
+          "frozen_signal_shift": 0.014365826774026614,
+          "frozen_carrier_shift": 0.00015875586832619053,
+          "relative_energy": 0.060864519990749086
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.15440879673146557,
+              "signal": 0.9999983649054525,
+              "carrier": 0.9999984104204891
+            },
+            "trees": {
+              "style": -0.21829190718244895,
+              "signal": 0.9868517635860744,
+              "carrier": 0.9807666584918496
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 2.749446208502401e-10,
+          "frozen_carrier_shift": 1.7811737890413207e-09,
+          "relative_energy": 0.36450384703015015
+        }
+      }
+    },
+    {
+      "scenario": "imperfect",
+      "seed": 43,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999988483410125,
+              "signal": 0.9999982306583034,
+              "carrier": 0.9999982281879004
+            },
+            "trees": {
+              "style": 0.9699208714006539,
+              "signal": 0.9418981768035931,
+              "carrier": 0.9386261314110157
+            }
+          },
+          "narrative_auc": 0.9999183517948997,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999355561376924,
+              "signal": 0.9999948061826063,
+              "carrier": 0.9999957649766732
+            },
+            "trees": {
+              "style": 0.9699208714006539,
+              "signal": 0.9418981768035931,
+              "carrier": 0.9386261314110157
+            }
+          },
+          "narrative_auc": 0.9999727839316332,
+          "frozen_signal_shift": 0.24363924587932442,
+          "frozen_carrier_shift": 0.24759718852967333,
+          "relative_energy": 0.231832925985677
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.3763440821367281,
+              "signal": 0.9999744741894999,
+              "carrier": 0.9786533490928535
+            },
+            "trees": {
+              "style": -0.4268045125762032,
+              "signal": 0.983673890229807,
+              "carrier": 0.957773261724149
+            }
+          },
+          "narrative_auc": 0.9999455678632665,
+          "frozen_signal_shift": 2.068440090821661e-05,
+          "frozen_carrier_shift": 0.018649104882144593,
+          "relative_energy": 0.47972287022581295
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.4438958827532611,
+              "signal": 0.5617400457247383,
+              "carrier": 0.7659322903429423
+            },
+            "trees": {
+              "style": 0.3919268955033265,
+              "signal": 0.5072849512109012,
+              "carrier": 0.7332788738012019
+            }
+          },
+          "narrative_auc": 0.8752143265383883,
+          "frozen_signal_shift": 0.432494005417823,
+          "frozen_carrier_shift": 0.23096357613637342,
+          "relative_energy": 0.3939275657145266
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999937298137469,
+              "signal": 0.9754938996135224,
+              "carrier": 0.9851123631715294
+            },
+            "trees": {
+              "style": 0.9860994976119737,
+              "signal": 0.8127234112625797,
+              "carrier": 0.8891481410140443
+            }
+          },
+          "narrative_auc": 0.993195982908309,
+          "frozen_signal_shift": 0.4975734532952872,
+          "frozen_carrier_shift": 0.30186031715831835,
+          "relative_energy": 0.2275881810038519
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.3968184715917793,
+              "signal": 0.9999982307107,
+              "carrier": 0.999998237053832
+            },
+            "trees": {
+              "style": -0.4257173943450192,
+              "signal": 0.9830028964486387,
+              "carrier": 0.981368753541005
+            }
+          },
+          "narrative_auc": 0.9999727839316332,
+          "frozen_signal_shift": 1.0688348031389424e-11,
+          "frozen_carrier_shift": 3.2720059234267584e-09,
+          "relative_energy": 0.4812557240325887
+        }
+      }
+    },
+    {
+      "scenario": "imperfect",
+      "seed": 59,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999980689390205,
+              "signal": 0.9999979765370384,
+              "carrier": 0.9999979477830709
+            },
+            "trees": {
+              "style": 0.8846712281934768,
+              "signal": 0.896831606492145,
+              "carrier": 0.9311448840358492
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999996171179719,
+              "signal": 0.9999995995779966,
+              "carrier": 0.999999594009555
+            },
+            "trees": {
+              "style": 0.8846712281934768,
+              "signal": 0.896831606492145,
+              "carrier": 0.9311448840358492
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.25054990241174024,
+          "frozen_carrier_shift": 0.24977067592293736,
+          "relative_energy": 0.25
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.5990107699909804,
+              "signal": 0.9977259229008977,
+              "carrier": 0.21537760037852094
+            },
+            "trees": {
+              "style": 0.5171819378501352,
+              "signal": 0.9773731163440496,
+              "carrier": 0.21547152573755024
+            }
+          },
+          "narrative_auc": 0.9991587060356056,
+          "frozen_signal_shift": 0.0022699208517248564,
+          "frozen_carrier_shift": 0.7849556562238073,
+          "relative_energy": 0.4064588102396055
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.5990424768641047,
+              "signal": 0.39231520485409754,
+              "carrier": 0.7578261648602016
+            },
+            "trees": {
+              "style": 0.5335314540426606,
+              "signal": 0.3857062559004085,
+              "carrier": 0.7413449091092877
+            }
+          },
+          "narrative_auc": 0.8244952236213634,
+          "frozen_signal_shift": 0.6054463624175319,
+          "frozen_carrier_shift": 0.24153615293650527,
+          "relative_energy": 0.4051193242259689
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.999092819857512,
+              "signal": 0.9999953632293045,
+              "carrier": 0.9984368836252109
+            },
+            "trees": {
+              "style": 0.8477673256501022,
+              "signal": 0.9369932798139821,
+              "carrier": 0.9166732693303266
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 0.0004900375436508527,
+          "frozen_carrier_shift": 0.28203148513083226,
+          "relative_energy": 0.2549355736225875
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.008637656994576082,
+              "signal": 0.9999979765260022,
+              "carrier": 0.9999980551057637
+            },
+            "trees": {
+              "style": -0.02346524663993277,
+              "signal": 0.9838584095194867,
+              "carrier": 0.9894045159114166
+            }
+          },
+          "narrative_auc": 1.0,
+          "frozen_signal_shift": 2.796852937692462e-11,
+          "frozen_carrier_shift": 5.139798557412911e-08,
+          "relative_energy": 0.5595170783631961
+        }
+      }
+    },
+    {
+      "scenario": "nonidentifiable",
+      "seed": 7,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.2563171186069224,
+              "signal": 0.25122734757604703,
+              "carrier": -0.002883475932999202
+            },
+            "trees": {
+              "style": 0.2082279090534459,
+              "signal": 0.19831074461631037,
+              "carrier": -0.045300304590567775
+            }
+          },
+          "narrative_auc": 0.7781969170646983,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.2563564978518994,
+              "signal": 0.25095939848526894,
+              "carrier": -0.003219620851280025
+            },
+            "trees": {
+              "style": 0.2082279090534459,
+              "signal": 0.19831074461631037,
+              "carrier": -0.045300304590567775
+            }
+          },
+          "narrative_auc": 0.7797980894485455,
+          "frozen_signal_shift": 0.10700134368535578,
+          "frozen_carrier_shift": 0.12495596798128843,
+          "relative_energy": 0.2498476836721848
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.36224069652915847,
+              "signal": -0.004233023722800544,
+              "carrier": -0.0036611684669711764
+            },
+            "trees": {
+              "style": -0.3874563341701549,
+              "signal": -0.08673026954944851,
+              "carrier": -0.059077839854514425
+            }
+          },
+          "narrative_auc": 0.4929439861050803,
+          "frozen_signal_shift": 0.4270068276667635,
+          "frozen_carrier_shift": 0.4996476793854205,
+          "relative_energy": 0.998581994760347
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.36230272399778407,
+              "signal": -0.004455663634676199,
+              "carrier": -0.003725479808571519
+            },
+            "trees": {
+              "style": -0.3589477689876157,
+              "signal": -0.1145948434202484,
+              "carrier": -0.04274094701799802
+            }
+          },
+          "narrative_auc": 0.4744897959183674,
+          "frozen_signal_shift": 0.4279969866481037,
+          "frozen_carrier_shift": 0.4978488062545548,
+          "relative_energy": 0.9985807428040503
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.2564744537658059,
+              "signal": 0.25108053460352253,
+              "carrier": -0.0027420395946569087
+            },
+            "trees": {
+              "style": 0.21711747996734687,
+              "signal": 0.19839428331216324,
+              "carrier": -0.040355180175353
+            }
+          },
+          "narrative_auc": 0.7779798089448545,
+          "frozen_signal_shift": 0.0019805547131876923,
+          "frozen_carrier_shift": 0.003554696496984962,
+          "relative_energy": 0.3236348045319378
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.36230272399778385,
+              "signal": -0.004455663634675977,
+              "carrier": -0.003725479808571519
+            },
+            "trees": {
+              "style": -0.3589477689876157,
+              "signal": -0.1145948434202484,
+              "carrier": -0.04274094701799802
+            }
+          },
+          "narrative_auc": 0.4744897959183674,
+          "frozen_signal_shift": 0.42799698664810376,
+          "frozen_carrier_shift": 0.4978488062545552,
+          "relative_energy": 0.9985807428040506
+        }
+      }
+    },
+    {
+      "scenario": "nonidentifiable",
+      "seed": 19,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": -0.47019832845789433,
+              "signal": 0.03590650725343014,
+              "carrier": -0.3059430757227859
+            },
+            "trees": {
+              "style": -0.5086839882081142,
+              "signal": -0.019523556854728952,
+              "carrier": -0.31814911243874744
+            }
+          },
+          "narrative_auc": 0.7526416122004357,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": -0.47129002482950244,
+              "signal": 0.035779049298578,
+              "carrier": -0.30850492802475227
+            },
+            "trees": {
+              "style": -0.5086839882081142,
+              "signal": -0.019523556854728952,
+              "carrier": -0.31814911243874744
+            }
+          },
+          "narrative_auc": 0.7525871459694989,
+          "frozen_signal_shift": 0.14705766206480408,
+          "frozen_carrier_shift": 0.20211562941129108,
+          "relative_energy": 0.2500000000000001
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -1.6917942260531005,
+              "signal": -0.004235130234182982,
+              "carrier": -0.0009946353588072832
+            },
+            "trees": {
+              "style": -1.7102764492753706,
+              "signal": -0.07093404723384333,
+              "carrier": -0.07848045358492972
+            }
+          },
+          "narrative_auc": 0.5008714596949891,
+          "frozen_signal_shift": 0.5887981086507587,
+          "frozen_carrier_shift": 0.8016817905094366,
+          "relative_energy": 0.9990875329670387
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -1.6912030462284737,
+              "signal": -0.00589252558522535,
+              "carrier": 0.00010758577547353987
+            },
+            "trees": {
+              "style": -1.6860378636029205,
+              "signal": -0.054507917419314156,
+              "carrier": -0.0775674275091569
+            }
+          },
+          "narrative_auc": 0.5058006535947712,
+          "frozen_signal_shift": 0.5884342925076568,
+          "frozen_carrier_shift": 0.8053047387518139,
+          "relative_energy": 0.9990953924783122
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": -0.465808045409984,
+              "signal": 0.03548513123879116,
+              "carrier": -0.300305057504068
+            },
+            "trees": {
+              "style": -0.5045568437109345,
+              "signal": -0.03616105183998575,
+              "carrier": -0.3010109084812922
+            }
+          },
+          "narrative_auc": 0.7529956427015251,
+          "frozen_signal_shift": 0.0012620292589713038,
+          "frozen_carrier_shift": 0.018464725059997376,
+          "relative_energy": 0.022049653631509954
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -1.6912030462284724,
+              "signal": -0.005892525585225572,
+              "carrier": 0.00010758577547331782
+            },
+            "trees": {
+              "style": -1.6860378636029205,
+              "signal": -0.054507917419314156,
+              "carrier": -0.0775674275091569
+            }
+          },
+          "narrative_auc": 0.5058006535947712,
+          "frozen_signal_shift": 0.5884342925076571,
+          "frozen_carrier_shift": 0.8053047387518144,
+          "relative_energy": 0.9990953924783126
+        }
+      }
+    },
+    {
+      "scenario": "nonidentifiable",
+      "seed": 31,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.2845527488447951,
+              "signal": 0.3099678834196624,
+              "carrier": 0.23439079542292918
+            },
+            "trees": {
+              "style": 0.246005005754785,
+              "signal": 0.281918828132773,
+              "carrier": 0.17010579059269726
+            }
+          },
+          "narrative_auc": 0.7655172413793103,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.28450838329030426,
+              "signal": 0.30995716903140447,
+              "carrier": 0.23426442291347316
+            },
+            "trees": {
+              "style": 0.246005005754785,
+              "signal": 0.281918828132773,
+              "carrier": 0.17010579059269726
+            }
+          },
+          "narrative_auc": 0.76559934318555,
+          "frozen_signal_shift": 0.05158152323539489,
+          "frozen_carrier_shift": 0.08679349525664334,
+          "relative_energy": 0.2474486740787384
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.13710808855840573,
+              "signal": -0.0011842794055425543,
+              "carrier": -0.006396994236982145
+            },
+            "trees": {
+              "style": -0.18571096877617355,
+              "signal": -0.0918647989528758,
+              "carrier": -0.07370838757964604
+            }
+          },
+          "narrative_auc": 0.4968253968253968,
+          "frozen_signal_shift": 0.23535143560351918,
+          "frozen_carrier_shift": 0.2640261529932141,
+          "relative_energy": 0.9983509101841371
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.14625951213247546,
+              "signal": -0.004712098270871268,
+              "carrier": -0.007639586560352907
+            },
+            "trees": {
+              "style": -0.21741120176800166,
+              "signal": -0.09316338823928283,
+              "carrier": -0.03131379096303499
+            }
+          },
+          "narrative_auc": 0.48516694033935415,
+          "frozen_signal_shift": 0.23535848496178985,
+          "frozen_carrier_shift": 0.26200220351946396,
+          "relative_energy": 0.9983643219766856
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.2850896617572416,
+              "signal": 0.3099593275439959,
+              "carrier": 0.23490886158305502
+            },
+            "trees": {
+              "style": 0.2597751698645311,
+              "signal": 0.2877218369890915,
+              "carrier": 0.1747523379395982
+            }
+          },
+          "narrative_auc": 0.7653804050355776,
+          "frozen_signal_shift": 0.00026711726412884145,
+          "frozen_carrier_shift": 0.1593509391979188,
+          "relative_energy": 0.09712579396195438
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.14625951213247612,
+              "signal": -0.00471209827087149,
+              "carrier": -0.007639586560352907
+            },
+            "trees": {
+              "style": -0.21741120176800166,
+              "signal": -0.09316338823928283,
+              "carrier": -0.03131379096303499
+            }
+          },
+          "narrative_auc": 0.48516694033935415,
+          "frozen_signal_shift": 0.2353584849617902,
+          "frozen_carrier_shift": 0.262002203519464,
+          "relative_energy": 0.998364321976687
+        }
+      }
+    },
+    {
+      "scenario": "nonidentifiable",
+      "seed": 43,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.28134413246273415,
+              "signal": 0.29340433337486926,
+              "carrier": 0.24027887411896176
+            },
+            "trees": {
+              "style": 0.22667399602874627,
+              "signal": 0.25502896666115826,
+              "carrier": 0.1981400891801096
+            }
+          },
+          "narrative_auc": 0.7697792776855455,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.28183845994757173,
+              "signal": 0.2936760464717987,
+              "carrier": 0.2403193079280762
+            },
+            "trees": {
+              "style": 0.22667399602874627,
+              "signal": 0.25502896666115826,
+              "carrier": 0.1981400891801096
+            }
+          },
+          "narrative_auc": 0.770650191873282,
+          "frozen_signal_shift": 0.08913047764584149,
+          "frozen_carrier_shift": 0.09889022581143389,
+          "relative_energy": 0.24642368321906846
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.3910590266154663,
+              "signal": -0.00014477752427510815,
+              "carrier": -0.004790322732837415
+            },
+            "trees": {
+              "style": -0.5252518139364521,
+              "signal": -0.06857053556986359,
+              "carrier": -0.11243375650740761
+            }
+          },
+          "narrative_auc": 0.5032523201698283,
+          "frozen_signal_shift": 0.3188070758368848,
+          "frozen_carrier_shift": 0.3544418090476336,
+          "relative_energy": 0.998578002399494
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.3954475892986722,
+              "signal": 0.0007155389856989824,
+              "carrier": -0.005151657878276206
+            },
+            "trees": {
+              "style": -0.5539636413780775,
+              "signal": -0.05742695930749031,
+              "carrier": -0.06494126875162154
+            }
+          },
+          "narrative_auc": 0.5112266282012901,
+          "frozen_signal_shift": 0.3180020456738994,
+          "frozen_carrier_shift": 0.3539537937165548,
+          "relative_energy": 0.998582238889377
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.2812883753091673,
+              "signal": 0.29337281514490465,
+              "carrier": 0.24027115941999977
+            },
+            "trees": {
+              "style": 0.22119060197915597,
+              "signal": 0.26071352452166385,
+              "carrier": 0.19476306567459212
+            }
+          },
+          "narrative_auc": 0.7699153580273794,
+          "frozen_signal_shift": 4.8563255419416285e-06,
+          "frozen_carrier_shift": 5.095963199187465e-07,
+          "relative_energy": 0.00023439917267906128
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.3954475892986715,
+              "signal": 0.0007155389856990935,
+              "carrier": -0.005151657878275984
+            },
+            "trees": {
+              "style": -0.5539636413780775,
+              "signal": -0.05742695930749031,
+              "carrier": -0.06494126875162154
+            }
+          },
+          "narrative_auc": 0.5112266282012901,
+          "frozen_signal_shift": 0.3180020456738993,
+          "frozen_carrier_shift": 0.3539537937165547,
+          "relative_energy": 0.998582238889377
+        }
+      }
+    },
+    {
+      "scenario": "nonidentifiable",
+      "seed": 59,
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.472438862679888,
+              "signal": 0.18386654726511809,
+              "carrier": 0.17585340278110728
+            },
+            "trees": {
+              "style": 0.45689169877475677,
+              "signal": 0.13669529564892324,
+              "carrier": 0.11438921426428672
+            }
+          },
+          "narrative_auc": 0.7136615284411636,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.47227548691512755,
+              "signal": 0.1839936212724237,
+              "carrier": 0.1757048366212436
+            },
+            "trees": {
+              "style": 0.45689169877475677,
+              "signal": 0.13669529564892324,
+              "carrier": 0.11438921426428672
+            }
+          },
+          "narrative_auc": 0.7139600521059487,
+          "frozen_signal_shift": 0.11406206024380527,
+          "frozen_carrier_shift": 0.12802721732907044,
+          "relative_energy": 0.25000000000000006
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.0025334266742091938,
+              "signal": -0.004416530630940496,
+              "carrier": -0.000697129677280639
+            },
+            "trees": {
+              "style": -0.014678137876942943,
+              "signal": -0.054917401350657036,
+              "carrier": -0.07122064899456171
+            }
+          },
+          "narrative_auc": 0.5530829353017803,
+          "frozen_signal_shift": 0.45387104619277985,
+          "frozen_carrier_shift": 0.5113472417318576,
+          "relative_energy": 0.9989094713864477
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.0013544585538234344,
+              "signal": -0.007935017830807967,
+              "carrier": 0.0004302472620487663
+            },
+            "trees": {
+              "style": 0.0030583203491282296,
+              "signal": -0.038366647012568755,
+              "carrier": -0.06286869355678038
+            }
+          },
+          "narrative_auc": 0.5121580547112461,
+          "frozen_signal_shift": 0.45564694248362103,
+          "frozen_carrier_shift": 0.5122618568353604,
+          "relative_energy": 0.998913033134752
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.47221085105042937,
+              "signal": 0.18363355567125106,
+              "carrier": 0.17598550723949846
+            },
+            "trees": {
+              "style": 0.4529898931296171,
+              "signal": 0.14197555899441205,
+              "carrier": 0.10890428198205548
+            }
+          },
+          "narrative_auc": 0.7135258358662614,
+          "frozen_signal_shift": 0.19383794043655544,
+          "frozen_carrier_shift": 0.0034870542320182274,
+          "relative_energy": 0.356476781545197
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.0013544585538232123,
+              "signal": -0.007935017830807967,
+              "carrier": 0.00043024726204854424
+            },
+            "trees": {
+              "style": 0.0030583203491282296,
+              "signal": -0.038366647012568755,
+              "carrier": -0.06286869355678038
+            }
+          },
+          "narrative_auc": 0.5121580547112461,
+          "frozen_signal_shift": 0.4556469424836212,
+          "frozen_carrier_shift": 0.5122618568353604,
+          "relative_energy": 0.9989130331347523
+        }
+      }
+    }
+  ],
+  "summary": {
+    "separate": {
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999970300839424,
+              "signal": 0.9999981892711872,
+              "carrier": 0.9999982479919118
+            },
+            "trees": {
+              "style": 0.8292341542806196,
+              "signal": 0.9064855654970378,
+              "carrier": 0.9165616939113115
+            }
+          },
+          "narrative_auc": 0.9999456306872542,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999839401620247,
+              "signal": 0.999998225234056,
+              "carrier": 0.999996201880052
+            },
+            "trees": {
+              "style": 0.8292341542806196,
+              "signal": 0.9064855654970378,
+              "carrier": 0.9165616939113115
+            }
+          },
+          "narrative_auc": 0.9999401583252221,
+          "frozen_signal_shift": 0.2474781403795828,
+          "frozen_carrier_shift": 0.21690675962135986,
+          "relative_energy": 0.23363606723836067
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.4222963610807612,
+              "signal": 0.8697136662260121,
+              "carrier": 0.568211901901823
+            },
+            "trees": {
+              "style": 0.2896295227647626,
+              "signal": 0.8062286293041179,
+              "carrier": 0.538335537729407
+            }
+          },
+          "narrative_auc": 0.9565599505158924,
+          "frozen_signal_shift": 0.1298603980648797,
+          "frozen_carrier_shift": 0.4279806829299508,
+          "relative_energy": 0.3380641215659139
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.5247141126909781,
+              "signal": 0.9999981968032351,
+              "carrier": 0.9999982787317723
+            },
+            "trees": {
+              "style": -0.5665346529577738,
+              "signal": 0.98468471154243,
+              "carrier": 0.9866009562673437
+            }
+          },
+          "narrative_auc": 0.9999945567863266,
+          "frozen_signal_shift": 1.1853173367065894e-09,
+          "frozen_carrier_shift": 1.235971107093766e-08,
+          "relative_energy": 0.4990675105097801
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.999558872179913,
+              "signal": 0.9950416115264751,
+              "carrier": 0.9964405005694006
+            },
+            "trees": {
+              "style": 0.8227087746516748,
+              "signal": 0.9051575376503076,
+              "carrier": 0.9098539757618423
+            }
+          },
+          "narrative_auc": 0.9985902100024372,
+          "frozen_signal_shift": 0.10399316232494826,
+          "frozen_carrier_shift": 0.14873657264880175,
+          "relative_energy": 0.15207594433976532
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.5247141126909785,
+              "signal": 0.9999981968032351,
+              "carrier": 0.9999982787317723
+            },
+            "trees": {
+              "style": -0.5665346529577738,
+              "signal": 0.98468471154243,
+              "carrier": 0.9866009562673437
+            }
+          },
+          "narrative_auc": 0.9999945567863266,
+          "frozen_signal_shift": 1.1853173367079936e-09,
+          "frozen_carrier_shift": 1.2359711070933801e-08,
+          "relative_energy": 0.4990675105097804
+        }
+      },
+      "gates": {
+        "style_reduction": true,
+        "signal_preservation": true,
+        "carrier_preservation": true,
+        "narrative_auc": true,
+        "nontrivial_energy": true,
+        "random_control": true
+      },
+      "all_gates_pass": true
+    },
+    "correlated": {
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999954219172252,
+              "signal": 0.9999965901928878,
+              "carrier": 0.9999982479855444
+            },
+            "trees": {
+              "style": 0.8566118439473163,
+              "signal": 0.9131844802178872,
+              "carrier": 0.9319760395763039
+            }
+          },
+          "narrative_auc": 0.9995594228867306,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999836927492567,
+              "signal": 0.9999981395848062,
+              "carrier": 0.9999961306312082
+            },
+            "trees": {
+              "style": 0.8566118439473163,
+              "signal": 0.9131844802178872,
+              "carrier": 0.9319760395763039
+            }
+          },
+          "narrative_auc": 0.9997663385744862,
+          "frozen_signal_shift": 0.2912677435581329,
+          "frozen_carrier_shift": 0.2171906865320811,
+          "relative_energy": 0.23627909519320234
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.2986313130832802,
+              "signal": -0.42410685451534375,
+              "carrier": 0.9615021031434928
+            },
+            "trees": {
+              "style": -0.36033706672820187,
+              "signal": -0.4454698514090937,
+              "carrier": 0.9553183393285464
+            }
+          },
+          "narrative_auc": 0.5621987002447562,
+          "frozen_signal_shift": 1.1414195023995668,
+          "frozen_carrier_shift": 0.03272140078652933,
+          "relative_energy": 0.7344194627503668
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.6595545569927792,
+              "signal": 0.9999974124127684,
+              "carrier": 0.9999982578937596
+            },
+            "trees": {
+              "style": 0.5415293730720719,
+              "signal": 0.9419122446713037,
+              "carrier": 0.9725699022831289
+            }
+          },
+          "narrative_auc": 0.9999396466832667,
+          "frozen_signal_shift": 1.1887700879218014e-05,
+          "frozen_carrier_shift": 1.00153669328953e-08,
+          "relative_energy": 0.42405827769862814
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.9995628135957688,
+              "signal": 0.9962286833466392,
+              "carrier": 0.996576313550498
+            },
+            "trees": {
+              "style": 0.8495241740661061,
+              "signal": 0.9026537774307123,
+              "carrier": 0.9227112215586943
+            }
+          },
+          "narrative_auc": 0.9978417004179322,
+          "frozen_signal_shift": 0.11244182198149766,
+          "frozen_carrier_shift": 0.1634848598540223,
+          "relative_energy": 0.14901889366262253
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": 0.6595545569927792,
+              "signal": 0.9999974124127684,
+              "carrier": 0.9999982578937596
+            },
+            "trees": {
+              "style": 0.5415293730720719,
+              "signal": 0.9419122446713037,
+              "carrier": 0.9725699022831289
+            }
+          },
+          "narrative_auc": 0.9999396466832667,
+          "frozen_signal_shift": 1.1887700879217668e-05,
+          "frozen_carrier_shift": 1.0015366932900672e-08,
+          "relative_energy": 0.4240582776986284
+        }
+      },
+      "gates": {
+        "style_reduction": true,
+        "signal_preservation": true,
+        "carrier_preservation": true,
+        "narrative_auc": true,
+        "nontrivial_energy": true,
+        "random_control": true
+      },
+      "all_gates_pass": true
+    },
+    "overlap": {
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.4638647353432175,
+              "signal": 0.10587207509794976,
+              "carrier": 0.9999982619346321
+            },
+            "trees": {
+              "style": 0.3698713435245436,
+              "signal": 0.12755943038437043,
+              "carrier": 0.9625360231846036
+            }
+          },
+          "narrative_auc": 0.7896770717216202,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.4639364446916715,
+              "signal": 0.10533875619652382,
+              "carrier": 0.9999963931509417
+            },
+            "trees": {
+              "style": 0.3698713435245436,
+              "signal": 0.12755943038437043,
+              "carrier": 0.9625360231846036
+            }
+          },
+          "narrative_auc": 0.7899922430992632,
+          "frozen_signal_shift": 0.19582614062373577,
+          "frozen_carrier_shift": 0.2070803364377681,
+          "relative_energy": 0.24269307950556457
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.5140613287908996,
+              "signal": 0.00029357990421603476,
+              "carrier": 0.98475386521798
+            },
+            "trees": {
+              "style": -0.5533536755580201,
+              "signal": -0.05185999873069998,
+              "carrier": 0.981703591721679
+            }
+          },
+          "narrative_auc": 0.5296277733189841,
+          "frozen_signal_shift": 0.759271275363265,
+          "frozen_carrier_shift": 0.013540573414816796,
+          "relative_energy": 0.7596591530112328
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.5234444027166738,
+              "signal": -0.005117488456042318,
+              "carrier": 0.999998280706347
+            },
+            "trees": {
+              "style": -0.556567229888457,
+              "signal": -0.05980630843786163,
+              "carrier": 0.9974765747175562
+            }
+          },
+          "narrative_auc": 0.49611770349723316,
+          "frozen_signal_shift": 0.7719945285159763,
+          "frozen_carrier_shift": 5.992965168339176e-09,
+          "relative_energy": 0.7633926726217946
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.46445463903262685,
+              "signal": 0.10628270542823937,
+              "carrier": 0.9994408928724479
+            },
+            "trees": {
+              "style": 0.3647601157359809,
+              "signal": 0.13201951574479437,
+              "carrier": 0.9677870203819108
+            }
+          },
+          "narrative_auc": 0.7891937556925616,
+          "frozen_signal_shift": 0.041596097730042844,
+          "frozen_carrier_shift": 0.14287430094764975,
+          "relative_energy": 0.1558662424351836
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.523444402716674,
+              "signal": -0.005117488456042452,
+              "carrier": 0.999998280706347
+            },
+            "trees": {
+              "style": -0.556567229888457,
+              "signal": -0.05980630843786163,
+              "carrier": 0.9974765747175562
+            }
+          },
+          "narrative_auc": 0.49611770349723316,
+          "frozen_signal_shift": 0.7719945285159765,
+          "frozen_carrier_shift": 5.992965168346147e-09,
+          "relative_energy": 0.7633926726217951
+        }
+      },
+      "gates": {
+        "style_reduction": true,
+        "signal_preservation": false,
+        "carrier_preservation": true,
+        "narrative_auc": false,
+        "nontrivial_energy": true,
+        "random_control": true
+      },
+      "all_gates_pass": false
+    },
+    "nonlinear": {
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999712293865036,
+              "signal": 0.9999952009896413,
+              "carrier": 0.9999982206777286
+            },
+            "trees": {
+              "style": 0.7171679992367759,
+              "signal": 0.8472000703782261,
+              "carrier": 0.8382455042104076
+            }
+          },
+          "narrative_auc": 0.9986383767843584,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.999986639914383,
+              "signal": 0.9999987579821358,
+              "carrier": 0.9999953472890816
+            },
+            "trees": {
+              "style": 0.7171679992367759,
+              "signal": 0.8472000703782261,
+              "carrier": 0.8382455042104076
+            }
+          },
+          "narrative_auc": 0.9990523065017969,
+          "frozen_signal_shift": 0.24773385391761465,
+          "frozen_carrier_shift": 0.2715014884551392,
+          "relative_energy": 0.21907884647017672
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.7433837284883287,
+              "signal": 0.93475618543061,
+              "carrier": 0.8427614582436533
+            },
+            "trees": {
+              "style": 0.6141128401205972,
+              "signal": 0.8506026182094519,
+              "carrier": 0.7959925772612039
+            }
+          },
+          "narrative_auc": 0.9862747123794492,
+          "frozen_signal_shift": 0.06593466467330295,
+          "frozen_carrier_shift": 0.1577572575026664,
+          "relative_energy": 0.11367039926548075
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.7238362554144917,
+              "signal": 0.999995218648978,
+              "carrier": 0.9999982444549878
+            },
+            "trees": {
+              "style": 0.8158994450214909,
+              "signal": 0.9042824048361245,
+              "carrier": 0.8617509822580078
+            }
+          },
+          "narrative_auc": 0.9987255658764689,
+          "frozen_signal_shift": 3.0572228507375452e-09,
+          "frozen_carrier_shift": 1.269429538441466e-08,
+          "relative_energy": 0.29646001502841457
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.7805127084365809,
+              "signal": 0.8294599904313568,
+              "carrier": 0.5237532238767374
+            },
+            "trees": {
+              "style": 0.6793922923255876,
+              "signal": 0.8507733631324325,
+              "carrier": 0.7490516638753802
+            }
+          },
+          "narrative_auc": 0.9389189596355655,
+          "frozen_signal_shift": 0.1644271094569759,
+          "frozen_carrier_shift": 0.3555298478308444,
+          "relative_energy": 0.2388679503563415
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -1.8805066682398457,
+              "signal": 0.9999951682068419,
+              "carrier": 0.9999982616632505
+            },
+            "trees": {
+              "style": -0.5632653431493325,
+              "signal": 0.8038648216427999,
+              "carrier": 0.8728685994211306
+            }
+          },
+          "narrative_auc": 0.9998474979627971,
+          "frozen_signal_shift": 1.4595710407442135e-08,
+          "frozen_carrier_shift": 1.4074142406713692e-08,
+          "relative_energy": 0.21880672504128781
+        }
+      },
+      "gates": {
+        "style_reduction": false,
+        "signal_preservation": true,
+        "carrier_preservation": true,
+        "narrative_auc": true,
+        "nontrivial_energy": true,
+        "random_control": false
+      },
+      "all_gates_pass": false
+    },
+    "imperfect": {
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999970300839424,
+              "signal": 0.9999981892711872,
+              "carrier": 0.9999982479919118
+            },
+            "trees": {
+              "style": 0.8292341542806196,
+              "signal": 0.9064855654970378,
+              "carrier": 0.9165616939113115
+            }
+          },
+          "narrative_auc": 0.9999456306872542,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.9999855833672033,
+              "signal": 0.9999984155660016,
+              "carrier": 0.9999964085958389
+            },
+            "trees": {
+              "style": 0.8292341542806196,
+              "signal": 0.9064855654970378,
+              "carrier": 0.9165616939113115
+            }
+          },
+          "narrative_auc": 0.9999401583252221,
+          "frozen_signal_shift": 0.24760136409197275,
+          "frozen_carrier_shift": 0.2170877221684767,
+          "relative_energy": 0.23330877878417736
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": 0.4222963610807612,
+              "signal": 0.8697136662260121,
+              "carrier": 0.568211901901823
+            },
+            "trees": {
+              "style": 0.2896295227647626,
+              "signal": 0.8062286293041179,
+              "carrier": 0.538335537729407
+            }
+          },
+          "narrative_auc": 0.9565599505158924,
+          "frozen_signal_shift": 0.1298603980648797,
+          "frozen_carrier_shift": 0.4279806829299508,
+          "relative_energy": 0.3380641215659139
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": 0.34934294633746227,
+              "signal": 0.3861469422683855,
+              "carrier": 0.7112696499787183
+            },
+            "trees": {
+              "style": 0.2635274333431462,
+              "signal": 0.39402623868650877,
+              "carrier": 0.7058583925269422
+            }
+          },
+          "narrative_auc": 0.8565430886137605,
+          "frozen_signal_shift": 0.4952602805499836,
+          "frozen_carrier_shift": 0.23236991376727612,
+          "relative_energy": 0.3930363611302518
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.999558872179913,
+              "signal": 0.9950416115264751,
+              "carrier": 0.9964405005694006
+            },
+            "trees": {
+              "style": 0.8227087746516748,
+              "signal": 0.9051575376503076,
+              "carrier": 0.9098539757618423
+            }
+          },
+          "narrative_auc": 0.9985902100024372,
+          "frozen_signal_shift": 0.10399316232494826,
+          "frozen_carrier_shift": 0.14873657264880175,
+          "relative_energy": 0.15207594433976532
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.5247141126909785,
+              "signal": 0.9999981968032351,
+              "carrier": 0.9999982787317723
+            },
+            "trees": {
+              "style": -0.5665346529577738,
+              "signal": 0.98468471154243,
+              "carrier": 0.9866009562673437
+            }
+          },
+          "narrative_auc": 0.9999945567863266,
+          "frozen_signal_shift": 1.1853173367079936e-09,
+          "frozen_carrier_shift": 1.2359711070933801e-08,
+          "relative_energy": 0.4990675105097804
+        }
+      },
+      "gates": {
+        "style_reduction": true,
+        "signal_preservation": false,
+        "carrier_preservation": false,
+        "narrative_auc": false,
+        "nontrivial_energy": true,
+        "random_control": true
+      },
+      "all_gates_pass": false
+    },
+    "nonidentifiable": {
+      "arms": {
+        "original": {
+          "r2": {
+            "ridge": {
+              "style": 0.16489090682728907,
+              "signal": 0.2148745237778254,
+              "carrier": 0.06833930413344262
+            },
+            "trees": {
+              "style": 0.12582292428072395,
+              "signal": 0.1704860556408872,
+              "carrier": 0.023837135401555676
+            }
+          },
+          "narrative_auc": 0.7559593153542308,
+          "frozen_signal_shift": 0.0,
+          "frozen_carrier_shift": 0.0,
+          "relative_energy": 0.0
+        },
+        "weights": {
+          "r2": {
+            "ridge": {
+              "style": 0.1647377606350801,
+              "signal": 0.21487305691189476,
+              "carrier": 0.06771280371735214
+            },
+            "trees": {
+              "style": 0.12582292428072395,
+              "signal": 0.1704860556408872,
+              "carrier": 0.023837135401555676
+            }
+          },
+          "narrative_auc": 0.756518964516565,
+          "frozen_signal_shift": 0.1017666133750403,
+          "frozen_carrier_shift": 0.12815650715794544,
+          "relative_energy": 0.24874400819399836
+        },
+        "pca": {
+          "r2": {
+            "ridge": {
+              "style": -0.5169470928860681,
+              "signal": -0.002842748303548337,
+              "carrier": -0.0033080500945757317
+            },
+            "trees": {
+              "style": -0.5646747408070188,
+              "signal": -0.07460341053133765,
+              "carrier": -0.0789842173042119
+            }
+          },
+          "narrative_auc": 0.5093952196194149,
+          "frozen_signal_shift": 0.4047668987901412,
+          "frozen_carrier_shift": 0.4862289347335125,
+          "relative_energy": 0.9987015823394929
+        },
+        "paired": {
+          "r2": {
+            "ridge": {
+              "style": -0.5193134660422457,
+              "signal": -0.00445595326717636,
+              "carrier": -0.003195778241935665
+            },
+            "trees": {
+              "style": -0.5626604310774973,
+              "signal": -0.07161195107978088,
+              "carrier": -0.055886425559718365
+            }
+          },
+          "narrative_auc": 0.49776841455300574,
+          "frozen_signal_shift": 0.4050877504550142,
+          "frozen_carrier_shift": 0.4862742798155496,
+          "relative_energy": 0.9987071458566354
+        },
+        "random": {
+          "r2": {
+            "ridge": {
+              "style": 0.16585105929453203,
+              "signal": 0.21470627284049307,
+              "carrier": 0.06962368622876566
+            },
+            "trees": {
+              "style": 0.12930326024594332,
+              "signal": 0.17052883039546898,
+              "carrier": 0.027410719387920123
+            }
+          },
+          "narrative_auc": 0.7559594101151196,
+          "frozen_signal_shift": 0.03947049959967704,
+          "frozen_carrier_shift": 0.03697158491664786,
+          "relative_energy": 0.15990428656865566
+        },
+        "oracle": {
+          "r2": {
+            "ridge": {
+              "style": -0.5193134660422455,
+              "signal": -0.004455953267176382,
+              "carrier": -0.0031957782419357096
+            },
+            "trees": {
+              "style": -0.5626604310774973,
+              "signal": -0.07161195107978088,
+              "carrier": -0.055886425559718365
+            }
+          },
+          "narrative_auc": 0.49776841455300574,
+          "frozen_signal_shift": 0.4050877504550143,
+          "frozen_carrier_shift": 0.4862742798155497,
+          "relative_energy": 0.998707145856636
+        }
+      },
+      "gates": {
+        "style_reduction": true,
+        "signal_preservation": false,
+        "carrier_preservation": false,
+        "narrative_auc": false,
+        "nontrivial_energy": true,
+        "random_control": true
+      },
+      "all_gates_pass": false
+    }
+  }
+}
