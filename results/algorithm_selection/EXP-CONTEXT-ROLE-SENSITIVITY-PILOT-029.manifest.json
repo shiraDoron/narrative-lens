@@ -47,5 +47,6 @@
     "small and dependent supports (4-7 authors by condition)",
     "joint edit narrative_content status was unreviewed for all seven pairs",
     "not a classifier or detector-accuracy evaluation"
-  ]
+  ],
+  "experiment_commit": "777ec281ecfada03f7770eaf04773e54e2068a27"
 }
