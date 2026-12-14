@@ -26,6 +26,84 @@ correct. Results and any source evidence, edits and review judgments remain
 local. Classification outputs must never be shown to the evidence annotator or
 preservation reviewer.
 
+## Preregistered synthetic paired-subspace study — EXP-PAIR-SUBSPACE-SYNTH-001
+
+This protocol is fixed before generating results. It uses fictional numerical
+representations only, never real texts, Development or Test. The objective is to
+identify when paired-difference projection can and cannot suppress a style factor
+while retaining a narrative factor and a Carrier; it is not a text algorithm.
+
+**Design.** Five seeds `(7,19,31,43,59)`; each creates 24 fictional authors,
+16 for fitting and eight entirely held out, 48 observations per author. Style
+combines an author-specific effect and document variation; the held authors'
+style distribution is shifted. Generate latent continuous narrative `e`, Carrier
+`c` and style `s` and a five-dimensional rotated representation. Six conditions:
+orthogonal independent directions; correlated `s,e`; a narrative direction
+coinciding with style; nonlinear mixing; systematic contamination of style pairs
+with changed `e,c`; and a nonidentifiable single shared direction for all three.
+Conditions share seeded author/data draws as far as their generating laws allow.
+In each training document create independent style, narrative and Carrier
+counterfactual views from known synthetic latent variables; in the contaminated
+condition style changes also change both protected variables. These synthetic
+edit labels are assumed, not evidence that real pairs can be obtained or verified.
+Latent values and protected evaluation outcomes never enter deployable transforms.
+
+**Arms, all trained on training authors only.** Original; the existing
+`contextual_noise` / `signal_noise_weights` formula with `α=β=.5`, supplied
+with simple fit-only pair-derived synthetic proxies for N, P, Q and Carrier;
+ordinary rank-one PCA removal learned on the unpaired training representation;
+rank-one removal learned as the dominant singular vector of *style-pair*
+differences; a random unit-direction removal with the same rank; and an oracle
+removing the true generating model's linear style direction. The oracle uses
+generator knowledge, is diagnostic only and is not a general upper bound, notably
+for nonlinear effects or overlapping directions. All projections are fixed linear
+maps applied to new representations without held-out labels or pairs; parameters,
+rotation, scores and PCA never fit on held authors. The original formula arm
+uses the original equation and its protection/unknown behavior, but the
+pair-derived score and role proxies are deliberately simplified inputs rather
+than a reproduction of historical N/Q estimators; report that limitation.
+
+**Metrics.** On the same held authors, evaluate recoverability of true synthetic
+`s,e,c` with separate refitted Ridge and multi-output ExtraTrees regressors:
+R² relative to held outcome means, also reporting each arm's difference from
+Original. Style R² is a probe, not mutual information or verified removal.
+Separately report a frozen Original-trained Ridge decoder's normalized
+prediction shift for `e,c`, plus held-author narrative AUC for `1[e>0]` with
+logistic classification refitted for each arm. Normalized intervention energy
+is `mean(||Z'−Z||²)/mean(||Z||²)` on the same held documents. Random and
+other projections match rank, **not necessarily intervention energy**; publish
+the energy and do not call the comparison magnitude-matched. Every metric is
+synthetic-only, grouped by scenario and seed; the independent unit for claimed
+transfer is the author, not each document. There are no inferential intervals
+or claims of real-author generalization.
+
+**Prespecified success rule.** For each condition, average over the five seeds.
+The paired method passes that condition only if all hold: (1) style R² falls by
+at least `.10` for both Ridge and ExtraTrees versus Original; (2) narrative and
+Carrier R² each fall by no more than `.03` for either probe; (3) narrative AUC
+falls by no more than `.02`; (4) normalized energy is at least `.05`; and
+(5) style R² reduction exceeds the random rank-one control by at least `.05`
+for both probes. All comparisons use seed-paired results. Passes are descriptive,
+not statistical equivalence tests; negative R² and increases in R² are retained.
+There is no selection of seeds, dimensions or thresholds from held data. Failure
+in any condition is retained and cannot be offset by success elsewhere.
+Projection only in the orthogonal clean condition would support merely a
+conditional feasibility statement, not deployment. If the oracle is unable
+to preserve protected content in the shared-direction case, this is a property
+of the specified generator and linear projection, not a proof about all channels.
+
+**Mathematical premise.** Let `ΔS=φ(x_style)−φ(x)` from a valid style-only
+edit. If the encoding is linear in an additive style factor and edits span its
+directions without changing `e,c`, the row span of many `ΔS` estimates the
+observable style-change subspace. Removing it by `I−uuᵀ` with unit `u` preserves
+other signals only when their represented directions have no component along `u`
+or their information remains recoverable from other coordinates. Correlation is
+not geometric overlap and orthogonality is not independence. When narrative,
+Carrier and style changes share the same observed direction, these assumptions
+fail and pairs alone need not identify a safe separation; nonlinear mixing can
+make the direction depend on context. The precise protocol and outcomes will be
+added below after execution, without rewriting this rule.
+
 ## Exploratory contextual feature weighting
 
 For the separately proposed formal research problem, including conditional
