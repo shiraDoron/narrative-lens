@@ -2534,3 +2534,5 @@ Topic Only ‏.697 לעומת Full Text ‏.654 היה אבחון חקירתי �
 - [מימוש V3](../src/neutralization/noise_detection/feature_noise_v3.py), [תצורה](../configs/feature_noise_v3.json), [סיכום V3](../results/feature_noise_v3/aggregate.json).
 - [Contextual scoring והפרוטוקול הסינתטי](selective_neutralization.md), [אינדקס ניסויים](../EXPERIMENT_INDEX.md).
 - [ניסוי Signal/Carrier ותוצאותיו](selective_neutralization.md#signal-enhancement-and-carrier-constraints-exp-signal-train-001), [runner](../experiments/algorithm_selection/run_signal.py), [מבחני תוכנה](../tests/test_signal_train.py).
+
+For the formula-to-pilot compatibility matrix and the aggregate full-text Train pair-component calculation, see [the audit](algorithm_selection.md#formula-to-pilot-compatibility-audit-exp-formula-pair-compat-train-001) and [the aggregate result](../results/algorithm_selection/EXP-FORMULA-PAIR-COMPAT-TRAIN-001.json). This is not a reconstruction of composite N and does not validate Few-Shot preservation.

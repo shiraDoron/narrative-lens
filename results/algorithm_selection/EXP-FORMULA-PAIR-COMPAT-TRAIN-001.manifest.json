@@ -1,0 +1,50 @@
+{
+  "experiment_id": "EXP-FORMULA-PAIR-COMPAT-TRAIN-001",
+  "created_date": "2026-12-14",
+  "status": "completed_train_only_component_audit",
+  "question": "Which historical Noise/Signal formula components are compatible with the frozen 27 controlled evidence-unit pairs, and can any exact component be recalculated from existing full-text Train pairs?",
+  "data": {
+    "scope": "verified separated Train only",
+    "input": "local/recovered/20261208/frozen_inputs/separated/train.jsonl",
+    "rows": 96,
+    "variants_used": [
+      "Original",
+      "Few-Shot"
+    ],
+    "development_access": false,
+    "test_access": false,
+    "row_data_published": false,
+    "fingerprint": "local-only; not copied into public manifest"
+  },
+  "method": {
+    "component": "V1 pair_sensitivity / V2 pair_sensitivity / V3 pair",
+    "formula": "mean_i(abs(B_original[i,j] - B_few_shot[i,j]))",
+    "features": "binary presence of word unigrams and bigrams",
+    "vectorizer": "TfidfVectorizer(ngram_range=(1,2), sublinear_tf=True, min_df=2), fit on all supplied Train Original rows",
+    "classifier_fit": false,
+    "labels_or_authors_used": false,
+    "parameter_tuning": false,
+    "formula_change": false
+  },
+  "code": {
+    "path": "experiments/algorithm_selection/audit_formula_pair_component.py",
+    "version_commit": "5f246b942949e5313c1f8b488b397ad26c1ecf11",
+    "sha256": "64d3b5d7b12b399e24284537de6d7bc19bb5be4f1491b8124f5ba609227949ca"
+  },
+  "results": {
+    "path": "results/algorithm_selection/EXP-FORMULA-PAIR-COMPAT-TRAIN-001.json",
+    "sha256": "7cc15356ce63fd4a5c02e50d88cce82b7575beff33caedf565b5f6274c59b9dc"
+  },
+  "limitations": [
+    "The raw component uses a full-Train vocabulary, whereas nested historical runs use fit-partition vocabularies.",
+    "This is not a composite N score and cannot be joined to individual 27-pair sensitivity records.",
+    "Few-Shot semantic preservation has not received independent human validation.",
+    "Fixed Template contrasts are not the historical Few-Shot pair component.",
+    "Classifier-derived, mask-derived, Signal and Carrier components remain unsupported for the 27-pair alignment."
+  ],
+  "reproduction": "python experiments/algorithm_selection/audit_formula_pair_component.py --train-jsonl local/recovered/20261208/frozen_inputs/separated/train.jsonl --output results/algorithm_selection/EXP-FORMULA-PAIR-COMPAT-TRAIN-001.json",
+  "tests": {
+    "path": "tests/test_formula_pair_compatibility.py",
+    "status": "17 relevant tests passed (including this test file)"
+  }
+}

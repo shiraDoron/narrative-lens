@@ -1,0 +1,30 @@
+{
+  "experiment_id": "EXP-FORMULA-PAIR-COMPAT-TRAIN-001",
+  "data_scope": "explicitly separated Train only",
+  "component": "V1 pair_sensitivity / V2 pair_sensitivity / V3 pair",
+  "representation": "TfidfVectorizer(ngram_range=(1,2), sublinear_tf=True, min_df=2); binary presence",
+  "formula": "mean_i(abs(B_original[i,j] - B_few_shot[i,j]))",
+  "fit_scope": "vectorizer fit on all supplied Train Original rows; no classifier or labels used",
+  "aggregate": {
+    "n_train_sources": 96,
+    "vocabulary_feature_count": 916,
+    "features_changed_in_at_least_one_pair": 615,
+    "fraction_features_changed": 0.6713973799126638,
+    "raw_pair_sensitivity_mean": 0.024165302037845702,
+    "raw_pair_sensitivity_median": 0.010416666666666666,
+    "raw_pair_sensitivity_p90": 0.052083333333333336,
+    "raw_pair_sensitivity_min": 0.0,
+    "raw_pair_sensitivity_max": 0.4583333333333333,
+    "ranked_pair_component_mean": 0.5005458515283844,
+    "ranked_pair_component_median": 0.44759825327510916
+  },
+  "limitations": [
+    "This is the raw pair primitive and its fit-vocabulary rank, not a historical composite N score.",
+    "The feature vocabulary is fit on all 96 Train rows, unlike fold-specific fit vocabularies in nested runs.",
+    "Few-Shot semantic preservation has not received independent human validation.",
+    "The 27 controlled pairs are evidence-unit edits under different contrasts; these full-document scores do not align to their individual rows or interventions.",
+    "No feature strings, row-level values, IDs, texts, labels or author values are emitted."
+  ],
+  "development_access": false,
+  "test_access": false
+}
