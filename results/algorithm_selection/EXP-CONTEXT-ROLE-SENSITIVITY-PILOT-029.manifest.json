@@ -1,0 +1,51 @@
+{
+  "experiment_id": "EXP-CONTEXT-ROLE-SENSITIVITY-PILOT-029",
+  "created_date": "2026-12-14",
+  "status": "completed_exploratory_train_only",
+  "data_version": {
+    "name": "frozen controlled role pilot",
+    "source_commit": "c5323a5",
+    "sources": 20,
+    "evidence_units": 29,
+    "conditions": {
+      "style_only": 8,
+      "narrative_only": 7,
+      "carrier_only": 7,
+      "joint_style_narrative": 7
+    },
+    "split": "Train only; no Development or Test access"
+  },
+  "method": {
+    "protocol": "theoretical_foundations_he.md sensitivity estimand, applied provisionally",
+    "unit": "evidence excerpt",
+    "feature_scales": "sample SD of source means across the 20 pilot originals",
+    "aggregation": "units within source, sources within author, equal author mean",
+    "screen": "existing AI self-review pass only enters provisional estimates; all failures retained in coverage"
+  },
+  "annotation_provenance": {
+    "variant_screen": "same AI agent that drafted variants; exact model build and prompt version are not present in frozen records",
+    "feature_inventory": "same AI agent; original evidence only; not independent review",
+    "current_analysis": "deterministic Python aggregation; no LLM call"
+  },
+  "features": "9 excerpt-level surface proxies; see aggregate CSV/JSON",
+  "selection_or_tuning": "none; no thresholds, parameters, or formula weights tuned",
+  "historical_formula_scores": "N/Q feature-level source-aligned scores unavailable; aggregate/rank artifacts were not joined",
+  "rights": "source and derivative text rights remain unverified; only local blind workbooks contain text",
+  "privacy": "public result contains aggregate counts and metrics only; source texts, row decisions, IDs, author keys and predictions remain local",
+  "code": {
+    "experiments/algorithm_selection/analyze_controlled_role_sensitivity.py": "827470488923ad2000f73d25f8c000ed59b10fa00064c509506b30dfd4f596ef",
+    "experiments/algorithm_selection/build_controlled_role_review_packets.mjs": "85eea4b255d1cd38f85673be04ebc0a518fb5c58b133382be7410ba4c27904be"
+  },
+  "outputs": {
+    "results/algorithm_selection/EXP-CONTEXT-ROLE-SENSITIVITY-PILOT-029.json": "a1ca87859a74bce830b6db98cdecb3cf41a3d33a989c3568778ff85e5d1225e2",
+    "results/algorithm_selection/EXP-CONTEXT-ROLE-SENSITIVITY-PILOT-029.features.csv": "e25e6d0f98720862db98782020a08233b00abd6b1da91dc183a4cf5206fbde30"
+  },
+  "reproduction": "python experiments/algorithm_selection/analyze_controlled_role_sensitivity.py --frozen-dir local/frozen/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029-c5323a5 --author-key local/frozen/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029-c5323a5/private_source_key.json --output local/frozen/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029-c5323a5/sensitivity_private.json",
+  "limits": [
+    "AI self-screen is not independent human approval",
+    "20-source pilot scales are excerpt-level",
+    "small and dependent supports (4-7 authors by condition)",
+    "joint edit narrative_content status was unreviewed for all seven pairs",
+    "not a classifier or detector-accuracy evaluation"
+  ]
+}

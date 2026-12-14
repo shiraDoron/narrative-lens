@@ -1,0 +1,811 @@
+{
+  "experiment_id": "EXP-CONTEXT-ROLE-SENSITIVITY-PILOT-029",
+  "schema_version": "controlled-role-sensitivity-aggregate-v1",
+  "data_scope": {
+    "split": "Train only",
+    "source_count": 20,
+    "evidence_unit_count": 29,
+    "conditions": {
+      "carrier_only": 7,
+      "joint_style_narrative": 7,
+      "narrative_only": 7,
+      "style_only": 8
+    },
+    "development_access": false,
+    "test_access": false
+  },
+  "annotation_status": "AI self-review only; no independent human approval",
+  "estimator_status": "Exploratory approximation; not protocol-approved sensitivity",
+  "provisional_screen": {
+    "counts": {
+      "pass": 27,
+      "excluded_integrity": 1,
+      "fail_unintended_drift": 1
+    },
+    "included_status": "pass",
+    "excluded_pairs_remain_in_failure_and_coverage_counts": true,
+    "reason": "The existing gate is AI self-review, not independent review. Passing it does not establish an approved edit."
+  },
+  "scales": {
+    "token_count": {
+      "source_mean_sd": 25.38754587155121,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    },
+    "sentence_count": {
+      "source_mean_sd": 1.2418153096003828,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    },
+    "mean_tokens_per_sentence": {
+      "source_mean_sd": 9.012322688079045,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    },
+    "function_word_count": {
+      "source_mean_sd": 9.316757680878608,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    },
+    "function_word_share": {
+      "source_mean_sd": 0.055765228140756705,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    },
+    "type_token_ratio": {
+      "source_mean_sd": 0.06078871952140982,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    },
+    "punctuation_count": {
+      "source_mean_sd": 7.76041085305328,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    },
+    "punctuation_per_token": {
+      "source_mean_sd": 0.09994271464457184,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    },
+    "contraction_count": {
+      "source_mean_sd": 2.5204427347089973,
+      "n_original_sources": 20,
+      "scope": "pilot-source means of evidence-excerpt proxies; not full-document scale"
+    }
+  },
+  "conditions": {
+    "carrier_only": {
+      "n_planned_pairs": 7,
+      "n_distinct_sources": 5,
+      "n_distinct_authors": 4,
+      "ai_screen_outcomes": {
+        "pass": 6,
+        "fail_unintended_drift": 1
+      },
+      "ai_observed_target_dimension_status": {
+        "carrier": {
+          "changed_as_intended": 7
+        }
+      },
+      "features": {
+        "token_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.1411453218622737,
+          "variance_between_author_means_normalized": 0.0045252789567950405,
+          "mean_author_balanced_signed_delta_raw": 1.4166666666666667,
+          "variance_between_author_means_signed_raw": 14.25,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 6,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "sentence_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.46974242371118013,
+          "variance_between_author_means_normalized": 0.5944254835039818,
+          "mean_author_balanced_signed_delta_raw": 0.5833333333333334,
+          "variance_between_author_means_signed_raw": 0.9166666666666666,
+          "pair_feature_values_unchanged": 4,
+          "pair_feature_values_changed": 2,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "mean_tokens_per_sentence": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.7281705904753967,
+          "variance_between_author_means_normalized": 0.8376356874940859,
+          "mean_author_balanced_signed_delta_raw": -6.187508333333333,
+          "variance_between_author_means_signed_raw": 74.4094208336111,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 6,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "function_word_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.24150032415438072,
+          "variance_between_author_means_normalized": 0.025921069585187095,
+          "mean_author_balanced_signed_delta_raw": 1.4166666666666667,
+          "variance_between_author_means_signed_raw": 6.027777777777778,
+          "pair_feature_values_unchanged": 1,
+          "pair_feature_values_changed": 5,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "function_word_share": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.6165729878580707,
+          "variance_between_author_means_normalized": 0.19119549232079294,
+          "mean_author_balanced_signed_delta_raw": 0.009133333333333334,
+          "variance_between_author_means_signed_raw": 0.0020596333333333322,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 6,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "type_token_ratio": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.056479777175173,
+          "variance_between_author_means_normalized": 0.002371200471473759,
+          "mean_author_balanced_signed_delta_raw": -0.0005833333333333524,
+          "variance_between_author_means_signed_raw": 2.402555555555524e-05,
+          "pair_feature_values_unchanged": 3,
+          "pair_feature_values_changed": 3,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "punctuation_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.21476526155969283,
+          "variance_between_author_means_normalized": 0.01844964702912131,
+          "mean_author_balanced_signed_delta_raw": -0.6666666666666666,
+          "variance_between_author_means_signed_raw": 4.222222222222222,
+          "pair_feature_values_unchanged": 2,
+          "pair_feature_values_changed": 4,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "punctuation_per_token": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.5602376007675085,
+          "variance_between_author_means_normalized": 0.2541375560286329,
+          "mean_author_balanced_signed_delta_raw": -0.04107499999999999,
+          "variance_between_author_means_signed_raw": 0.004378962499999999,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 6,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "contraction_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 6,
+          "n_ai_screen_pass_sources": 4,
+          "n_ai_screen_pass_authors": 4,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.19837784573103126,
+          "variance_between_author_means_normalized": 0.05247169290251312,
+          "mean_author_balanced_signed_delta_raw": -0.5,
+          "variance_between_author_means_signed_raw": 0.3333333333333333,
+          "pair_feature_values_unchanged": 4,
+          "pair_feature_values_changed": 2,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        }
+      }
+    },
+    "joint_style_narrative": {
+      "n_planned_pairs": 7,
+      "n_distinct_sources": 7,
+      "n_distinct_authors": 5,
+      "ai_screen_outcomes": {
+        "pass": 7
+      },
+      "ai_observed_target_dimension_status": {
+        "style": {
+          "changed_as_intended": 7
+        },
+        "narrative_content": {
+          "unreviewed": 7
+        }
+      },
+      "features": {
+        "token_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.9807958644755204,
+          "variance_between_author_means_normalized": 0.2696549083511925,
+          "mean_author_balanced_signed_delta_raw": -12.5,
+          "variance_between_author_means_signed_raw": 751.5,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "sentence_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.6442181810896185,
+          "variance_between_author_means_normalized": 0.453924914675768,
+          "mean_author_balanced_signed_delta_raw": 0.0,
+          "variance_between_author_means_signed_raw": 1.5,
+          "pair_feature_values_unchanged": 4,
+          "pair_feature_values_changed": 3,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "mean_tokens_per_sentence": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.8558659367803972,
+          "variance_between_author_means_normalized": 0.3595051650914687,
+          "mean_author_balanced_signed_delta_raw": -2.9133400000000003,
+          "variance_between_author_means_signed_raw": 90.959794223,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "function_word_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 1.1806682514214168,
+          "variance_between_author_means_normalized": 0.43777806410538206,
+          "mean_author_balanced_signed_delta_raw": -6.6,
+          "variance_between_author_means_signed_raw": 134.8,
+          "pair_feature_values_unchanged": 1,
+          "pair_feature_values_changed": 6,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "function_word_share": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 1.3280677308997206,
+          "variance_between_author_means_normalized": 0.18117567872969617,
+          "mean_author_balanced_signed_delta_raw": -0.06002,
+          "variance_between_author_means_signed_raw": 0.002916517000000001,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "type_token_ratio": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.8771364230039536,
+          "variance_between_author_means_normalized": 0.45316349428358543,
+          "mean_author_balanced_signed_delta_raw": -0.009779999999999978,
+          "variance_between_author_means_signed_raw": 0.005108778250000002,
+          "pair_feature_values_unchanged": 1,
+          "pair_feature_values_changed": 6,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "punctuation_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.5927521219047522,
+          "variance_between_author_means_normalized": 0.218766689647806,
+          "mean_author_balanced_signed_delta_raw": -2.6,
+          "variance_between_author_means_signed_raw": 31.175,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "punctuation_per_token": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.6659815098750178,
+          "variance_between_author_means_normalized": 0.16990290320843168,
+          "mean_author_balanced_signed_delta_raw": -0.018679999999999995,
+          "variance_between_author_means_signed_raw": 0.006798697000000001,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "contraction_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.47610682975447505,
+          "variance_between_author_means_normalized": 0.739850869925435,
+          "mean_author_balanced_signed_delta_raw": -1.2,
+          "variance_between_author_means_signed_raw": 4.7,
+          "pair_feature_values_unchanged": 4,
+          "pair_feature_values_changed": 3,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        }
+      }
+    },
+    "narrative_only": {
+      "n_planned_pairs": 7,
+      "n_distinct_sources": 7,
+      "n_distinct_authors": 5,
+      "ai_screen_outcomes": {
+        "pass": 7
+      },
+      "ai_observed_target_dimension_status": {
+        "narrative_content": {
+          "changed_as_intended": 7
+        }
+      },
+      "features": {
+        "token_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.03151151371808901,
+          "variance_between_author_means_normalized": 0.00108606694963081,
+          "mean_author_balanced_signed_delta_raw": 0.8,
+          "variance_between_author_means_signed_raw": 0.7,
+          "pair_feature_values_unchanged": 4,
+          "pair_feature_values_changed": 3,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "sentence_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.08052727263620231,
+          "variance_between_author_means_normalized": 0.03242320819112628,
+          "mean_author_balanced_signed_delta_raw": 0.1,
+          "variance_between_author_means_signed_raw": 0.05,
+          "pair_feature_values_unchanged": 6,
+          "pair_feature_values_changed": 1,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "mean_tokens_per_sentence": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.1309318408628258,
+          "variance_between_author_means_normalized": 0.03215879046101294,
+          "mean_author_balanced_signed_delta_raw": -0.41999999999999993,
+          "variance_between_author_means_signed_raw": 4.132000000000001,
+          "pair_feature_values_unchanged": 3,
+          "pair_feature_values_changed": 4,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "function_word_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.04293339096077879,
+          "variance_between_author_means_normalized": 0.0034561426113582793,
+          "mean_author_balanced_signed_delta_raw": 0.0,
+          "variance_between_author_means_signed_raw": 0.5,
+          "pair_feature_values_unchanged": 5,
+          "pair_feature_values_changed": 2,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "function_word_share": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.3509355319161157,
+          "variance_between_author_means_normalized": 0.17629958001628765,
+          "mean_author_balanced_signed_delta_raw": -0.014270000000000005,
+          "variance_between_author_means_signed_raw": 0.0007724394999999996,
+          "pair_feature_values_unchanged": 4,
+          "pair_feature_values_changed": 3,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "type_token_ratio": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.19395045812484246,
+          "variance_between_author_means_normalized": 0.06736398324457586,
+          "mean_author_balanced_signed_delta_raw": 0.003590000000000004,
+          "variance_between_author_means_signed_raw": 0.0004065729999999995,
+          "pair_feature_values_unchanged": 4,
+          "pair_feature_values_changed": 3,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "punctuation_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.0,
+          "variance_between_author_means_normalized": 0.0,
+          "mean_author_balanced_signed_delta_raw": 0.0,
+          "variance_between_author_means_signed_raw": 0.0,
+          "pair_feature_values_unchanged": 7,
+          "pair_feature_values_changed": 0,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "punctuation_per_token": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.07624367646105219,
+          "variance_between_author_means_normalized": 0.013680869780227953,
+          "mean_author_balanced_signed_delta_raw": -0.007619999999999999,
+          "variance_between_author_means_signed_raw": 0.0001366519999999999,
+          "pair_feature_values_unchanged": 4,
+          "pair_feature_values_changed": 3,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "contraction_count": {
+          "n_planned_pairs": 7,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 5,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.31740455316965,
+          "variance_between_author_means_normalized": 0.26760563380281693,
+          "mean_author_balanced_signed_delta_raw": -0.8,
+          "variance_between_author_means_signed_raw": 1.7,
+          "pair_feature_values_unchanged": 5,
+          "pair_feature_values_changed": 2,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        }
+      }
+    },
+    "style_only": {
+      "n_planned_pairs": 8,
+      "n_distinct_sources": 8,
+      "n_distinct_authors": 7,
+      "ai_screen_outcomes": {
+        "pass": 7,
+        "excluded_integrity": 1
+      },
+      "ai_observed_target_dimension_status": {
+        "style": {
+          "changed_as_intended": 8
+        }
+      },
+      "features": {
+        "token_count": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.06189761623196056,
+          "variance_between_author_means_normalized": 0.00044329263250237147,
+          "mean_author_balanced_signed_delta_raw": 0.7142857142857143,
+          "variance_between_author_means_signed_raw": 2.5714285714285716,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "sentence_count": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.9203116872708835,
+          "variance_between_author_means_normalized": 1.3895660653339836,
+          "mean_author_balanced_signed_delta_raw": 0.8571428571428571,
+          "variance_between_author_means_signed_raw": 2.8095238095238093,
+          "pair_feature_values_unchanged": 3,
+          "pair_feature_values_changed": 4,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "mean_tokens_per_sentence": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.9928215934016602,
+          "variance_between_author_means_normalized": 1.6235910750699631,
+          "mean_author_balanced_signed_delta_raw": -3.3762,
+          "variance_between_author_means_signed_raw": 211.97613545,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "function_word_count": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.3373337861204048,
+          "variance_between_author_means_normalized": 0.08996942670837425,
+          "mean_author_balanced_signed_delta_raw": 0.5714285714285714,
+          "variance_between_author_means_signed_raw": 18.952380952380953,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "function_word_share": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 1.2347684238526007,
+          "variance_between_author_means_normalized": 0.23931408326271242,
+          "mean_author_balanced_signed_delta_raw": -0.01797142857142856,
+          "variance_between_author_means_signed_raw": 0.005898932380952381,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "type_token_ratio": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.4650768891664404,
+          "variance_between_author_means_normalized": 0.0961037216121599,
+          "mean_author_balanced_signed_delta_raw": 0.0008999999999999801,
+          "variance_between_author_means_signed_raw": 0.0012866699999999989,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "punctuation_count": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.31294366684412384,
+          "variance_between_author_means_normalized": 0.15418633588622813,
+          "mean_author_balanced_signed_delta_raw": -1.2857142857142858,
+          "variance_between_author_means_signed_raw": 14.238095238095237,
+          "pair_feature_values_unchanged": 1,
+          "pair_feature_values_changed": 6,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "punctuation_per_token": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.5483141036831576,
+          "variance_between_author_means_normalized": 0.11301544551201699,
+          "mean_author_balanced_signed_delta_raw": -0.016685714285714276,
+          "variance_between_author_means_signed_raw": 0.00430759142857143,
+          "pair_feature_values_unchanged": 0,
+          "pair_feature_values_changed": 7,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        },
+        "contraction_count": {
+          "n_planned_pairs": 8,
+          "n_ai_screen_pass_pairs": 7,
+          "n_ai_screen_pass_sources": 7,
+          "n_ai_screen_pass_authors": 7,
+          "mean_author_balanced_absolute_delta_over_pilot_scale": 0.8501907674187054,
+          "variance_between_author_means_normalized": 1.9114688128772634,
+          "mean_author_balanced_signed_delta_raw": -2.142857142857143,
+          "variance_between_author_means_signed_raw": 12.142857142857142,
+          "pair_feature_values_unchanged": 1,
+          "pair_feature_values_changed": 6,
+          "normalized_values_unavailable_due_to_zero_or_missing_scale": 0,
+          "interpretation": "descriptive excerpt-level proxy; no claim that the feature is Noise/Signal/Carrier"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "All feature values are excerpt-level surface proxies; the original protocol calls for source-level scale and independently approved edits.",
+    "Source evidence excerpts are not full documents. Full-text style, vocabulary, named-entity, topic, and dependency-syntax features are unsupported here.",
+    "No structured pair-level measurements exist for negation, attribution, modality, claim force, responsibility, values, causality, or meaning-bearing Carrier. AI review statuses are reported separately and are not feature sensitivities.",
+    "The small, dependent pilot has no inferential confidence intervals. Author-level variances are descriptive only.",
+    "No valid source-and-feature aligned historical N/Q scores were found; the historical formula scores cannot be evaluated against these pairs."
+  ],
+  "semantic_review_dimensions": {
+    "carrier_only": {
+      "attribution": {
+        "changed_as_intended": 3,
+        "preserved": 4
+      },
+      "carrier": {
+        "changed_as_intended": 7
+      },
+      "causality": {
+        "preserved": 5,
+        "changed_as_intended": 1,
+        "changed_unintended": 1
+      },
+      "claim_strength": {
+        "preserved": 4,
+        "changed_as_intended": 3
+      },
+      "facts_context": {
+        "changed_as_intended": 5,
+        "preserved": 1,
+        "changed_unintended": 1
+      },
+      "narrative_content": {
+        "unreviewed": 7
+      },
+      "responsibility": {
+        "preserved": 4,
+        "changed_as_intended": 2,
+        "changed_unintended": 1
+      },
+      "stance": {
+        "unreviewed": 6,
+        "changed_as_intended": 1
+      },
+      "style": {
+        "preserved": 7
+      },
+      "values": {
+        "preserved": 7
+      }
+    },
+    "joint_style_narrative": {
+      "attribution": {
+        "preserved": 6,
+        "changed_as_intended": 1
+      },
+      "carrier": {
+        "unreviewed": 7
+      },
+      "causality": {
+        "preserved": 7
+      },
+      "claim_strength": {
+        "unreviewed": 3,
+        "changed_as_intended": 4
+      },
+      "facts_context": {
+        "unreviewed": 4,
+        "changed_as_intended": 3
+      },
+      "narrative_content": {
+        "unreviewed": 7
+      },
+      "responsibility": {
+        "preserved": 5,
+        "changed_as_intended": 2
+      },
+      "stance": {
+        "changed_as_intended": 7
+      },
+      "style": {
+        "changed_as_intended": 7
+      },
+      "values": {
+        "changed_as_intended": 2,
+        "unreviewed": 5
+      }
+    },
+    "narrative_only": {
+      "attribution": {
+        "preserved": 7
+      },
+      "carrier": {
+        "unreviewed": 7
+      },
+      "causality": {
+        "preserved": 6,
+        "changed_as_intended": 1
+      },
+      "claim_strength": {
+        "preserved": 7
+      },
+      "facts_context": {
+        "preserved": 7
+      },
+      "narrative_content": {
+        "changed_as_intended": 7
+      },
+      "responsibility": {
+        "preserved": 7
+      },
+      "stance": {
+        "changed_as_intended": 7
+      },
+      "style": {
+        "preserved_as_far_as_possible": 7
+      },
+      "values": {
+        "preserved": 1,
+        "changed_as_intended": 6
+      }
+    },
+    "style_only": {
+      "attribution": {
+        "preserved": 8
+      },
+      "carrier": {
+        "unreviewed": 8
+      },
+      "causality": {
+        "preserved": 8
+      },
+      "claim_strength": {
+        "preserved": 8
+      },
+      "facts_context": {
+        "preserved": 7,
+        "uncertain_encoding_artifact": 1
+      },
+      "narrative_content": {
+        "unreviewed": 8
+      },
+      "responsibility": {
+        "preserved": 8
+      },
+      "stance": {
+        "preserved": 8
+      },
+      "style": {
+        "changed_as_intended": 8
+      },
+      "values": {
+        "preserved": 8
+      }
+    }
+  },
+  "excluded_failure_categories": {
+    "source_integrity_or_encoding_issue": 1,
+    "unintended_semantic_drift": 1,
+    "basis": "initial frozen AI self-screen; individual pair identities and reasons remain local"
+  },
+  "historical_formula_score_alignment": {
+    "N_scores_joinable_to_pilot_feature_source_pairs": false,
+    "Q_scores_joinable_to_pilot_feature_source_pairs": false,
+    "reason": "Available historical artifacts are aggregate or feature-rank summaries, without an auditable same-source, same-feature join to these pilot measurements."
+  }
+}

@@ -602,6 +602,44 @@ Before using these pairs to evaluate a Noise/Signal/Carrier detector, the protoc
 
 This pilot is suitable for organizing a future human audit, not for estimating detector accuracy. No classifier was trained, no Development or Test data was accessed, and no U signature work was extended. The [aggregate result](../results/algorithm_selection/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029.json), [manifest](../results/algorithm_selection/EXP-CONTEXT-ROLE-CONTROLS-PILOT-029.manifest.json) and [local packet builder](../experiments/algorithm_selection/build_controlled_role_pairs.py) record the design and reproduction limits.
 
+#### Feature sensitivity follow-up
+
+`EXP-CONTEXT-ROLE-SENSITIVITY-PILOT-029` applies the feature-sensitivity estimand in the theoretical protocol to the frozen 29 pairs. It does not change the variants, screen decisions, or protocol. The initial AI screen remains self-review: 27 pairs passed, one style pair was excluded for an encoding-integrity problem, and one Carrier pair failed after an unintended agent/motive change. The two excluded records and their reasons are preserved separately in the ignored local freeze.
+
+The numerical estimates use only nine excerpt-level surface proxies. For each proxy, the scale is the sample SD of its original excerpt-level mean across the 20 Train sources. Within each source, eligible unit deltas are averaged; source means are averaged within author; author means receive equal weight. This follows the proposed nesting order, but it is **not** the protocol's confirmatory estimator: edits were not independently approved, the scales come from evidence excerpts rather than full documents, and the only eligibility screen is the same AI self-review that drafted the variants. The table reports mean absolute change divided by the pilot scale. Signed means, author-level variances, exact support, zero-change counts, and unavailable values are in the aggregate CSV/JSON. No inferential interval or significance test is warranted at this size.
+
+| Surface proxy | Style only | Narrative only | Carrier only | Joint style and narrative |
+|---|---:|---:|---:|---:|
+| Token count | .062 | .032 | .141 | .981 |
+| Sentence count | .920 | .081 | .470 | .644 |
+| Mean tokens per sentence | .993 | .131 | .728 | .856 |
+| Function-word count | .337 | .043 | .242 | 1.181 |
+| Function-word share | 1.235 | .351 | .617 | 1.328 |
+| Type-token ratio | .465 | .194 | .056 | .877 |
+| Punctuation count | .313 | .000 | .215 | .593 |
+| Punctuation per token | .548 | .076 | .560 | .666 |
+| Contraction count | .850 | .317 | .198 | .476 |
+
+The accepted-screen support is 7 pairs/7 authors for style, 7/5 for narrative, 6/4 for Carrier, and 7/5 for joint edits. These conditions have different samples and edit strengths, so their magnitudes are descriptive rather than a controlled ranking. Sentence length, function words, punctuation and contractions respond to style changes, while function-word share, type-token ratio and contraction counts also move in some narrative-only edits. Several surface proxies move under Carrier edits. The observed sensitivities therefore do not cleanly separate stylistic from narrative or Carrier roles. The AI reviewer marked the intended narrative-content field unreviewed in all seven joint edits; changes in stance were marked as intended, but this does not substitute for a separate review of narrative evidence.
+
+The supported measurement map is narrow:
+
+| Requested feature family | Measure in this pilot | Support and limit |
+|---|---|---|
+| Form and punctuation | Sentence count, punctuation count and punctuation per token | Measured on evidence excerpts; punctuation and segmentation may carry emphasis or scope. |
+| Lexical | Token count and type-token ratio | Excerpt-level proxies only; vocabulary, named entities and topic features are not measured. |
+| Function words | Fixed-list count and share | Computable proxy; list membership is not a semantic or stylistic gold label. |
+| Syntax | Sentence count and mean tokens per sentence | Length proxies only; dependency and constituent structure are unsupported. |
+| Negation, attribution, modality, claim strength, responsibility, causality and values | Existing AI pair-review statuses for some dimensions | Pair-level self-review only; no feature-level sensitivity values. Negation and modality are not separately structured in the frozen review. |
+| Signal, Carrier and Noise candidate | AI feature-role inventory and pair-screen notes | Qualitative AI cues only; no independent spans or validated role-sensitivity measure. |
+| Original formula components N and Q | Historical aggregate/rank summaries | No auditable same-source, same-feature score join to the 29 pairs; no component validation is supported. |
+
+This pilot cannot validate or refute any component of N or Q, and no formula weights were changed.
+
+Two separate blind reviewer packets were generated with independent row order and A/B orientation, no intervention label, source key, AI judgment, or classifier prediction. They have separate sheets for meaning comparison and evidence/Signal/Carrier/Noise spans, with `present`, `absent`, `unknown`, and `unreviewed` kept distinct. Synthetic practice examples are included. The packets and assignment key remain under ignored `local/`; item-level reuse and derivative rights have not been verified, so they must not be distributed. These AI-only calculations and packets are preparation for human review, not preservation validation or detector evaluation. No classifier, Development, or Test was used.
+
+See the [feature table](../results/algorithm_selection/EXP-CONTEXT-ROLE-SENSITIVITY-PILOT-029.features.csv), [aggregate](../results/algorithm_selection/EXP-CONTEXT-ROLE-SENSITIVITY-PILOT-029.json), [manifest](../results/algorithm_selection/EXP-CONTEXT-ROLE-SENSITIVITY-PILOT-029.manifest.json), and [analysis code](../experiments/algorithm_selection/analyze_controlled_role_sensitivity.py). The [packet builder](../experiments/algorithm_selection/build_controlled_role_review_packets.mjs) reads the frozen local pilot and writes only to `local/`.
+
 #### Coverage targets without forced labels
 
 Recruit or retain 20-30 authors with verified authorship and reuse rights. Use
