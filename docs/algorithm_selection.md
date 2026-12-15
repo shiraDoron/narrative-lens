@@ -35,6 +35,95 @@ across overlapping held-out folds, and unweighted mean AUC across the 24 outer
 folds. Use `mean_fold_auc` when comparing to the prior Model 1 headline. The
 row-level and fold-level predictions are written only to the local directory.
 
+## Frozen protocol: EXP-EVIDENCE-VIEWS-TRAIN-001
+
+This exploratory protocol is committed **before** its results. It uses only
+the verified 96-source Train join, the existing blind AI evidence/role bundle
+and AI topics, never Development or Test. The existing split is unchanged.
+Annotations were created outside the evaluation folds; they are source-anchored
+AI assessments, not independently human-validated or guaranteed available at
+deployment. Exact offsets establish provenance, not semantic completeness.
+All article text, span decisions, identifiers and predictions stay local.
+
+**Previous comparisons, not new arms:** use the saved 24-fold `Original`,
+`Few-Shot`, `Fixed Template Soft`, rule-based `Evidence Only`, extracted
+`Field Values Only`, and feature-weighted Noise/Signal/Carrier results.
+`EXP-CORPUS-CONFOUNDING-TRAIN-001` already measured AI Signal-span-only
+with a different logistic solver and reports mean-fold, not pooled, F1.
+Do not rerun these as identical experiments or treat the two distinct
+Evidence Only definitions as interchangeable.
+
+**New representations.** Construct (1) `AI Signal+Carrier`: source-ordered,
+deduplicated union of overlapping or adjacent blind AI Signal and Carrier
+spans, joined with a space, no generated text, field names, labels or missing
+markers; (2) `Original+AI Signal`: separately fitted word/bigram TF-IDF blocks
+for the Original and the AI Signal span union, horizontally concatenated with
+unit block factors and no extra row normalization. The second representation
+retains the Original block and adds a view, not a new neutralization formula.
+Include (3) `Random excerpt`: a contiguous excerpt of the Original of the
+same character length as Signal+Carrier, chosen with seed 7 in source order;
+its boundary can cut a word and it is not an expert evidence annotation.
+Require known present, nonempty Signal and Carrier spans on all 96 sources and
+exact source alignment; stop explicitly otherwise, not substitute negatives
+for Unknown. If the Signal+Carrier view equals the Signal-only view on every
+source, report that it duplicates the existing representation and do not fit
+that arm; likewise do not fit Original+Signal when every Signal view equals
+Original. Do not infer semantic preservation from exact source substrings:
+omitted context or relations may change the meaning.
+
+**Classification and leakage controls.** Use the exact existing 24
+author-pair folds and the historical balanced `liblinear` logistic regression
+with `C=1`, seed 7. Fit TF-IDF vocabulary and IDF on each fit partition only
+(`min_df=2`, word 1–2 grams, sublinear TF); no parameters are selected.
+Report macro-F1, balanced accuracy and pooled AUC on one mean held probability
+per source, plus unweighted mean within-fold AUC. Compare to the historical
+Original/Few-Shot/Soft and Noise/Signal/Carrier from the same 96 sources and
+folds, and to the new random excerpt. Do not reinterpret a historical mean
+fold F1 as pooled F1.
+
+Probe explicit political labels using the existing `POLITICAL_LABEL` regex:
+remove its matches independently in fit and held text for the two new
+representations, refit with the same splits, and report how many source views
+contain a match and all changes in performance. If no source matches, mark
+the control inapplicable and do not refit an identical arm. The regex is a
+limited exact-label ablation, not a complete list of political or topic cues.
+Inspect whether the source itself contains a template-field header using a
+fixed line-start field-name pattern; the representation injects no such header.
+This does not prove that field names or semantics cannot act as shortcuts.
+
+Using the same 24 folds, fit separate standardized logistic probes on
+Signal+Carrier character length alone and on extraction geometry only:
+Original length, selected length, number of merged segments and selected
+fraction. These controls can reveal length and selection-pattern signals but
+cannot identify why they arise. For missingness, fit a field-presence probe
+to each new representation using only fit masks and report the mean held-fold
+field AUC where both held classes are present; report valid supports. No mask
+or role status is supplied as a classification feature.
+
+Use the existing five author-stratified closed-set folds (seed 7) for
+multiclass author and AI-topic probes on the two new representations;
+vectorizers fit on each probe's fit partition. Topic excludes the five Unknown
+labels, reports coverage and fold-fitted majority baselines; the taxonomy is
+transductive and the topic probe is exploratory, not a new-topic evaluation.
+Closed-set author accuracy is not performance on unseen authors, nor a
+causal measure of reliance on author. The extractor selects verbatim spans;
+its selection pattern and the shared AI reviewer may introduce shortcuts even
+without synthetic wording. Record the absence of an independent human
+Signal/Carrier preservation audit, and report existing uncertainty separately.
+
+**Interpretation fixed before evaluation:** a descriptive classification
+advantage requires both pooled macro-F1 and mean-fold AUC to exceed Original,
+the existing direct Noise arm, and the random-excerpt control, with balanced
+accuracy at least Original; report the two views separately without choosing a
+winner or changing thresholds after the results. Author recovery, length,
+label ablation and mask/topic probes are separate diagnostics, not automatic
+proof that shortcuts are absent. Even if the numeric comparison passes, the
+combined claim of better classification, less author dependence and semantic
+preservation remains **unsupported** without independent human review and a
+better crossed corpus. Nine authors and overlapping folds preclude a robust
+inferential or causal claim. Record all results, including failure, and do
+not rerun or retune based on outer-fold outcomes.
+
 ## Author and mask recovery
 
 ```powershell
