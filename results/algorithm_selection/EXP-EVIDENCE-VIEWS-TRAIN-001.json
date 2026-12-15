@@ -1,0 +1,275 @@
+{
+  "experiment_id": "EXP-EVIDENCE-VIEWS-TRAIN-001",
+  "protocol_commit": "36f4de644bca1e4740ab8a599f81944cd9b8172b",
+  "scope": "96 verified Train sources; no Development or Test",
+  "annotation_provenance": "Blind AI source spans; not human validation",
+  "classification": {
+    "random_excerpt": {
+      "n": 96,
+      "macro_f1": 0.5195195195195195,
+      "roc_auc": 0.5030434782608695,
+      "accuracy": 0.53125,
+      "mcc": 0.053249943292416335,
+      "balanced_accuracy": 0.5256521739130435,
+      "brier": 0.2534517047485913,
+      "mean_p_right": 0.4867473969351768,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6255745182322335,
+      "folds": 24
+    },
+    "signal_carrier": {
+      "n": 96,
+      "macro_f1": 0.3958333333333333,
+      "roc_auc": 0.3834782608695652,
+      "accuracy": 0.3958333333333333,
+      "mcc": -0.20695652173913043,
+      "balanced_accuracy": 0.39652173913043476,
+      "brier": 0.264140527041268,
+      "mean_p_right": 0.49909979338743554,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.5474048717821363,
+      "folds": 24
+    },
+    "original_plus_signal": {
+      "n": 96,
+      "macro_f1": 0.4755244755244755,
+      "roc_auc": 0.4852173913043478,
+      "accuracy": 0.4791666666666667,
+      "mcc": -0.04728662437434604,
+      "balanced_accuracy": 0.47652173913043483,
+      "brier": 0.25986627968821613,
+      "mean_p_right": 0.4929609816949864,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.631351537062721,
+      "folds": 24
+    },
+    "signal_carrier_redacted": {
+      "n": 96,
+      "macro_f1": 0.3958333333333333,
+      "roc_auc": 0.3826086956521739,
+      "accuracy": 0.3958333333333333,
+      "mcc": -0.20695652173913043,
+      "balanced_accuracy": 0.39652173913043476,
+      "brier": 0.2645480137837238,
+      "mean_p_right": 0.4989151308881185,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.5431698229139351,
+      "folds": 24
+    },
+    "original_plus_signal_redacted": {
+      "n": 96,
+      "macro_f1": 0.464039408866995,
+      "roc_auc": 0.47260869565217395,
+      "accuracy": 0.46875,
+      "mcc": -0.06937769964297529,
+      "balanced_accuracy": 0.4656521739130435,
+      "brier": 0.26119273410218075,
+      "mean_p_right": 0.4920999174682746,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.6225834966417341,
+      "folds": 24
+    },
+    "selected_length": {
+      "n": 96,
+      "macro_f1": 0.515577007459412,
+      "roc_auc": 0.5217391304347826,
+      "accuracy": 0.5208333333333334,
+      "mcc": 0.05383819020581655,
+      "balanced_accuracy": 0.5260869565217392,
+      "brier": 0.24952797963147036,
+      "mean_p_right": 0.4988822442448933,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.5539965637502002,
+      "folds": 24
+    },
+    "extraction_geometry": {
+      "n": 96,
+      "macro_f1": 0.5270935960591133,
+      "roc_auc": 0.4847826086956521,
+      "accuracy": 0.53125,
+      "mcc": 0.0740827852949516,
+      "balanced_accuracy": 0.5360869565217391,
+      "brier": 0.2637674647437596,
+      "mean_p_right": 0.4904492784958725,
+      "label_prevalence_right": 0.4791666666666667,
+      "mean_fold_auc": 0.49399914191181243,
+      "folds": 24
+    }
+  },
+  "descriptive_gates": {
+    "signal_carrier": {
+      "macro_f1_above_original_noise_random": false,
+      "mean_auc_above_original_noise_random": false,
+      "balanced_accuracy_at_least_original": false
+    },
+    "original_plus_signal": {
+      "macro_f1_above_original_noise_random": false,
+      "mean_auc_above_original_noise_random": false,
+      "balanced_accuracy_at_least_original": false
+    }
+  },
+  "mask_probe": {
+    "signal_carrier": {
+      "mean_field_auc": 0.5249330526950436,
+      "fields_with_support": 12,
+      "per_field": {
+        "values": {
+          "mean_auc": 0.5300565812636892,
+          "valid_folds": 24
+        },
+        "responsibility": {
+          "mean_auc": 0.40761311026936026,
+          "valid_folds": 24
+        },
+        "cause": {
+          "mean_auc": 0.5028757748362366,
+          "valid_folds": 24
+        },
+        "framing": {
+          "mean_auc": 0.44518355225427597,
+          "valid_folds": 24
+        },
+        "legitimacy": {
+          "mean_auc": 0.412112052803884,
+          "valid_folds": 23
+        },
+        "qualifications": {
+          "mean_auc": 0.5780281347551085,
+          "valid_folds": 24
+        },
+        "conclusion": {
+          "mean_auc": 0.5669473542309709,
+          "valid_folds": 21
+        },
+        "claim": {
+          "mean_auc": 0.8382531891185738,
+          "valid_folds": 13
+        },
+        "position": {
+          "mean_auc": 0.5181268828084244,
+          "valid_folds": 10
+        },
+        "support": {
+          "mean_auc": 0.5,
+          "valid_folds": 5
+        },
+        "actors": {
+          "mean_auc": 0.5,
+          "valid_folds": 5
+        },
+        "priority": {
+          "mean_auc": 0.5,
+          "valid_folds": 5
+        }
+      }
+    },
+    "original_plus_signal": {
+      "mean_field_auc": 0.5128697997714171,
+      "fields_with_support": 12,
+      "per_field": {
+        "values": {
+          "mean_auc": 0.4667552094329055,
+          "valid_folds": 24
+        },
+        "responsibility": {
+          "mean_auc": 0.3348060089987173,
+          "valid_folds": 24
+        },
+        "cause": {
+          "mean_auc": 0.4928256159809307,
+          "valid_folds": 24
+        },
+        "framing": {
+          "mean_auc": 0.41760055019704145,
+          "valid_folds": 24
+        },
+        "legitimacy": {
+          "mean_auc": 0.43961415654134833,
+          "valid_folds": 23
+        },
+        "qualifications": {
+          "mean_auc": 0.5039490534883103,
+          "valid_folds": 24
+        },
+        "conclusion": {
+          "mean_auc": 0.766022823229934,
+          "valid_folds": 21
+        },
+        "claim": {
+          "mean_auc": 0.8132387270848811,
+          "valid_folds": 13
+        },
+        "position": {
+          "mean_auc": 0.4196254523029371,
+          "valid_folds": 10
+        },
+        "support": {
+          "mean_auc": 0.5,
+          "valid_folds": 5
+        },
+        "actors": {
+          "mean_auc": 0.5,
+          "valid_folds": 5
+        },
+        "priority": {
+          "mean_auc": 0.5,
+          "valid_folds": 5
+        }
+      }
+    }
+  },
+  "closed_author_topic_probes": {
+    "signal_carrier": {
+      "author_mean_fold_accuracy": 0.3036842105263157,
+      "author_mean_fold_macro_f1": 0.2651146384479718,
+      "topic_mean_fold_accuracy": 0.3539473684210527,
+      "topic_mean_fold_macro_f1": 0.22921156004489335,
+      "topic_mean_fold_majority_accuracy": 0.1766812865497076,
+      "known_topic_sources": 91,
+      "folds": 5
+    },
+    "original_plus_signal": {
+      "author_mean_fold_accuracy": 0.3347368421052631,
+      "author_mean_fold_macro_f1": 0.25931216931216927,
+      "topic_mean_fold_accuracy": 0.35416666666666663,
+      "topic_mean_fold_macro_f1": 0.20727934102934098,
+      "topic_mean_fold_majority_accuracy": 0.1766812865497076,
+      "known_topic_sources": 91,
+      "folds": 5
+    }
+  },
+  "political_label_match_sources": {
+    "original_sources": 6,
+    "signal_sources": 2,
+    "signal_carrier_sources": 2
+  },
+  "source_field_header_match_sources": {
+    "original": 0,
+    "signal_carrier": 0
+  },
+  "mean_selected_fraction": 0.5693686068439981,
+  "skipped": {},
+  "input_sha256": {
+    "train": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+    "evidence": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a",
+    "roles": "570803eb0194c7f1ab455ec7e101fd694275e81eae0df6b818f68e05cf3b6e4c",
+    "topics": "7494f1d8c33a6c42d3ac3e6ef2a40bd7ff44f454d2ae034c6f42a5620594253f",
+    "historical": "de99896141ab6ca73c009d803883dac18c26d19adbc9da2ffdfe4f5113c1a570",
+    "noise_history": "bcc34d1e67bd39dcd86210bc9fa84a74b63f85cb78a3931ed57bd6910ad37431",
+    "runner": "bbbf6894b6c84c568b81c3b0559b6ff0123697a7b5d8996ea69b6e54dc723104"
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0"
+  },
+  "limitations": [
+    "AI roles and topics are not independently human verified; they may encode label and author cues.",
+    "Original text and Signal/Carrier excerpts can preserve words while losing relations and context.",
+    "The exact-label regex and length-matched random excerpt do not remove or detect all shortcuts.",
+    "Field-mask probes reflect accessibility, not causal extraction bias or full absence of information.",
+    "Nine authors and overlapping folds limit independent generalization and inference.",
+    "Closed-set author and topic probes do not evaluate unseen-author or unseen-topic identification."
+  ]
+}
