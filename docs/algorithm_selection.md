@@ -1444,16 +1444,6 @@ are prepared but not reviewed, and their creation does not clear rights for
 external access. To regenerate locally from the verified Train export, run
 `$env:PYTHONPATH = "src"; python -m experiments.algorithm_selection.build_blind_preservation_packets`.
 
-Before any two-reviewer packet containing source or derivative text is
-distributed, a rights steward must clear each source and each derived version
-for researcher storage, anonymized display to two reviewers, and annotation
-retention. The existing rights inventory does not establish those permissions
-per source. Unclear or incompatible rights require excluding that item from
-the human packet; reading access or a public webpage alone is insufficient.
-Therefore the workbook files remain local and must not be sent to reviewers
-until the source-level clearance ledger is complete. No private text, source
-ID, AI decision, or individual example is added to Git.
-
 Before any reviewer receives the prepared files, a rights steward must record
 per-source clearance for researcher storage, anonymized display of the
 original and derivative to two reviewers, and annotation retention; both
@@ -1463,3 +1453,129 @@ workbooks and private key stay under ignored `local/` and must not be
 distributed. If any item is not cleared, replace it using the same
 predeclared, deterministic Train-only selector and regenerate both packets
 and key. No Test or Development materials were needed or included.
+
+## Signal and Carrier extraction failure audit
+
+`EXP-SIGNAL-CARRIER-FAILURE-TRAIN-001` is an aggregate-only diagnostic of the
+existing extractors and annotations. It does not change the extraction code,
+labels, or prior decisions, and it fits no classifier. The detailed sample is
+the pre-existing 20-source, nine-author `select_train_pilot` cohort, selected
+by source/author keys before text review (seed 20261207). The failure analysis
+itself is retrospective and exploratory, not separately preregistered. The evidence and
+role decisions are AI-only. In the sample review, the existing spans and
+alignment rationales were visible; this is not a new independent or human
+review. No individual text, source key, span, or rationale is in Git.
+
+### Aggregate failure evidence
+
+| Diagnostic | Result | What it does and does not show |
+| --- | --- | --- |
+| Signal/Carrier span coverage, all Train | Signal mean .416; Carrier .262; union .566 of source characters | Exact-span geometry only; high coverage is not semantic completeness, and low coverage is not necessarily an omission. |
+| Annotation-batch contrast | Canonical 20: Signal .955, Carrier .298, union .973. Other 76: Signal .274, Carrier .252, union .459. | The canonical 20 were reviewed in a Model 2 AI batch; the remaining 76 in a Codex AI batch. Exact model versions are unavailable. Signal coverage is higher in the first batch within each narrative class and in all 9 authors with sources in both groups; mean within-author difference is +.688. The texts are different, so annotator, batch, source selection and topic remain confounded. This is a major consistency warning, not a causal estimate of annotator effect. |
+| Fixed 20-source sample and old alignment review | 10 sample sources were among the preselected 53 alignment cases; all 10 were adjudicated as missing narrative evidence from the 12-facet bundle and all 10 supplements map to `facts`. | The other 10 sample sources had no such alignment case and are unreviewed for this specific failure, not successful negatives. The 53 cases were mismatch-selected, not sampled to estimate prevalence. |
+| All 53 AI alignment cases | 36/53 (67.9%) marked substantive evidence missing; 17/53 were boundary or multi-facet/schema cases. The 36 supplements comprised 27 `facts` and 9 `stance`. | The annotations point to incomplete proposition coverage. The facet assignment itself may push argument premises into `facts`; this does not prove that the extractor generally prefers facts over interpretation. |
+| Alignment cases by frozen narrative class | Left: 20/27 missing; Right: 16/26 missing. | Difference is descriptive within a selected mismatch set, not a class-specific failure rate for all 96 sources. |
+| Alignment cases across authors | All 9 authors have at least one missing-evidence case; the author-specific share among flagged cases ranges .444–1.000 (median .750; denominators 1–10). | Small, uneven denominators; cannot establish an author effect. |
+| Rule-based lexical extractor | 13/96 sources yielded no anchor sentence; mean selected fraction .541; mean 1.56 sentences. In the fixed 20, 4/20 yielded no anchor and mean coverage was .560. | Cue coverage varies by text and is not a semantic recall measure. Zero means no listed cue fired, not that narrative evidence is absent. |
+| Rule-based extractor by narrative class | Zero-anchor cases: 3/50 Left and 10/46 Right. | Potential vocabulary/style interaction; author, topic and class are confounded. This is not evidence that one narrative lacks Signal. |
+| Existing evidence-view classification | AI Signal+Carrier F1 .396 / mean-fold AUC .547; Original+Signal .476 / .631; Original .480 / .652. | The new views failed their fixed descriptive comparison gates. Classification differences do not diagnose which semantic item was omitted. |
+
+The separate closed-set author probe scored .304 on Signal+Carrier versus .438
+on Original, while the topic probe scored .354 against a .177 majority
+baseline. This suggests author cues become less accessible to that probe while
+topic cues remain accessible; neither is an invariant-author test. The
+Original+Signal arm retains the complete Original text, so its lower score
+cannot be attributed to deleted source content; its extra TF-IDF block changes
+the representation and regularization.
+
+The qualitative reading of the fixed sample's existing adjudication records
+shows recurring omissions of temporal/purpose sequences, conditional scope,
+central claims and intermediate premises, multi-step causal arguments, and
+quotation or contextual framing. The 20-source comparison also exposes a
+specific weakness in rule-based selection: several passages with an argument
+or evaluative interpretation but no listed cue produce no evidence sentence;
+date/number cues can select a numeric fragment without its surrounding
+context. In one abbreviation/initial case, sentence splitting and later
+concatenation yielded a malformed fragment. These are AI diagnostic
+observations from the fixed sample, not human-validated error rates.
+
+### Context, attribution, and narrative relations
+
+The lexical extractor chooses whole sentences by a finite set of English
+tokens. It is not a claim parser. Its cue list cannot reliably resolve which
+speaker owns a claim, the scope of a quotation, pronoun antecedents, or the
+relation between adjacent propositions. In the inspected fixed sample,
+contractions and conditional causal wording were missed; the rule set's
+negation pattern does not reliably match common apostrophe contractions.
+Abbreviations and initials can interact with its punctuation-based sentence
+splitter. Selected nonadjacent sentences are joined with a space, which removes
+the unselected discourse that could connect or qualify them.
+
+The AI Signal/Carrier view is also extractive, but its exact spans are not a
+complete semantic representation. In the evaluation runner, the union is
+sorted and deduplicated, then separated spans are joined with spaces. This
+preserves characters but does not encode a claim graph or retain the omitted
+bridges, attribution scope, contrast, chronology, causal direction, or
+conditional relation explicitly. The 12-facet bundle records source-level
+facets and spans, not atomic claims linked to supporting facts. The 53-case
+audit found that simply merging span boundaries resolved only two additional
+Signal spans; most findings were substantive omissions, not geometry alone.
+
+Attribution, negation, modality, responsibility, causality, stance, and values
+have existing AI labels, but those labels mark evidence presence, not whether
+the extracted view preserves scope and relation. Legitimacy and state role
+are not separate fields in the 12-facet schema. The character-overlap mask
+protects feature weights associated with spans; it cannot guarantee that
+negation, speaker, responsibility or causality remains interpretable.
+
+### Diagnosis and recommendations
+
+The evidence supports several plausible, interacting failure causes:
+
+1. **Inconsistent Signal span criteria.** The .955 versus .274 Signal coverage
+   contrast, persisting within all authors and both narrative classes, is too
+   large to treat the two annotation batches as interchangeable. Different
+   text composition and topic still prevent assigning the gap to the AI
+   reviewer alone.
+2. **Incomplete facet schema and claim coverage.** The 36 substantive
+   adjudications, including missing central propositions, conditional claims
+   and argument premises, show that the 12-facet representation is not a
+   complete inventory of narrative evidence.
+3. **Lexical cue recall and boundary limits.** Thirteen texts have no rule
+   anchor; number/date selection and abbreviation splitting can produce
+   irrelevant or malformed fragments.
+4. **Relation loss after selection.** Exact quoted spans can still lose
+   discourse links when nonselected material is removed and disjoint spans
+   are concatenated.
+5. **Signal/Carrier scope is not operationally calibrated.** Broad Signal
+   spans nearly reproduce the source in the canonical 20, while much narrower
+   spans appear in the remaining batch. Neither coverage level has been
+   independently certified as the right semantic boundary.
+
+Do not treat extracted spans as verified Signal, unselected text as Noise, or
+the classifier's changes as proof of semantic loss. Before another efficacy
+claim, the same frozen texts should be independently annotated under one
+shared guideline; reviewers should mark atomic claims and supporting facts,
+attribution and quote scope, negation, modality, force, responsibility,
+causality, stance/values, legitimacy/state role, and the discourse links
+between claims. Compare raw judgments before adjudication. Add contrastive
+examples for implicit claims, conditional arguments, irony, contractions,
+abbreviations, dates, quotations, and multi-sentence causal sequences. Use
+human review to estimate omission and relation-preservation rates; keep the
+lexical and AI span systems distinct in the analysis. Existing local review
+workbooks remain subject to the per-source rights and reviewer authorization
+gate above.
+
+The safe aggregate, input/code fingerprints, and reproduction command are in
+the [experiment result](../results/algorithm_selection/EXP-SIGNAL-CARRIER-FAILURE-TRAIN-001.json),
+[manifest](../results/algorithm_selection/EXP-SIGNAL-CARRIER-FAILURE-TRAIN-001.manifest.json),
+and [audit runner](../experiments/algorithm_selection/audit_signal_carrier_failures.py).
+The runner validates exact Train offsets and the frozen 20-source sampler;
+it writes aggregate counts only. From the repository root in PowerShell, run:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m experiments.algorithm_selection.audit_signal_carrier_failures
+```
+
+It never reads Development or Test.

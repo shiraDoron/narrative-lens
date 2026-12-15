@@ -1,0 +1,22 @@
+{
+  "experiment_id": "EXP-SIGNAL-CARRIER-FAILURE-TRAIN-001",
+  "status": "completed_diagnostic_ai_only",
+  "reference_commit": "b1a46dfa1641e15f52a0766164b85cea04dcfe97",
+  "analysis_status": "Exploratory retrospective audit; the 20-source cohort was fixed by the earlier EXP-SEL-TRAIN-020 sampler, but this failure analysis was not preregistered.",
+  "dataset": "verified frozen Train only; 96 sources; 9 authors",
+  "preselected_sample": "EXP-SEL-TRAIN-020 select_train_pilot; 20 sources; seed 20261207",
+  "inputs": {
+    "local\\recovered\\20261208\\converted\\train_only.csv": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+    "local\\recovered\\20261208\\frozen_inputs\\train_blind_roles\\model1_ai_train96_evidence_adjudicated_for_runner.json": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a",
+    "local\\recovered\\20261208\\frozen_inputs\\train_blind_roles\\model1_ai_train96_roles_adjudicated_for_runner.json": "570803eb0194c7f1ab455ec7e101fd694275e81eae0df6b818f68e05cf3b6e4c",
+    "local\\recovered\\20261208\\frozen_inputs\\train_blind_roles\\model1_ai_signal_alignment_adjudication_53_local.json": "32b33162f4836b184030656b500ef07514161a740ca0ef0fc193febbc667ab3a"
+  },
+  "code": "experiments\\algorithm_selection\\audit_signal_carrier_failures.py",
+  "code_sha256": "af224e774730108fca94399b1d35f3636d46e649f2b9182c3f66655e33e160ca",
+  "output": "results\\algorithm_selection\\EXP-SIGNAL-CARRIER-FAILURE-TRAIN-001.json",
+  "outputs": "aggregate only; no source IDs, texts, spans, author values or rationales",
+  "model_versions": "Existing AI annotation runtimes not independently recorded; no new model called",
+  "rights": "No text or row-level data included in Git",
+  "test_or_development_access": false,
+  "aggregate_sha256": "441987752d8295a535407b6493124259b5d3a93c0e7fb4d4c3bd5b30485e2a16"
+}

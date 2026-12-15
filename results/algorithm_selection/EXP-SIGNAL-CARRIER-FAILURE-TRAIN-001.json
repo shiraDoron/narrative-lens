@@ -1,0 +1,283 @@
+{
+  "experiment_id": "EXP-SIGNAL-CARRIER-FAILURE-TRAIN-001",
+  "scope": "96 verified Train sources; no Development or Test",
+  "annotation_provenance": "AI-only; exact runtime versions unavailable; no human validation",
+  "sample": {
+    "selection": "existing select_train_pilot; source-author keyed before text review",
+    "selection_experiment_id": "EXP-SEL-TRAIN-020",
+    "seed": 20261207,
+    "sources": 20,
+    "authors": 9,
+    "existing_alignment_cases": 10,
+    "missing_evidence_among_those_cases": 10,
+    "supplement_facets_among_those_cases": {
+      "facts": 10
+    },
+    "note": "Only sources already in the 53-case alignment set have an adjudication; remaining sample sources are not negatives."
+  },
+  "span_coverage_by_annotation_batch": {
+    "canonical20_model2_ai": {
+      "sources": 20,
+      "signal_character_coverage": {
+        "mean": 0.9554564625117768,
+        "median": 0.9756298045753451,
+        "min": 0.768313458262351,
+        "max": 0.9971098265895953
+      },
+      "carrier_character_coverage": {
+        "mean": 0.297902032944084,
+        "median": 0.29167886416861827,
+        "min": 0.12095400340715502,
+        "max": 0.5502183406113537
+      },
+      "signal_carrier_union_character_coverage": {
+        "mean": 0.9733450599668447,
+        "median": 0.9899631639139339,
+        "min": 0.807495741056218,
+        "max": 0.9971098265895953
+      },
+      "lexical_extractor_character_coverage": {
+        "mean": 0.5597309794446267,
+        "median": 0.6471196390873073,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "lexical_extractor_zero_anchor_sources": 4,
+      "lexical_extractor_mean_anchor_sentences": 1.6
+    },
+    "other76_codex_ai": {
+      "sources": 76,
+      "signal_character_coverage": {
+        "mean": 0.2740027327508614,
+        "median": 0.2635007714726556,
+        "min": 0.08648648648648649,
+        "max": 0.6600790513833992
+      },
+      "carrier_character_coverage": {
+        "mean": 0.2523528794411426,
+        "median": 0.23893387314439946,
+        "min": 0.05084745762711865,
+        "max": 0.7327935222672065
+      },
+      "signal_carrier_union_character_coverage": {
+        "mean": 0.45894938105673055,
+        "median": 0.42837728429331484,
+        "min": 0.08648648648648649,
+        "max": 0.9959514170040485
+      },
+      "lexical_extractor_character_coverage": {
+        "mean": 0.5360612671444871,
+        "median": 0.5068219655585038,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "lexical_extractor_zero_anchor_sources": 9,
+      "lexical_extractor_mean_anchor_sentences": 1.5526315789473684
+    },
+    "paired_author_signal_coverage_difference_canonical_minus_other": {
+      "authors_with_both_batches": 9,
+      "mean": 0.6882497233582032,
+      "median": 0.6972239649764869,
+      "min": 0.6294309065136348,
+      "max": 0.7600620975748433,
+      "authors_positive": 9
+    },
+    "signal_coverage_by_batch_and_narrative": {
+      "other76_Left-wing": {
+        "sources": 39,
+        "mean": 0.27735090129365664
+      },
+      "canonical20_Left-wing": {
+        "sources": 11,
+        "mean": 0.9402089132875681
+      },
+      "canonical20_Right-wing": {
+        "sources": 9,
+        "mean": 0.9740923560080321
+      },
+      "other76_Right-wing": {
+        "sources": 37,
+        "mean": 0.2704735821246718
+      }
+    }
+  },
+  "lexical_rule_extractor": {
+    "all96": {
+      "sources": 96,
+      "signal_character_coverage": {
+        "mean": 0.41597225978438546,
+        "median": 0.28937928086170206,
+        "min": 0.08648648648648649,
+        "max": 0.9971098265895953
+      },
+      "carrier_character_coverage": {
+        "mean": 0.26184228642092205,
+        "median": 0.24887666485321083,
+        "min": 0.05084745762711865,
+        "max": 0.7327935222672065
+      },
+      "signal_carrier_union_character_coverage": {
+        "mean": 0.5661151474963376,
+        "median": 0.5175747467259699,
+        "min": 0.08648648648648649,
+        "max": 0.9971098265895953
+      },
+      "lexical_extractor_character_coverage": {
+        "mean": 0.5409924572070162,
+        "median": 0.5092341377504879,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "lexical_extractor_zero_anchor_sources": 13,
+      "lexical_extractor_mean_anchor_sentences": 1.5625
+    },
+    "fixed20": {
+      "sources": 20,
+      "signal_character_coverage": {
+        "mean": 0.9554564625117768,
+        "median": 0.9756298045753451,
+        "min": 0.768313458262351,
+        "max": 0.9971098265895953
+      },
+      "carrier_character_coverage": {
+        "mean": 0.297902032944084,
+        "median": 0.29167886416861827,
+        "min": 0.12095400340715502,
+        "max": 0.5502183406113537
+      },
+      "signal_carrier_union_character_coverage": {
+        "mean": 0.9733450599668447,
+        "median": 0.9899631639139339,
+        "min": 0.807495741056218,
+        "max": 0.9971098265895953
+      },
+      "lexical_extractor_character_coverage": {
+        "mean": 0.5597309794446267,
+        "median": 0.6471196390873073,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "lexical_extractor_zero_anchor_sources": 4,
+      "lexical_extractor_mean_anchor_sentences": 1.6
+    },
+    "by_narrative": {
+      "Left-wing": {
+        "sources": 50,
+        "zero_anchor_sources": 3,
+        "mean_selected_character_fraction": 0.550123401363321
+      },
+      "Right-wing": {
+        "sources": 46,
+        "zero_anchor_sources": 10,
+        "mean_selected_character_fraction": 0.5310675179066847
+      }
+    }
+  },
+  "alignment_adjudication_53": {
+    "review_type": "AI",
+    "cases": 53,
+    "findings": {
+      "narrative_evidence_missing_from_12_facets": 36,
+      "boundary_or_multi_facet_schema_only": 17
+    },
+    "supplement_facets": {
+      "facts": 27,
+      "none": 17,
+      "stance": 9
+    },
+    "by_narrative": {
+      "Left-wing": {
+        "alignment_cases": 27,
+        "missing_narrative_evidence": 20,
+        "boundary_or_multifacet": 7
+      },
+      "Right-wing": {
+        "alignment_cases": 26,
+        "missing_narrative_evidence": 16,
+        "boundary_or_multifacet": 10
+      }
+    },
+    "by_author_rate_distribution": {
+      "authors_with_alignment_cases": 9,
+      "authors_with_at_least_one_missing_evidence_case": 9,
+      "mean": 0.7151675485008818,
+      "median": 0.75,
+      "min": 0.4444444444444444,
+      "max": 1.0
+    },
+    "by_annotation_batch": {
+      "canonical20": {
+        "alignment_cases": 10,
+        "missing_narrative_evidence": 10,
+        "boundary_or_multifacet": 0
+      },
+      "other76": {
+        "alignment_cases": 43,
+        "missing_narrative_evidence": 26,
+        "boundary_or_multifacet": 17
+      }
+    }
+  },
+  "facet_status_counts": {
+    "facts": {
+      "present": 96
+    },
+    "stance": {
+      "present": 94,
+      "absent": 2
+    },
+    "entities": {
+      "present": 96
+    },
+    "attribution": {
+      "present": 70,
+      "absent": 26
+    },
+    "values": {
+      "absent": 25,
+      "present": 71
+    },
+    "responsibility": {
+      "present": 87,
+      "absent": 9
+    },
+    "causality": {
+      "present": 75,
+      "unknown": 7,
+      "absent": 14
+    },
+    "numbers": {
+      "present": 52,
+      "absent": 43,
+      "unknown": 1
+    },
+    "negation": {
+      "present": 50,
+      "absent": 45,
+      "unknown": 1
+    },
+    "modality": {
+      "present": 74,
+      "absent": 19,
+      "unknown": 3
+    },
+    "intensity": {
+      "present": 93,
+      "absent": 2,
+      "unknown": 1
+    },
+    "irony": {
+      "unknown": 23,
+      "absent": 31,
+      "present": 42
+    }
+  },
+  "interpretation_limits": [
+    "Span character coverage measures geometry, not semantic completeness or correctness.",
+    "The 53 alignment cases were selected for a Signal/facet mismatch and are not a random sample of all sources.",
+    "The canonical 20 and other 76 were annotated in different AI batches; their texts are not matched, so the gap is confounded with annotator, batch, source, topic, and sampling.",
+    "Author and narrative group counts are descriptive; the corpus is small and author/topic/narrative are confounded.",
+    "A source without an alignment ruling is unreviewed for this specific failure, not a negative case.",
+    "No labels or annotations were changed; no classifier or model was run; no Development or Test was accessed."
+  ]
+}
