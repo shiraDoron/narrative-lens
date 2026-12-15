@@ -238,6 +238,116 @@ single-class metric warnings), Ruff passed, and Pylance reported no runner
 syntax errors. Reproduction requires the same private inputs and compatible
 software versions; the runner refuses to overwrite an existing output.
 
+### Why did reduced author recoverability not improve narrative classification?
+
+This is a **post hoc analysis of existing results**, not a new experiment or
+an explanation established by intervention. The narrative comparisons reuse
+the same 96 Train sources and 24 held-author-pair folds; author recovery uses
+five different, author-stratified **closed-set** folds. A lower accuracy in
+that particular known-author probe does not show lower conditional author
+information, nor show what the held-author narrative classifier uses.
+
+| Existing result | Pooled macro-F1 | Mean-fold AUC | Pooled AUC | Closed-set author accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Original | .480 | .652 | .499 | .438 |
+| Few-Shot | .583 | .649 | .547 | .532 |
+| Fixed Template Soft | .541 | .711 | .593 | Not compared with the same full-text probe here |
+| Direct Noise weighting | .477 | .633 | .489 | Not compared with the same five-fold probe |
+| Signal+Carrier | .396 | .547 | .383 | .304 |
+| Original+Signal | .476 | .631 | .485 | .335 |
+| One length-matched random excerpt | .520 | .626 | .503 | Not measured |
+
+Soft and Noise have other author-probe results in other protocols; their
+omission here avoids treating different folds and estimands as matched. The
+random excerpt has the same selected character count per source as
+Signal+Carrier but is a single seeded contiguous excerpt, not a match for
+which sentences or relations were retained. Signal+Carrier is .124 lower in
+pooled F1 and .078 lower in mean-fold AUC than that random control. These are
+descriptive differences, not causal effects or significance tests. AUC after
+averaging predictions per source and mean within-fold AUC are different
+estimands; folds have different author composition and score scales, and their
+divergence cannot by itself diagnose why a representation fails.
+
+| Proposed explanation | What existing evidence supports | What remains a hypothesis |
+| --- | --- | --- |
+| Shortening loses useful information | The selected view is on average .569 of Original character length, including join spaces. The random excerpt retains the same character count per source and performs better on both displayed classification measures. Thus length alone, in this one control, does not account for the difference. | Which omitted words contain narrative evidence, how much narrative information was lost, and whether shortening caused the performance decrease are not measured. One contiguous random excerpt is not a matched distribution of information or boundaries. |
+| Relations between evidence are lost | The implementation joins distinct source intervals with spaces; it can omit intervening attribution, negation, referents and links, and create adjacent words that were not adjacent in the source. Word/bigram TF-IDF has no explicit long-distance relation or original-gap representation. The contiguous random excerpt can preserve nearby context. | Neither the rate of broken relations nor their effect on the predictions was measured. Different evidence choice, excerpt position, topic, length in tokens and model fit also differ. |
+| Signal identification is incomplete or imprecise | In a separate 20-source AI-only review, Signal span micro-Jaccard was .506 and Carrier .447; reviewers differed in span extent, and independence was declared rather than verified. On 96 sources, an AI adjudication found 36 cases of Signal claims missing from the separate 12-facet evidence bundle. | The 36 cases concern the earlier facet bundle, **not** demonstrated omissions from this experiment's Signal+Carrier union. There is no human reference to estimate the union's precision, recall or relation preservation, or link such errors to classification outcomes. |
+| Author and topic are confounded with narrative | Only one of nine authors has both narrative labels; descriptive author–label Cramér's V is .949. AI topic can be predicted from both new views at .354 accuracy versus a .177 fold-fit majority baseline on 91 known-topic sources. The earlier transductive AI-topic-only arm attained mean-fold narrative AUC .697 on the same author folds using `lbfgs`. | These associations do not identify causal topic or author reliance. The AI taxonomy was refined on the corpus, the AI topic labels are not human gold, and the topic-only model has a different solver from the present `liblinear` classifier. Results do not establish topic-held-out generalization. |
+| Representation and classifier are mismatched | Original+Signal includes the entire Original TF-IDF block but changes the feature space and L2-regularized fit; its F1 .476 and mean-fold AUC .631 are below Original's .480 and .652. Access to an Original block alone therefore did not guarantee improved fitted performance. | The present results do not isolate regularization, finite-sample variance, duplicate or correlated features, vocabulary coverage, or the absence of relation-sensitive modeling. They cannot establish that a different classifier would recover narrative content. |
+| Narrative information overlaps stylistic features | In the separate controlled AI-screened pilot, five of seven narrative-targeted edits changed at least one lexical or normalized surface proxy; surface proxies also responded to Carrier edits. This supports possible overlap, not a clean style/content partition. | It does not show that this experiment removed a particular narrative-bearing style feature or that its classifier used it. The edits and judgments are not independently human validated, and style proxies are not semantic role labels. |
+
+The distinction is mathematical as well as empirical. In a toy distribution
+let independent fair bits `Y` and `U` represent the narrative and an
+irrelevant factor, and let author `A=Y`. For `Z=(Y,U)`, both author and
+narrative are perfectly predictable; for `Z'=U`, both have chance accuracy.
+Marginal author information drops from one bit to zero, but so does narrative
+information. Moreover `I(A;Z|Y)=I(A;Z'|Y)=0` because `A` is already
+determined by `Y`. This is an illustrative limiting case, **not** an estimate
+for this corpus: reducing marginal author predictability can erase legitimate
+narrative information and does not by itself establish removal of *additional*
+author information conditional on narrative and topic.
+
+**Prediction availability.** The evidence-view runner accumulates held-fold
+probabilities in memory and publishes aggregate metrics only; it did not save
+source- or fold-level predictions. The documented historical
+`local/algorithm_selection/nested_predictions.jsonl` and
+`nested_fold_predictions.jsonl` paths are absent in this workspace. The
+corresponding known Train result directories contain no matching prediction
+files. Consequently, this analysis cannot identify shared errors, calculate
+paired source- or author-cluster uncertainty, or relate losses to omissions
+without reconstruction. No classifier was rerun to fill that gap. Even if
+predictions were reconstructed later, overlapping training folds and nine
+authors would severely limit inferential claims.
+
+**One focused follow-up, proposed only.** If the 96 sources and derivatives
+are rights-cleared for authorized reviewers, preregister a paired
+context-restoration study before preparing or scoring its new views:
+
+1. Retain the existing Original, Signal+Carrier and random-excerpt results as
+   references. For each eligible source, construct two new source-ordered,
+   exact-character-budget views containing the **same Signal+Carrier union**:
+   one adds adjacent original context, the other adds seeded nonadjacent
+   original context. Freeze the shared budget and deterministic allocation
+   before inspection; match selected character counts including separators.
+   Prespecify a common eligibility rule and report any sources for which both
+   views cannot be constructed, rather than silently changing the budget.
+   Include a contiguous random excerpt at that same budget. Match token count
+   only if feasible under a rule frozen in advance; record mismatches.
+2. Before revealing predictions, two independent authorized human reviewers
+   compare each view with its Original using hidden method labels and randomized
+   presentation. Separately record omitted material propositions and broken
+   attribution, negation, referents, modality, causal links and scope, with
+   `unknown` allowed and adjudication retained separately. Presentation length
+   can reveal clues to the method, so blinding is not guaranteed. The current
+   AI-only tags are not human ground truth. Keep source text, decisions and
+   matching keys local; verify rights before any distribution.
+3. Use the same frozen author-pair folds and the fixed original classifier for
+   new views, with vectorization fit only inside each fold. Compare paired
+   aggregate metrics and preservation findings by source and author; do not
+   treat 24 overlapping folds as independent. If the absent baseline
+   predictions must be reconstructed for a prespecified paired comparison,
+   use the unchanged historical code and inputs, verify all frozen aggregate
+   metrics first, and retain predictions only locally. No outer-fold result
+   may select representations or hyperparameters.
+4. Interpret adjacent-context gains over the same-union, same-budget
+   nonadjacent control together with human-confirmed relation restoration as
+   **evidence consistent with** missing context; gains in both added-context
+   arms with restored propositions are more consistent with missing content.
+   No gain leaves both explanations unresolved. Differences in words still
+   prevent a clean causal decomposition. A separately prespecified
+   same-representation comparison of a relation-sensitive model against the
+   existing linear model, with any tuning confined to inner author folds,
+   would probe model mismatch but cannot recover information omitted from its
+   input. Style-bearing narrative information additionally requires reviewed,
+   meaning-preserving style contrasts; these views alone cannot identify it.
+
+Because these hypotheses and candidate contrasts follow observed outcomes,
+any study on the same 96 sources remains exploratory; a larger author–topic–
+narrative crossed corpus and independent human review are required for
+confirmatory conclusions. No new weights, thresholds, training run, Development
+or Test access were introduced in this analysis.
+
 ## Author and mask recovery
 
 ```powershell
