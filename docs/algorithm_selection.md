@@ -124,6 +124,120 @@ better crossed corpus. Nine authors and overlapping folds preclude a robust
 inferential or causal claim. Record all results, including failure, and do
 not rerun or retune based on outer-fold outcomes.
 
+### Results: evidence-centered representations
+
+`EXP-EVIDENCE-VIEWS-TRAIN-001` ran once after the frozen protocol commit
+`36f4de644bca1e4740ab8a599f81944cd9b8172b`. The AI Signal and Carrier
+annotations were present and anchored for all 96 sources; both new views were
+distinct from their frozen duplicate checks. No Development or Test was used.
+The average selected character fraction for Signal+Carrier was .569, including
+join spaces; this is not semantic coverage.
+
+| Representation | Pooled macro-F1 | Mean-fold AUC | Pooled AUC | Balanced accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Original (existing) | .480 | .652 | .499 | .485 |
+| Few-Shot (existing) | .583 | .649 | .547 | .585 |
+| Fixed Template Soft (existing) | .541 | .711 | .593 | .543 |
+| Rule-based Evidence Only (existing) | .499 | .597 | .450 | .499 |
+| Field Values Only (existing) | .546 | .688 | .571 | .548 |
+| Direct Noise weighting (existing) | .477 | .633 | .489 | .484 |
+| AI Signal+Carrier (new) | .396 | .547 | .383 | .397 |
+| Original+AI Signal (new) | .476 | .631 | .485 | .477 |
+| Length-matched random excerpt (new) | .520 | .626 | .503 | .526 |
+| Selected length only (new) | .516 | .554 | .522 | .526 |
+| Extraction geometry only (new) | .527 | .494 | .485 | .536 |
+
+Neither new view passes any of the three predeclared descriptive gates: pooled
+macro-F1 above Original, Noise and random; mean-fold AUC above all three; and
+balanced accuracy at least Original. The random excerpt is one seeded contiguous
+character-matched control, not token-, topic- or extraction-pattern-matched.
+The full Original block is retained in Original+AI Signal, but adding a second
+TF-IDF block changes model fitting and regularization; its information retention
+does not guarantee equal classification performance.
+
+The existing rule-based Evidence Only view uses lexical sentence cues, not the
+AI spans. A separate [AI Signal-span probe](../results/algorithm_selection/EXP-CORPUS-CONFOUNDING-TRAIN-001.json)
+reported mean **fold** F1 .493 and mean-fold AUC .577 with `lbfgs`; that F1 is
+not the pooled F1 in the table. The earlier
+[structural comparison](../results/structural_shortcut/NEUTRALIZATION_HE.md)
+also reports source evidence AUC .666/F1 .447 and an anchored structured view
+AUC .658/F1 .438. Their construction differs from both new views; they must
+not be treated as repeated measurements of the same evidence representation.
+Field Values Only and the anchored structured view provide existing semantic or
+structured candidates, not independently validated semantic representations.
+
+**Shortcut checks.** No source or Signal+Carrier view contained a literal
+template-field header at the start of a line. The regex for explicit
+left/right-wing labels matched 6 Originals and 2 Signal+Carrier views. Removing
+matches and refitting gave Signal+Carrier F1 .396, mean-fold AUC .543, pooled
+AUC .383 and balanced accuracy .397; Original+Signal gave .464, .623, .473 and
+.466, respectively. This narrow regex misses political synonyms and implicit
+stance. Geometry and length controls show what can be predicted from selection
+properties alone, not that those properties cause the text model's predictions.
+The matched excerpt also lacks generated field names, but its extraction
+pattern is deliberately different.
+
+The linear field-presence probes had mean per-field held-fold AUC .525 for
+Signal+Carrier and .513 for Original+Signal, across 12 fields with valid held
+folds; field `claim` alone reached .838 and .813 over 13 folds. Some supported
+folds have a constant fit target and hence a constant prediction; per-field
+support and all scores are in the aggregate. These are averages of per-field
+fold AUCs, not the historical pooled-mask estimator: Soft's .835 mask
+recovery used a different aggregation and is not directly comparable. A low
+mean does not establish that no field-presence information is accessible.
+
+In the matched five closed-set, author-stratified probe folds, author accuracy
+was .304 for Signal+Carrier and .335 for Original+Signal, versus .438 for the
+existing Original full-text probe. AI Signal spans alone previously scored .157
+under the same closed-set family. These are descriptive classifier
+accessibility, not conditional author information or a causal measure of
+author dependence. AI-topic prediction accuracy was .354 and .354 on 91
+known-topic sources, versus the fold-fit majority baseline .177. The topics
+were defined transductively, with AI-only and sometimes uncertain labels;
+the probe does not establish topic independence or unseen-topic performance.
+Both text content and the extraction geometry can retain shortcuts.
+
+**Interpretation.** These Train-only results do not support a classification
+advantage for either new evidence view over both Original and the direct Noise
+arm under the fixed rule. Soft has the highest mean-fold AUC in the displayed
+historical comparisons, while Few-Shot has higher pooled F1; neither result
+proves that meaning is preserved or that a shortcut was removed. Evidence
+selection may decrease closed-set author predictability in a particular probe,
+but author, narrative and topic remain strongly confounded (only one of nine
+authors has both labels; Cramér's V .949), and the 24 overlapping author-pair
+folds are not 24 independent replications. Thirty sources also have at least
+one evidence facet marked Unknown. Exact quotation and AI role tags cannot
+verify that negation, attribution, scope, force or other relations survived
+extraction. No independent human Signal/Carrier preservation audit exists:
+classification, author dependence and semantic preservation remain separate
+claims, and a combined success is not established.
+
+The [aggregate](../results/algorithm_selection/EXP-EVIDENCE-VIEWS-TRAIN-001.json)
+contains only metrics, hashes and software versions; the
+[runner](../experiments/algorithm_selection/run_evidence_views.py) writes no
+source-level output. To reproduce locally with the verified, non-distributable
+Train artifacts and a fresh output path, run in PowerShell from the repository
+root:
+
+```powershell
+python -m experiments.algorithm_selection.run_evidence_views `
+  --train 'local\recovered\20261208\converted\train_only.csv' `
+  --manifest 'local\recovered\20261208\converted\train_only.manifest.json' `
+  --evidence 'local\recovered\20261208\frozen_inputs\train_blind_roles\model1_ai_train96_evidence_adjudicated_for_runner.json' `
+  --roles 'local\recovered\20261208\frozen_inputs\train_blind_roles\model1_ai_train96_roles_adjudicated_for_runner.json' `
+  --topics 'local\recovered\20261208\corpus_confounds\blind_topics_original_ai.json' `
+  --historical 'results\algorithm_selection\combined_method_nested_fold_auc.json' `
+  --signal-history 'results\selective_neutralization\EXP-SIGNAL-TRAIN-001.json' `
+  --out 'local\evidence_views_reproduction.json'
+python -m pytest -q tests\test_evidence_views.py tests\test_corpus_confounding.py tests\test_signal_train.py tests\test_contextual_train.py
+python -m ruff check experiments\algorithm_selection\run_evidence_views.py tests\test_evidence_views.py
+```
+
+Validation in this environment: 30 targeted tests passed (32 existing
+single-class metric warnings), Ruff passed, and Pylance reported no runner
+syntax errors. Reproduction requires the same private inputs and compatible
+software versions; the runner refuses to overwrite an existing output.
+
 ## Author and mask recovery
 
 ```powershell
@@ -1200,10 +1314,22 @@ corresponding blind review workbook, an evidence-unit review workbook, and
 separate AI-topic and AI-narrative review workbooks. These are local artifacts;
 the `human_labeling_AI_review.xlsx` workbook is explicitly AI-labeled and is
 not a human reference. The controlled-pair packets omit AI judgments and
-condition labels, but cover only those 29 synthetic, source-anchored edits.
-They do not cover the actual 96-source Original/Few-Shot or
-Original/Fixed-Template variants, nor the evidence-only extraction versus
-Original. No human decisions are recorded as complete.
+condition labels, but cover only those 29 synthetic, source-anchored edits. A
+new Train-only package now fills the comparison gap at pilot scale: 24
+distinct sources, six each for Original/Few-Shot, Original/Soft, Original/Ultra,
+and Original/source-anchored evidence-only. The two reviewer workbooks contain
+the same comparisons with independent row order and A/B orientation; method
+and source keys are in a separate ignored local file. The reviewer sheets
+contain no AI decisions, labels, author IDs, predictions, or method names. The
+package builder is
+[`build_blind_preservation_packets.py`](../experiments/algorithm_selection/build_blind_preservation_packets.py).
+The ignored local outputs are
+`local/narrative_preservation_review_20261215/reviewer_A_blind.xlsx`,
+`reviewer_B_blind.xlsx`, `private_pair_key.json`, and `manifest.json`; the
+manifest records Train, builder, and workbook fingerprints. These workbooks
+are prepared but not reviewed, and their creation does not clear rights for
+external access. To regenerate locally from the verified Train export, run
+`$env:PYTHONPATH = "src"; python -m experiments.algorithm_selection.build_blind_preservation_packets`.
 
 Before any two-reviewer packet containing source or derivative text is
 distributed, a rights steward must clear each source and each derived version
@@ -1215,14 +1341,12 @@ Therefore the workbook files remain local and must not be sent to reviewers
 until the source-level clearance ledger is complete. No private text, source
 ID, AI decision, or individual example is added to Git.
 
-After clearance, the focused packet needs three separately randomized pair
-sets: (1) Original/Few-Shot, (2) Original/Fixed Template (Soft and Ultra as
-separate hidden comparisons), and (3) Original/source-anchored evidence-only
-view. The reviewer-facing sheets should contain only opaque pair IDs and the
-two texts/views; a custodian retains the pair-to-source/method key. The
-existing controlled-edit packets can be reviewed separately as a pilot, but
-cannot substitute for these missing real transformation pairs. Exact remaining
-blockers are: a per-source rights/derivative-use decision; confirmation that
-the proposed two reviewers are authorized recipients; and construction of
-the three pair sets from the already separated Train files after clearance.
-No Test or Development materials are needed or included.
+Before any reviewer receives the prepared files, a rights steward must record
+per-source clearance for researcher storage, anonymized display of the
+original and derivative to two reviewers, and annotation retention; both
+reviewers must be authorized recipients. The current rights inventory does
+not establish these permissions for the selected 24 sources. Until then the
+workbooks and private key stay under ignored `local/` and must not be
+distributed. If any item is not cleared, replace it using the same
+predeclared, deterministic Train-only selector and regenerate both packets
+and key. No Test or Development materials were needed or included.
