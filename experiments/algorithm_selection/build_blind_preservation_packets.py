@@ -110,14 +110,18 @@ def _write_workbook(path: Path, rows: list[dict[str, str]]) -> None:
     instructions.append(["Blind narrative preservation review"])
     instructions.append(["Each pair contains one source and one transformed version; their order is randomized. Compare only the texts."])
     instructions.append(["Do not infer author identity or guess the transformation method. Judge only the texts and the rubric."])
-    instructions.append(["For each dimension mark same / different / unclear / not applicable, and cite short spans or explain briefly."])
+    instructions.append(["For each dimension mark same / different / unclear / not applicable. 'Same' means no material difference; use 'unclear' when context is insufficient."])
+    instructions.append(["Signal means source-grounded narrative claims/evidence, including stance, values, responsibility, legitimacy, state role, and causal support."])
+    instructions.append(["Carrier means wording/relations needed to preserve who did or said what, polarity, certainty, force, quantities, responsibility, and causal direction."])
+    instructions.append(["Cite short spans or explain briefly. A missing span is not automatically Noise; do not infer beyond the pair."])
     instructions.append(["A blank or unclear judgment is not evidence of preservation. Do not use classifier predictions."])
     sheet = workbook.create_sheet("Review")
     fields = [
         "Pair ID", "Text A", "Text B", "Facts / numbers", "Attribution / quote scope",
         "Negation", "Modality / certainty", "Claim force", "Responsibility",
         "Causality", "Stance / values", "Legitimacy / state role",
-        "Material omission or addition", "Overall meaning equivalent?", "Evidence / rationale",
+        "Narrative evidence coverage", "Carrier preserved?", "Material omission or addition",
+        "Overall meaning equivalent?", "Evidence / rationale",
     ]
     sheet.append(fields)
     for item in rows:
@@ -127,7 +131,7 @@ def _write_workbook(path: Path, rows: list[dict[str, str]]) -> None:
         cell.fill = header_fill
         cell.font = Font(color="FFFFFF", bold=True)
         cell.alignment = Alignment(wrap_text=True, vertical="top")
-    widths = [12, 72, 72, 22, 25, 16, 23, 17, 20, 20, 22, 24, 30, 22, 48]
+    widths = [12, 72, 72, 22, 25, 16, 23, 17, 20, 20, 22, 24, 26, 22, 30, 22, 48]
     for index, width in enumerate(widths, start=1):
         sheet.column_dimensions[get_column_letter(index)].width = width
     sheet.freeze_panes = "D2"

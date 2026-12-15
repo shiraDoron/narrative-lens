@@ -1295,6 +1295,9 @@ for Signal, Carrier, textual Noise candidate, and statistical feature
 candidate. Keep `unknown` and `unreviewed` explicit. The relation between a
 claim and its supporting fact should be represented directly; the existing
 12-facet source-level bundle does not provide a complete atomic claim graph.
+In particular, it has no separate `legitimacy` or `state_role` facet, although
+the lexical candidate extractor has a limited legitimacy cue. Those
+dimensions must not be inferred as covered by `values` or `responsibility`.
 
 For the human criterion, compare original to extracted/re-written material
 with two independent blinded reviewers. Hide method names, AI decisions,
