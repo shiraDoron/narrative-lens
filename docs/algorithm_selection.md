@@ -1101,3 +1101,128 @@ manifest. For the LLM pilot, the manifest retains the execution-time publisher
 hash and original result hash separately from the current privacy-filtered
 publisher and aggregate hashes. The original Model 2 branch contains
 individual prompt hashes and is not merged as a parent by this intake.
+
+## Operational Signal and Carrier audit
+
+This section consolidates the existing Train evidence; it does not alter any
+historical annotation, label, threshold, or model result. All span and role
+reviews cited below are AI annotations unless an independent human review is
+explicitly reported. No such independent human semantic validation is
+currently available for these source materials.
+
+### Definitions for empirical review
+
+**Narrative Signal** is source-grounded evidence that supports an
+interpretation of the author's narrative position: a claim or fact together
+with its relevant actor, attribution, evaluative value, responsibility,
+legitimacy, state role, and/or causal relation. A feature is not Signal merely
+because it predicts the frozen narrative label. Its role must be justified by
+the proposition it conveys in context. Signal may overlap with Carrier.
+
+**Carrier** is the wording and relational structure whose preservation is
+needed to retain the same proposition and its narrative force. It includes
+referents and their roles, attribution and quotation scope, negation, modality,
+quantification and numbers, intensity, responsibility, causal direction,
+stance, and value evaluation. A carrier can be stylistically distinctive and
+still be meaning-bearing. Carrier is a semantic preservation requirement; it
+is not a guarantee that a classifier's feature weight is protected.
+
+**Stylistic or statistical shortcut candidate** is a measurable property
+(such as sentence length, function-word rates, punctuation, syntax, lexical
+diversity, or formatting) whose association with author or label must be
+measured on the relevant split. Such a property is not automatically
+removable Noise: it may express stance or determine scope in a particular
+context. Keep role statuses as `present`, `absent`, `unknown`, and
+`unreviewed`; an unmarked span is not negative evidence.
+
+For each proposed extraction or rewrite, reviewers should compare the original
+and transformed texts on this checklist, marking each dimension
+`preserved/changed/unclear/not applicable` and pointing to source spans:
+
+| Dimension | Preservation question |
+| --- | --- |
+| Facts and numbers | Are all material facts, entities, quantities, dates, and comparisons retained without addition? |
+| Attribution | Is the same person or institution making, reporting, denying, or quoting each claim, with the same scope? |
+| Negation | Is polarity and the scope of negation unchanged? |
+| Modality and certainty | Are possibility, obligation, prediction, allegation, and certainty unchanged? |
+| Claim force | Is intensity, qualification, and rhetorical force retained? |
+| Responsibility | Are the same actors assigned the same actions, duties, blame, or accountability? |
+| Causality | Are causal direction, mechanism, and strength unchanged, without turning correlation into cause? |
+| Stance and values | Does the author's position and evaluation of the relevant values remain the same? |
+| State role and legitimacy | Are the proposed/performed state role and legitimacy judgments retained where present? |
+
+### Existing evidence and failure modes
+
+| Mechanism / evidence | What it supports | Failure or open limit |
+| --- | --- | --- |
+| Lexical anchored extractor (`anchored_evidence.py`) | Returns exact, unmodified source sentences and offsets when a finite list of English cues is detected; this avoids fabricated wording. | It is cue screening, not semantic parsing. Claims with implicit stance, evidence without listed cue words, long-distance attribution, irony, or context outside the selected sentence can be missed. An evidence-only view can omit connective context even when the extracted sentence is exact. |
+| Semantic feature mask (`semantic_mask.py`) | Protects tokens overlapping selected claim spans, with fail-closed behavior when a representation is missing. | Token overlap loses word order, scope, relations, and sense. It can protect common tokens too broadly and can miss an omitted claim before masking. Its cue set does not establish that the span is Signal or that the rest is Noise. |
+| Selective edit gate (`semantic_protection/selective.py`) | Requires complete facet coverage, exact source offsets, no overlap with protected spans, and all-facet preservation review; unknown/unreviewed leads to abstention. | This is a conservative software gate, not evidence that the facets are complete or the reviewer is accurate. It may leave no safe candidates; it does not ensure that the reviewer sees whole-text context or detects subtle causal/attribution drift. |
+| 96-source Signal/Carrier annotation and alignment | AI annotated Signal and Carrier present in 96/96; removable textual Noise absent in 96/96; statistical shortcut candidates unreviewed in 96/96. In 53 alignment cases, AI adjudication found 36 missing narrative evidence items and 17 boundary/multi-facet cases. | AI-only judgments. They show the 12-facet schema can omit relevant evidence; they do not estimate extraction precision/recall. Merging spans fixes only geometry, not a missing proposition. The source-level package lacks independent human validation. |
+| Few-Shot preservation pilot (`EXP-FS-PRESERVATION-TRAIN-PILOT-010`) | In 10 Train pairs, 9 grew in characters and 8 had lower moving TTR; AI review found risk ranging from low to high, including scope/conditional and irony/stance concerns. | Small, AI-only pilot; not a prevalence estimate or causal test. Reduced style-proxy author accuracy (.406 to .240) and increased word/bigram author accuracy (.438 to .531) are separate closed-set diagnostics, not evidence that narrative meaning was preserved. |
+| Fixed Template Soft/Ultra review (`EXP-FIXED-CODEX-TRAIN-004B`) | For 6 variants from 3 Train sources, AI review marked claim omission and meaning change in all six; numbers were retained, while attribution changed in 2, responsibility in 2, modality in 4 (2 more unclear), causality in 4, and claim force in all 6. | Tiny, AI-only sample; exact model build unknown. It flags concrete risks but cannot estimate a population rate. |
+| Signal/Carrier weighting (`EXP-SIGNAL-TRAIN-001`) | On the same 96 Train sources and 24 held-author-pair folds, mean-fold AUC was .652 Original, .642 Signal, .623 Combined, and .624 Carrier. | None improved AUC over Original or its matched random control. Weight floors protect selected feature weights, not proposition semantics. The run is exploratory Train evaluation, not independent human validation or Test performance. |
+| Controlled role pairs (`EXP-CONTEXT-ROLE-CONTROLS-PILOT-029`) | AI self-screen retained 27 of 29 source-anchored synthetic pairs; it detected an encoding problem and an unintended responsibility/motive change in a Carrier edit. | AI self-review is not independent. These pairs are not real rewrite-preservation labels or a valid detector-accuracy benchmark. |
+
+These results distinguish four questions that must not be collapsed:
+whether author predictability falls, whether style statistics change, whether
+narrative classification changes, and whether narrative meaning is preserved.
+The existing evidence does not establish one as a proxy for another.
+
+### Recommended empirical representation
+
+Use a source-anchored proposition representation for evaluation, not a label
+predictor's feature list as a definition of Signal. Each evidence unit should
+record (a) exact source span(s), (b) proposition/fact, (c) actor and target
+roles, (d) attribution and quote scope, (e) polarity, modality, quantification
+and force, (f) responsibility and causal relations, (g) stance/value and
+legitimacy/state-role interpretation, and (h) separate overlapping statuses
+for Signal, Carrier, textual Noise candidate, and statistical feature
+candidate. Keep `unknown` and `unreviewed` explicit. The relation between a
+claim and its supporting fact should be represented directly; the existing
+12-facet source-level bundle does not provide a complete atomic claim graph.
+
+For the human criterion, compare original to extracted/re-written material
+with two independent blinded reviewers. Hide method names, AI decisions,
+labels, predictions, author identity, and intervention type; randomize order
+and left/right orientation. Reviewers first make independent decisions, then
+adjudicate disagreements without overwriting raw reviews. A source-level
+transformation fails the preservation gate if a material fact, attribution,
+negation, modality, force, responsibility, causality, stance, or value changes
+or is unresolved. Automated exact-span, number, named-entity and negation
+checks are useful flags only, not proof of semantic preservation.
+
+### Human review materials and exact blockers
+
+The local workspace contains blinded A/B packets for the 29 controlled edits
+(`reviewer_A_blind_packet.xlsx` and `reviewer_B_blind_packet.xlsx`), the
+corresponding blind review workbook, an evidence-unit review workbook, and
+separate AI-topic and AI-narrative review workbooks. These are local artifacts;
+the `human_labeling_AI_review.xlsx` workbook is explicitly AI-labeled and is
+not a human reference. The controlled-pair packets omit AI judgments and
+condition labels, but cover only those 29 synthetic, source-anchored edits.
+They do not cover the actual 96-source Original/Few-Shot or
+Original/Fixed-Template variants, nor the evidence-only extraction versus
+Original. No human decisions are recorded as complete.
+
+Before any two-reviewer packet containing source or derivative text is
+distributed, a rights steward must clear each source and each derived version
+for researcher storage, anonymized display to two reviewers, and annotation
+retention. The existing rights inventory does not establish those permissions
+per source. Unclear or incompatible rights require excluding that item from
+the human packet; reading access or a public webpage alone is insufficient.
+Therefore the workbook files remain local and must not be sent to reviewers
+until the source-level clearance ledger is complete. No private text, source
+ID, AI decision, or individual example is added to Git.
+
+After clearance, the focused packet needs three separately randomized pair
+sets: (1) Original/Few-Shot, (2) Original/Fixed Template (Soft and Ultra as
+separate hidden comparisons), and (3) Original/source-anchored evidence-only
+view. The reviewer-facing sheets should contain only opaque pair IDs and the
+two texts/views; a custodian retains the pair-to-source/method key. The
+existing controlled-edit packets can be reviewed separately as a pilot, but
+cannot substitute for these missing real transformation pairs. Exact remaining
+blockers are: a per-source rights/derivative-use decision; confirmation that
+the proposed two reviewers are authorized recipients; and construction of
+the three pair sets from the already separated Train files after clearance.
+No Test or Development materials are needed or included.
