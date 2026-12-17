@@ -1,0 +1,57 @@
+{
+  "experiment_id": "EXP-PROBE-REPRO-TRAIN-001",
+  "scope": "Train-only reproduction audit; 96 verified sources, 9 authors; no Development or Test",
+  "date": "2026-12-17",
+  "reproductions": {
+    "author_representation_ablation": {
+      "parent_experiment": "EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001",
+      "protocol": "Five shared StratifiedKFold splits by author, seed 7; closed-set author identity; balanced LogisticRegression C=1, lbfgs",
+      "input_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+      "committed_aggregate_sha256": "ae595d9957ad037ec85a41a21714c2a9028aad4f9f92da8ab7af5a2552f4847e",
+      "reproduced_aggregate_sha256": "ae595d9957ad037ec85a41a21714c2a9028aad4f9f92da8ab7af5a2552f4847e",
+      "byte_identical": true,
+      "selected_metrics": {
+        "style_proxy_author_accuracy_original": 0.40625,
+        "style_proxy_author_accuracy_few_shot": 0.23958333333333334,
+        "content_tfidf_author_accuracy_original": 0.4375,
+        "content_tfidf_author_accuracy_few_shot": 0.53125,
+        "combined_author_accuracy_original": 0.4375,
+        "combined_author_accuracy_few_shot": 0.34375,
+        "majority_author_accuracy": 0.17708333333333334
+      }
+    },
+    "historical_author_probe": {
+      "parent_experiment": "EXP-ALG-AUTHOR-PROBE-001",
+      "protocol": "Five-fold StratifiedKFold by narrative label, seed 7; full-text views; closed-set 9-author logistic probe; configuration read from the frozen nested aggregate",
+      "historical_input_sha256_recorded_in_manifest": "02b4b7273d2e9a82e2e1daaaf70040c680cad496eeb6c81daa6cd1e63fbd8ae2",
+      "available_input_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+      "historical_metrics": {
+        "original_accuracy": 0.4791666666666667,
+        "few_shot_accuracy": 0.5208333333333334
+      },
+      "rerun_with_available_input_metrics": {
+        "original_accuracy": 0.375,
+        "few_shot_accuracy": 0.4479166666666667,
+        "fixed_template_soft_accuracy": 0.3020833333333333,
+        "evidence_only_accuracy": 0.23958333333333334,
+        "field_values_only_accuracy": 0.3020833333333333,
+        "combined_content_accuracy": 0.375,
+        "combined_content_and_mask_accuracy": 0.20833333333333334,
+        "mask_only_accuracy": 0.052083333333333336,
+        "majority_author_accuracy": 0.17708333333333334
+      },
+      "historical_result_reproduced": false,
+      "reason": "The Train artifact available locally has a different SHA-256 from the artifact recorded for the historical result. The rerun uses the current verified Train artifact and must not replace or be interpreted as a correction to the historical aggregate."
+    }
+  },
+  "interpretation": [
+    "The feature-family comparison reproduces exactly on the currently verified Train artifact.",
+    "The historical full-text author-probe result cannot be independently reproduced from the currently available Train artifact; the cause of the artifact difference is unresolved.",
+    "All author probes are closed-set diagnostics, not unseen-author evaluations or causal measures of style dependence.",
+    "The historical author-probe's majority baseline is descriptive; no randomized-label control task was run for these probes.",
+    "The Signal experiment's matched random-weight control is a weighting control, not a probe-selectivity control."
+  ],
+  "test_access": false,
+  "development_access": false,
+  "row_level_outputs_committed": false
+}

@@ -404,6 +404,9 @@ python -m experiments.algorithm_selection.run_author_representation_ablation `
 The report is [the aggregate result](../results/algorithm_selection/EXP-AUTHOR-REPRESENTATION-ABLATION-TRAIN-001.json).
 The nine-author sample and closed-set protocol are diagnostic only; see its
 manifest for the exact feature definitions, input fingerprint and limitations.
+For a Hebrew explanation of Signal-only weighting, the Probe variants,
+protocol differences, reproducibility checks and limits on interpretation, see
+[the theoretical foundations](theoretical_foundations_he.md#העצמת-signal-ו-probe-הגדרה-מימוש-וגבולות-ההסקה).
 
 ### Blind Few-Shot preservation diagnostic
 

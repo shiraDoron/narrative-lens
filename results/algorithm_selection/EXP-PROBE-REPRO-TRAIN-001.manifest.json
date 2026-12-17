@@ -1,0 +1,63 @@
+{
+  "experiment_id": "EXP-PROBE-REPRO-TRAIN-001",
+  "date": "2026-12-17",
+  "status": "completed_train_only_reproducibility_audit",
+  "scope": "Verified Train only; 96 sources; 9 authors; no Development or Test",
+  "inputs": {
+    "available_train": {
+      "path": "local/algorithm_selection/train_only.csv",
+      "split": "train",
+      "sources": 96,
+      "sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712"
+    },
+    "historical_probe_train_sha256": "02b4b7273d2e9a82e2e1daaaf70040c680cad496eeb6c81daa6cd1e63fbd8ae2",
+    "nested_aggregate": {
+      "path": "results/algorithm_selection/combined_method_nested_fold_auc.json",
+      "sha256": "de99896141ab6ca73c009d803883dac18c26d19adbc9da2ffdfe4f5113c1a570"
+    }
+  },
+  "code": {
+    "execution_commit": "fc422c42edd7108d6fa82574e4afb858633e8748",
+    "author_representation_ablation": {
+      "path": "experiments/algorithm_selection/run_author_representation_ablation.py",
+      "sha256": "2051977a84fa7bb118abb96fca02d633586f2d7a1a864e7a4bee351f4d02c73c"
+    },
+    "author_probe": {
+      "path": "experiments/algorithm_selection/run_author_probe.py",
+      "sha256_raw_current_bytes": "252db331fda4cfe3128dd9b2eab7adad0e4870141b309f7b4662ed94e041f5eb",
+      "sha256_utf8_lf": "df3c64eeefe0daa14a36e405d3c7d54efa283b8a8b2380ee87f28174d570b27a",
+      "sha256_utf8_lf_recorded_historically": "df3c64eeefe0daa14a36e405d3c7d54efa283b8a8b2380ee87f28174d570b27a"
+    },
+    "shared_classifier_and_vectorization": {
+      "path": "experiments/algorithm_selection/run_nested.py",
+      "sha256_utf8_lf_recorded_historically": "c298f85376d5f49aebba99c608d4ac67614cb164c5ca0403151738b954f123d7"
+    }
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scikit_learn": "1.9.0"
+  },
+  "outputs": {
+    "aggregate": {
+      "path": "results/algorithm_selection/EXP-PROBE-REPRO-TRAIN-001.json",
+      "sha256": "31f2dff55c38f038e2997893b07d267a870b26195f818df2846bdaaa388d7a5b"
+    },
+    "private_rerun_outputs": [
+      "local/recovered/20261208/author_representation_ablation_reproduction_20261217.json",
+      "local/recovered/20261208/author_probe_reproduction_20261217.json"
+    ]
+  },
+  "checks": {
+    "author_representation_aggregate_byte_identical": true,
+    "historical_author_probe_reproduced": false,
+    "test_access": false,
+    "development_access": false,
+    "row_level_outputs_committed": false
+  },
+  "limitations": [
+    "The available Train file differs in SHA-256 from the artifact recorded by EXP-ALG-AUTHOR-PROBE-001; its original ordering/content cannot be verified from the available file.",
+    "The failed historical reproduction does not identify whether the artifact mismatch reflects row order, serialization, or underlying source differences.",
+    "Both probes are closed-set author-recovery diagnostics and do not prove semantic preservation or causal feature use."
+  ]
+}
