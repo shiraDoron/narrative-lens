@@ -1,12 +1,24 @@
-﻿import numpy as np
+import numpy as np
 
 from experiments.algorithm_selection.run_serial_intervention import (
+    _diagnostics,
     _matched_factor,
     primary_success_gate,
     _serial_run,
     component_factor,
     estimate_components,
 )
+
+
+def test_l1_diagnostics_separate_present_and_full_vocabulary_scope():
+    base = np.array([[2.0, 0.0, 1.0], [0.0, 3.0, 0.0]])
+    factor = np.array([[0.5, 4.0, 1.2], [2.0, 0.2, 7.0]])
+    diag = _diagnostics(base, factor, np.zeros_like(base), None)
+    # Full-vocabulary L1 includes factors on absent dimensions; the fair
+    # per-text measure includes only dimensions present in that text.
+    assert diag["mean_L1_weight_change_per_source_all_vocabulary_dimensions"] == 5.75
+    assert diag["mean_L1_present_feature_weight_change_per_source"] == 0.75
+    assert diag["mean_L1_weight_change_per_source_all_vocabulary_dimensions"] > diag["mean_L1_present_feature_weight_change_per_source"]
 
 
 def test_fixed_serial_positive_component_factors_commute():

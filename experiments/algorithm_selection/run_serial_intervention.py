@@ -1,4 +1,4 @@
-﻿"""Predeclared serial-vs-parallel weighting study on verified Train only.
+"""Predeclared serial-vs-parallel weighting study on verified Train only.
 
 Row-level texts, labels, authors, predictions, and masks are never written to
 public outputs. This intervention changes feature weights, not source text.
@@ -199,7 +199,11 @@ def _diagnostics(base_x: np.ndarray, factor: np.ndarray, p_mask: np.ndarray,
         "P_protected_attenuated_occurrences": float(protected_attenuated.sum()),
         "Carrier_or_Unknown_attenuated_occurrences": float(carrier_attenuated),
         "fold_has_any_changed_present_occurrence": float(bool(changed.any())),
-        "mean_L1_weight_change_per_source": float(np.abs(factor - 1.0).sum(axis=1).mean()),
+        # The full-vocabulary form includes absent dimensions and is not comparable to matched controls.
+        "mean_L1_weight_change_per_source_all_vocabulary_dimensions":
+            float(np.abs(factor - 1.0).sum(axis=1).mean()),
+        "mean_L1_present_feature_weight_change_per_source":
+            float((np.abs(factor - 1.0) * present).sum(axis=1).mean()),
         "mean_L2_representation_change_per_source": float(per_row.mean()),
     }
 

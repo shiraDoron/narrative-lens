@@ -593,6 +593,33 @@ python -m pytest -q tests\test_author_rank_precision_audit.py tests\test_formula
 
 Author Probe נפרד הוא סיווג סגור של זהות מחבר, עם אותם קפלי Stratified 5-fold, seed 7, לוגיסטית `C=1`, משקולות מאוזנות, solver=`lbfgs`; בכל קפל האוצר והמקדמים נגזרים מ־fit בלבד. זה אינו Probe לכותב לא־נראה ואינו מדד טהור של סגנון. אם קפל אינו מאפשר את הפרוטוקול הקפוא, התוצאה תסומן כחסרה ולא יוחלף פרוטוקול בדיעבד.
 
+### תוצאות ההרצה (Train בלבד)
+
+הניסוי הושלם ב־96 מקורות וב־24 קפלי Leave-Pair-of-Authors-Out. שער ההצלחה הקפוא **נכשל**. ערכי הסיווג המרכזיים (Macro-F1 / AUC ממוצע־קפל / AUC מאוגם / Balanced Accuracy) הם:
+
+| זרוע | Macro-F1 | AUC קפלים | AUC מאוגם | BA |
+| --- | ---: | ---: | ---: | ---: |
+| Original | .4800 | .6525 | .4987 | .4848 |
+| Parallel balanced | .5091 | .6289 | .4917 | .5091 |
+| Matched random / Parallel | .5013 | .6264 | .4748 | .5057 |
+| Signal בלבד | .4755 | .6390 | .4957 | .4765 |
+| Fixed serial canonical | .5091 | .6316 | .4909 | .5091 |
+| Dynamic serial canonical | .5091 | .6314 | .4909 | .5091 |
+| Matched random / Dynamic serial | .5250 | .6389 | .4783 | .5274 |
+| Dynamic Signal-first | .5091 | .6316 | .4917 | .5091 |
+| Dynamic Carrier-guard-first | .4980 | .6371 | .4913 | .4983 |
+| Matched random / Carrier guard | .5039 | .6338 | .4757 | .5065 |
+
+החישוב הסדרתי הדינמי לא הוסיף שיפור נראה לעומת הסדרתי הקבוע: Macro-F1 זהה, והפרש AUC ממוצע־קפל הוא ‎−.0002. הזרוע הראשית השיגה F1 גבוה מ־Original אך AUC ממוצע נמוך; היא גם לא עברה את הבקרה האקראית בשני מדדי הראש. Signal-only לא שיפר את Original. הגנת Carrier/Unknown השיגה אפס הנחתה של מופעים שסומנו כך, אך לא עמדה בשער הסיווג. אין כאן הוכחה לשימור משמעות.
+
+לאורך השלבים בדינמי הקנוני F1/AUC ממוצע היו: `author_cond` .4678/.6506; `pair` .4768/.6466; `unstable` .4768/.6438; `error` .4857/.6429; `structure` .4857/.6424; `Signal` .5091/.6314. העלייה ב־F1 לצד ירידה רציפה ב־AUC מתארת נקודות refit, ואינה מזהה תרומה סיבתית של רכיב בודד.
+
+ב־Author Probe הסגור, הדיוק היה .4375 ב־Original, .4792 ב־Few-Shot, .3125 ב־Fixed Template Soft, .4375 ב־Signal-only וב־.4375 בכל הזרועות הסדרתיות ללא בקרה אקראית. זהו מדד זיהוי מחברים מוכרים בלבד; הוא אינו מודד סגנון טהור או הכללה לכותב חדש.
+
+**תיקון תחום מדד L1:** בדוח הראשוני `mean_L1_weight_change_per_source` כלל את כל ממדי אוצר המילים בהתערבות, אבל בקרת האקראי השאירה ממדים חסרים על פקטור 1. לכן ערכי L1 אלה לא היו בני השוואה. בקובץ המצטבר המדד הישן נשמר תחת `mean_L1_weight_change_per_source_all_vocabulary_dimensions`; נוסף `mean_L1_present_feature_weight_change_per_source`, שאפשר להשוות בין כל זרוע לבקרה הזוגית שלה (למשל 9.1185 בדינמי הקנוני ובבקרתו). זהו עיבוד אבחוני מחדש של אגרגט קיים: לא שונו אימון, קפלים או תחזיות. מרחק L2 ושיעור המופעים ששונו חושבו על מופעים נוכחים מלכתחילה.
+
+ה־Probe והמדדים המלאים זמינים ב־[אגרגט](../results/algorithm_selection/EXP-SERIAL-INTERVENTION-TRAIN-001.json), [מניפסט](../results/algorithm_selection/EXP-SERIAL-INTERVENTION-TRAIN-001.manifest.json), [גרף השוואה](../results/algorithm_selection/EXP-SERIAL-INTERVENTION-TRAIN-001-comparison.png) ו־[מסלול שלבים](../results/algorithm_selection/EXP-SERIAL-INTERVENTION-TRAIN-001-steps.png). המגבלות נותרות: 9 מחברים, קפלים חופפים, תיוגי AI, ו־Probe סגור שאינו מדד סגנון/כותב חדש. לא נפתחו Development או Test.
+
 ### תוצאות ביניים ותנאי הצלחה
 
 אחרי כל שלב נשמרות תחזיות סיווג לקפל ולמקור באופן מקומי בלבד. לציבור יחושבו Macro-F1 ו־Balanced Accuracy מתוך הסתברויות OOF ממוצעות למקור, AUC מאוגם מתוך אותן הסתברויות, וממוצע AUC ב־24 הקפלים. ה־Probe מדווח בנפרד. דיאגנוסטיקות הייצוג כוללות שינוי במשקלי מופעים קיימים, אחוז המופעים ששונו, הפחתה/העצמה, שינוי L1 במשקלים, מרחק L2 בייצוג, פגיעה ב־P וב־Carrier/Unknown. עבור שלב בודד מדווח גם השינוי במדדים לעומת נקודת הביקורת הקודמת; אין לפרש הפרש זה כהשפעה סיבתית מבודדת עקב התאמת המסווג מחדש.
