@@ -4,7 +4,7 @@
   "protocol_version": "serial-intervention-v1",
   "frozen_at": "2026-12-17 Asia/Jerusalem",
   "base_commit": "cf6dcfdd4084ef34c439444cc2e5518bfea99319",
-  "code_version": "not yet implemented at protocol freeze",
+  "code_version": "runner frozen by SHA-256; commit recorded after implementation commit",
   "data_version": "verified recovered 96-source Train export; split=train only",
   "inputs_sha256": {
     "train_csv": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
@@ -18,5 +18,5 @@
   "development_access": false,
   "test_access": false,
   "results_sha256": null,
-  "runner_sha256": null
+  "runner_sha256": "2c06d4942194268d0bc49581471b408a810c7fcfce763c30f4cb78052f986673"
 }

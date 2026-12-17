@@ -1,0 +1,67 @@
+﻿import numpy as np
+
+from experiments.algorithm_selection.run_serial_intervention import (
+    _matched_factor,
+    component_factor,
+    estimate_components,
+)
+
+
+def test_fixed_serial_positive_component_factors_commute():
+    factors = [np.array([[.97, .99], [.95, 1.0]]),
+               np.array([[.98, .96], [.99, .97]]),
+               np.array([[.99, .94], [.98, .99]])]
+    forward = np.prod(factors, axis=0)
+    reverse = np.prod(factors[::-1], axis=0)
+    np.testing.assert_allclose(forward, reverse, rtol=0, atol=1e-15)
+
+
+def test_carrier_guard_protects_present_and_unknown_occurrences():
+    score = np.array([.8, .5, .2])
+    reliability = np.ones(3)
+    p = np.zeros((1, 3))
+    status = np.array([[1, 2, 0]])  # Carrier present, Unknown, absent
+    factor = component_factor(score, reliability, p, .5, status, carrier_guard=True)
+    np.testing.assert_array_equal(factor, [[1.0, 1.0, .98]])
+
+
+def test_positive_diagonal_updates_leave_presence_scores_and_reliability_fixed():
+    x = np.array([[1., 0., 2., 0.], [0., 1., 1., 0.],
+                  [1., 1., 0., 1.], [0., 1., 2., 1.],
+                  [2., 0., 1., 0.], [0., 2., 0., 1.]])
+    rewrite = np.array([[0., 1., 2., 0.], [1., 1., 0., 0.],
+                        [1., 0., 0., 1.], [0., 1., 2., 0.],
+                        [2., 1., 1., 0.], [1., 2., 0., 1.]])
+    y = np.array([0, 1, 0, 1, 0, 1])
+    authors = np.array(["a", "a", "b", "b", "c", "c"])
+    fields = np.array([[0, 1], [0, 0], [1, 1], [1, 0], [0, 1], [1, 1]])
+    scores, reliability = estimate_components(x, rewrite, y, authors, fields)
+    multiplier = np.array([.5, 2., 3., .75])
+    updated, updated_reliability = estimate_components(
+        x * multiplier, rewrite * multiplier, y, authors, fields
+    )
+    for name in ("author_cond", "pair", "structure"):
+        np.testing.assert_allclose(updated[name], scores[name])
+    np.testing.assert_allclose(updated_reliability, reliability)
+
+
+def test_random_control_preserves_each_source_stratum_change_multiset():
+    x = np.array([[1., 1., 1., 1., 0.]])
+    factor = np.array([[.8, .9, 1.1, 1.2, 1.]])
+    p = np.array([[0., 0., 1., 1., 0.]])
+    carrier = np.array([[0, 0, 1, 2, 0]])
+    randomized = _matched_factor(x, factor, p, carrier, seed=7)
+    for eligible in (np.array([True, True, False, False, False]),
+                     np.array([False, False, True, False, False]),
+                     np.array([False, False, False, True, False])):
+        original_delta = np.sort(factor[0, eligible] - 1.)
+        randomized_delta = np.sort(randomized[0, eligible] - 1.)
+        np.testing.assert_allclose(randomized_delta, original_delta)
+    assert randomized[0, 4] == 1.0
+
+
+def test_signal_scores_are_not_inferred_for_unknown_values():
+    # Unknown Q is handled as neutral by the runner's signal-factor function.
+    from experiments.algorithm_selection.run_serial_intervention import signal_factor
+    np.testing.assert_array_equal(signal_factor(np.array([[1., 0., np.nan]]), 1.0),
+                                  [[2., 1., 1.]])
