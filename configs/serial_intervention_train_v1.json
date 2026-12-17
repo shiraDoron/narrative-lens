@@ -1,0 +1,93 @@
+{
+  "experiment_id": "EXP-SERIAL-INTERVENTION-TRAIN-001",
+  "protocol_version": "serial-intervention-v1",
+  "status": "frozen_before_empirical_run",
+  "scope": {
+    "split": "Train",
+    "sources": 96,
+    "authors": 9,
+    "outer_folds": "the existing 24 Leave-Pair-of-Authors-Out folds",
+    "seed": 7,
+    "development_access": false,
+    "test_access": false
+  },
+  "input_sha256": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+  "representation": {
+    "vectorizer": "TfidfVectorizer word unigrams and bigrams; sublinear_tf=true; min_df=2; default L2 row normalization",
+    "vocabulary_and_idf": "fit once on each outer fit partition and held transforms use that frozen vectorizer",
+    "classifier": "LogisticRegression(C=1, class_weight=balanced, solver=liblinear, max_iter=2000, random_state=7)",
+    "refit": "refit the narrative classifier after every cumulative stage checkpoint"
+  },
+  "component_formula": {
+    "noise_components": ["author_cond", "pair", "unstable", "error", "structure"],
+    "component_weights": "balanced, one fifth per component",
+    "alpha": 0.5,
+    "beta": 1.0,
+    "parallel": "W=1-alpha*N+beta*Q",
+    "serial_stage": "a_k=alpha*d*c_k*(1-P)/5; Z <- Z*(1-a_k)",
+    "signal_stage": "Z <- Z*(1+beta*Q)",
+    "carrier_guard": "for carrier-first order, freeze the source-anchored Carrier mask before any intervention; do not attenuate known Carrier or Unknown Carrier coordinates at any later noise stage",
+    "evidence_signal_carrier_annotations": "use existing source-anchored AI-only annotations; freeze P, Q and Carrier across weighting stages"
+  },
+  "arms": [
+    {"name": "Original", "steps": []},
+    {"name": "Few-Shot", "steps": ["historical text representation"]},
+    {"name": "Fixed Template Soft", "steps": ["historical text representation"]},
+    {"name": "Parallel balanced", "steps": ["all five noise components in one formula", "Signal"]},
+    {"name": "Fixed serial canonical", "steps": ["author_cond", "pair", "unstable", "error", "structure", "Signal"], "scores": "compute once from the original outer-fit representation"},
+    {"name": "Dynamic serial canonical", "steps": ["author_cond", "pair", "unstable", "error", "structure", "Signal"], "scores": "recompute from the updated outer-fit representation after each noise component"},
+    {"name": "Dynamic serial reverse", "steps": ["structure", "error", "unstable", "pair", "author_cond", "Signal"], "scores": "recompute from the updated outer-fit representation after each noise component"},
+    {"name": "Dynamic Signal first", "steps": ["Signal", "author_cond", "pair", "unstable", "error", "structure"], "scores": "recompute from the updated outer-fit representation after each noise component"},
+    {"name": "Dynamic Carrier guard first", "steps": ["freeze Carrier eligibility mask", "author_cond", "pair", "unstable", "error", "structure", "Signal"], "scores": "recompute from the updated outer-fit representation after each noise component; Carrier and Unknown coordinates are excluded from every later attenuation"},
+    {"name": "Signal only", "steps": ["Signal"]}
+  ],
+  "fixed_parameters": {
+    "alpha": 0.5,
+    "beta": 1.0,
+    "model_C": 1.0,
+    "selection": "none; all parameters and tested orders are fixed by this protocol before evaluation; no outer-fold selection or tuning"
+  },
+  "dynamic_recomputation": {
+    "recompute_each_stage_from_fit_only": ["author_cond", "pair", "unstable", "error", "structure", "document_frequency_reliability"],
+    "expected_invariant_under_positive_diagonal_weights": ["author_cond", "pair", "structure", "document_frequency_reliability"],
+    "expected_representation_sensitive": ["unstable", "error"],
+    "reason": "The first, second, fifth and reliability terms depend on binary feature presence, which remains unchanged because all frozen factors are strictly positive. Recompute them and record the equality check; do not claim they changed. OOF classifier coefficients, predictions and margin-based error scores are refit on the current weighted fit representation.",
+    "fixed_source_anchored_masks": ["P", "Q", "Carrier"],
+    "no_reannotation_after_weighting": true,
+    "internal_oof": "leave one fit author out; use only the current outer-fit sources, author IDs and narrative labels"
+  },
+  "matched_random_controls": {
+    "required_for": ["Parallel balanced", "Fixed serial canonical", "Dynamic serial canonical", "Dynamic serial reverse", "Dynamic Signal first", "Dynamic Carrier guard first", "Signal only"],
+    "matching": "At each reported cumulative checkpoint, permute the exact per-source signed weight changes over present features within P strata; in Carrier guard first also stratify by Carrier status including Unknown. Preserve each source's change multiset and protect P and Carrier strata.",
+    "seed": 7,
+    "no_label_use": true
+  },
+  "author_probe": {
+    "split": "one separate five-fold StratifiedKFold by author, shuffle=true, seed=7; every author is present in fit and held sets",
+    "target": "author identity",
+    "classifier": "LogisticRegression(C=1, class_weight=balanced, solver=lbfgs, max_iter=1000, random_state=7)",
+    "meaning": "closed-set author recovery only; not unseen-author generalization or a pure style measure",
+    "parameters": "fixed; do not tune on the author-probe held folds"
+  },
+  "metrics": {
+    "classification": ["pooled macro_f1", "mean_fold_auc", "pooled_auc", "balanced_accuracy"],
+    "author_probe": ["accuracy", "macro_f1"],
+    "per_stage": ["fraction_present_occurrences_changed", "attenuated", "enhanced", "P_protected_attenuated", "Carrier_protected_attenuated", "unknown_role_changed", "mean_L1_weight_change", "mean_L2_representation_change"],
+    "aggregation": "average source probabilities over the existing overlapping outer folds; compute pooled metrics from source-averaged probabilities and mean-fold AUC from the 24 individual held folds; keep fold-level rows and predictions local"
+  },
+  "primary_success_rule": {
+    "primary_arm": "Dynamic serial canonical",
+    "must_exceed_on_both": ["Original", "Parallel balanced", "its matched random control"],
+    "primary_metrics": ["pooled macro_f1", "mean_fold_auc"],
+    "additional_condition": "balanced_accuracy must be at least Original",
+    "protection_condition": "zero attenuation of P-protected occurrences; zero attenuation of Carrier-protected occurrences in Carrier guard first",
+    "nontriviality": "at least one present feature occurrence changes in at least 12 of 24 outer folds",
+    "inference": "descriptive only; overlapping author-pair folds and nine authors do not support a confirmatory causal claim"
+  },
+  "secondary_orders": "Report all prespecified fixed serial orders; do not choose a winner from outer-fold results. No 120-order search.",
+  "provenance": {
+    "role_annotations": "AI-only, not independent human validation",
+    "row_level_texts_labels_predictions": "local only",
+    "public_outputs": "aggregate metrics, code, configuration, plots and documentation"
+  }
+}
