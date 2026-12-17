@@ -548,6 +548,42 @@ def _author_probe(sources: list[Source], annotations, roles) -> dict:
             "interpretation": "Known-author recovery under this separately fixed probe; not unseen-author generalization, pure style, or semantic preservation."}
 
 
+def primary_success_gate(classification: dict) -> dict:
+    """Evaluate the predeclared canonical-dynamic gate without selecting an arm."""
+    primary = classification["Dynamic serial canonical"]["Signal"]
+    references = {
+        "Original": classification["Original"]["baseline"],
+        "Parallel balanced": classification["Parallel balanced"]["noise_plus_signal"],
+        "Matched random / Dynamic serial canonical":
+            classification["Matched random / Dynamic serial canonical"]["Signal"],
+    }
+    f1_comparisons = {name: primary["macro_f1"] > value["macro_f1"]
+                      for name, value in references.items()}
+    auc_comparisons = {name: primary["mean_fold_auc"] > value["mean_fold_auc"]
+                       for name, value in references.items()}
+    primary_diag = primary["diagnostics"]
+    guard_diag = classification["Dynamic Carrier guard first"]["Signal"]["diagnostics"]
+    criteria = {
+        "macro_f1_exceeds_all_references": all(f1_comparisons.values()),
+        "mean_fold_auc_exceeds_all_references": all(auc_comparisons.values()),
+        "balanced_accuracy_at_least_original": primary["balanced_accuracy"] >= references["Original"]["balanced_accuracy"],
+        "zero_P_protected_attenuation": primary_diag["P_protected_attenuated_occurrences"] == 0,
+        "zero_Carrier_or_Unknown_attenuation_in_guard_arm":
+            guard_diag["Carrier_or_Unknown_attenuated_occurrences"] == 0,
+        "nontrivial_change_in_at_least_12_outer_folds":
+            primary_diag["outer_folds_with_any_changed_occurrence"] >= 12,
+    }
+    return {
+        "primary_arm": "Dynamic serial canonical",
+        "comparators": list(references),
+        "macro_f1_comparison_pass": f1_comparisons,
+        "mean_fold_auc_comparison_pass": auc_comparisons,
+        "criteria": criteria,
+        "passed": all(criteria.values()),
+        "predeclared_thresholds_changed": False,
+    }
+
+
 def evaluate(sources: list[Source], annotations, roles) -> dict:
     folds = _source_folds(sources)
     if len(sources) != 96 or len(folds) != 24:
@@ -557,11 +593,13 @@ def evaluate(sources: list[Source], annotations, roles) -> dict:
         fold_results.append(_run_outer_fold(fit, held, annotations, roles, i))
         print(f"Classification outer fold {i + 1}/{len(folds)}",
               file=sys.stderr, flush=True)
+    classification = _aggregate(fold_results, sources)
     return {
         "experiment_id": "EXP-SERIAL-INTERVENTION-TRAIN-001",
         "scope": "96 verified Train sources; 9 authors; existing 24 Leave-Pair-of-Authors-Out folds; no Development or Test",
         "fixed_parameters": {"alpha": ALPHA, "beta": BETA, "C": 1.0, "component_weights": "equal", "seed": SEED},
-        "classification": _aggregate(fold_results, sources),
+        "classification": classification,
+        "primary_success_gate": primary_success_gate(classification),
         "author_probe": _author_probe(sources, annotations, roles),
         "outer_folds": len(folds),
         "annotation_provenance": "AI-only source-anchored signal/carrier/evidence annotations; not human validation",

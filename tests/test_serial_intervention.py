@@ -2,6 +2,7 @@
 
 from experiments.algorithm_selection.run_serial_intervention import (
     _matched_factor,
+    primary_success_gate,
     _serial_run,
     component_factor,
     estimate_components,
@@ -105,3 +106,24 @@ def test_dynamic_serial_recomputes_active_scores_and_checks_invariants():
         assert row["score_drift"]["document_frequency_reliability"]["max_abs_score_change"] == 0
     assert np.all(history[-1]["factor_fit"] > 0)
     np.testing.assert_array_equal(history[-1]["factor_fit"][:, -1], np.ones(len(x)))
+
+
+def test_primary_gate_uses_all_frozen_metrics_and_protection_rules():
+    def result(f1, auc, balanced, p_harm=0, changed=24, carrier_harm=0):
+        return {"macro_f1": f1, "mean_fold_auc": auc, "balanced_accuracy": balanced,
+                "diagnostics": {"P_protected_attenuated_occurrences": p_harm,
+                               "outer_folds_with_any_changed_occurrence": changed,
+                               "Carrier_or_Unknown_attenuated_occurrences": carrier_harm}}
+
+    good = result(.6, .7, .55)
+    refs = result(.5, .6, .5)
+    report = {
+        "Dynamic serial canonical": {"Signal": good},
+        "Original": {"baseline": refs},
+        "Parallel balanced": {"noise_plus_signal": refs},
+        "Matched random / Dynamic serial canonical": {"Signal": refs},
+        "Dynamic Carrier guard first": {"Signal": result(.55, .65, .52)},
+    }
+    assert primary_success_gate(report)["passed"] is True
+    report["Matched random / Dynamic serial canonical"]["Signal"] = result(.61, .71, .55)
+    assert primary_success_gate(report)["passed"] is False
