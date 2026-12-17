@@ -1,0 +1,119 @@
+{
+  "audit_id": "AUDIT-AUTHOR-RANK-PRECISION-TRAIN-002",
+  "protocol_sha256": "ce6eb0b5acbb372ea01af6ac8f65b8d0457f58bd4de0c44d4fa9b635741cbf87",
+  "script_sha256": "7447c7cddac0c64e3b3a5287ed4b65569c17af695a3334dc7c807c570aa8ed1f",
+  "input_sha256": {
+    "train": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+    "manifest": "46f0b47ad677ab83bc87ee96f7ad35ca85bca0e9bbd4b0c18b5a07bf32af5ecf",
+    "evidence": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a"
+  },
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0"
+  },
+  "scope": "96 verified Train sources; 24 author-pair folds; no Development or Test",
+  "rank_differences": {
+    "historical_vs_independent_feature_fold_occurrences": 191,
+    "historical_vs_independent_affected_folds": 10,
+    "historical_vs_independent_max_rank_delta": 0.014190317195325541,
+    "historical_vs_exact_feature_fold_occurrences": 58,
+    "historical_vs_exact_affected_folds": 3,
+    "historical_vs_exact_max_rank_delta": 0.008143322475570036,
+    "independent_vs_exact_feature_fold_occurrences": 212,
+    "independent_vs_exact_affected_folds": 10,
+    "independent_vs_exact_max_rank_delta": 0.014190317195325541,
+    "exact_tie_groups_split_by_historical_float": 9,
+    "features_in_split_exact_ties": 58,
+    "historical_exact_rank_differences_in_exact_ties": 58,
+    "historical_independent_rank_differences_in_exact_ties": 191,
+    "max_historical_independent_mi_delta": 4.718447854656915e-16
+  },
+  "unique_feature_counts": {
+    "historical_vs_independent": 87,
+    "historical_vs_exact": 51
+  },
+  "fixed_parallel_effects": {
+    "balanced": {
+      "top10_changed_folds": 0.0,
+      "top10_symmetric_difference_feature_fold_occurrences": 0.0,
+      "fit_present_feature_occurrences": 71932.0,
+      "fit_changed_noise_occurrences": 23.0,
+      "fit_max_abs_noise_and_weight_delta": 0.0006514657980455918,
+      "held_present_feature_occurrences": 14439.0,
+      "held_changed_noise_occurrences": 5.0,
+      "held_max_abs_noise_and_weight_delta": 0.00024793388429752983
+    },
+    "author_only": {
+      "top10_changed_folds": 0.0,
+      "top10_symmetric_difference_feature_fold_occurrences": 0.0,
+      "fit_present_feature_occurrences": 71932.0,
+      "fit_changed_noise_occurrences": 23.0,
+      "fit_max_abs_noise_and_weight_delta": 0.0032573289902280145,
+      "held_present_feature_occurrences": 14439.0,
+      "held_changed_noise_occurrences": 5.0,
+      "held_max_abs_noise_and_weight_delta": 0.0012396694214875936
+    }
+  },
+  "classification": {
+    "balanced": {
+      "metrics": {
+        "historical": {
+          "macro_f1": 0.4857142857142857,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.49391304347826087,
+          "roc_auc": 0.4821739130434783,
+          "brier": 0.2541052059068764,
+          "mean_fold_auc": 0.6262963458682235
+        },
+        "exact": {
+          "macro_f1": 0.4857142857142857,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.49391304347826087,
+          "roc_auc": 0.4821739130434783,
+          "brier": 0.254105209082707,
+          "mean_fold_auc": 0.6262963458682235
+        }
+      },
+      "held_prediction_occurrences": 510,
+      "max_abs_held_occurrence_probability_delta": 1.6326963714896614e-06,
+      "changed_held_probability_occurrences_over_1e-12": 91,
+      "changed_held_decisions": 0,
+      "max_abs_pooled_probability_delta": 3.2653927428683005e-07,
+      "changed_pooled_predictions": 0
+    },
+    "author_only": {
+      "metrics": {
+        "historical": {
+          "macro_f1": 0.4678492239467849,
+          "accuracy": 0.4791666666666667,
+          "balanced_accuracy": 0.47391304347826085,
+          "roc_auc": 0.46869565217391307,
+          "brier": 0.25447583309429267,
+          "mean_fold_auc": 0.6119813772207474
+        },
+        "exact": {
+          "macro_f1": 0.4678492239467849,
+          "accuracy": 0.4791666666666667,
+          "balanced_accuracy": 0.47391304347826085,
+          "roc_auc": 0.46869565217391307,
+          "brier": 0.25447584795515005,
+          "mean_fold_auc": 0.6119813772207474
+        }
+      },
+      "held_prediction_occurrences": 510,
+      "max_abs_held_occurrence_probability_delta": 7.924456244812195e-06,
+      "changed_held_probability_occurrences_over_1e-12": 91,
+      "changed_held_decisions": 0,
+      "max_abs_pooled_probability_delta": 1.5848912489069278e-06,
+      "changed_pooled_predictions": 0
+    }
+  },
+  "limitations": [
+    "Fit vocabulary and logistic solver are shared; other components and protection are independent calculations fixed across both rankings.",
+    "Fixed parallel diagnostic candidates, not nested historical candidate selection.",
+    "Top-ten-percent feature sets are diagnostic only, not historical soft-weight selection.",
+    "AI annotations are not human validation; no semantic preservation claim."
+  ]
+}
