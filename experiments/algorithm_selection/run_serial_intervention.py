@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import platform
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -422,6 +423,7 @@ def _author_probe(sources: list[Source], annotations, roles) -> dict:
     actual: dict[str, list] = defaultdict(list)
     guesses: dict[str, list] = defaultdict(list)
     for fold, (fit_index, held_index) in enumerate(splitter.split(np.zeros(len(sources)), authors)):
+        print(f"Author Probe fold {fold + 1}/5", file=sys.stderr, flush=True)
         fit = [sources[i] for i in fit_index]
         held = [sources[i] for i in held_index]
         if {s.pair.author for s in fit} != {s.pair.author for s in held}:
@@ -508,8 +510,11 @@ def evaluate(sources: list[Source], annotations, roles) -> dict:
     folds = _source_folds(sources)
     if len(sources) != 96 or len(folds) != 24:
         raise ValueError("Require the 96 frozen Train sources and the existing 24 author-pair folds")
-    fold_results = [_run_outer_fold(fit, held, annotations, roles, i)
-                    for i, (fit, held) in enumerate(folds)]
+    fold_results = []
+    for i, (fit, held) in enumerate(folds):
+        fold_results.append(_run_outer_fold(fit, held, annotations, roles, i))
+        print(f"Classification outer fold {i + 1}/{len(folds)}",
+              file=sys.stderr, flush=True)
     return {
         "experiment_id": "EXP-SERIAL-INTERVENTION-TRAIN-001",
         "scope": "96 verified Train sources; 9 authors; existing 24 Leave-Pair-of-Authors-Out folds; no Development or Test",
