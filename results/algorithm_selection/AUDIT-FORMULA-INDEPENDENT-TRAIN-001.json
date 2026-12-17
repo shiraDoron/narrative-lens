@@ -1,0 +1,184 @@
+{
+  "audit_id": "AUDIT-FORMULA-INDEPENDENT-TRAIN-001",
+  "scope": "verified 96 Train sources, 24 held-author-pair folds; no Development or Test",
+  "reference_experiment": "EXP-SIGNAL-REPAIR-TRAIN-001, seed 7, balanced_raw_reference",
+  "sha256": {
+    "train": "08f7b973f2f5daf820a62d3c7021e85d20726713c8791c0182e7924d546ee712",
+    "manifest": "46f0b47ad677ab83bc87ee96f7ad35ca85bca0e9bbd4b0c18b5a07bf32af5ecf",
+    "evidence": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a",
+    "reference": "807ac3a1b84bdeb413d0c788916efcdbd6a144037a14b6e0c346ee1109b9b65c",
+    "audit_script": "cd32456bda741d9a969c633d4b095667c701da89cbe710f1d765ff8471cbb73c"
+  },
+  "component_distribution": {
+    "author_cond": {
+      "min": 0.003088687334744723,
+      "max": 1.0,
+      "mean": 0.5007225540122154,
+      "variance": 0.08328707576064209
+    },
+    "pair": {
+      "min": 0.1661942900492779,
+      "max": 1.0,
+      "mean": 0.5007225540122154,
+      "variance": 0.07859013736452337
+    },
+    "unstable": {
+      "min": 0.18656277767930032,
+      "max": 0.976365475269856,
+      "mean": 0.5007225540122155,
+      "variance": 0.07429527596023146
+    },
+    "error": {
+      "min": 0.2247889752325621,
+      "max": 1.0,
+      "mean": 0.5007225540122155,
+      "variance": 0.0756679244947422
+    },
+    "structure": {
+      "min": 0.005762531320311729,
+      "max": 0.24681713531037044,
+      "mean": 0.021911634133882602,
+      "variance": 0.0011806284338957715
+    }
+  },
+  "mean_effective_contributions": {
+    "author_cond": 0.0895884191567679,
+    "pair": 0.11466531521794766,
+    "unstable": 0.06371948494289702,
+    "error": 0.11684487769905784,
+    "structure": 0.004943942401329577
+  },
+  "held_margin_harm_auc": 0.3998487589763631,
+  "original_classification_reproduction": {
+    "independent_metrics": {
+      "macro_f1": 0.4800486349065989,
+      "accuracy": 0.4895833333333333,
+      "balanced_accuracy": 0.48478260869565215,
+      "roc_auc": 0.49869565217391304,
+      "brier": 0.25333720609366983,
+      "mean_fold_auc": 0.6524581520818468
+    },
+    "absolute_differences_from_published": {
+      "macro_f1": 0.0,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "roc_auc": 0.0,
+      "brier": 0.0,
+      "mean_fold_auc": 0.0
+    },
+    "all_within_tolerance": true
+  },
+  "serial_arithmetic": {
+    "scope": "hand-specified synthetic operators; not fitted components or text",
+    "component_attenuations": [
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05
+    ],
+    "parallel_weight": 0.85,
+    "fixed_serial_trace": [
+      1.0,
+      0.99,
+      0.9702,
+      0.9410939999999999,
+      0.9034502399999998,
+      0.8582777279999998
+    ],
+    "fixed_serial_120_orders_min": 0.8582777279999998,
+    "fixed_serial_120_orders_max": 0.858277728,
+    "dynamic_forward_trace": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        0.75
+      ],
+      [
+        0.475,
+        0.75
+      ],
+      [
+        0.475,
+        0.675
+      ],
+      [
+        0.46549999999999997,
+        0.648
+      ]
+    ],
+    "dynamic_reverse_trace": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.98,
+        0.96
+      ],
+      [
+        0.98,
+        0.864
+      ],
+      [
+        0.9309999999999999,
+        0.864
+      ],
+      [
+        0.9309999999999999,
+        0.461808
+      ],
+      [
+        0.7160283759999999,
+        0.461808
+      ]
+    ],
+    "dynamic_120_orders_coordinate_min": [
+      0.46549999999999997,
+      0.432
+    ],
+    "dynamic_120_orders_coordinate_max": [
+      0.729904,
+      0.662904
+    ],
+    "dynamic_120_orders_distinct_outputs_12_decimals": 24,
+    "signal_only_factor": 1.4,
+    "disjoint_protected_signal_parallel_and_serial_factor": 1.4,
+    "hypothetical_overlapping_signal_parallel_factor": 1.25,
+    "hypothetical_overlapping_signal_serial_factor": 1.19,
+    "carrier_floor_before_later_attenuation": 0.85,
+    "carrier_floor_after_attenuation": 1.0
+  },
+  "comparison": {
+    "expected_held_margin_harm_auc": 0.3998487589763631,
+    "auc_absolute_difference": 0.0,
+    "max_distribution_absolute_difference": 6.172865127523908e-07,
+    "max_effective_contribution_absolute_difference": 5.024592718699816e-07,
+    "tolerance": 1e-10,
+    "component_statistics_within_tolerance": false,
+    "effective_contributions_within_tolerance": false,
+    "author_rank_different_feature_fold_occurrences": 191,
+    "max_author_rank_absolute_difference": 0.014190317195325541,
+    "max_raw_author_mi_absolute_difference_nats": 4.718447854656915e-16
+  },
+  "limitations": [
+    "Not a semantic noise ground truth: AUC uses held-label linear-margin harm proxy.",
+    "The same validated input loader, author folds, TF-IDF and logistic solver are reused.",
+    "Ranks, count-based MI, span mapping, score aggregation and AUC are independently implemented.",
+    "Inner OOF classifier uses vocabulary and IDF fit on the whole outer-fit partition.",
+    "No new serial classifier, selection, semantic preservation or independent test was evaluated."
+  ],
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.2.5",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0"
+  }
+}
