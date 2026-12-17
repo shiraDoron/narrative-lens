@@ -1,7 +1,7 @@
 {
   "experiment_id": "EXP-SERIAL-INTERVENTION-TRAIN-001",
-  "status": "implementation_ready_pre_run",
-  "protocol_version": "serial-intervention-v1",
+  "status": "amended_and_re_frozen_before_complete_fold_results",
+  "protocol_version": "serial-intervention-v1.1",
   "frozen_at": "2026-12-17 Asia/Jerusalem",
   "base_commit": "cf6dcfdd4084ef34c439444cc2e5518bfea99319",
   "code_version": "runner frozen by SHA-256; commit recorded after implementation commit",
@@ -12,12 +12,13 @@
     "evidence_ai": "1df9a6ddb703df5d9f3045d1cfce140dd950184f3c3ad331c18dce2ac60cce2a",
     "roles_ai": "570803eb0194c7f1ab455ec7e101fd694275e81eae0df6b818f68e05cf3b6e4c"
   },
-  "public_protocol_sha256": "ab9e9ebf1f47a7f3fea846ab308c72b73fb84bafd7a7bd20afea410026cffd3b",
-  "config_sha256": "867532ed6bb39201cdbc10de2cac4e426fccaa000cc9c543f7633ff03898e99f",
+  "public_protocol_sha256": "99ae092beaf1246940c71e0ff9ab3816269f0191cb127752a8eea28aa76d0e6c",
+  "config_sha256": "a3bf3c9671702b08fba9d66395a4615f3e9607186c1e90df22c74de61a19a5d9",
   "privacy": "row-level source text, labels, author IDs, annotations and predictions remain local; only aggregate results may be published",
   "development_access": false,
   "test_access": false,
   "results_sha256": null,
-  "runner_sha256": "80fb25e5197a0fd997d3c3611300319f8218c335805118ca97c64f3aee498450",
-  "implementation_commit": "af9cc67b..."
+  "runner_sha256": "c8a2c9f703cc957aadd887020717a17d855571534c0c5150871a724dc6a2cdcb",
+  "implementation_commit": "pending current implementation commit",
+  "amendment": "The initial implementation run was interrupted before any outer-fold checkpoint or aggregate result. Before restart, dynamic steps were optimized to compute only the active component score, recompute and assert the presence-defined invariants, and refit fit-only LOAO scores for unstable/error only when activated. This is mathematically equivalent for all applied weights; settings, arms, order, folds, models, and gates are unchanged."
 }

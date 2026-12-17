@@ -2,6 +2,7 @@
 
 from experiments.algorithm_selection.run_serial_intervention import (
     _matched_factor,
+    _serial_run,
     component_factor,
     estimate_components,
 )
@@ -65,3 +66,42 @@ def test_signal_scores_are_not_inferred_for_unknown_values():
     from experiments.algorithm_selection.run_serial_intervention import signal_factor
     np.testing.assert_array_equal(signal_factor(np.array([[1., 0., np.nan]]), 1.0),
                                   [[2., 1., 1.]])
+
+
+def test_dynamic_serial_recomputes_active_scores_and_checks_invariants():
+    x = np.array([[1., 0., 2., 0.], [0., 1., 1., 0.],
+                  [1., 1., 0., 1.], [0., 1., 2., 1.],
+                  [2., 0., 1., 0.], [0., 2., 0., 1.]])
+    rewrite = np.array([[0., 1., 2., 0.], [1., 1., 0., 0.],
+                        [1., 0., 0., 1.], [0., 1., 2., 0.],
+                        [2., 1., 1., 0.], [1., 2., 0., 1.]])
+    y = np.array([0, 1, 0, 1, 0, 1])
+    authors = np.array(["a", "a", "b", "b", "c", "c"])
+    fields = np.array([[0, 1], [0, 0], [1, 1], [1, 0], [0, 1], [1, 1]])
+    scores, reliability = estimate_components(x, rewrite, y, authors, fields)
+    held = x[:2].copy()
+    p_fit = np.zeros_like(x)
+    p_held = np.zeros_like(held)
+    q_fit = np.zeros_like(x)
+    q_held = np.zeros_like(held)
+    c_fit = np.zeros_like(x)
+    c_held = np.zeros_like(held)
+    c_fit[:, -1] = np.nan
+    c_held[:, -1] = np.nan
+    history, *_ = _serial_run(
+        ("author_cond", "pair", "unstable", "error", "structure"),
+        x, held, rewrite, y, authors, fields, p_fit, p_held,
+        q_fit, q_held, c_fit, c_held, dynamic=True, carrier_guard=True,
+        initial_scores=scores, initial_reliability=reliability,
+    )
+    assert [row["stage"] for row in history] == [
+        "author_cond", "pair", "unstable", "error", "structure", "Signal"
+    ]
+    for row, component in zip(history[:5],
+                              ("author_cond", "pair", "unstable", "error", "structure"),
+                              strict=True):
+        drift = row["score_drift"][component]
+        assert drift["mean_abs_score_change"] >= 0
+        assert row["score_drift"]["document_frequency_reliability"]["max_abs_score_change"] == 0
+    assert np.all(history[-1]["factor_fit"] > 0)
+    np.testing.assert_array_equal(history[-1]["factor_fit"][:, -1], np.ones(len(x)))

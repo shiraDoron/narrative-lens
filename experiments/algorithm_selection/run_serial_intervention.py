@@ -49,9 +49,9 @@ def _mi(values: np.ndarray, target: np.ndarray) -> np.ndarray:
     return mutual_info_classif(values, target, discrete_features=True, random_state=0)
 
 
-def estimate_components(x: np.ndarray, x_rewrite: np.ndarray, y: np.ndarray,
-                        authors: np.ndarray, field_mask: np.ndarray) -> tuple[dict[str, np.ndarray], np.ndarray]:
-    """Reproduce five frozen contextual scores on the current fit representation."""
+def estimate_invariant_components(x: np.ndarray, x_rewrite: np.ndarray, y: np.ndarray,
+                                  authors: np.ndarray, field_mask: np.ndarray) -> tuple[dict[str, np.ndarray], np.ndarray]:
+    """Recompute presence-defined scores, invariant to strictly positive scaling."""
     if x.ndim != 2 or x_rewrite.shape != x.shape:
         raise ValueError("Original/rewrite fit matrices must align")
     if len(y) != len(x) or len(authors) != len(x) or field_mask.shape[0] != len(x):
@@ -69,8 +69,15 @@ def estimate_components(x: np.ndarray, x_rewrite: np.ndarray, y: np.ndarray,
     pair_raw = np.abs(present.astype(float) - rewrite_present.astype(float)).mean(axis=0)
     reliability = present.sum(axis=0) / (present.sum(axis=0) + 3.0)
 
-    # The classifier-sensitive terms use leave-one-author-out predictions over
-    # the current outer-fit authors only. No held author enters these estimates.
+    structure = structural_association(present.astype(int), field_mask)
+    return {"author_cond": _rank(author_cond_raw),
+            "pair": _rank(pair_raw), "structure": structure}, reliability
+
+
+def estimate_model_sensitive_components(x: np.ndarray, y: np.ndarray,
+                                        authors: np.ndarray) -> dict[str, np.ndarray]:
+    """Recompute both classifier-dependent scores from one fit-only LOAO pass."""
+    # These scores require leave-one-author-out predictions on the current fit.
     oof = np.zeros(len(x), dtype=float)
     row_coef = np.zeros_like(x)
     votes: list[np.ndarray] = []
@@ -90,14 +97,22 @@ def estimate_components(x: np.ndarray, x_rewrite: np.ndarray, y: np.ndarray,
     push = np.clip(x * row_coef * direction, 0, None)
     error_raw = push[wrong].sum(axis=0) / max(int(wrong.sum()), 1)
 
-    structure = structural_association(present.astype(int), field_mask)
-    scores = {
-        "author_cond": _rank(author_cond_raw),
-        "pair": _rank(pair_raw),
-        "unstable": _rank(1.0 - stability),
-        "error": _rank(error_raw),
-        "structure": structure,
-    }
+    return {"unstable": _rank(1.0 - stability), "error": _rank(error_raw)}
+
+
+def estimate_model_sensitive_component(x: np.ndarray, y: np.ndarray, authors: np.ndarray,
+                                       component: str) -> np.ndarray:
+    """Return the active classifier-dependent score from current fit authors only."""
+    if component not in ("unstable", "error"):
+        raise ValueError("Only unstable and error depend on refitted classifier outputs")
+    return estimate_model_sensitive_components(x, y, authors)[component]
+
+
+def estimate_components(x: np.ndarray, x_rewrite: np.ndarray, y: np.ndarray,
+                        authors: np.ndarray, field_mask: np.ndarray) -> tuple[dict[str, np.ndarray], np.ndarray]:
+    """Compute all five frozen components for parallel and fixed-score references."""
+    scores, reliability = estimate_invariant_components(x, x_rewrite, y, authors, field_mask)
+    scores.update(estimate_model_sensitive_components(x, y, authors))
     return scores, reliability
 
 
@@ -212,7 +227,10 @@ def _serial_run(order: tuple[str, ...], x_fit_base: np.ndarray, x_held_base: np.
                 signal_fit: np.ndarray, signal_held: np.ndarray,
                 carrier_fit: np.ndarray, carrier_held: np.ndarray,
                 *, dynamic: bool, signal_first: bool = False,
-                carrier_guard: bool = False) -> tuple[list[dict], np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+                carrier_guard: bool = False,
+                initial_scores: dict[str, np.ndarray] | None = None,
+                initial_reliability: np.ndarray | None = None
+                ) -> tuple[list[dict], np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     current_fit = x_fit_base.copy()
     current_held = x_held_base.copy()
     current_rewrite = rewrite_fit_base.copy()
@@ -221,9 +239,10 @@ def _serial_run(order: tuple[str, ...], x_fit_base: np.ndarray, x_held_base: np.
     history: list[dict] = []
     carrier_fit_status = _status_carrier(carrier_fit)
     carrier_held_status = _status_carrier(carrier_held)
-    initial_scores, initial_reliability = estimate_components(
-        current_fit, current_rewrite, y_fit, authors_fit, field_mask
-    )
+    if initial_scores is None or initial_reliability is None:
+        initial_scores, initial_reliability = estimate_components(
+            current_fit, current_rewrite, y_fit, authors_fit, field_mask
+        )
     current_scores = initial_scores
     current_reliability = initial_reliability
 
@@ -246,12 +265,28 @@ def _serial_run(order: tuple[str, ...], x_fit_base: np.ndarray, x_held_base: np.
         current_scores, current_reliability = initial_scores, initial_reliability
     for component in order:
         if dynamic:
-            current_scores, current_reliability = estimate_components(
+            invariant_scores, current_reliability = estimate_invariant_components(
                 current_fit, current_rewrite, y_fit, authors_fit, field_mask
             )
-        f_fit = component_factor(current_scores[component], current_reliability, p_fit,
+            for invariant in ("author_cond", "pair", "structure"):
+                if not np.allclose(invariant_scores[invariant], initial_scores[invariant],
+                                   rtol=0.0, atol=1e-12):
+                    raise ValueError(f"Positive scaling changed invariant score {invariant}")
+            if not np.allclose(current_reliability, initial_reliability,
+                               rtol=0.0, atol=1e-12):
+                raise ValueError("Positive scaling changed document-frequency reliability")
+            if component in invariant_scores:
+                active_score = invariant_scores[component]
+            else:
+                active_score = estimate_model_sensitive_component(
+                    current_fit, y_fit, authors_fit, component
+                )
+            current_scores = {**current_scores, component: active_score}
+        else:
+            active_score = current_scores[component]
+        f_fit = component_factor(active_score, current_reliability, p_fit,
                                  ALPHA, carrier_fit_status, carrier_guard)
-        f_held = component_factor(current_scores[component], current_reliability, p_held,
+        f_held = component_factor(active_score, current_reliability, p_held,
                                   ALPHA, carrier_held_status, carrier_guard)
         current_fit *= f_fit
         current_held *= f_held
@@ -260,8 +295,13 @@ def _serial_run(order: tuple[str, ...], x_fit_base: np.ndarray, x_held_base: np.
         total_held *= f_held
         history.append({"stage": component, "fit": current_fit.copy(), "held": current_held.copy(),
                         "factor_fit": total_fit.copy(), "factor_held": total_held.copy(),
-                        "score_drift": _score_drift(initial_scores, current_scores,
-                                                      initial_reliability, current_reliability)})
+                        "score_drift": {component: {
+                            "mean_abs_score_change": float(np.abs(active_score - initial_scores[component]).mean()),
+                            "max_abs_score_change": float(np.abs(active_score - initial_scores[component]).max()),
+                        }, "document_frequency_reliability": {
+                            "mean_abs_score_change": float(np.abs(current_reliability - initial_reliability).mean()),
+                            "max_abs_score_change": float(np.abs(current_reliability - initial_reliability).max()),
+                        }}})
     if not signal_first:
         apply_signal()
     return history, total_fit, total_held, current_fit, current_held
@@ -362,6 +402,7 @@ def _run_outer_fold(fit: list[Source], held: list[Source], annotations, roles,
             order, xf, xh, xfw, yf, af, field_mask, p_fit, p_held,
             q_fit, q_held, c_fit, c_held, dynamic=dynamic,
             signal_first=signal_first, carrier_guard=guard,
+            initial_scores=scores, initial_reliability=reliability,
         )
         for item in history:
             record(name, item["stage"], item["fit"], item["held"],
@@ -467,7 +508,8 @@ def _author_probe(sources: list[Source], annotations, roles) -> dict:
         ):
             hist, tf, th, *_ = _serial_run(order, xf, xh, xfw, y, a, fields, p_fit, p_held,
                                             q_fit, q_held, c_fit, c_held, dynamic=dynamic,
-                                            signal_first=signal_first, carrier_guard=guard)
+                                            signal_first=signal_first, carrier_guard=guard,
+                                            initial_scores=scores, initial_reliability=reliability)
             transformations[name] = (tf, th)
 
         author_fit = np.asarray([s.pair.author for s in fit])
