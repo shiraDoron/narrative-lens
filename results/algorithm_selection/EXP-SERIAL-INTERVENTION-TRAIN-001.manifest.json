@@ -1,4 +1,4 @@
-{
+﻿{
     "experiment_id":  "EXP-SERIAL-INTERVENTION-TRAIN-001",
     "status":  "completed_exploratory_gate_failed",
     "protocol_version":  "serial-intervention-v1.1",
@@ -23,5 +23,5 @@
     "completed_at":  "2026-12-17 Asia/Jerusalem",
     "result":  "Aggregate-only 24-fold Train run completed; frozen primary success gate failed.",
     "result_postprocessing":  "L1 diagnostic-only correction; no folds/models/predictions changed.",
-    "implementation_commit":  "pending-commit"
+    "implementation_commit":  "a30c37257bc3ed3b02fe51d8f5a7650440f6aee0"
 }
